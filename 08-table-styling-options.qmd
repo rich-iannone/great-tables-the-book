@@ -75,6 +75,8 @@ performance = pl.DataFrame({
 )
 ```
 
+The diverging palette (red-yellow-green) immediately shows which metrics are performing well (green) and which are struggling (red). Setting an explicit `domain` ensures consistent color mapping across all four quarters.
+
 #### Custom color lists
 
 For complete control over the color gradient, pass a list of colors instead of a palette name. Here we create a simple white-to-blue gradient:
