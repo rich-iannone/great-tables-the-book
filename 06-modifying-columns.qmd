@@ -310,3 +310,42 @@ cars_with_ratio = (
 
 The `year` and `mpg_c` columns are hidden from the display, keeping the table focused on the power-to-price comparison. Note that the hidden columns' data could still be referenced in styling or formatting operations. They're invisible to the reader, but fully available to the table-building pipeline.
 
+## Putting it all together
+
+Let's combine the column methods in a single example that demonstrates labels, widths, alignment, movement, and hiding. We'll take Ontario municipality data and shape it for a clean presentation: renaming columns with units notation, hiding the website column, explicitly sizing the numeric columns, and moving the density column next to population:
+
+```{python}
+towny_subset = (
+    pl.from_pandas(towny)
+    .select("name", "website", "land_area_km2", "population_2021", "density_2021")
+    .filter(pl.col("population_2021") > 100000)
+    .sort("population_2021", descending=True)
+    .head(8)
+)
+
+(
+    GT(towny_subset, rowname_col="name")
+    .cols_label(
+        website="Website",
+        land_area_km2=md("Area {{km^2}}"),
+        population_2021="Population",
+        density_2021=md("Density {{/km^2}}")
+    )
+    .cols_move(columns="density_2021", after="population_2021")
+    .cols_hide(columns="website")
+    .cols_align(align="right", columns=["population_2021", "density_2021"])
+    .cols_width(cases={
+        "land_area_km2": "120px",
+        "population_2021": "120px",
+        "density_2021": "120px",
+    })
+    .fmt_number(columns="land_area_km2", decimals=1)
+    .fmt_integer(columns="population_2021")
+    .fmt_number(columns="density_2021", decimals=1)
+    .tab_header(
+        title="Large Ontario Municipalities",
+        subtitle="Municipalities with more than 100,000 residents (2021)"
+    )
+)
+```
+
