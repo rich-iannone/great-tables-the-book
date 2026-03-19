@@ -177,6 +177,8 @@ This book is a comprehensive guide to creating effective display tables with **G
 
 The appendices provide reference material: datetime style presets, units notation syntax, color palettes, built-in datasets, and an API quick reference.
 
+Each chapter includes working code examples that you can run directly. The examples use the built-in datasets that ship with **Great Tables**, supplemented with small inline DataFrames constructed with Polars. No external data downloads are required.
+
 ## References
 
 - Ehrenberg, A. S. C. "Rudiments of Numeracy". *Journal of the Royal Statistical Society, Series A* 140, no. 3 (1977): 277–297.
