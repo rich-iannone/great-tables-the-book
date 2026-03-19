@@ -309,3 +309,14 @@ The stub is a special column on the left side of the table that holds row labels
 
 The stub is created when you designate a column for row labels using `rowname_col` in `GT()`. Once a stub exists, you can add a stubhead label (a header for the stub column itself). Row groups appear as labeled sections that visually separate different categories of data and are set up using the `groupname_col` argument.
 
+### Setting up the stub and row groups with `tab_stub()`
+
+If you didn't set `rowname_col` or `groupname_col` in the `GT()` call, you can do so after the fact with the `tab_stub()` method:
+
+```{python}
+(
+    GT(exibble)
+    .tab_stub(rowname_col="row", groupname_col="group")
+)
+```
+
