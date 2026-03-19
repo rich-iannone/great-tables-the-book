@@ -217,3 +217,11 @@ measurements = pl.DataFrame({
 )
 ```
 
+Decimal alignment makes it immediately clear which values are larger and which are smaller, without requiring the reader to scan for the decimal point.
+
+## Moving columns
+
+### `cols_move_to_start()`
+
+Moves one or more columns to the beginning (leftmost position) of the table. This is useful when you want to emphasize a particular column by placing it first. Here we move the `msrp` column to the front:
+
