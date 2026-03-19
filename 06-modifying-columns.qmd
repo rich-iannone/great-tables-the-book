@@ -225,3 +225,12 @@ Decimal alignment makes it immediately clear which values are larger and which a
 
 Moves one or more columns to the beginning (leftmost position) of the table. This is useful when you want to emphasize a particular column by placing it first. Here we move the `msrp` column to the front:
 
+```{python}
+(
+    GT(gtcars_mini.head(3))
+    .cols_move_to_start(columns="msrp")
+    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
