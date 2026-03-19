@@ -224,6 +224,8 @@ scores = pl.DataFrame({
 )
 ```
 
+Scores are colored on a gradient from red (low) through white (middle) to green (high). The `domain=[40, 100]` parameter anchors the color scale so that the same score always maps to the same color, regardless of which students happen to appear in the table.
+
 ## Pre-designed themes
 
 ### `opt_stylize()`
