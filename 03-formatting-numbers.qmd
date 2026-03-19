@@ -152,3 +152,30 @@ already_pct = pl.DataFrame({
 
 The resulting table shows the values exactly as provided, appended with the percent sign. Without `scale_values=False`, these values would have been multiplied by 100 again, producing erroneous results like `9,520%`. Always check whether your source data stores proportions (0--1) or already-scaled percentages (0--100) and set this argument accordingly.
 
+## Scientific notation
+
+When dealing with very large or very small numbers, scientific notation provides a compact, standardized representation. **Great Tables** offers `fmt_scientific()` for this purpose.
+
+### `fmt_scientific()`
+
+The `fmt_scientific()` method formats numeric values in scientific notation (e.g., 2.5 × 10⁹). This is essential for scientific data, engineering measurements, and any context where values span many orders of magnitude.
+
+```python
+.fmt_scientific(
+    columns="col_name",
+    rows=None,
+    decimals=2,
+    n_sigfig=None,
+    drop_trailing_zeros=False,
+    drop_trailing_dec_mark=True,
+    scale_by=1,
+    exp_style="x10n",    # "x10n", "e", "E", "low-ten"
+    pattern="{x}",
+    sep_mark=",",
+    dec_mark=".",
+    force_sign_m=False,  # Sign for mantissa
+    force_sign_n=False,  # Sign for exponent
+    locale=None
+)
+```
+
