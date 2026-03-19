@@ -303,3 +303,25 @@ routes = pl.DataFrame({
 
 The `"FR,DE,IT"` value in the European route cell renders as three side-by-side flag icons, clearly showing all countries involved. Both 2-letter (e.g., `"US"`, `"GB"`) and 3-letter (e.g., `"USA"`, `"GBR"`) ISO codes are supported.
 
+## Icons in cells
+
+### `fmt_icon()`
+
+The `fmt_icon()` method renders Font Awesome icons in table cells, providing a rich visual vocabulary for representing states, categories, and actions.
+
+```python
+.fmt_icon(
+    columns="col_name",
+    rows=None,
+    height=None,
+    sep=" ",
+    stroke_color=None,
+    stroke_width=None,
+    stroke_alpha=None,
+    fill_color=None,       # Single color or dict mapping icons to colors
+    fill_alpha=None,
+    margin_left=None,
+    margin_right=None
+)
+```
+
