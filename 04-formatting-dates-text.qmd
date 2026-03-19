@@ -242,3 +242,5 @@ flags_data = pl.DataFrame({
 )
 ```
 
+The `path` argument is particularly useful when all images live in a common directory: set the base path once, and use just filenames in your data column. The `file_pattern` argument maps cell values to filenames through a pattern (e.g., `"icon_{}.png"` would turn `"star"` into `"icon_star.png"`).
+
