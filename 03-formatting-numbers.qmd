@@ -461,6 +461,8 @@ chapters = pl.DataFrame({
 )
 ```
 
+The integer values `1` through `5` are now displayed as `I` through `V`. This formatting is purely presentational; the underlying data remains numeric, so any sorting or filtering still operates on the original integer values. Roman numerals work well for front matter, volume numbers, and any context where a traditional or formal appearance is desired.
+
 ## Common formatting options
 
 Several options are shared across many `fmt_*()` methods. Understanding these cross-cutting concerns will help you use any formatting method more effectively.
