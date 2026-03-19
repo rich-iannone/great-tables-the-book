@@ -7,3 +7,9 @@ from great_tables.data import exibble, gtcars, towny, countrypops, metro
 import polars as pl
 ```
 
+Numbers may dominate most datasets, but tables come alive when they incorporate the full spectrum of data types. Dates tell us *when* something happened. Text provides names, descriptions, and categorical labels. Images and icons add visual meaning that words and numbers alone cannot convey. Flags identify countries at a glance. This chapter explores the formatting methods that handle all of these non-numeric data types, transforming raw values into polished presentations.
+
+The formatters covered here share a common philosophy with the numeric functions from the previous chapter: they operate on the underlying data without modifying it, they support locale-aware rendering where appropriate, and they integrate seamlessly into **Great Tables** pipelines. But they also introduce capabilities unique to their data types. Date formatters must navigate the labyrinth of international conventions (is January 5th written as 1/5 or 5/1?). Text formatters can render Markdown. Image formatters embed graphics directly into cells. And special formatters like `fmt_flag()` and `fmt_icon()` bridge the gap between data and visual communication.
+
+We'll start with temporal data (dates, times, and datetimes) where the challenge lies in choosing among dozens of valid formats for the same underlying value. From there, we move to Markdown formatting and images. Then we explore the visual formatters that can embed country flags and icons directly into your table cells. Finally, we cover the specialized `fmt_units()` formatter for physical units with proper typography. By the end of this chapter, you'll have the complete toolkit for formatting any type of data that might appear in your tables.
+
