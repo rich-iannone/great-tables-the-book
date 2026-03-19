@@ -200,3 +200,18 @@ The spanners are placed in the order of calling `tab_spanner()` so if a later ca
 
 Let's create a GT table using a small portion of the `gtcars` dataset. Over several columns (`hp`, `hp_rpm`, `trq`, `trq_rpm`, `mpg_c`, `mpg_h`) we'll use `tab_spanner()` to add a spanner with the label `"performance"`. This effectively groups together several columns related to car performance under a unifying label.
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("model", "year", "bdy_style", "hp", "hp_rpm", "trq", "trq_rpm", "mpg_c", "mpg_h", "msrp")
+        .head(8),
+        rowname_col="model"
+    )
+    .tab_spanner(
+        label="performance",
+        columns=["hp", "hp_rpm", "trq", "trq_rpm", "mpg_c", "mpg_h"]
+    )
+)
+```
+
