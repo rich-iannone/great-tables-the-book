@@ -134,3 +134,5 @@ performance = pl.DataFrame({
 )
 ```
 
+If your data already contains percentage values (e.g., 92.3 instead of 0.923), set `scale_values=False` to prevent the additional multiplication by 100. This is a common situation when working with pre-computed metrics or data exports that already express values as percentages:
+
