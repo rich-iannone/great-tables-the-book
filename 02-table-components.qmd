@@ -118,6 +118,8 @@ If the table is intended solely as an HTML table, you could introduce your own H
 )
 ```
 
+The HTML approach produces a visually similar result to the Markdown version, but with finer-grained control. Here the subtitle text `"gtcars"` is rendered in red through an inline CSS `style` attribute. This approach gives you precise control over formatting when creating HTML output, and you can use any valid HTML tags and CSS properties. Choose between `md()` and `html()` based on your needs: Markdown is simpler for common formatting like bold and italics, while HTML is better when you need colors, custom fonts, or more complex layouts.
+
 ### `opt_align_table_header()`
 
 By default, table headers are center-aligned, which works well for most tables. However, sometimes you may want to align the header text to the left or right to match your table's overall design or to create a specific visual effect. The `opt_align_table_header()` method accepts an `align` argument with values `"left"`, `"center"`, or `"right"`. Let's left-align a header to see the difference:
