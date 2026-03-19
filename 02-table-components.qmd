@@ -150,3 +150,17 @@ With three columns from the `gtcars` dataset, let's create a GT table. We can us
 )
 ```
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
+    )
+    .tab_source_note(
+        source_note=md("Data from [edmunds.com](https://www.edmunds.com), 2015.")
+    )
+    .tab_source_note(
+        source_note=md("*Prices shown are MSRP in USD.*")
+    )
+)
+```
+
