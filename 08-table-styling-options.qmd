@@ -61,3 +61,20 @@ performance = pl.DataFrame({
 )
 ```
 
+#### Custom color lists
+
+For complete control over the color gradient, pass a list of colors instead of a palette name. Here we create a simple white-to-blue gradient:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
+    .data_color(
+        columns="num",
+        palette=["#FFFFFF", "#3366CC"],
+        domain=[0, 10000]
+    )
+)
+```
+
+The two-color list creates a linear gradient from white (low values) to blue (high values). You can use as many colors as you like: three colors create a diverging scale, five or more create smooth multi-stop gradients. The `domain` parameter fixes the value range, so that `0` maps to white and `10,000` maps to blue regardless of the actual data range.
+
