@@ -353,3 +353,5 @@ dense_table = (
 dense_table
 ```
 
+A scale of `0.5` creates a compact table; `2.0` would create a spacious one. The default is `1.0`. Compact tables are useful for dashboards or side-by-side comparisons where screen space is limited.
+
