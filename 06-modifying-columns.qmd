@@ -40,3 +40,5 @@ gtcars_mini = (
 )
 ```
 
+The raw DataFrame column names (`mfr`, `mpg_c`, `msrp`) have been replaced with readable labels. Notice that the underlying column names are still used to reference columns in subsequent method calls like `fmt_integer()` and `fmt_currency()`; only the display names change.
+
