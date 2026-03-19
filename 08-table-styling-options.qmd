@@ -265,3 +265,26 @@ Here's the same table with a different style and color to show the variety:
 
 Style 3 with green produces a distinctly different look. Experiment with the 36 combinations (6 styles x 6 colors) to find one that fits your context.
 
+## Global table options
+
+### `tab_options()`
+
+The `tab_options()` method controls dozens of global table properties. Rather than styling individual cells, it sets defaults that apply across the entire table. Here we customize the heading background, column label styling, base font size, and row padding:
+
+```{python}
+(
+    GT(cars_data.head(5), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="Performance Cars", subtitle="Top models by horsepower")
+    .tab_options(
+        heading_background_color="#1B4F72",
+        column_labels_background_color="#2E86C1",
+        column_labels_font_weight="bold",
+        table_font_size="14px",
+        data_row_padding="8px",
+    )
+)
+```
+
