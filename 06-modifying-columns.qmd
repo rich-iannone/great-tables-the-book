@@ -127,3 +127,28 @@ By default, **Great Tables** auto-sizes columns based on their content. While th
 )
 ```
 
+Width values can be pixel strings (e.g., `"200px"`) or percentage strings (e.g., `"30%"`):
+
+```{python}
+(
+    GT(gtcars_mini.head(5))
+    .cols_label(
+        mfr="Manufacturer",
+        model="Model",
+        year="Year",
+        hp="HP",
+        mpg_c="MPG",
+        msrp="MSRP"
+    )
+    .cols_width(cases={
+        "mfr": "150px",
+        "model": "150px",
+        "year": "80px",
+        "hp": "80px",
+        "mpg_c": "80px",
+        "msrp": "120px",
+    })
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
