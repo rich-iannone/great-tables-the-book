@@ -183,3 +183,20 @@ You can style the column labels area to create a strong visual header. Here we a
 )
 ```
 
+#### Adding borders
+
+Borders can emphasize separation between rows or sections. Here we add a bottom border to the first data row, visually separating the top-ranked car from the rest:
+
+```{python}
+(
+    GT(cars_data.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_style(
+        style=style.borders(sides="bottom", color="#2C3E50", weight="2px"),
+        locations=loc.body(rows=[0])
+    )
+)
+```
+
