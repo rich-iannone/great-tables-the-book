@@ -167,3 +167,5 @@ The strftime format string gives you complete flexibility: `"%B %d, %Y at %I:%M 
 | `%S` | Second | 00 |
 | `%p` | AM/PM | PM |
 
+Choose presets for standard combinations and `format_str` when you need precise control or want to embed literal text (like "at", "on", or separator characters) between date and time components.
+
