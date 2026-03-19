@@ -131,6 +131,26 @@ Let's format the `num` column from the `exibble` dataset as integers:
 
 The values are now displayed as whole numbers. Notice that the original decimal values have been rounded to the nearest integer.
 
+For population data where we want to express values in millions, we can combine `fmt_integer()` with the `scale_by` argument:
+
+```{python}
+pop_recent = (
+    pl.from_pandas(countrypops)
+    .filter(pl.col("country_code_3").is_in(["CHN", "IND", "USA", "PAK", "IDN"]))
+    .filter((pl.col("year") > 1999) & (pl.col("year") % 5 == 0))
+    .pivot(on="year", index="country_code_3", values="population")
+    .sort("country_code_3")
+)
+
+(
+    GT(pop_recent, rowname_col="country_code_3")
+    .fmt_integer(scale_by=1 / 1e6)
+    .tab_spanner(label="Population (Millions)", columns=["2000", "2005", "2010", "2015", "2020"])
+)
+```
+
+By scaling the values by `1 / 1e6`, we convert the raw population figures to millions, then display them as integers. The spanner label clarifies the unit of measurement for readers.
+
 ### `fmt_percent()`
 
 Percentage values are ubiquitous in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
