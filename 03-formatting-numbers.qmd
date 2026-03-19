@@ -602,3 +602,38 @@ def letter_grade(x):
 The custom function converts numeric grades to letter grades with the original score in parentheses. This kind of formatting is impossible with the built-in formatters alone.
 
 You can also use `fmt()` for simpler transformations with lambda functions. This is handy when you need quick, one-off formatting that doesn't warrant defining a named function. In this example, we uppercase the item names and convert counts to a pass/fail indicator:
+
+```{python}
+items = pl.DataFrame({
+    "item": ["apple", "banana", "cherry"],
+    "count": [42, 17, 8],
+})
+
+(
+    GT(items)
+    .fmt(fns=lambda x: x.upper(), columns="item")
+    .fmt(fns=lambda x: "✓" if x > 10 else "✗", columns="count")
+)
+```
+
+The first lambda uppercases each string value in the `item` column, while the second converts numeric counts into a visual check or cross symbol based on a threshold of 10. This demonstrates how `fmt()` can apply entirely different logic to different columns, each with its own lambda.
+
+For more complex custom formatting, you can combine `fmt()` with HTML content to add inline styling. Here we color-code a status column so that `"active"` appears in green and `"inactive"` in red:
+
+```{python}
+data = pl.DataFrame({
+    "name": ["Widget A", "Widget B"],
+    "status": ["active", "inactive"],
+})
+
+(
+    GT(data)
+    .fmt(
+        fns=lambda x: f"<span style='color: {'green' if x == 'active' else 'red'};'>{x}</span>",
+        columns="status"
+    )
+)
+```
+
+The HTML `<span>` tag with an inline `style` attribute lets us apply color directly to cell text. This technique is powerful but should be used sparingly. For more systematic styling, the `tab_style()` method (covered in @sec-styling) provides a cleaner, more maintainable approach. Reserve `fmt()` with HTML for cases where the formatting logic depends on the cell value itself.
+
