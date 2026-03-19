@@ -234,3 +234,5 @@ Moves one or more columns to the beginning (leftmost position) of the table. Thi
 )
 ```
 
+The MSRP column, originally last, now appears as the leftmost data column, drawing the reader's attention to pricing immediately.
+
