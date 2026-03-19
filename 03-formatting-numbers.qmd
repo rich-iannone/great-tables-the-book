@@ -302,3 +302,22 @@ intl_prices = pl.DataFrame({
 
 Each column is formatted independently with the appropriate currency code: `"USD"` produces a `$` symbol, `"GBP"` produces `£`, and `"EUR"` produces `€`. Note that each `fmt_currency()` call targets a single column, so you can mix currencies freely within the same table. **Great Tables** supports over 100 currency codes, following the ISO 4217 standard.
 
+For accounting notation (parentheses for negative values), use `accounting=True`:
+
+```{python}
+financials = pl.DataFrame({
+    "quarter": ["Q1", "Q2", "Q3", "Q4"],
+    "revenue": [125000, 118000, 132000, 145000],
+    "expenses": [-98000, -115000, -105000, -110000],
+    "profit": [27000, 3000, 27000, 35000],
+})
+
+(
+    GT(financials, rowname_col="quarter")
+    .fmt_currency(columns=["revenue", "expenses", "profit"], currency="USD", decimals=0, accounting=True)
+    .cols_label(revenue="Revenue", expenses="Expenses", profit="Net Profit")
+)
+```
+
+In the resulting table, negative expenses like $-320,000$ are shown as `($320,000)` instead of `$-320,000`. This parenthetical convention is standard in financial statements and accounting reports, making the table immediately readable for anyone in a finance role. Notice that we can target multiple columns in a single `fmt_currency()` call by passing a list, applying the same currency and accounting format to all monetary columns at once.
+
