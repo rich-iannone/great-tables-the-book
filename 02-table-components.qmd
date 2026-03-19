@@ -116,6 +116,21 @@ Use the `gtcars` dataset to create a GT table. Add a header to the table with th
 )
 ```
 
+### `opt_align_table_header()`
+
+By default, table headers are center-aligned, which works well for most tables. However, sometimes you may want to align the header text to the left or right to match your table's overall design or to create a specific visual effect. The `opt_align_table_header()` method accepts an `align` argument with values `"left"`, `"center"`, or `"right"`. Let's left-align a header to see the difference:
+
+```{python}
+(
+    GT(exibble, rowname_col="row", groupname_col="group")
+    .tab_header(
+        title="The title of the table",
+        subtitle="The table's subtitle"
+    )
+    .opt_align_table_header(align="left")
+)
+```
+
 ### `tab_source_note()`
 
 It's possible to add a source note to the footer of the GT table with `tab_source_note()`. Several of these can be added to the footer; to do that, we can simply use multiple calls of `tab_source_note()` (they will be inserted in the order provided). We can use Markdown formatting for the note, or we can include HTML formatting.
