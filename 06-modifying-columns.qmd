@@ -277,3 +277,5 @@ Multiple columns can be moved together by passing a list:
 )
 ```
 
+The column-moving functions are especially useful when your DataFrame has columns in a logical order for analysis (e.g., alphabetical or by data source) but needs a different order for presentation (e.g., most important first).
+
