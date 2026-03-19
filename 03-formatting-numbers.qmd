@@ -71,3 +71,20 @@ Let's use the `exibble` dataset to create a GT table. With `fmt_number()`, we'll
 
 The `num` column now displays values with exactly three decimal places, and without the thousands separator that would normally appear in larger numbers. This kind of control is essential when you need consistent formatting for scientific data or when digit separators might interfere with readability in certain contexts.
 
+For presenting large numbers in a more compact form, the `compact` option is invaluable. Let's use the `countrypops` dataset to demonstrate:
+
+```{python}
+pop_wide = (
+    pl.from_pandas(countrypops)
+    .filter(pl.col("country_code_3").is_in(["CHN", "IND", "USA", "PAK", "IDN"]))
+    .filter((pl.col("year") > 1975) & (pl.col("year") % 10 == 0))
+    .pivot(on="year", index="country_code_3", values="population")
+    .sort("country_code_3")
+)
+
+(
+    GT(pop_wide, rowname_col="country_code_3")
+    .fmt_number(compact=True)
+)
+```
+
