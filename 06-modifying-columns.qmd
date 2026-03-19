@@ -154,3 +154,18 @@ Width values can be pixel strings (e.g., `"200px"`) or percentage strings (e.g.,
 
 Each column now has an explicit width. The text-heavy columns (`mfr`, `model`) get more space at 150px, while the compact numeric columns (`year`, `hp`, `mpg_c`) need only 80px. This prevents the table from expanding unpredictably based on content and ensures a consistent layout.
 
+When using percentages, they should add up to 100% (or less) for the columns you specify. Unspecified columns share the remaining space:
+
+```{python}
+(
+    GT(gtcars_mini.head(3))
+    .cols_label(mfr="Manufacturer", model="Model", msrp="Price")
+    .cols_width(cases={
+        "mfr": "25%",
+        "model": "25%",
+        "msrp": "20%",
+    })
+    .cols_hide(columns=["year", "hp", "mpg_c"])
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
