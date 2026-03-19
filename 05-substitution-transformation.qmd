@@ -35,3 +35,28 @@ Let's see the default behavior by applying `sub_missing()` to the `exibble` data
 ```
 
 Every `None`/`NaN` value across all columns is replaced with an em dash (—), a typographic convention that clearly signals "no data". Without this substitution, those cells would appear blank, leaving the reader uncertain whether the value is zero, unmeasured, or simply absent.
+
+You can customize the replacement text for different columns, using different messages to convey different meanings. In this lab results table, we use `"Pending"` for missing test results (they haven't been processed yet) and `"N/A"` for missing reference ranges (they don't apply):
+
+```{python}
+lab_results = pl.DataFrame({
+    "test": ["Hemoglobin", "White Blood Cells", "Platelets", "Glucose", "Cholesterol"],
+    "result": [14.2, None, 250.0, None, 195.0],
+    "reference_range": ["12.0–17.5", "4.5–11.0", "150–400", "70–100", None],
+    "unit": ["g/dL", "×10³/µL", "×10³/µL", "mg/dL", "mg/dL"],
+})
+
+(
+    GT(lab_results, rowname_col="test")
+    .sub_missing(columns="result", missing_text="Pending")
+    .sub_missing(columns="reference_range", missing_text="N/A")
+    .fmt_number(columns="result", decimals=1)
+    .cols_label(
+        result="Result",
+        reference_range="Reference Range",
+        unit="Unit"
+    )
+    .tab_header(title="Laboratory Results")
+)
+```
+
