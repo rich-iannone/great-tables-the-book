@@ -101,6 +101,25 @@ We can combine compact formatting with significant figures for even cleaner outp
 
 Using `n_sigfig=3` ensures each value displays exactly three significant figures, providing appropriate precision for population estimates without spurious digits.
 
+### `fmt_integer()`
+
+When your data consists of whole numbers (counts, quantities, or values that shouldn't display decimals), `fmt_integer()` is the appropriate choice. This method formats numeric values as integers, rounding as necessary, with options for digit separators and accounting notation.
+
+```python
+.fmt_integer(
+    columns="col_name",
+    rows=None,
+    use_seps=True,
+    scale_by=1,
+    accounting=False,
+    compact=False,
+    pattern="{x}",
+    sep_mark=",",
+    force_sign=False,
+    locale=None
+)
+```
+
 ### `fmt_percent()`
 
 Percentage values are ubiquitous in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
