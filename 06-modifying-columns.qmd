@@ -255,3 +255,12 @@ The manufacturer column has been relocated to the far right, shifting the focus 
 
 For precise placement, `cols_move()` positions columns after a specific reference column. Here we place the MSRP column directly after `model`, putting the price next to the car name:
 
+```{python}
+(
+    GT(gtcars_mini.head(3))
+    .cols_move(columns="msrp", after="model")
+    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
