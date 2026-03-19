@@ -53,6 +53,20 @@ Through centuries of manuscript copying, printed almanacs, logarithmic reference
 
 The computational era disrupted these conventions before rediscovering them. Early computer-generated tables (produced on line printers with monospaced fonts and ASCII-art borders) were a typographic regression from the best printed tables of the 19th century. Spreadsheet software (VisiCalc, Lotus 1-2-3, Excel) restored some formatting capability but their default aesthetic (gridlines on every cell, no typographic hierarchy) became synonymous with "draft quality". The web introduced HTML tables but made them notoriously difficult to style well. For decades, the gap between what statistical software could compute and what publication standards demanded had to be bridged by manual reformatting: a tedious, error-prone process that broke the link between analysis and presentation.
 
+## Tables in Python's ecosystem
+
+Python's data ecosystem has world-class tools for data manipulation (Pandas, Polars), statistical modeling (scikit-learn, statsmodels), and visualization (Matplotlib, Plotly, Altair). Its tools for *tabular presentation*, however, have historically been less developed.
+
+The most common approach, letting a DataFrame render in a Jupyter notebook via its default `_repr_html_()` method, produces functional output but nothing approaching publication quality. There are no titles, no source notes, no control over number formatting, no column spanners, and minimal styling. Alternatives exist but tend to be specialized:
+
+- **`Pandas.style`** provides conditional formatting and CSS-based styling, but its API is oriented toward highlighting rather than comprehensive table construction. It has no concept of headers, footers, spanners, or source notes.
+- **`tabulate`** generates plain-text or lightweight HTML/Markdown tables, optimized for terminal output rather than publication.
+- **`Rich`** renders beautiful tables in the terminal but does not target HTML, notebooks, or document workflows.
+- **`itables`** adds interactive DataTables.js widgets to notebooks but focuses on interactivity rather than static presentation quality.
+- **`Plotly`** can produce figure-based tables through `go.Table`, but these are images rendered through a plotting engine and they lack the semantic structure (selectable text, accessibility, proper HTML) of real tables.
+
+None of these tools provides the full workflow that publication-quality tables demand: starting from raw data, defining structural components (headers, footers, stubs, spanners), applying type-aware formatting, styling with precision targeting, and rendering to portable output formats. This gap is what **Great Tables** fills.
+
 ## What Great Tables is
 
 **Great Tables** is a Python library for constructing publication-quality display tables. Its design is informed by the *Manual of Tabular Presentation* (Jenkinson, 1949), a 266-page guide produced by the U.S. Bureau of the Census that codified decades of accumulated knowledge about table structure and typography. The manual introduced formal vocabulary for table components (stub, boxhead, spanner, field) and articulated design principles grounded in practical experience. **Great Tables** translates those ideas into a computational framework.
