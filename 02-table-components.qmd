@@ -1,0 +1,9 @@
+# Table components {#sec-table-components}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc, google_font
+from great_tables.data import exibble, gtcars, towny, pizzaplace, countrypops
+import polars as pl
+```
+
