@@ -110,3 +110,20 @@ labels = {
 )
 ```
 
+This is especially useful when labels are generated dynamically or come from a configuration file.
+
+## Column widths
+
+### `cols_width()`
+
+By default, **Great Tables** auto-sizes columns based on their content. While this often works well, you sometimes need explicit control. The `cols_width()` method lets you set widths using pixels or percentages.
+
+```python
+.cols_width(
+    cases={
+        "column_name": "width_value",
+        ...
+    }
+)
+```
+
