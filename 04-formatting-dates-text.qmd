@@ -111,3 +111,22 @@ Let's format time values from the `exibble` dataset into a friendly 12-hour cloc
 
 The times now display in 12-hour format with AM/PM indicators, which is much more readable for general audiences than raw 24-hour strings like `"14:35:00"`. For technical or international contexts where 24-hour time is preferred, the `"iso"` or `"iso-short"` styles are better choices.
 
+## Combined datetime formatting
+
+### `fmt_datetime()`
+
+When you have full datetime values, `fmt_datetime()` combines date and time formatting. This method offers two approaches: using preset styles for the date and time components separately, or using a custom format string for complete control.
+
+```python
+.fmt_datetime(
+    columns="col_name",
+    rows=None,
+    date_style="iso",
+    time_style="iso",
+    format_str=None,      # Optional: strftime format string
+    sep=" ",              # Separator between date and time
+    pattern="{x}",
+    locale=None
+)
+```
+
