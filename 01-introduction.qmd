@@ -173,3 +173,7 @@ This book is a comprehensive guide to creating effective display tables with **G
 
 **Part IV: Styling and Presentation** (Chapters 8–10) covers data-driven coloring, targeted styling with `tab_style()`, global options, themes, source notes, and nanoplots (the inline charts that embed sparklines, bar plots, and box plots directly in table cells).
 
+**Part V: Advanced Topics** (Chapters 11–12) covers output formats, web framework integration, and patterns for building reusable table themes and automated report factories within the Python ecosystem.
+
+The appendices provide reference material: datetime style presets, units notation syntax, color palettes, built-in datasets, and an API quick reference.
+
