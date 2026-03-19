@@ -189,3 +189,5 @@ readings = pl.DataFrame({
 )
 ```
 
+The numeric values are formatted first: temperature gets one decimal with a `°C` suffix, humidity is rounded to a whole number with `%`, and pressure shows one decimal with `hPa`. Then `sub_missing()` replaces any remaining missing cells with `"No reading"`. Because the formatting step skips `None` values (there's nothing to format), the substitution step fills those gaps cleanly. The result is a table where every cell communicates clearly: either a formatted measurement or an explicit note that the reading is absent.
+
