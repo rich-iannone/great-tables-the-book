@@ -160,3 +160,7 @@ def format_fold_change(val):
 
 The arrows (↑/↓) combined with the fold-change multiplier make direction and magnitude immediately clear.
 
+## Combining substitution and formatting
+
+The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting functions like `fmt_number()` process the raw data values; substitution functions like `sub_missing()` handle the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
+
