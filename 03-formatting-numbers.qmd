@@ -90,6 +90,17 @@ pop_wide = (
 
 With `compact=True`, population values in the millions and billions are automatically scaled and decorated with `"M"` and `"B"` suffixes respectively. This makes the table far more scannable. Readers can quickly compare `"1.39B"` to `"331M"` without mentally parsing strings of digits.
 
+We can combine compact formatting with significant figures for even cleaner output:
+
+```{python}
+(
+    GT(pop_wide, rowname_col="country_code_3")
+    .fmt_number(compact=True, n_sigfig=3)
+)
+```
+
+Using `n_sigfig=3` ensures each value displays exactly three significant figures, providing appropriate precision for population estimates without spurious digits.
+
 ### `fmt_percent()`
 
 Percentage values are ubiquitous in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
