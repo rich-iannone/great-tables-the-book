@@ -285,3 +285,19 @@ This is done by splitting the column name by a specified delimiter character and
 
 With a subset of the `towny` dataset, we can create a GT table and then use `tab_spanner_delim()` to automatically generate column spanner labels. In this case we have some column names in the form `population_<year>`. The underscore character is the delimiter that separates a common word `"population"` and a year value.
 
+```{python}
+towny_df = (
+    pl.from_pandas(towny)
+    .select("name", "population_1996", "population_2001", "population_2006",
+            "population_2011", "population_2016", "population_2021")
+    .head(10)
+)
+
+(
+    GT(towny_df)
+    .tab_spanner_delim(delim="_")
+    .fmt_integer(columns=["population_1996", "population_2001", "population_2006",
+                           "population_2011", "population_2016", "population_2021"])
+)
+```
+
