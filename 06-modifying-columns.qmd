@@ -65,3 +65,7 @@ Column labels can include Markdown or HTML formatting using the `md()` and `html
 
 The `md()` helper renders Markdown syntax (bold, italic, line breaks), while `html()` allows any HTML markup. The `&shy;` entity (soft hyphen) is especially useful in narrow columns: it inserts a potential line break that only appears when the column is too narrow for the full word.
 
+#### Units notation in labels
+
+When your columns represent physical measurements, the units notation syntax provides elegant rendering of scientific units. Wrap the units expression in double curly braces within `md()`:
+
