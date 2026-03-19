@@ -433,3 +433,31 @@ features = pl.DataFrame({
 
 The green check marks and red crosses provide an at-a-glance summary of each plan's capabilities. The `colors` argument accepts a list where the first element is the color for `True` values and the second is for `False` values. This kind of visual encoding is far more effective than displaying raw `True`/`False` text. Readers can scan the table and spot gaps in feature coverage almost instantly.
 
+## Roman numerals
+
+### `fmt_roman()`
+
+The `fmt_roman()` method converts numeric values to Roman numerals, useful for chapter numbers, ordinal labels, or traditional numbering schemes. It supports both uppercase (`case="upper"`: I, II, III) and lowercase (`case="lower"`: i, ii, iii) numerals.
+
+To demonstrate, let's create a table of contents with chapter numbers rendered as Roman numerals. The numeric chapter numbers in the data will be converted to their Roman equivalents for a more classical presentation:
+
+```{python}
+chapters = pl.DataFrame({
+    "chapter_num": [1, 2, 3, 4, 5],
+    "title": [
+        "Introduction",
+        "Table Components",
+        "Formatting Numbers",
+        "Formatting Dates and Text",
+        "Substitution and Custom Formatting",
+    ],
+    "pages": [25, 40, 35, 30, 20],
+})
+
+(
+    GT(chapters)
+    .fmt_roman(columns="chapter_num", case="upper")
+    .cols_label(chapter_num="Chapter", title="Title", pages="Pages")
+)
+```
+
