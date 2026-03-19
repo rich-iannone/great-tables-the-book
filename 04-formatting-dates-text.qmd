@@ -206,3 +206,5 @@ products = pl.DataFrame({
 )
 ```
 
+The Markdown syntax in the `product` and `description` columns is rendered as formatted HTML: bold text, italic text, strikethrough, code formatting, and hyperlinks all display correctly. Without `fmt_markdown()`, you would see the raw Markdown asterisks and brackets.
+
