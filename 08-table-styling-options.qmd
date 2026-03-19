@@ -290,3 +290,29 @@ The `tab_options()` method controls dozens of global table properties. Rather th
 
 The `tab_options()` parameter names follow a `component_property` naming convention. Some commonly used options:
 
+| Parameter | Description |
+|---|---|
+| `heading_background_color` | Background for title/subtitle |
+| `column_labels_background_color` | Background for column labels |
+| `column_labels_font_weight` | Font weight for column labels |
+| `table_font_size` | Base font size for the table |
+| `data_row_padding` | Vertical padding in data rows |
+| `row_group_background_color` | Background for row group labels |
+| `table_body_hlines_color` | Color of horizontal lines in the body |
+| `table_body_hlines_style` | Style of horizontal lines (`"solid"`, `"dashed"`, `"none"`) |
+| `source_notes_font_size` | Font size for source notes |
+
+### `opt_table_font()`
+
+Set the font for the entire table using system fonts or Google Fonts. Google Fonts are loaded automatically when the table is rendered in an HTML context. Here's how to use the `google_font()` helper:
+
+```{python}
+(
+    GT(cars_data.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .opt_table_font(font=google_font("IBM Plex Sans"))
+)
+```
+
