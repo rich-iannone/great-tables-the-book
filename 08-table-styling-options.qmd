@@ -288,3 +288,5 @@ The `tab_options()` method controls dozens of global table properties. Rather th
 )
 ```
 
+The `tab_options()` parameter names follow a `component_property` naming convention. Some commonly used options:
+
