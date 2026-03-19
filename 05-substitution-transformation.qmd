@@ -25,3 +25,13 @@ Missing values are perhaps the most common data quality issue you'll encounter. 
 )
 ```
 
+Let's see the default behavior by applying `sub_missing()` to the `exibble` dataset, which contains several `None` values scattered across different columns:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).head(6), rowname_col="row")
+    .sub_missing()
+)
+```
+
+Every `None`/`NaN` value across all columns is replaced with an em dash (—), a typographic convention that clearly signals "no data". Without this substitution, those cells would appear blank, leaving the reader uncertain whether the value is zero, unmeasured, or simply absent.
