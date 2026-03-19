@@ -1,0 +1,13 @@
+# Formatting numeric values {#sec-formatting-numbers}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc
+from great_tables.data import exibble, gtcars, countrypops, towny, sp500
+import polars as pl
+```
+
+The presentation of values in the body and in the stub of the table is undoubtedly important when it comes to making tables for display purposes. Whereas table components like the header, the footer, and the column labels also need attention, the data values comprise the bulk of the information. And information that is not carefully presented can be difficult for the reader to parse or, worse, misleading.
+
+**Great Tables** takes a systematic approach to rendering values. In this chapter and the next, we'll cover the formatting methods (`fmt_*()`) that convert raw data values into polished, reader-friendly presentations. In @sec-substitution-transformation, we'll cover substitution functions (`sub_*()`) and custom formatting with `fmt()`, which provide additional stages of value refinement. And the rendering of values via methods in those groups operates in that order (i.e., formatting first, then substitution).
+
