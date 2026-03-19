@@ -169,3 +169,6 @@ When using percentages, they should add up to 100% (or less) for the columns you
     .fmt_currency(columns="msrp", currency="USD")
 )
 ```
+
+Setting column widths is particularly important when tables will be displayed in constrained spaces (dashboards, reports, slides) or when consistent column sizing across multiple tables matters.
+
