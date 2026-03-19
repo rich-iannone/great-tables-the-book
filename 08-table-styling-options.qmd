@@ -320,3 +320,13 @@ The table now renders in IBM Plex Sans, a clean typeface designed for data-heavy
 
 System font stacks are also available via the `stack` parameter for reliable cross-platform rendering without any network dependency:
 
+```{python}
+(
+    GT(cars_data.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .opt_table_font(stack="rounded-sans")
+)
+```
+
