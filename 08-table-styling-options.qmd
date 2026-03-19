@@ -167,3 +167,19 @@ Cars with more than 600 horsepower get a yellow background and bold text in the 
 
 You can style the column labels area to create a strong visual header. Here we apply a dark background with white bold text to all column labels at once:
 
+```{python}
+(
+    GT(cars_data.head(3), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="Horsepower", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_style(
+        style=[
+            style.fill(color="#2C3E50"),
+            style.text(color="white", weight="bold")
+        ],
+        locations=loc.column_labels()
+    )
+)
+```
+
