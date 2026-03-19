@@ -300,3 +300,5 @@ intl_prices = pl.DataFrame({
 )
 ```
 
+Each column is formatted independently with the appropriate currency code: `"USD"` produces a `$` symbol, `"GBP"` produces `£`, and `"EUR"` produces `€`. Note that each `fmt_currency()` call targets a single column, so you can mix currencies freely within the same table. **Great Tables** supports over 100 currency codes, following the ISO 4217 standard.
+
