@@ -183,6 +183,8 @@ You can style the column labels area to create a strong visual header. Here we a
 )
 ```
 
+All column labels receive a dark background with white bold text. Notice that the `style` argument accepts a list of style helpers. Here `style.fill()` and `style.text()` are combined to set both the background and text properties in one `tab_style()` call.
+
 #### Adding borders
 
 Borders can emphasize separation between rows or sections. Here we add a bottom border to the first data row, visually separating the top-ranked car from the rest:
