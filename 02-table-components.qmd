@@ -275,3 +275,5 @@ exibble_narrow = pl.from_pandas(exibble).head(3)
 )
 ```
 
+All three spanners now sit on the same level, each covering a contiguous group of columns. The `level=1` argument tells **Great Tables** to place the `"Date and Time Columns"` spanner at the first level above the column labels (the same level occupied by the other two spanners) rather than stacking it on top. If there aren't free locations available in the specified `level` you'll get an error stating which columns cannot be used for the new spanner. These Tetris-like behaviors tend to work well for the application of spanners.
+
