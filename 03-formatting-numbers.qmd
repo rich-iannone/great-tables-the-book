@@ -485,3 +485,19 @@ pl_data = pl.DataFrame({
 
 Accountants and financial analysts expect this notation, so using it creates immediately familiar tables for that audience.
 
+### Significant figures
+
+The `n_sigfig` parameter provides an alternative to fixed decimal places. Instead of always showing a set number of digits after the decimal point, it controls the total number of meaningful digits:
+
+```{python}
+measurements = pl.DataFrame({
+    "measurement": ["Distance", "Weight", "Temperature", "Voltage"],
+    "value": [12345.6, 0.004532, 98.6, 3300000.0],
+})
+
+(
+    GT(measurements, rowname_col="measurement")
+    .fmt_number(columns="value", n_sigfig=3)
+)
+```
+
