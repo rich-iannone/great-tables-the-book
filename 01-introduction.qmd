@@ -42,3 +42,8 @@ economic = pl.DataFrame({
 This advantage compounds as data grows. Fifty rows and five columns remain navigable in a table; the equivalent prose (hundreds of words dense with numbers) would be essentially unusable. Tables also support operations that prose cannot: vertical scanning for comparison, horizontal tracking for context, and the kind of rapid cross-referencing that lets a reader answer "Which year had the highest inflation?" in under a second.
 
 Charts and graphs occupy a different niche. They are good at revealing distributional shape, trend direction, and correlation structure: the qualitative skeleton of data. But they sacrifice precision. A bar chart communicating that revenue was "around $1.2 million" is adequate for pattern recognition; a table reporting $1,183,427 is necessary for reconciliation, audit, or contractual compliance. The two formats are complementary, not competing. Effective data communication often requires both.
+
+## A short history of tabular presentation
+
+Tables predate writing. The earliest recognizable tabular structures appear on Babylonian clay tablets from roughly 2000 BCE: multiplication tables, tables of reciprocals, and astronomical ephemerides tracking planetary motion (Neugebauer, 1957; Robson, 2008). These were not mere lists. They had explicit row-and-column structure, headers, and a clear intention that readers would locate values by cross-referencing two dimensions. The same format (rows identifying cases, columns identifying attributes) persists in every spreadsheet, DataFrame, and database table today. Whatever else has changed in four millennia, the fundamental geometry of the table has not.
+
