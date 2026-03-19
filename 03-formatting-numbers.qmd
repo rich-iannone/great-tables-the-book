@@ -522,3 +522,40 @@ temps = pl.DataFrame({
 )
 ```
 
+The pattern adds `" °C"` after each formatted value, providing unit context directly in the cells.
+
+### Locale-aware formatting
+
+Setting a locale changes how numbers are formatted, including the decimal mark and the thousands separator:
+
+```{python}
+amounts = pl.DataFrame({
+    "item": ["Product A", "Product B", "Product C"],
+    "value": [1234567.89, 9876.54, 42.10],
+})
+
+(
+    GT(amounts, rowname_col="item")
+    .fmt_number(columns="value", decimals=2, locale="de")
+)
+```
+
+With the German locale (`"de"`), the decimal separator becomes a comma and the thousands separator becomes a period, matching the conventions used in Germany and many other European countries.
+
+### The `scale_by` parameter
+
+The `scale_by` parameter multiplies values before formatting, which is useful for unit conversion:
+
+```{python}
+revenue_cents = pl.DataFrame({
+    "product": ["Widget", "Gadget", "Doohickey"],
+    "revenue_cents": [1523450, 897210, 284753],
+})
+
+(
+    GT(revenue_cents, rowname_col="product")
+    .fmt_currency(columns="revenue_cents", currency="USD", scale_by=0.01)
+    .cols_label(revenue_cents="Revenue")
+)
+```
+
