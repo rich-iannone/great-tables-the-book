@@ -350,3 +350,5 @@ status_data = pl.DataFrame({
 )
 ```
 
+The `fill_color` parameter accepts a dictionary mapping icon names to colors, making it easy to use color-coding alongside the icons. In this dashboard, green check marks indicate healthy services, a red cross marks the failed cache, and an orange warning triangle flags the degraded scheduler. You can also pass a single color string to color all icons uniformly.
+
