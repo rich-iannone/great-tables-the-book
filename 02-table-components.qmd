@@ -104,6 +104,8 @@ Use the `gtcars` dataset to create a GT table. Add a header to the table with th
 )
 ```
 
+If the table is intended solely as an HTML table, you could introduce your own HTML elements into the header. The `html()` helper function tells **Great Tables** to interpret the provided text as raw HTML, allowing for direct use of HTML tags like `<strong>` for bold text and `<span>` with inline styles for colored text.
+
 ```{python}
 (
     GT(
