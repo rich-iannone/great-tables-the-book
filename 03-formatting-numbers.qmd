@@ -394,3 +394,40 @@ The `fmt_tf()` method formats True/False boolean values into a variety of displa
 )
 ```
 
+Available `tf_style` options include:
+
+| Style | True | False |
+|---|---|---|
+| `"true-false"` | true | false |
+| `"yes-no"` | yes | no |
+| `"up-down"` | up | down |
+| `"check-mark"` | ✓ | ✗ |
+| `"circles"` | ● | ○ |
+| `"squares"` | ■ | □ |
+| `"diamonds"` | ◆ | ◇ |
+| `"arrows"` | ↑ | ↓ |
+| `"triangles"` | ▲ | ▼ |
+| `"triangles-lr"` | ▶ | ◀ |
+
+Let's put this to use with a feature comparison table. We'll format boolean columns using the check-mark style and apply color to make the distinction between supported and unsupported features immediately visible:
+
+```{python}
+features = pl.DataFrame({
+    "feature": ["Dark mode", "Offline sync", "Encryption", "API access", "Analytics"],
+    "free_tier": [True, False, False, False, True],
+    "pro_tier": [True, True, True, False, True],
+    "enterprise": [True, True, True, True, True],
+})
+
+(
+    GT(features, rowname_col="feature")
+    .fmt_tf(
+        columns=["free_tier", "pro_tier", "enterprise"],
+        tf_style="check-mark",
+        colors=["green", "red"]
+    )
+    .cols_label(free_tier="Free", pro_tier="Pro", enterprise="Enterprise")
+    .tab_header(title="Feature Comparison")
+)
+```
+
