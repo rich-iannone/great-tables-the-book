@@ -185,3 +185,15 @@ Setting column widths is particularly important when tables will be displayed in
 )
 ```
 
+Let's center-align the year and performance columns while keeping the price right-aligned. This gives the table a cleaner look for the middle columns while preserving the natural alignment for monetary values:
+
+```{python}
+(
+    GT(gtcars_mini.head(5))
+    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .cols_align(align="center", columns=["year", "hp", "mpg_c"])
+    .cols_align(align="right", columns="msrp")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
