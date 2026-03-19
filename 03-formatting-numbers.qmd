@@ -698,3 +698,26 @@ data = pl.DataFrame({
 
 The HTML `<span>` tag with an inline `style` attribute lets us apply color directly to cell text. This technique is powerful but should be used sparingly. For more systematic styling, the `tab_style()` method (covered in @sec-styling) provides a cleaner, more maintainable approach. Reserve `fmt()` with HTML for cases where the formatting logic depends on the cell value itself.
 
+## Summary
+
+In this chapter, we've covered the essential numeric formatting methods in **Great Tables**:
+
+- **`fmt_number()`**: General-purpose number formatting with decimals, separators, compact notation, and significant figures
+- **`fmt_integer()`**: Whole number formatting with rounding and separators
+- **`fmt_percent()`**: Percentage formatting with automatic scaling from proportions
+- **`fmt_scientific()`**: Scientific notation with multiple exponent styles
+- **`fmt_currency()`**: Currency formatting with 100+ currencies and locale-aware symbols
+- **`fmt_bytes()`**: File/memory size formatting with automatic unit selection
+- **`fmt_tf()`**: Boolean formatting with symbol and text style options
+- **`fmt_roman()`**: Roman numeral conversion
+- **`fmt()`**: Custom formatting with arbitrary Python functions
+
+The key principles to remember:
+
+1. **Formatting doesn't change your data**---it only affects how values are displayed
+2. **Target precisely** with `columns` and `rows` parameters
+3. **Use locale** for internationally appropriate formatting
+4. **Combine methods** freely; each call adds to the presentation without overwriting other columns
+5. **Use `pattern`** to add units, labels, or other decorative text
+
+In @sec-formatting-dates-text, we'll extend these ideas to non-numeric data types: dates, times, Markdown text, images, country flags, and icons.
