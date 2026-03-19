@@ -23,3 +23,7 @@ Here's an example where we format columns and substitute missing values:
 )
 ```
 
+## Basic number formatting
+
+Numbers are perhaps the most common type of data we encounter in tables. Raw numeric values, while precise, can be difficult for readers to quickly interpret. A value like `1234567.8912` is harder to read than `1,234,567.89`. **Great Tables** provides several methods for formatting numeric values, each tailored to specific presentation needs: `fmt_number()` for general-purpose formatting with fine control over decimals and separators, `fmt_integer()` for whole numbers, and `fmt_percent()` for percentage values.
+
