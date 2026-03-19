@@ -80,6 +80,12 @@ However you generate the initial GT table object, you can use it with a huge var
 )
 ```
 
+In this example, the `fmt_number()` and `fmt_date()` methods understand that the locale for this table is `"fr"` (French), so the appropriate formatting for that locale is apparent in the `num`, `currency`, and `date` columns.
+
+## The table header and footer
+
+It's possible to add a table header to the GT table, which includes a title and even a subtitle. The table header is an optional component of the table that appears above the column labels. You have the flexibility to use Markdown formatting for the header's title and subtitle, allowing for greater customization. Additionally, if you intend to use HTML output for the table, you may utilize HTML in either the title or subtitle.
+
 ### `tab_header()`
 
 The `tab_header()` method adds a header section to your GT table, which can include a title and subtitle. These elements appear above the column labels and help provide context for the data presented. The header is particularly useful for giving tables descriptive names, explaining their purpose, or noting important details about the data source or time period.
