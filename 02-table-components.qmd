@@ -135,6 +135,8 @@ By default, table headers are center-aligned, which works well for most tables. 
 )
 ```
 
+The title and subtitle now align to the left edge of the table, creating a more document-like appearance. Left-aligned headers work well when the table is part of a larger report or when you want to establish a clear reading direction from left to right.
+
 ## Adding source notes to the footer
 
 The footer section of a table sits beneath the table body and provides space for supplementary information. Source notes are the primary footer content in **Great Tables**. They typically cite data origins, provide general disclaimers, or offer context that applies to the entire table.
