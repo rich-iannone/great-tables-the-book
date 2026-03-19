@@ -215,3 +215,9 @@ Let's create a GT table using a small portion of the `gtcars` dataset. Over seve
 )
 ```
 
+The six performance-related columns are now grouped under a single `"performance"` header that spans across them. This immediately communicates to readers that these columns form a related cluster, separate from identifying information like model, year, and body style.
+
+With the default `gather=True` option, columns selected for a particular spanner will be moved so that there is no separation between them. This behavior ensures the spanner visually covers a contiguous block of columns.
+
+It's possible to stack multiple spanners atop each other with consecutive calls of `tab_spanner()`. It's a bit like playing Tetris: putting a spanner down anywhere there is another spanner (i.e., there are one or more shared columns) means that second spanner will reside a level above the prior. Let's look at an example where we set up three level-one spanners for row information, numeric values, and text values, then place a level-two spanner that groups the numeric and text spanners together:
+
