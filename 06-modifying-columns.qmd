@@ -351,3 +351,14 @@ towny_subset = (
 
 This table uses labels with units notation, hides the website column, explicitly sizes the numeric columns, right-aligns the numbers, and moves the density column to follow population. The result is a polished, professional table.
 
+## Summary
+
+This chapter covered the methods for managing columns in **Great Tables**:
+
+- **`cols_label()`**: Assign rich labels with `md()`, `html()`, and units notation
+- **`cols_width()`**: Set explicit widths in pixels or percentages
+- **`cols_align()`**: Control alignment
+- **`cols_move_to_start()`**, **`cols_move_to_end()`**, **`cols_move()`**: Reorder columns
+- **`cols_hide()`**: Remove columns from display while preserving data
+
+In @sec-row-groups, we'll shift our focus from columns to rows, exploring row groups, stub customization, and how to structure the vertical axis of your tables.
