@@ -349,3 +349,5 @@ towny_subset = (
 )
 ```
 
+This table uses labels with units notation, hides the website column, explicitly sizes the numeric columns, right-aligns the numbers, and moves the density column to follow population. The result is a polished, professional table.
+
