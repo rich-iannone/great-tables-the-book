@@ -133,3 +133,25 @@ The construction pipeline mirrors how people naturally reason about tables. "I n
 
 **Great Tables** works with both Polars and Pandas DataFrames as input. Throughout this book, we use Polars as the primary data manipulation library, reflecting its growing adoption for performance-sensitive work. The following example demonstrates the full workflow: filtering the built-in `countrypops` dataset to five countries, sorting by population, then building a table with country flags, formatted numbers, and a header:
 
+```{python}
+from great_tables.data import countrypops
+
+populations = (
+    pl.from_pandas(countrypops)
+    .filter(
+        pl.col("country_code_2").is_in(["US", "DE", "JP", "BR", "IN"])
+        & (pl.col("year") == 2023)
+    )
+    .select("country_name", "country_code_2", "population")
+    .sort("population", descending=True)
+)
+
+(
+    GT(populations, rowname_col="country_name")
+    .fmt_flag(columns="country_code_2")
+    .fmt_integer(columns="population")
+    .cols_label(country_code_2="", population="Population (2023)")
+    .tab_header(title="Population of Selected Countries")
+)
+```
+
