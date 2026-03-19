@@ -599,3 +599,6 @@ def letter_grade(x):
 )
 ```
 
+The custom function converts numeric grades to letter grades with the original score in parentheses. This kind of formatting is impossible with the built-in formatters alone.
+
+You can also use `fmt()` for simpler transformations with lambda functions. This is handy when you need quick, one-off formatting that doesn't warrant defining a named function. In this example, we uppercase the item names and convert counts to a pass/fail indicator:
