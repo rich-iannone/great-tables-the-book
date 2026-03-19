@@ -244,3 +244,19 @@ flags_data = pl.DataFrame({
 
 The `path` argument is particularly useful when all images live in a common directory: set the base path once, and use just filenames in your data column. The `file_pattern` argument maps cell values to filenames through a pattern (e.g., `"icon_{}.png"` would turn `"star"` into `"icon_star.png"`).
 
+## Country flags
+
+### `fmt_flag()`
+
+The `fmt_flag()` method converts ISO 3166-1 country codes into circular flag icons. This is one of the most visually impactful formatters, transforming abstract two- or three-letter codes into instantly recognizable national symbols.
+
+```python
+.fmt_flag(
+    columns="col_name",
+    rows=None,
+    height="1em",          # Height of flag icons
+    sep=" ",               # Separator between multiple flags
+    use_title=True         # Show country name on hover
+)
+```
+
