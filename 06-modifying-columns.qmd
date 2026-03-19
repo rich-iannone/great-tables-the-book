@@ -266,3 +266,14 @@ For precise placement, `cols_move()` positions columns after a specific referenc
 
 The MSRP now sits immediately to the right of the model name, creating a natural "what is it and what does it cost" pairing.
 
+Multiple columns can be moved together by passing a list:
+
+```{python}
+(
+    GT(gtcars_mini.head(3))
+    .cols_move(columns=["hp", "mpg_c"], after="mfr")
+    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
