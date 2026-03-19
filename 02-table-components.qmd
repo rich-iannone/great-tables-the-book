@@ -17,3 +17,20 @@ It can be useful to identify the components that make up a table before getting 
 - the Table Body (contains columns and rows of cells)
 - the Table Footer (optional; with source notes)
 
+## Making a table: start with `GT()`
+
+When you provide table data to the `GT()` constructor, it generates a GT table object. This function is the initial step in a typical **Great Tables** workflow. Once you possess the GT table object, you have the ability to perform styling transformations before rendering it as a display table.
+
+Here is the constructor's signature:
+
+```python
+GT(
+    data,                    # DataFrame (Polars or Pandas)
+    rowname_col=None,        # Column to use as row labels (stub)
+    groupname_col=None,      # Column to create row groups
+    auto_align=True,         # Auto-align based on data types
+    locale=None,             # Default locale for formatting
+    id=None                  # Optional table ID
+)
+```
+
