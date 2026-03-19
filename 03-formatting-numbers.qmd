@@ -275,3 +275,28 @@ revenue = pl.DataFrame({
 )
 ```
 
+The `price` column displays with two decimal places (the default for USD), while `revenue` rounds to whole dollars for a cleaner display of larger sums.
+
+For international data, you can specify different currencies for each column. Here we create a price comparison table that shows grocery prices across three currency regions, each formatted with the correct symbol:
+
+```{python}
+intl_prices = pl.DataFrame({
+    "item": ["Coffee", "Bread", "Milk", "Eggs"],
+    "us_price": [4.50, 3.99, 5.29, 6.49],
+    "uk_price": [3.80, 1.20, 1.45, 2.50],
+    "eu_price": [3.50, 2.10, 1.89, 3.20],
+})
+
+(
+    GT(intl_prices, rowname_col="item")
+    .fmt_currency(columns="us_price", currency="USD")
+    .fmt_currency(columns="uk_price", currency="GBP")
+    .fmt_currency(columns="eu_price", currency="EUR")
+    .cols_label(
+        us_price="United States",
+        uk_price="United Kingdom",
+        eu_price="Eurozone"
+    )
+)
+```
+
