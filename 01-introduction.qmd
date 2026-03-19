@@ -177,3 +177,11 @@ This book is a comprehensive guide to creating effective display tables with **G
 
 The appendices provide reference material: datetime style presets, units notation syntax, color palettes, built-in datasets, and an API quick reference.
 
+## References
+
+- Ehrenberg, A. S. C. "Rudiments of Numeracy". *Journal of the Royal Statistical Society, Series A* 140, no. 3 (1977): 277–297.
+- Jenkinson, Bruce L. *Manual of Tabular Presentation: An Outline of Theory and Practice in the Presentation of Statistical Data in Tables for Publication*. Washington, DC: U.S. Bureau of the Census, 1949.
+- Miller, George A. "The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information". *Psychological Review* 63, no. 2 (1956): 81–97.
+- Neugebauer, Otto. *The Exact Sciences in Antiquity*. 2nd ed. Providence: Brown University Press, 1957.
+- Robson, Eleanor. *Mathematics in Ancient Iraq: A Social History*. Princeton: Princeton University Press, 2008.
+- Tufte, Edward R. *The Visual Display of Quantitative Information*. 2nd ed. Cheshire, CT: Graphics Press, 2001.
