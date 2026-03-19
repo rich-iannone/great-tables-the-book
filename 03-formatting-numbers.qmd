@@ -321,3 +321,29 @@ financials = pl.DataFrame({
 
 In the resulting table, negative expenses like $-320,000$ are shown as `($320,000)` instead of `$-320,000`. This parenthetical convention is standard in financial statements and accounting reports, making the table immediately readable for anyone in a finance role. Notice that we can target multiple columns in a single `fmt_currency()` call by passing a list, applying the same currency and accounting format to all monetary columns at once.
 
+## Byte formatting
+
+### `fmt_bytes()`
+
+The `fmt_bytes()` method formats numeric values as file or memory sizes, automatically selecting the appropriate unit (B, kB, MB, GB, etc.).
+
+```python
+.fmt_bytes(
+    columns="col_name",
+    rows=None,
+    standard="decimal",    # "decimal" (kB, MB) or "binary" (KiB, MiB)
+    decimals=1,
+    n_sigfig=None,
+    drop_trailing_zeros=True,
+    drop_trailing_dec_mark=True,
+    use_seps=True,
+    pattern="{x}",
+    sep_mark=",",
+    dec_mark=".",
+    force_sign=False,
+    incl_space=True,
+    locale=None
+)
+```
+
+Let's format a table of file sizes. The raw data is stored in bytes, and `fmt_bytes()` will automatically select the most readable unit for each value (bytes for very small files, kilobytes, megabytes, or gigabytes for larger ones):
