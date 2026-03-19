@@ -7,3 +7,7 @@ from great_tables.data import exibble
 import polars as pl
 ```
 
+Real-world data is messy. Values go missing, zeros appear where they shouldn't, and the raw values in your dataset don't always tell the story you want your table to communicate. This chapter covers the tools that let you handle these edge cases: substitution functions that replace specific values with more meaningful representations, and the custom `fmt()` function that gives you full control over cell content.
+
+**Great Tables** processes table content in stages. When you use a formatter like `fmt_number()`, it converts the underlying numeric value to a formatted string. Substitution functions like `sub_missing()` and `sub_zero()` operate on the formatted cell content, replacing it entirely. Understanding this pipeline is key to using these tools effectively: *format first, then substitute*.
+
