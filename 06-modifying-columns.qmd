@@ -152,3 +152,5 @@ Width values can be pixel strings (e.g., `"200px"`) or percentage strings (e.g.,
 )
 ```
 
+Each column now has an explicit width. The text-heavy columns (`mfr`, `model`) get more space at 150px, while the compact numeric columns (`year`, `hp`, `mpg_c`) need only 80px. This prevents the table from expanding unpredictably based on content and ensures a consistent layout.
+
