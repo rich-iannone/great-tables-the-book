@@ -257,6 +257,8 @@ Let's apply style 1 with a blue color theme to see the effect:
 )
 ```
 
+The table receives a coordinated set of colors, borders, and background fills in the blue family. Available colors include `"blue"`, `"cyan"`, `"pink"`, `"green"`, `"red"`, and `"gray"`. Styles range from 1 (subtle) to 6 (more prominent).
+
 Here's the same table with a different style and color to show the variety:
 
 ```{python}
