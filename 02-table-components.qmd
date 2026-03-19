@@ -66,3 +66,6 @@ By default, values in the body of a GT table (and their column labels) are autom
 GT(exibble, rowname_col="row", auto_align=False)
 ```
 
+With auto-alignment disabled, all table body values and column labels are center-aligned regardless of their data type. Notice that row labels in the stub remain left-aligned; `auto_align` has no effect on alignment within the table stub. Compare this to the previous table where numbers were right-aligned and text was left-aligned. The automatic alignment choices are generally more readable, so it's rarely advisable to disable them.
+
+However you generate the initial GT table object, you can use it with a huge variety of methods to further customize the presentation. Formatting body cells is commonly done with the family of formatting methods (e.g., `fmt_number()`, `fmt_date()`, etc.). The library supports formatting with internationalization ('i18n' features) and so locale-aware methods come with a `locale` argument. To avoid having to use that argument repeatedly, the `GT()` constructor has its own `locale` argument. Setting a locale there will make it available globally. Here's an example of how that works in practice when setting `locale="fr"` in `GT()` and using formatting methods:
