@@ -40,3 +40,5 @@ Let's use the `exibble` dataset for the next few examples. We'll learn how to ma
 GT(exibble)
 ```
 
+From this, we get a very simple table with column labels and all of the body cells below. This is the simplest form of a GT table: it doesn't restructure the data at all and closely resembles what you'd see when printing a DataFrame in the Python console. The key difference is that you now have a presentation-ready table that can be rendered in HTML. While this basic output is functional, the `GT()` constructor offers several arguments that let you add structure and context to your table right from the start.
+
