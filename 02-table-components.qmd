@@ -141,3 +141,12 @@ It's possible to add a source note to the footer of the GT table with `tab_sourc
 
 With three columns from the `gtcars` dataset, let's create a GT table. We can use the `tab_source_note()` method to add a source note to the table footer. Here we are citing the data source but this method can be used for any text you'd prefer to display in the footer section.
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
+    )
+    .tab_source_note(source_note="From edmunds.com")
+)
+```
+
