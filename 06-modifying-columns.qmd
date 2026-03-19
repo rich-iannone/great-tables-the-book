@@ -197,3 +197,23 @@ Let's center-align the year and performance columns while keeping the price righ
 )
 ```
 
+The year and performance columns are now centered, which works well for short numeric values that don't need decimal alignment. The MSRP column stays right-aligned so that currency values line up by their dollar amounts.
+
+### Decimal alignment through formatting
+
+For tables with decimal numbers that vary in precision, using consistent formatting combined with right-alignment ensures that decimal points align visually:
+
+```{python}
+measurements = pl.DataFrame({
+    "sample": ["A", "B", "C", "D", "E"],
+    "measurement": [1.5, 12.345, 0.0042, 100.1, 8.67],
+})
+
+(
+    GT(measurements, rowname_col="sample")
+    .fmt_number(columns="measurement", decimals=4)
+    .cols_align(align="right", columns="measurement")
+    .cols_label(measurement="Measurement")
+)
+```
+
