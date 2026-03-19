@@ -264,3 +264,5 @@ For precise placement, `cols_move()` positions columns after a specific referenc
 )
 ```
 
+The MSRP now sits immediately to the right of the model name, creating a natural "what is it and what does it cost" pairing.
+
