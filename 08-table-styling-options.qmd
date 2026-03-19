@@ -316,3 +316,7 @@ Set the font for the entire table using system fonts or Google Fonts. Google Fon
 )
 ```
 
+The table now renders in IBM Plex Sans, a clean typeface designed for data-heavy interfaces. Google Fonts are fetched over the network, so the table viewer needs internet access.
+
+System font stacks are also available via the `stack` parameter for reliable cross-platform rendering without any network dependency:
+
