@@ -30,6 +30,20 @@ The `data_color()` method is one of the most powerful visual tools in **Great Ta
 )
 ```
 
+A simple example using the built-in `exibble` dataset:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
+    .data_color(
+        columns="num",
+        palette="Blues"
+    )
+)
+```
+
+The cell backgrounds now form a gradient from light to dark blue, corresponding to the magnitude of each value. Text color is automatically adjusted for contrast (light text on dark backgrounds).
+
 #### Choosing palettes
 
 **Great Tables** supports many named color palettes. Some popular options:
