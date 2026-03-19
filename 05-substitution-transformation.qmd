@@ -74,3 +74,26 @@ Zero values deserve special attention. In many contexts, a zero carries a specif
 )
 ```
 
+Consider a warehouse inventory table where most cells are zero. The table would be dominated by `0` values that obscure the meaningful nonzero quantities. By substituting zeros with dashes, the nonzero values stand out:
+
+```{python}
+inventory = pl.DataFrame({
+    "product": ["Widget A", "Widget B", "Widget C", "Widget D", "Widget E"],
+    "in_stock": [150, 0, 42, 0, 88],
+    "on_order": [0, 200, 0, 0, 50],
+    "backordered": [0, 0, 0, 15, 0],
+})
+
+(
+    GT(inventory, rowname_col="product")
+    .sub_zero(zero_text="—")
+    .fmt_integer(columns=["in_stock", "on_order", "backordered"])
+    .cols_label(
+        in_stock="In Stock",
+        on_order="On Order",
+        backordered="Backordered"
+    )
+    .tab_header(title="Warehouse Inventory")
+)
+```
+
