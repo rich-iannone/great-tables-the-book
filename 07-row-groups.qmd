@@ -7,3 +7,7 @@ from great_tables.data import gtcars, exibble, towny, countrypops
 import polars as pl
 ```
 
+Columns organize data horizontally; rows organize it vertically. While columns typically represent variables, rows represent individual observations. But raw lists of observations can be overwhelming. Row groups introduce *hierarchy* into the vertical axis of your table, clustering related rows under labeled headers. Combined with the stub (the row labels area), row groups transform a flat list of data into a structured, scannable document.
+
+In **Great Tables**, row groups are primarily determined by your data rather than by explicit method calls. A grouping column in your DataFrame naturally becomes the source of row group labels. This chapter covers how to create row groups, control their ordering, work with the stub, and create effective visual structure through row organization.
+
