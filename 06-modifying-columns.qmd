@@ -249,3 +249,5 @@ Moves columns to the end (rightmost position). This is handy for de-emphasizing 
 )
 ```
 
+The manufacturer column has been relocated to the far right, shifting the focus to the model name as the leading identifier.
+
