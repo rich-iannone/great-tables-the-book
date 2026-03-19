@@ -332,3 +332,7 @@ System font stacks are also available via the `stack` parameter for reliable cro
 
 Font stacks like `"rounded-sans"`, `"humanist-sans"`, `"geometric-humanist"`, and `"monospace-code"` each map to a curated set of widely available system fonts, ensuring consistent rendering across operating systems.
 
+### Padding and spacing
+
+Control the density of your table with the `opt_horizontal_padding()` and `opt_vertical_padding()` methods. These accept a `scale` factor where `1.0` is the default, values less than `1.0` create a more compact table, and values greater than `1.0` create a more spacious one. Here we halve both paddings for a dense display:
+
