@@ -166,3 +166,26 @@ The order in which you chain these methods matters. The general rule is: *format
 
 In practice, **Great Tables** handles this gracefully, but it's good practice to think about the pipeline. Here's an example where we format sensor readings with units and substitute missing values with a descriptive message:
 
+```{python}
+readings = pl.DataFrame({
+    "sensor": ["Sensor A", "Sensor B", "Sensor C", "Sensor D"],
+    "temperature": [22.5, None, 18.3, None],
+    "humidity": [45.0, 52.3, None, 61.2],
+    "pressure": [1013.25, 1012.8, 1014.1, None],
+})
+
+(
+    GT(readings, rowname_col="sensor")
+    .fmt_number(columns="temperature", decimals=1, pattern="{x}°C")
+    .fmt_number(columns="humidity", decimals=0, pattern="{x}%")
+    .fmt_number(columns="pressure", decimals=1, pattern="{x} hPa")
+    .sub_missing(missing_text="No reading")
+    .cols_label(
+        temperature="Temperature",
+        humidity="Humidity",
+        pressure="Pressure"
+    )
+    .tab_header(title="Environmental Sensor Readings")
+)
+```
+
