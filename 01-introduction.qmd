@@ -59,3 +59,13 @@ The computational era disrupted these conventions before rediscovering them. Ear
 
 The library's core abstraction is the *table as a composition of structural components*. Rather than treating a table as a flat grid of cells to be styled individually, **Great Tables** decomposes it into semantically distinct regions:
 
+- **Header**: title and subtitle
+- **Column labels**: names displayed above data columns
+- **Spanner labels**: headers that group multiple columns
+- **Stub**: the leftmost column of row labels
+- **Stubhead**: the label for the stub area
+- **Row groups**: labeled clusters of related rows
+- **Body**: the data cells
+- **Footer**: source notes
+
+Each component has dedicated methods. `tab_header()` sets the title. `cols_label()` names the columns. `tab_spanner()` groups them. `fmt_number()` formats values. `tab_style()` applies visual styling to targeted locations. This decomposition means that table construction reads as a sequence of declarative statements about what the table should contain and how it should look (not as low-level cell-by-cell manipulation).
