@@ -308,3 +308,5 @@ cars_with_ratio = (
 )
 ```
 
+The `year` and `mpg_c` columns are hidden from the display, keeping the table focused on the power-to-price comparison. Note that the hidden columns' data could still be referenced in styling or formatting operations. They're invisible to the reader, but fully available to the table-building pipeline.
+
