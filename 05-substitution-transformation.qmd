@@ -11,3 +11,17 @@ Real-world data is messy. Values go missing, zeros appear where they shouldn't, 
 
 **Great Tables** processes table content in stages. When you use a formatter like `fmt_number()`, it converts the underlying numeric value to a formatted string. Substitution functions like `sub_missing()` and `sub_zero()` operate on the formatted cell content, replacing it entirely. Understanding this pipeline is key to using these tools effectively: *format first, then substitute*.
 
+## Substitution functions
+
+### `sub_missing()`
+
+Missing values are perhaps the most common data quality issue you'll encounter. By default, missing values appear as blank cells in a table, which can be ambiguous. Does a blank cell mean "zero", "not applicable", "not measured", or "data unavailable"? The `sub_missing()` method removes this ambiguity.
+
+```python
+.sub_missing(
+    columns=None,          # Columns to target (None = all)
+    rows=None,             # Rows to target
+    missing_text="—"       # Replacement text (default: em dash)
+)
+```
+
