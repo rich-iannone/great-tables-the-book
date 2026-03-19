@@ -247,3 +247,7 @@ exibble_narrow = pl.from_pandas(exibble).head(3)
 )
 ```
 
+The result is a two-level hierarchy: the `"Numbers and Text"` spanner sits on level two, spanning over the `"Numeric Values"` and `"Text Values"` spanners on level one. Notice that we gave each lower-level spanner an explicit `id` (e.g., `"num_spanner"`) so we could reference them by ID in the `spanners` argument of the higher-level spanner. Alternatively, we could have given those column names to the `columns` argument and achieved the same result. You could actually use a combination of `spanners` and `columns` to define where the spanner should be placed.
+
+Remember that the approach taken by `tab_spanner()` is to keep stacking atop existing spanners. If there is space next to a spanner on the first level, you can use the `level` argument to force a new spanner into that level (so long as there is space). In the following example, we create two spanners for numeric and text values, then use `level=1` to place a date/time spanner alongside them on the same level rather than above:
+
