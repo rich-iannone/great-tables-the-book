@@ -373,3 +373,56 @@ Alternating row colors improve readability for wide tables by helping the reader
 )
 ```
 
+## Combining styling approaches
+
+The most effective tables often combine multiple styling techniques. Here's an example that layers data coloring, targeted header styles, a professional font, and adjusted padding to create a polished regional revenue dashboard:
+
+```{python}
+sales_data = pl.DataFrame({
+    "region": ["North", "South", "East", "West"],
+    "q1_revenue": [125000, 98000, 145000, 112000],
+    "q2_revenue": [132000, 105000, 138000, 128000],
+    "q3_revenue": [118000, 115000, 152000, 135000],
+    "q4_revenue": [145000, 95000, 160000, 140000],
+})
+
+(
+    GT(sales_data, rowname_col="region")
+    .tab_header(
+        title="Regional Revenue by Quarter",
+        subtitle="All figures in USD"
+    )
+    .tab_spanner(label="2024 Revenue", columns=["q1_revenue", "q2_revenue", "q3_revenue", "q4_revenue"])
+    .cols_label(
+        q1_revenue="Q1", q2_revenue="Q2",
+        q3_revenue="Q3", q4_revenue="Q4"
+    )
+    .fmt_currency(
+        columns=["q1_revenue", "q2_revenue", "q3_revenue", "q4_revenue"],
+        currency="USD",
+        compact=True
+    )
+    .data_color(
+        columns=["q1_revenue", "q2_revenue", "q3_revenue", "q4_revenue"],
+        palette="Greens",
+        domain=[90000, 165000]
+    )
+    .tab_style(
+        style=[
+            style.fill(color="#1a5276"),
+            style.text(color="white", weight="bold")
+        ],
+        locations=loc.column_labels()
+    )
+    .tab_style(
+        style=[
+            style.fill(color="#1a5276"),
+            style.text(color="white")
+        ],
+        locations=loc.spanner_labels(ids=["2024 Revenue"])
+    )
+    .opt_table_font(font=google_font("Inter"))
+    .opt_horizontal_padding(scale=1.2)
+)
+```
+
