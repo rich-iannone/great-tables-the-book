@@ -157,3 +157,6 @@ def format_fold_change(val):
     .tab_header(title="Gene Expression Changes")
 )
 ```
+
+The arrows (↑/↓) combined with the fold-change multiplier make direction and magnitude immediately clear.
+
