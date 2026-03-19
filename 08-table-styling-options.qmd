@@ -78,3 +78,14 @@ For complete control over the color gradient, pass a list of colors instead of a
 
 The two-color list creates a linear gradient from white (low values) to blue (high values). You can use as many colors as you like: three colors create a diverging scale, five or more create smooth multi-stop gradients. The `domain` parameter fixes the value range, so that `0` maps to white and `10,000` maps to blue regardless of the actual data range.
 
+## Targeted styling with `tab_style()`
+
+While `data_color()` applies colors based on data values, `tab_style()` lets you apply *any* style to *any* part of the table. It pairs a style specification (what the style looks like) with a location (where to apply it).
+
+```python
+.tab_style(
+    style=style.something(...),    # Style specification
+    locations=loc.something(...)   # Location target
+)
+```
+
