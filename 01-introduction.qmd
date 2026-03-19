@@ -125,3 +125,5 @@ The construction pipeline mirrors how people naturally reason about tables. "I n
 
 **Structure over decoration.** The library encourages thinking in terms of table components (headers, stubs, spanners, source notes) rather than individual cell properties. This structural approach naturally produces tables with consistent typography and logical organization. Decoration (colors, fonts, borders) is applied *after* structure is in place, using a targeting system that references structural regions rather than cell coordinates.
 
+**Purposeful formatting.** Every formatting choice should serve the reader. Right-align numbers so decimal points align for comparison. Round to the precision that matters, which is two significant digits for most purposes, not the fourteen that a float can carry (Ehrenberg, 1977). Use locale-aware formatting so that readers in different countries see numbers, dates, and currencies in conventions they expect. Use color to encode data, not to decorate.
+
