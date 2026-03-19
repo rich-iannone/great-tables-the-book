@@ -7,3 +7,5 @@ from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
 import polars as pl
 ```
 
+Up to this point, we've focused on what goes *into* table cells: the data, its format, its organization. Now we turn to how the table *looks*. Styling is where tables transform from functional data displays into effective communication tools. A well-styled table guides the reader's eye, highlights important patterns, and conveys meaning through visual cues.
+
