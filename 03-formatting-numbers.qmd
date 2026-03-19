@@ -347,3 +347,19 @@ The `fmt_bytes()` method formats numeric values as file or memory sizes, automat
 ```
 
 Let's format a table of file sizes. The raw data is stored in bytes, and `fmt_bytes()` will automatically select the most readable unit for each value (bytes for very small files, kilobytes, megabytes, or gigabytes for larger ones):
+
+```{python}
+file_sizes = pl.DataFrame({
+    "file": ["document.pdf", "image.png", "video.mp4", "database.sqlite", "log.txt"],
+    "size_bytes": [245760, 3145728, 1073741824, 52428800, 1024],
+})
+
+(
+    GT(file_sizes, rowname_col="file")
+    .fmt_bytes(columns="size_bytes", standard="decimal")
+    .cols_label(size_bytes="File Size")
+)
+```
+
+Notice how the raw byte values are automatically converted to human-readable units: the tiny 1,024-byte log file is shown in kB, the images and documents in MB, and the large video file in GB. This automatic unit selection means you don't need to pre-compute the appropriate scale; `fmt_bytes()` handles it based on the magnitude of each value.
+
