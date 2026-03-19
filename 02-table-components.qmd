@@ -174,6 +174,12 @@ The `md()` and `html()` helper functions work with source notes, allowing you to
 )
 ```
 
+This example demonstrates two source notes added in sequence, both using Markdown formatting. The first contains a hyperlink, and the second uses italics. Source notes provide a clean way to document your data's provenance and add necessary context without cluttering the table itself. They appear in a dedicated footer area, visually separated from the data, making it clear that this information applies to the table as a whole rather than to specific cells or values.
+
+## Grouping column labels with spanners
+
+Column spanners are horizontal labels that stretch across multiple columns, grouping them under a common heading. They create visual hierarchy in the column header area (sometimes called the *boxhead*) and help readers understand relationships between columns. For example, columns showing different years of population data might be grouped under a `"Population"` spanner, while density columns might share a `"Density"` spanner.
+
 ### `tab_spanner()`
 
 With the `tab_spanner()` method, you can insert a spanner above column labels or existing spanners in the column header area of a GT table.
