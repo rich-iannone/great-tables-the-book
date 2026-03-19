@@ -163,3 +163,7 @@ cars_data = (
 
 Cars with more than 600 horsepower get a yellow background and bold text in the HP column. The Polars expression `pl.col("hp") > 600` in the `rows` parameter targets only the rows that meet the condition, leaving other rows unstyled.
 
+#### Styling column labels
+
+You can style the column labels area to create a strong visual header. Here we apply a dark background with white bold text to all column labels at once:
+
