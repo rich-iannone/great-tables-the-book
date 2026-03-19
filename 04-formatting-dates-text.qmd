@@ -301,3 +301,5 @@ routes = pl.DataFrame({
 )
 ```
 
+The `"FR,DE,IT"` value in the European route cell renders as three side-by-side flag icons, clearly showing all countries involved. Both 2-letter (e.g., `"US"`, `"GB"`) and 3-letter (e.g., `"USA"`, `"GBR"`) ISO codes are supported.
+
