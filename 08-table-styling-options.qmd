@@ -200,3 +200,27 @@ Borders can emphasize separation between rows or sections. Here we add a bottom 
 )
 ```
 
+### Value-based body styling
+
+Styling body cells based on their values is a common use case. You can use `data_color()` with a diverging palette to create a visual heatmap that instantly reveals high and low performers. Here we color student grades on a red-to-green gradient:
+
+```{python}
+scores = pl.DataFrame({
+    "student": ["Alice", "Bob", "Carol", "David", "Eve"],
+    "math": [95, 67, 82, 45, 91],
+    "science": [88, 72, 79, 55, 94],
+    "english": [91, 84, 68, 72, 87],
+})
+
+(
+    GT(scores, rowname_col="student")
+    .data_color(
+        columns=["math", "science", "english"],
+        palette=["#FFCDD2", "white", "#E8F5E9"],
+        domain=[40, 100]
+    )
+    .cols_label(math="Math", science="Science", english="English")
+    .tab_header(title="Student Grades")
+)
+```
+
