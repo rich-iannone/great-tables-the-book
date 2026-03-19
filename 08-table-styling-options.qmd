@@ -428,3 +428,19 @@ sales_data = pl.DataFrame({
 
 This table uses green data coloring to show revenue magnitude, dark headers for contrast, a professional Google Font, and slightly increased padding for readability.
 
+## Summary
+
+This chapter covered the styling tools in **Great Tables**:
+
+- **`data_color()`**: Automatic data-to-color mapping with named or custom palettes
+- **`tab_style()`**: Targeted styling using `style.*` helpers and `loc.*` location helpers
+- **`data_color()`**: Convenient value-based body styling
+- **`opt_stylize()`**: Pre-designed themes for quick professional results
+- **`tab_options()`**: Global table property settings
+- **`opt_table_font()`**: Font selection with Google Fonts and system stacks
+- **`opt_horizontal_padding()`** / **`opt_vertical_padding()`**: Density control
+- **`opt_row_striping()`**: Alternating row colors
+
+The philosophy behind effective table styling is restraint and purpose: every visual choice should serve communication. Colors should encode meaning, borders should create structure, and fonts should enhance readability.
+
+In @sec-source-notes, we'll cover source notes, which provide attribution and context in the footer area of your table.
