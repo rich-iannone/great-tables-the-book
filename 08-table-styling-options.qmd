@@ -9,3 +9,5 @@ import polars as pl
 
 Up to this point, we've focused on what goes *into* table cells: the data, its format, its organization. Now we turn to how the table *looks*. Styling is where tables transform from functional data displays into effective communication tools. A well-styled table guides the reader's eye, highlights important patterns, and conveys meaning through visual cues.
 
+**Great Tables** offers styling at multiple levels. At the finest level, `tab_style()` applies targeted styles (colors, fonts, borders) to specific cells, rows, columns, or regions. At the broadest level, `tab_options()` controls global table properties (padding, fonts, borders). In between, `data_color()` maps data values to colors automatically, and `opt_stylize()` applies pre-designed themes. This chapter covers all of these tools.
+
