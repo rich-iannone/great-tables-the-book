@@ -232,3 +232,46 @@ The `"x10n"` style produces publication-quality output with a proper multiplicat
 
 ## Currency formatting
 
+### `fmt_currency()`
+
+Financial data requires precise, locale-aware formatting with proper currency symbols. The `fmt_currency()` method supports over 100 currencies with correct symbol placement, decimal conventions, and grouping separators.
+
+```python
+.fmt_currency(
+    columns="col_name",
+    rows=None,
+    currency=None,         # "USD", "EUR", "GBP", etc.
+    use_subunits=True,
+    decimals=None,
+    drop_trailing_dec_mark=True,
+    use_seps=True,
+    accounting=False,
+    scale_by=1,
+    compact=False,
+    pattern="{x}",
+    sep_mark=",",
+    dec_mark=".",
+    force_sign=False,
+    placement="left",      # "left" ($450) or "right" (450$)
+    incl_space=False,
+    locale=None
+)
+```
+
+Let's format a simple revenue table:
+
+```{python}
+revenue = pl.DataFrame({
+    "product": ["Widget A", "Widget B", "Widget C", "Widget D"],
+    "price": [29.99, 149.50, 4.99, 899.00],
+    "revenue": [15234.50, 89721.00, 2847.53, 44950.00],
+})
+
+(
+    GT(revenue, rowname_col="product")
+    .fmt_currency(columns="price", currency="USD")
+    .fmt_currency(columns="revenue", currency="USD", decimals=0)
+    .cols_label(price="Unit Price", revenue="Total Revenue")
+)
+```
+
