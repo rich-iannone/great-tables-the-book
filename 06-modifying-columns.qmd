@@ -172,3 +172,16 @@ When using percentages, they should add up to 100% (or less) for the columns you
 
 Setting column widths is particularly important when tables will be displayed in constrained spaces (dashboards, reports, slides) or when consistent column sizing across multiple tables matters.
 
+## Column alignment
+
+### `cols_align()`
+
+**Great Tables** automatically aligns numeric columns to the right and text columns to the left. This default works well in most cases, but you can override it:
+
+```python
+.cols_align(
+    align="left",          # "left", "center", or "right"
+    columns=None           # Columns to align (None = all)
+)
+```
+
