@@ -282,3 +282,22 @@ populations = (
 )
 ```
 
+The country codes are replaced with circular flag icons, providing instant visual identification. Hovering over a flag shows the country name as a tooltip (when `use_title=True`).
+
+You can also display multiple flags per cell by separating codes with commas. This is handy for showing routes, partnerships, or any relationship involving multiple countries:
+
+```{python}
+routes = pl.DataFrame({
+    "route": ["Transatlantic", "Transpacific", "European"],
+    "countries": ["US,GB", "US,JP", "FR,DE,IT"],
+    "distance_km": [5570, 10850, 1050],
+})
+
+(
+    GT(routes, rowname_col="route")
+    .fmt_flag(columns="countries")
+    .fmt_integer(columns="distance_km")
+    .cols_label(countries="Countries", distance_km="Distance (km)")
+)
+```
+
