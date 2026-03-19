@@ -127,3 +127,9 @@ The construction pipeline mirrors how people naturally reason about tables. "I n
 
 **Purposeful formatting.** Every formatting choice should serve the reader. Right-align numbers so decimal points align for comparison. Round to the precision that matters, which is two significant digits for most purposes, not the fourteen that a float can carry (Ehrenberg, 1977). Use locale-aware formatting so that readers in different countries see numbers, dates, and currencies in conventions they expect. Use color to encode data, not to decorate.
 
+**Reproducibility.** A table defined in code can be regenerated exactly. When data changes, the table updates automatically. When a colleague reviews your work, they see the full specification of the table (not a screenshot of a manually formatted spreadsheet). This is especially valuable in regulated or audited environments where provenance matters.
+
+## Python-native design
+
+**Great Tables** works with both Polars and Pandas DataFrames as input. Throughout this book, we use Polars as the primary data manipulation library, reflecting its growing adoption for performance-sensitive work. The following example demonstrates the full workflow: filtering the built-in `countrypops` dataset to five countries, sorting by population, then building a table with country flags, formatted numbers, and a header:
+
