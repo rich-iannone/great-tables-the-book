@@ -501,3 +501,24 @@ measurements = pl.DataFrame({
 )
 ```
 
+Each value displays with exactly three significant figures, regardless of its magnitude. This is particularly important in scientific contexts where precision should reflect the accuracy of the measurement, not an arbitrary number of decimal places.
+
+### Decorating values with `pattern`
+
+The `pattern` parameter lets you wrap formatted values in additional text. Use `{x}` as a placeholder for the formatted value:
+
+```{python}
+temps = pl.DataFrame({
+    "city": ["Phoenix", "Minneapolis", "Miami", "Seattle"],
+    "high": [42.2, 30.5, 33.3, 24.4],
+    "low": [25.6, -5.0, 21.1, 10.0],
+})
+
+(
+    GT(temps, rowname_col="city")
+    .fmt_number(columns=["high", "low"], decimals=1, pattern="{x} °C")
+    .cols_label(high="High", low="Low")
+    .tab_header(title="Average Temperatures")
+)
+```
+
