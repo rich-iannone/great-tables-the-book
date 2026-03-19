@@ -398,3 +398,17 @@ Key syntax features:
 - **Degree symbols**: `"degC"`, `"degF"` → °C, °F
 - **Special symbols**: `":angstrom:"`, `":ohm:"`
 
+## Summary
+
+This chapter covered the non-numeric formatting methods in **Great Tables**:
+
+- **`fmt_date()`**: Date formatting with 35+ preset styles and locale support
+- **`fmt_time()`**: Time formatting with 12-hour and 24-hour options
+- **`fmt_datetime()`**: Combined date and time formatting with custom strftime patterns
+- **`fmt_markdown()`**: Rendering Markdown syntax in cells (bold, italic, links, code)
+- **`fmt_image()`**: Embedding images from file paths and URLs
+- **`fmt_flag()`**: Rendering country flags from ISO codes
+- **`fmt_icon()`**: Displaying Font Awesome icons with customizable colors
+- **`fmt_units()`**: Proper typesetting of physical units
+
+Together with the numeric formatters from @sec-formatting-numbers, you now have a comprehensive toolkit for presenting any type of data in your tables. In @sec-substitution-transformation, we'll explore how to handle special values like missing data and zeros, and how to apply custom transformations after formatting.
