@@ -1,0 +1,9 @@
+# Row groups and the stub {#sec-row-groups}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc
+from great_tables.data import gtcars, exibble, towny, countrypops
+import polars as pl
+```
+
