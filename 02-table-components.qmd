@@ -131,6 +131,10 @@ By default, table headers are center-aligned, which works well for most tables. 
 )
 ```
 
+## Adding source notes to the footer
+
+The footer section of a table sits beneath the table body and provides space for supplementary information. Source notes are the primary footer content in **Great Tables**. They typically cite data origins, provide general disclaimers, or offer context that applies to the entire table.
+
 ### `tab_source_note()`
 
 It's possible to add a source note to the footer of the GT table with `tab_source_note()`. Several of these can be added to the footer; to do that, we can simply use multiple calls of `tab_source_note()` (they will be inserted in the order provided). We can use Markdown formatting for the note, or we can include HTML formatting.
