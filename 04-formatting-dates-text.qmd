@@ -398,6 +398,8 @@ Key syntax features:
 - **Degree symbols**: `"degC"`, `"degF"` → °C, °F
 - **Special symbols**: `":angstrom:"`, `":ohm:"`
 
+For a complete reference, see Appendix B.
+
 ## Summary
 
 This chapter covered the non-numeric formatting methods in **Great Tables**:
