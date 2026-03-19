@@ -236,3 +236,16 @@ Moves one or more columns to the beginning (leftmost position) of the table. Thi
 
 The MSRP column, originally last, now appears as the leftmost data column, drawing the reader's attention to pricing immediately.
 
+### `cols_move_to_end()`
+
+Moves columns to the end (rightmost position). This is handy for de-emphasizing a column or placing supplementary information at the far right:
+
+```{python}
+(
+    GT(gtcars_mini.head(3))
+    .cols_move_to_end(columns="mfr")
+    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
