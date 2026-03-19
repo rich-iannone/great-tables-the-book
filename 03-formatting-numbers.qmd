@@ -60,3 +60,12 @@ Number-based formatting in a GT table can be generally performed with the `fmt_n
 )
 ```
 
+Let's use the `exibble` dataset to create a GT table. With `fmt_number()`, we'll format the `num` column to have three decimal places (with `decimals=3`) and omit the use of digit separators (with `use_seps=False`).
+
+```{python}
+(
+    GT(pl.from_pandas(exibble))
+    .fmt_number(columns="num", decimals=3, use_seps=False)
+)
+```
+
