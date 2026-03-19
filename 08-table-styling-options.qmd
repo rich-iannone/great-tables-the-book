@@ -224,3 +224,28 @@ scores = pl.DataFrame({
 )
 ```
 
+## Pre-designed themes
+
+### `opt_stylize()`
+
+For quick professional styling without manual configuration, `opt_stylize()` applies one of several pre-designed themes:
+
+```python
+.opt_stylize(
+    style=1,               # Style number (1–6)
+    color="blue"           # Color theme
+)
+```
+
+Let's apply style 1 with a blue color theme to see the effect:
+
+```{python}
+(
+    GT(cars_data.head(5), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .opt_stylize(style=1, color="blue")
+)
+```
+
