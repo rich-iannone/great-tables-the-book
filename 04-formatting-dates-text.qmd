@@ -130,3 +130,23 @@ When you have full datetime values, `fmt_datetime()` combines date and time form
 )
 ```
 
+The simplest approach combines preset `date_style` and `time_style` values. Here we pair a compact date style with a 12-hour time style:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "datetime").head(4), rowname_col="row")
+    .fmt_datetime(columns="datetime", date_style="m_day_year", time_style="h_m_p")
+)
+```
+
+The date and time portions are formatted independently and joined with a space (the default `sep` value). This preset approach covers most common needs without requiring you to remember strftime codes.
+
+For complete control over the datetime format, use the `format_str` argument with strftime codes. This is useful when you need a specific layout that doesn't match any preset combination:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "datetime").head(4), rowname_col="row")
+    .fmt_datetime(columns="datetime", format_str="%B %d, %Y at %I:%M %p")
+)
+```
+
