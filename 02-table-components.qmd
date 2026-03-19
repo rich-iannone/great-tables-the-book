@@ -320,3 +320,23 @@ If you didn't set `rowname_col` or `groupname_col` in the `GT()` call, you can d
 )
 ```
 
+### Row groups from data
+
+The most common way to create row groups is through the `groupname_col` argument, which references a column in your DataFrame that contains group labels. Let's look at how this works with the `gtcars` dataset, grouping cars by their body style:
+
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("model", "mfr", "bdy_style", "year", "hp", "msrp")
+        .filter(pl.col("bdy_style").is_in(["coupe", "convertible"]))
+        .head(10),
+        rowname_col="model",
+        groupname_col="bdy_style"
+    )
+    .cols_hide(columns="bdy_style")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD", decimals=0)
+)
+```
+
