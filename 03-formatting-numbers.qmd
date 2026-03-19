@@ -136,3 +136,17 @@ performance = pl.DataFrame({
 
 If your data already contains percentage values (e.g., 92.3 instead of 0.923), set `scale_values=False` to prevent the additional multiplication by 100. This is a common situation when working with pre-computed metrics or data exports that already express values as percentages:
 
+```{python}
+already_pct = pl.DataFrame({
+    "metric": ["Accuracy", "Recall", "Precision"],
+    "value": [95.2, 88.7, 91.3],
+})
+
+(
+    GT(already_pct, rowname_col="metric")
+    .fmt_percent(columns="value", decimals=1, scale_values=False)
+)
+```
+
+The resulting table shows the values exactly as provided, appended with the percent sign. Without `scale_values=False`, these values would have been multiplied by 100 again, producing erroneous results like `9,520%`. Always check whether your source data stores proportions (0--1) or already-scaled percentages (0--100) and set this argument accordingly.
+
