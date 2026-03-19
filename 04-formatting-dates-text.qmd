@@ -260,3 +260,25 @@ The `fmt_flag()` method converts ISO 3166-1 country codes into circular flag ico
 )
 ```
 
+Let's build a population table for eight countries, replacing the country code column with flag icons for instant visual identification:
+
+```{python}
+populations = (
+    pl.from_pandas(countrypops)
+    .filter(
+        pl.col("country_code_2").is_in(["US", "GB", "FR", "DE", "JP", "BR", "IN", "CN"])
+        & (pl.col("year") == 2023)
+    )
+    .select("country_code_2", "country_name", "population")
+    .sort("population", descending=True)
+)
+
+(
+    GT(populations, rowname_col="country_name")
+    .fmt_flag(columns="country_code_2")
+    .fmt_integer(columns="population")
+    .cols_label(country_code_2="Flag", population="Population")
+    .tab_header(title="World Populations, 2023")
+)
+```
+
