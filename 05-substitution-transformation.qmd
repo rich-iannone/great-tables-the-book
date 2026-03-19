@@ -99,3 +99,15 @@ inventory = pl.DataFrame({
 
 The zeros are replaced with em dashes, making it immediately clear which products have no activity in each category. The reader's eye is drawn to the meaningful values (Widget B's 200 units on order, Widget D's 15 backordered) rather than being distracted by a sea of zeros.
 
+## Custom formatting with `fmt()`
+
+When the built-in formatters don't quite fit, the `fmt()` method gives you full control over cell content. It takes a Python function that receives each cell value and returns the formatted string.
+
+```python
+.fmt(
+    columns="col_name",
+    rows=None,
+    fns=lambda x: "your formatting logic"
+)
+```
+
