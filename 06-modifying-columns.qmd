@@ -11,3 +11,32 @@ Columns are the backbone of any table. Each column represents a variable, and ho
 
 **Great Tables** provides a suite of methods for column management. You've already encountered `cols_label()` and `cols_hide()` in @sec-table-components. This chapter covers those methods in greater depth and introduces additional tools for setting widths, controlling alignment, and reordering columns. By the end, you'll be able to shape the horizontal structure of your tables with precision.
 
+## Column labels
+
+### `cols_label()`
+
+We covered `cols_label()` briefly in @sec-table-components. Here, let's explore its full capabilities. As a reminder, column labels replace the raw column names from your DataFrame with human-readable text:
+
+```{python}
+gtcars_mini = (
+    pl.from_pandas(gtcars)
+    .select("mfr", "model", "year", "hp", "mpg_c", "msrp")
+    .head(5)
+)
+
+(
+    GT(gtcars_mini)
+    .cols_label(
+        mfr="Manufacturer",
+        model="Model",
+        year="Year",
+        hp="Horsepower",
+        mpg_c="MPG (City)",
+        msrp="MSRP"
+    )
+    .fmt_integer(columns="hp")
+    .fmt_number(columns="mpg_c", decimals=1)
+    .fmt_currency(columns="msrp", currency="USD", compact=True)
+)
+```
+
