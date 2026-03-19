@@ -11,3 +11,22 @@ Up to this point, we've focused on what goes *into* table cells: the data, its f
 
 **Great Tables** offers styling at multiple levels. At the finest level, `tab_style()` applies targeted styles (colors, fonts, borders) to specific cells, rows, columns, or regions. At the broadest level, `tab_options()` controls global table properties (padding, fonts, borders). In between, `data_color()` maps data values to colors automatically, and `opt_stylize()` applies pre-designed themes. This chapter covers all of these tools.
 
+## Data-driven coloring
+
+### `data_color()`
+
+The `data_color()` method is one of the most powerful visual tools in **Great Tables**. It automatically maps data values to background colors, creating heatmap-like effects that reveal patterns at a glance.
+
+```python
+.data_color(
+    columns=None,          # Columns to color
+    rows=None,             # Rows to target
+    palette=None,          # Color palette name or list of colors
+    domain=None,           # Value range for mapping [min, max]
+    na_color=None,         # Color for missing values
+    alpha=None,            # Transparency (0–1)
+    reverse=False,         # Reverse the palette direction
+    autocolor_text=True    # Auto-adjust text color for contrast
+)
+```
+
