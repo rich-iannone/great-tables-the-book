@@ -69,3 +69,5 @@ Let's use the `exibble` dataset to create a GT table. With `fmt_number()`, we'll
 )
 ```
 
+The `num` column now displays values with exactly three decimal places, and without the thousands separator that would normally appear in larger numbers. This kind of control is essential when you need consistent formatting for scientific data or when digit separators might interfere with readability in certain contexts.
+
