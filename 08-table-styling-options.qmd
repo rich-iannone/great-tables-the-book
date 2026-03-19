@@ -355,3 +355,21 @@ dense_table
 
 A scale of `0.5` creates a compact table; `2.0` would create a spacious one. The default is `1.0`. Compact tables are useful for dashboards or side-by-side comparisons where screen space is limited.
 
+### Row striping
+
+Alternating row colors improve readability for wide tables by helping the reader's eye track across columns. The `opt_row_striping()` method adds subtle shading to every other row:
+
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("model", "mfr", "year", "hp", "trq", "mpg_c", "mpg_h", "msrp")
+        .head(8),
+        rowname_col="model"
+    )
+    .cols_label(mfr="Mfr", year="Year", hp="HP", trq="Torque", mpg_c="City MPG", mpg_h="Hwy MPG", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD", compact=True)
+    .opt_row_striping()
+)
+```
+
