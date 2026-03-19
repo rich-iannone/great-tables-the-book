@@ -7,3 +7,5 @@ from great_tables.data import gtcars, exibble, towny, sp500
 import polars as pl
 ```
 
+Columns are the backbone of any table. Each column represents a variable, and how those columns are labeled, sized, aligned, ordered, and displayed directly affects whether your table communicates clearly or leaves readers puzzled. In the previous chapters, we focused on formatting the *values* within cells. Now we turn our attention to the columns themselves: their presentation, arrangement, and visibility.
+
