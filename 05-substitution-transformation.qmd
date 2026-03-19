@@ -191,3 +191,14 @@ readings = pl.DataFrame({
 
 The numeric values are formatted first: temperature gets one decimal with a `°C` suffix, humidity is rounded to a whole number with `%`, and pressure shows one decimal with `hPa`. Then `sub_missing()` replaces any remaining missing cells with `"No reading"`. Because the formatting step skips `None` values (there's nothing to format), the substitution step fills those gaps cleanly. The result is a table where every cell communicates clearly: either a formatted measurement or an explicit note that the reading is absent.
 
+## Summary
+
+This chapter covered the tools for handling special values and custom formatting:
+
+- **`sub_missing()`**: Replaces missing values with meaningful text (default: em dash)
+- **`sub_zero()`**: Replaces zero values with alternative text (default: "nil")
+- **`fmt()`**: Applies custom Python functions for arbitrary formatting logic
+
+While **Great Tables** currently offers these core substitution tools, the philosophy is clear: your table should communicate unambiguously, especially when data is absent or unusual. Missing data should never be a source of confusion for your readers.
+
+In @sec-modifying-columns, we'll turn our attention to the columns themselves: their labels, widths, alignment, ordering, and visibility.
