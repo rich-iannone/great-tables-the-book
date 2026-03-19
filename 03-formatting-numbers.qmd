@@ -561,3 +561,41 @@ revenue_cents = pl.DataFrame({
 
 The values stored in cents are scaled to dollars before being formatted as currency.
 
+## Custom formatting with `fmt()`
+
+When none of the built-in formatters quite fit your needs, the `fmt()` method provides a way to apply arbitrary formatting functions.
+
+```python
+.fmt(
+    fns=lambda x: f"Custom: {x}",
+    columns="col_name",
+    rows=None,
+    is_substitution=False
+)
+```
+
+The `fns` parameter accepts a function that receives the raw cell value and returns a formatted string:
+
+```{python}
+scores = pl.DataFrame({
+    "student": ["Alice", "Bob", "Carol", "David"],
+    "grade": [92.5, 78.3, 88.1, 65.7],
+})
+
+def letter_grade(x):
+    if x >= 90:
+        return f"A ({x:.0f})"
+    elif x >= 80:
+        return f"B ({x:.0f})"
+    elif x >= 70:
+        return f"C ({x:.0f})"
+    else:
+        return f"D ({x:.0f})"
+
+(
+    GT(scores, rowname_col="student")
+    .fmt(fns=letter_grade, columns="grade")
+    .cols_label(grade="Grade")
+)
+```
+
