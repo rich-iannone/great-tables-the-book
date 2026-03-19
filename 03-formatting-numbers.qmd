@@ -114,3 +114,23 @@ Percentage values are ubiquitous in data analysis. The `fmt_percent()` method ha
 )
 ```
 
+Let's create a simple performance table:
+
+```{python}
+performance = pl.DataFrame({
+    "category": ["Sales", "Marketing", "Engineering", "Support"],
+    "completion_rate": [0.923, 0.856, 0.978, 0.912],
+    "growth": [0.054, -0.012, 0.089, 0.031],
+})
+
+(
+    GT(performance, rowname_col="category")
+    .fmt_percent(columns="completion_rate", decimals=1)
+    .fmt_percent(columns="growth", decimals=1, force_sign=True)
+    .cols_label(
+        completion_rate="Completion Rate",
+        growth="Growth"
+    )
+)
+```
+
