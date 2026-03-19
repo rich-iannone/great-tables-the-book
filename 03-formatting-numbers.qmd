@@ -461,3 +461,23 @@ chapters = pl.DataFrame({
 )
 ```
 
+## Common formatting options
+
+Several options are shared across many `fmt_*()` methods. Understanding these cross-cutting concerns will help you use any formatting method more effectively.
+
+### Accounting notation
+
+In financial contexts, negative values are typically displayed in parentheses rather than with a minus sign. The `accounting=True` option enables this convention:
+
+```{python}
+pl_data = pl.DataFrame({
+    "account": ["Revenue", "Cost of Goods", "Operating Expenses", "Net Income"],
+    "amount": [500000, -320000, -95000, 85000],
+})
+
+(
+    GT(pl_data, rowname_col="account")
+    .fmt_currency(columns="amount", currency="USD", decimals=0, accounting=True)
+)
+```
+
