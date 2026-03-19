@@ -104,6 +104,18 @@ Use the `gtcars` dataset to create a GT table. Add a header to the table with th
 )
 ```
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
+    )
+    .tab_header(
+        title=html("Data listing from <strong>gtcars</strong>"),
+        subtitle=html("From <span style='color:red;'>gtcars</span>")
+    )
+)
+```
+
 ### `tab_source_note()`
 
 It's possible to add a source note to the footer of the GT table with `tab_source_note()`. Several of these can be added to the footer; to do that, we can simply use multiple calls of `tab_source_note()` (they will be inserted in the order provided). We can use Markdown formatting for the note, or we can include HTML formatting.
