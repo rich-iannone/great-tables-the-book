@@ -120,6 +120,17 @@ When your data consists of whole numbers (counts, quantities, or values that sho
 )
 ```
 
+Let's format the `num` column from the `exibble` dataset as integers:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("num", "char"))
+    .fmt_integer(columns="num")
+)
+```
+
+The values are now displayed as whole numbers. Notice that the original decimal values have been rounded to the nearest integer.
+
 ### `fmt_percent()`
 
 Percentage values are ubiquitous in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
