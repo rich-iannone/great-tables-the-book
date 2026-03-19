@@ -483,3 +483,5 @@ pl_data = pl.DataFrame({
 )
 ```
 
+Accountants and financial analysts expect this notation, so using it creates immediately familiar tables for that audience.
+
