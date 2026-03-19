@@ -201,3 +201,4 @@ measurements = pl.DataFrame({
 )
 ```
 
+Each value is rendered in scientific notation with the mantissa showing three decimal places. The method automatically determines the correct exponent for each value, so both the extremely small Planck's constant ($6.626 \times 10^{-34}$) and the very large Avogadro's number ($6.022 \times 10^{23}$) are displayed in a consistent, readable format.
