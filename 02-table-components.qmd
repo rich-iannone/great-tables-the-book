@@ -18,6 +18,7 @@ It can be useful to identify the components that make up a table before getting 
 - the Table Footer (optional; with source notes)
 
 Once we have the input data for the table to present, we need to decide which of these components should be used. This chapter will show you how to introduce the input data to **Great Tables** and how to add the various components together. Generally, the methods that produce or modify these table components will begin with `tab_*()` and the components will only be displayed when there is content for them (e.g., there won't be a table footer unless you use a method that adds content to a footer). Now let's get to making **Great Tables** tables by starting with the very important, entry-point class: `GT()`.
+
 ## Making a table: start with `GT()`
 
 When you provide table data to the `GT()` constructor, it generates a GT table object. This function is the initial step in a typical **Great Tables** workflow. Once you possess the GT table object, you have the ability to perform styling transformations before rendering it as a display table.
