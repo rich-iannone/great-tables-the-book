@@ -330,3 +330,5 @@ System font stacks are also available via the `stack` parameter for reliable cro
 )
 ```
 
+Font stacks like `"rounded-sans"`, `"humanist-sans"`, `"geometric-humanist"`, and `"monospace-code"` each map to a curated set of widely available system fonts, ensuring consistent rendering across operating systems.
+
