@@ -352,3 +352,36 @@ status_data = pl.DataFrame({
 
 The `fill_color` parameter accepts a dictionary mapping icon names to colors, making it easy to use color-coding alongside the icons. In this dashboard, green check marks indicate healthy services, a red cross marks the failed cache, and an orange warning triangle flags the degraded scheduler. You can also pass a single color string to color all icons uniformly.
 
+Multiple icons per cell are supported by separating icon names with commas.
+
+## Units notation
+
+### `fmt_units()`
+
+The `fmt_units()` method formats text in **Great Tables**' units notation syntax into properly typeset physical units with superscripts, subscripts, and special symbols.
+
+```python
+.fmt_units(
+    columns="col_name",
+    rows=None,
+    pattern="{x}"
+)
+```
+
+Let's format a table of physical quantities where the `unit` column contains raw units notation strings that will be rendered with proper typography:
+
+```{python}
+measurements = pl.DataFrame({
+    "quantity": ["Velocity", "Acceleration", "Energy", "Concentration", "Temperature"],
+    "unit": ["m s^-1", "m s^-2", "E_h", "umol/L", "degC"],
+    "value": [343.0, 9.81, 4.36, 2.5, 25.0],
+})
+
+(
+    GT(measurements, rowname_col="quantity")
+    .fmt_units(columns="unit")
+    .fmt_number(columns="value", decimals=2)
+    .cols_label(unit="Unit", value="Value")
+)
+```
+
