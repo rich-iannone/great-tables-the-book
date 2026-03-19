@@ -58,3 +58,11 @@ GT(exibble, rowname_col="row", groupname_col="group")
 
 If you'd rather perform the set up of row groups later (i.e., not in the `GT()` call), this is possible with use of the `tab_stub()` method.
 
+### Additional `GT()` options
+
+By default, values in the body of a GT table (and their column labels) are automatically aligned. The alignment is governed by the types of values in a column. If you'd like to disable this form of auto-alignment, the `auto_align=False` option can be used. Let's see what happens when we turn it off:
+
+```{python}
+GT(exibble, rowname_col="row", auto_align=False)
+```
+
