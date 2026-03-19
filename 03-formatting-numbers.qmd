@@ -88,3 +88,5 @@ pop_wide = (
 )
 ```
 
+With `compact=True`, population values in the millions and billions are automatically scaled and decorated with `"M"` and `"B"` suffixes respectively. This makes the table far more scannable. Readers can quickly compare `"1.39B"` to `"331M"` without mentally parsing strings of digits.
+
