@@ -90,3 +90,22 @@ Time formatting follows similar principles to date formatting. The `fmt_time()` 
 )
 ```
 
+Common time styles:
+
+| Style Name | Example Output |
+|---|---|
+| `"iso"` | 14:35:00 |
+| `"iso-short"` | 14:35 |
+| `"h_m_s_p"` | 2:35:00 PM |
+| `"h_m_p"` | 2:35 PM |
+| `"h_p"` | 2 PM |
+
+Let's format time values from the `exibble` dataset into a friendly 12-hour clock format:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "time").head(4), rowname_col="row")
+    .fmt_time(columns="time", time_style="h_m_p")
+)
+```
+
