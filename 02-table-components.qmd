@@ -34,3 +34,9 @@ GT(
 )
 ```
 
+Let's use the `exibble` dataset for the next few examples. We'll learn how to make simple GT tables with the `GT()` constructor. The most basic thing to do is to just use `GT()` with the dataset as the input.
+
+```{python}
+GT(exibble)
+```
+
