@@ -202,6 +202,8 @@ Borders can emphasize separation between rows or sections. Here we add a bottom 
 )
 ```
 
+The 2px dark border beneath the first row creates a clear visual break, drawing attention to the leading entry. You can target any combination of sides (`"top"`, `"bottom"`, `"left"`, `"right"`) and use different colors, weights, and styles (`"solid"`, `"dashed"`, `"dotted"`) to create the exact visual effect you need.
+
 ### Value-based body styling
 
 Styling body cells based on their values is a common use case. You can use `data_color()` with a diverging palette to create a visual heatmap that instantly reveals high and low performers. Here we color student grades on a red-to-green gradient:
