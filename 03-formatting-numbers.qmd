@@ -202,3 +202,29 @@ measurements = pl.DataFrame({
 ```
 
 Each value is rendered in scientific notation with the mantissa showing three decimal places. The method automatically determines the correct exponent for each value, so both the extremely small Planck's constant ($6.626 \times 10^{-34}$) and the very large Avogadro's number ($6.022 \times 10^{23}$) are displayed in a consistent, readable format.
+
+#### Exponent styles
+
+The `exp_style` argument controls how the exponent is displayed:
+
+- `"x10n"` (default): 2.5 × 10⁹, publication-quality with proper typography
+- `"e"`: 2.5e9, compact, common in programming contexts
+- `"E"`: 2.5E9, uppercase variant
+- `"low-ten"`: 2.5 ×10⁹, alternative typographic style
+
+To see these differences side by side, let's format the same value (the speed of light) using three different exponent styles, applying each style to a different row with the `rows` argument:
+
+```{python}
+sci_demo = pl.DataFrame({
+    "style": ["x10n", "e", "E"],
+    "value": [2.998e8, 2.998e8, 2.998e8],
+})
+
+(
+    GT(sci_demo)
+    .fmt_scientific(columns="value", rows=[0], exp_style="x10n")
+    .fmt_scientific(columns="value", rows=[1], exp_style="e")
+    .fmt_scientific(columns="value", rows=[2], exp_style="E")
+)
+```
+
