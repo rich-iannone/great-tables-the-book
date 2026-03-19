@@ -336,3 +336,20 @@ Font stacks like `"rounded-sans"`, `"humanist-sans"`, `"geometric-humanist"`, an
 
 Control the density of your table with the `opt_horizontal_padding()` and `opt_vertical_padding()` methods. These accept a `scale` factor where `1.0` is the default, values less than `1.0` create a more compact table, and values greater than `1.0` create a more spacious one. Here we halve both paddings for a dense display:
 
+```{python}
+dense_table = (
+    GT(
+        pl.from_pandas(gtcars)
+        .select("model", "mfr", "year", "hp", "msrp")
+        .head(8),
+        rowname_col="model"
+    )
+    .cols_label(mfr="Mfr", year="Year", hp="HP", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD", compact=True)
+    .opt_horizontal_padding(scale=0.5)
+    .opt_vertical_padding(scale=0.5)
+)
+
+dense_table
+```
+
