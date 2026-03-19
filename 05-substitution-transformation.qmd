@@ -164,3 +164,5 @@ The arrows (↑/↓) combined with the fold-change multiplier make direction and
 
 The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting functions like `fmt_number()` process the raw data values; substitution functions like `sub_missing()` handle the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
 
+In practice, **Great Tables** handles this gracefully, but it's good practice to think about the pipeline. Here's an example where we format sensor readings with units and substitute missing values with a descriptive message:
+
