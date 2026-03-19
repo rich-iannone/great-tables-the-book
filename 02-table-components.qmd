@@ -42,3 +42,5 @@ GT(exibble)
 
 From this, we get a very simple table with column labels and all of the body cells below. This is the simplest form of a GT table: it doesn't restructure the data at all and closely resembles what you'd see when printing a DataFrame in the Python console. The key difference is that you now have a presentation-ready table that can be rendered in HTML. While this basic output is functional, the `GT()` constructor offers several arguments that let you add structure and context to your table right from the start.
 
+This dataset has the `row` and `group` columns. The former contains unique values that are ideal for labeling rows, and this often happens in what is called the *stub* (a reserved area that serves to label rows). With `GT()`, we can immediately place the contents of the `row` column into the stub. To do this, we use the `rowname_col` argument with the name of the column to use as a string.
+
