@@ -108,6 +108,8 @@ You can customize the appearance of source notes using `tab_style()` with the `l
 )
 ```
 
+The source note now appears in gray italic text at a slightly smaller size, visually subordinate to the data while still legible. This kind of understated styling is ideal for source notes; they should be present and readable, but not compete with the table content for the reader's attention.
+
 ## Practical examples
 
 ### Research table with citations
