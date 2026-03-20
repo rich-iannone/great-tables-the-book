@@ -11,3 +11,15 @@ Every table tells a story, and every story needs its sources. Source notes provi
 
 In **Great Tables**, source notes live in the footer area at the bottom of the table. They carry no footnote marks (they apply to the entire table, not individual cells) and appear in the order they are added. This chapter covers how to add, format, and style source notes effectively.
 
+## Adding source notes
+
+### `tab_source_note()`
+
+The `tab_source_note()` method adds a note to the footer area of the table:
+
+```python
+.tab_source_note(
+    source_note="Your source text here"
+)
+```
+
