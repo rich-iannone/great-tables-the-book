@@ -65,6 +65,28 @@ You can add multiple source notes by calling `tab_source_note()` multiple times.
 )
 ```
 
+Three source notes appear in the footer, each on its own line.
+
+### Rich formatting in source notes
+
+Source notes support Markdown and HTML formatting through the `md()` and `html()` helpers:
+
+```{python}
+(
+    GT(cars.head(3), rowname_col="model")
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="Performance Cars")
+    .tab_source_note(
+        source_note=md("Data from the **gtcars** dataset in the *Great Tables* package.")
+    )
+    .tab_source_note(
+        source_note=md("For methodology, see [documentation](https://posit-dev.github.io/great-tables/).")
+    )
+)
+```
+
 ## Practical examples
 
 ### Research table with citations
