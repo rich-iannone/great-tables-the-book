@@ -87,6 +87,8 @@ Source notes support Markdown and HTML formatting through the `md()` and `html()
 )
 ```
 
+The `md()` helper renders Markdown syntax: bold text, italic text, and clickable hyperlinks all work within source notes. This is particularly useful for adding citations with links to original sources.
+
 ## Practical examples
 
 ### Research table with citations
