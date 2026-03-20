@@ -147,3 +147,13 @@ When adding source notes to your tables, consider these guidelines:
 5. **Order by importance**: Primary source first, then methodology notes, then caveats
 6. **Keep it concise**: Source notes should provide essential context, not lengthy explanations
 
+## Summary
+
+This chapter covered source notes in **Great Tables**:
+
+- **`tab_source_note()`**: Adds source notes to the table footer
+- **Multiple notes**: Added by calling `tab_source_note()` multiple times
+- **Rich formatting**: `md()` and `html()` helpers for bold, italic, and links
+- **Styling**: Via `tab_style()` with `loc.source_notes()` or `tab_options()`
+
+Source notes are a simple but essential feature. They transform your table from a collection of numbers into a credible data product. In @sec-nanoplots, we'll explore nanoplots: miniature charts embedded directly in table cells for inline data visualization.
