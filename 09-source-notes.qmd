@@ -43,3 +43,5 @@ cars = (
 )
 ```
 
+The source note appears below the table body in a smaller font, clearly set apart from the data.
+
