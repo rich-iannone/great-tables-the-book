@@ -128,6 +128,8 @@ Global source note styling can also be set through `tab_options()`, which is use
 )
 ```
 
+The `tab_options()` approach is less flexible than `tab_style()` (you can only set a few predefined properties), but it's simpler for common adjustments like font size. Use `tab_style()` when you need full control over the appearance.
+
 ## Practical examples
 
 ### Research table with citations
