@@ -45,3 +45,23 @@ cars = (
 
 The source note appears below the table body in a smaller font, clearly set apart from the data.
 
+### Multiple source notes
+
+You can add multiple source notes by calling `tab_source_note()` multiple times. Each call adds a new note, and they appear in the order they were added:
+
+```{python}
+(
+    GT(cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(
+        title="Top Performance Cars",
+        subtitle="Ranked by horsepower"
+    )
+    .tab_source_note(source_note="Source: Motor Trend Car Road Tests dataset.")
+    .tab_source_note(source_note="MSRP values as of original publication date.")
+    .tab_source_note(source_note="HP measured at the crankshaft.")
+)
+```
+
