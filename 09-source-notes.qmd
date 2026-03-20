@@ -65,3 +65,9 @@ You can add multiple source notes by calling `tab_source_note()` multiple times.
 )
 ```
 
+## Practical examples
+
+### Research table with citations
+
+Academic and policy tables often need multiple source notes serving different purposes: a primary source citation, a methodological note, and a data quality caveat. Here's a table of economic indicators that demonstrates this layered approach:
+
