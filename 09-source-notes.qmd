@@ -136,3 +136,14 @@ kpi_data = pl.DataFrame({
 
 The first source note documents the extraction timestamp (bold for emphasis), so anyone viewing the dashboard knows exactly how current the data is. The second note defines the time periods. This pattern is essential for automated reports where the table might be generated on a schedule. Readers need to know whether they're looking at last week's numbers or last month's.
 
+## Best practices for source notes
+
+When adding source notes to your tables, consider these guidelines:
+
+1. **Always cite your sources**: Even for internal data, note the system or report it came from
+2. **Include temporal context**: When was the data collected or last updated?
+3. **Note methodological caveats**: Are values estimated, adjusted, or preliminary?
+4. **Use rich formatting strategically**: Bold for source names, italic for notes, links for references
+5. **Order by importance**: Primary source first, then methodology notes, then caveats
+6. **Keep it concise**: Source notes should provide essential context, not lengthy explanations
+
