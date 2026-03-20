@@ -7,3 +7,5 @@ from great_tables.data import gtcars, exibble, towny, sp500
 import polars as pl
 ```
 
+Every table tells a story, and every story needs its sources. Source notes provide attribution, context, and credibility. They tell your reader where the data came from, when it was collected, and what caveats apply. Without source notes, even the most beautifully formatted table leaves readers wondering about the provenance of the information.
+
