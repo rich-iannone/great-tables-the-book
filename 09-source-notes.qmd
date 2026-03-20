@@ -23,3 +23,23 @@ The `tab_source_note()` method adds a note to the footer area of the table:
 )
 ```
 
+Let's add a simple source note to a table of high-performance cars. The note will cite the data's origin:
+
+```{python}
+cars = (
+    pl.from_pandas(gtcars)
+    .select("model", "mfr", "year", "hp", "msrp")
+    .sort("hp", descending=True)
+    .head(5)
+)
+
+(
+    GT(cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="Top Performance Cars by Horsepower")
+    .tab_source_note(source_note="Source: Motor Trend Car Road Tests dataset.")
+)
+```
+
