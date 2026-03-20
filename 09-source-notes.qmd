@@ -89,6 +89,25 @@ Source notes support Markdown and HTML formatting through the `md()` and `html()
 
 The `md()` helper renders Markdown syntax: bold text, italic text, and clickable hyperlinks all work within source notes. This is particularly useful for adding citations with links to original sources.
 
+## Styling source notes
+
+You can customize the appearance of source notes using `tab_style()` with the `loc.source_notes()` location helper. This lets you change the font size, color, style, or weight of all source notes at once. Here we make the source note gray and italic:
+
+```{python}
+(
+    GT(cars.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="Performance Cars")
+    .tab_source_note(source_note="Source: Motor Trend Car Road Tests dataset.")
+    .tab_style(
+        style=style.text(color="#666666", style="italic", size="11px"),
+        locations=loc.source_notes()
+    )
+)
+```
+
 ## Practical examples
 
 ### Research table with citations
