@@ -1,0 +1,9 @@
+# Source notes {#sec-source-notes}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc
+from great_tables.data import gtcars, exibble, towny, sp500
+import polars as pl
+```
+
