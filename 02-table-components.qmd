@@ -361,3 +361,7 @@ Since **Great Tables** constructs its display from the data you provide, the ord
 )
 ```
 
+### `tab_stubhead()`
+
+Add a label to the stubhead of a GT table. The stubhead is the lone element that is positioned left of the column labels, and above the stub. If a stub does not exist, then there is no stubhead (so no change will be made when using this method in that case). We have the flexibility to use Markdown formatting for the stubhead label.
+
