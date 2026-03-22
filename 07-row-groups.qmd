@@ -113,6 +113,10 @@ population_data = (
 )
 ```
 
+## Multiple levels of grouping
+
+While **Great Tables** supports a single level of row groups through `groupname_col`, you can create visual hierarchy through other means. Combining column spanners with row groups creates a rich two-dimensional structure where rows are grouped by category and columns are grouped by theme. Here we compare BMW and Audi models, with row groups separating the manufacturers and column spanners organizing performance and fuel economy metrics:
+
 The result is a table with clear organization in both dimensions: row groups separate the two manufacturers vertically, while column spanners group related metrics (`"Performance"` for HP and torque, `"Fuel Economy"` for city and highway MPG) horizontally. This dual structure makes it easy for readers to compare cars both within and across brands, while also understanding the thematic relationship between columns.
 
 ## Stubhead label
