@@ -200,3 +200,17 @@ custom_opts = nanoplot_options(
 
 Since `nanoplot_options()` returns an object, you can define it once and reuse across multiple tables or columns:
 
+## Data formats for nanoplots
+
+Nanoplot data can be supplied in several formats:
+
+### Delimited strings
+
+The most common format: values separated by commas, spaces, or semicolons in a single column:
+
+```python
+"120,135,142,138,155"     # Comma-separated
+"120 135 142 138 155"     # Space-separated
+"120;135;142;138;155"     # Semicolon-separated
+```
+
