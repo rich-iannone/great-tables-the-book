@@ -100,3 +100,7 @@ A reference line adds a horizontal marker at a meaningful value, such as the mea
 )
 ```
 
+The horizontal line marks the mean value for each row's data, making it easy to see how much of the trend sits above or below the average.
+
+Available reference line keywords: `"mean"`, `"median"`, `"min"`, `"max"`, `"q1"`, `"q3"`, `"first"`, `"last"`. You can also pass a numeric value to set a fixed threshold. Here we mark a revenue target of 150:
+
