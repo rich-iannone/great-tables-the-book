@@ -83,3 +83,7 @@ Bar nanoplots can also reveal distribution patterns when each value represents a
 
 Reference lines and shaded areas add analytical context to nanoplots. A reference line might mark the mean, a threshold, or a target value. A reference area might highlight the interquartile range or a "normal" band.
 
+### Reference lines
+
+A reference line adds a horizontal marker at a meaningful value, such as the mean, a target, or a threshold. Let's add a mean reference line to the revenue trend nanoplots so readers can see which data points are above or below average:
+
