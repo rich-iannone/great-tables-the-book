@@ -1,0 +1,11 @@
+# Nanoplots {#sec-nanoplots}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc, nanoplot_options
+from great_tables.data import towny, sp500
+import polars as pl
+```
+
+Some patterns are easier to see than to read. A column of numbers can tell you that revenue went up, but a tiny line chart in the same row shows you *how* it went up: was it a steady climb, a sudden spike, or a volatile zigzag? Nanoplots ("word-sized graphics" in Edward Tufte's terminology) embed miniature charts directly in table cells, combining the precision of numbers with the pattern recognition of visualizations.
+
