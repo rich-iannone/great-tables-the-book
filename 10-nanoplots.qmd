@@ -79,3 +79,7 @@ quarterly = pl.DataFrame({
 
 Bar nanoplots can also reveal distribution patterns when each value represents an individual observation rather than a category. The height of each bar shows the magnitude of a single value, and the overall pattern reveals the spread and clustering of the data:
 
+## Reference lines and areas
+
+Reference lines and shaded areas add analytical context to nanoplots. A reference line might mark the mean, a threshold, or a target value. A reference area might highlight the interquartile range or a "normal" band.
+
