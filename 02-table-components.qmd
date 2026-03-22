@@ -389,3 +389,23 @@ Column labels appear at the top of each column and identify the data within. Whi
 
 The `cols_label()` method assigns display labels to columns. These labels appear in the table while the underlying column names remain unchanged (useful for referencing columns in subsequent **Great Tables** method calls).
 
+There are two syntaxes for setting column labels. You can use keyword arguments:
+
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("mfr", "model", "year", "hp", "mpg_c", "mpg_h")
+        .head(5)
+    )
+    .cols_label(
+        mfr="Manufacturer",
+        model="Model",
+        year="Year",
+        hp="Horsepower",
+        mpg_c="City MPG",
+        mpg_h="Highway MPG"
+    )
+)
+```
+
