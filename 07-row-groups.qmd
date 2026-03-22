@@ -119,6 +119,30 @@ The computed `region` column groups the six countries into two regions. Within e
 
 While **Great Tables** supports a single level of row groups through `groupname_col`, you can create visual hierarchy through other means. Combining column spanners with row groups creates a rich two-dimensional structure where rows are grouped by category and columns are grouped by theme. Here we compare BMW and Audi models, with row groups separating the manufacturers and column spanners organizing performance and fuel economy metrics:
 
+```{python}
+car_comparison = (
+    pl.from_pandas(gtcars)
+    .select("mfr", "model", "year", "hp", "trq", "mpg_c", "mpg_h", "msrp")
+    .filter(pl.col("mfr").is_in(["BMW", "Audi"]))
+    .sort("mfr", "msrp")
+)
+
+(
+    GT(car_comparison, rowname_col="model", groupname_col="mfr")
+    .tab_spanner(label="Performance", columns=["hp", "trq"])
+    .tab_spanner(label="Fuel Economy", columns=["mpg_c", "mpg_h"])
+    .cols_label(
+        year="Year", hp="HP", trq="Torque",
+        mpg_c="City", mpg_h="Highway", msrp="MSRP"
+    )
+    .cols_hide(columns="mfr")
+    .fmt_integer(columns=["hp", "trq"])
+    .fmt_number(columns=["mpg_c", "mpg_h"], decimals=1)
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="German Luxury Cars: BMW vs. Audi")
+)
+```
+
 The result is a table with clear organization in both dimensions: row groups separate the two manufacturers vertically, while column spanners group related metrics (`"Performance"` for HP and torque, `"Fuel Economy"` for city and highway MPG) horizontally. This dual structure makes it easy for readers to compare cars both within and across brands, while also understanding the thematic relationship between columns.
 
 ## Stubhead label
