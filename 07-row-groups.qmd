@@ -113,6 +113,8 @@ population_data = (
 )
 ```
 
+The computed `region` column groups the six countries into two regions. Within each region, countries are sorted by population in descending order (thanks to the `.sort()` call). This approach is powerful because the grouping logic lives in your data pipeline, not in the table configuration. You can use any Polars expression to define groups.
+
 ## Multiple levels of grouping
 
 While **Great Tables** supports a single level of row groups through `groupname_col`, you can create visual hierarchy through other means. Combining column spanners with row groups creates a rich two-dimensional structure where rows are grouped by category and columns are grouped by theme. Here we compare BMW and Audi models, with row groups separating the manufacturers and column spanners organizing performance and fuel economy metrics:
