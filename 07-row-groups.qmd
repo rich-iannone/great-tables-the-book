@@ -114,3 +114,8 @@ population_data = (
 ```
 
 The result is a table with clear organization in both dimensions: row groups separate the two manufacturers vertically, while column spanners group related metrics (`"Performance"` for HP and torque, `"Fuel Economy"` for city and highway MPG) horizontally. This dual structure makes it easy for readers to compare cars both within and across brands, while also understanding the thematic relationship between columns.
+
+## Stubhead label
+
+When your table has both a stub and column labels, the stub area has no label by default. The `tab_stubhead()` method adds one, clarifying what the row names represent. Let's add a `"Model"` label to the stub area of the car table:
+
