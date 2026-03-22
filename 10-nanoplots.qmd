@@ -87,3 +87,16 @@ Reference lines and shaded areas add analytical context to nanoplots. A referenc
 
 A reference line adds a horizontal marker at a meaningful value, such as the mean, a target, or a threshold. Let's add a mean reference line to the revenue trend nanoplots so readers can see which data points are above or below average:
 
+```{python}
+(
+    GT(revenue_data, rowname_col="product")
+    .fmt_nanoplot(
+        columns="trend",
+        plot_type="line",
+        reference_line="mean"
+    )
+    .fmt_integer(columns="current")
+    .cols_label(trend="Trend (with mean)", current="Current")
+)
+```
+
