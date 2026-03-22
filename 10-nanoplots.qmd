@@ -169,3 +169,30 @@ nanoplot_options(
 )
 ```
 
+### Customizing appearance
+
+Let's create a custom style with red data points, a red data line, and a light pink area fill. We also explicitly enable all three layers (points, line, and area) for maximum visual richness:
+
+```{python}
+custom_opts = nanoplot_options(
+    data_point_fill_color="#E74C3C",
+    data_point_stroke_color="#C0392B",
+    data_line_stroke_color="#E74C3C",
+    data_area_fill_color="#FADBD8",
+    show_data_points=True,
+    show_data_area=True,
+    show_data_line=True,
+)
+
+(
+    GT(revenue_data.head(2), rowname_col="product")
+    .fmt_nanoplot(
+        columns="trend",
+        plot_type="line",
+        options=custom_opts
+    )
+    .fmt_integer(columns="current")
+    .cols_label(trend="Trend", current="Current")
+)
+```
+
