@@ -131,3 +131,9 @@ Not every table needs row groups. Sometimes visual separation through careful ro
 - **Comparison is the goal**: Group items to highlight within-group differences
 - **The table is large**: Groups help readers navigate and find relevant sections
 
+Conversely, skip row groups when:
+
+- **The table is small**: Fewer than 10 rows rarely benefit from grouping
+- **Categories are uneven**: One group of 50 items and another of 2 creates awkward visual balance
+- **Flat comparison is needed**: Sometimes readers need to compare across would-be groups
+
