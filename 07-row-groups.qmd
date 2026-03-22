@@ -123,6 +123,23 @@ The result is a table with clear organization in both dimensions: row groups sep
 
 When your table has both a stub and column labels, the stub area has no label by default. The `tab_stubhead()` method adds one, clarifying what the row names represent. Let's add a `"Model"` label to the stub area of the car table:
 
+```{python}
+(
+    GT(
+        cars_grouped.head(6),
+        rowname_col="model",
+        groupname_col="mfr"
+    )
+    .tab_stubhead(label="Model")
+    .cols_label(year="Year", hp="HP", msrp="MSRP")
+    .cols_hide(columns="mfr")
+    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_integer(columns="hp")
+)
+```
+
+The stubhead label clarifies what the row names represent, which is especially helpful when it's not immediately obvious.
+
 ## Working without explicit row groups
 
 Not every table needs row groups. Sometimes visual separation through careful row ordering and styling is more effective. Consider using row groups when:
