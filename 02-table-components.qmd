@@ -381,3 +381,7 @@ Using a small subset of the `gtcars` dataset, let's create a GT table with row l
 
 The stubhead label `"car"` now appears above the stub column, clarifying that the row labels represent car models. Without a stubhead, readers might need to infer this from context.
 
+## Column labels
+
+Column labels appear at the top of each column and identify the data within. While **Great Tables** uses column names from your data as default labels, you'll often want to provide cleaner, more descriptive labels for presentation. The `cols_label()` method helps you set labels directly, while `cols_hide()` manages column visibility.
+
