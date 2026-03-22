@@ -367,3 +367,17 @@ Add a label to the stubhead of a GT table. The stubhead is the lone element that
 
 Using a small subset of the `gtcars` dataset, let's create a GT table with row labels. Since we have row labels in the stub (via use of `rowname_col="model"` in the `GT()` call) we have a stubhead, so let's add a stubhead label (`"car"`) with the `tab_stubhead()` method to describe what's in the stub.
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("model", "year", "hp", "trq")
+        .head(5),
+        rowname_col="model"
+    )
+    .tab_stubhead(label="car")
+)
+```
+
+The stubhead label `"car"` now appears above the stub column, clarifying that the row labels represent car models. Without a stubhead, readers might need to infer this from context.
+
