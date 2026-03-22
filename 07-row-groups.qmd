@@ -84,3 +84,7 @@ cars_ordered = (
 
 Now Ferrari appears first, followed by Porsche, then Ford, regardless of alphabetical order. Within each group, cars are sorted by MSRP in descending order. The `sort_key` column is a temporary helper that gets dropped before the data reaches `GT()`. This pattern (adding a sort column, sorting, then dropping it) is a clean way to impose arbitrary group ordering.
 
+## Row groups with Polars `group_by`
+
+If you're working with Polars, you can also use its native group-by operations to prepare grouped data. The key insight is that *the order of rows in your DataFrame determines the order of groups and rows in your table*:
+
