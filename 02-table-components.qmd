@@ -385,3 +385,7 @@ The stubhead label `"car"` now appears above the stub column, clarifying that th
 
 Column labels appear at the top of each column and identify the data within. While **Great Tables** uses column names from your data as default labels, you'll often want to provide cleaner, more descriptive labels for presentation. The `cols_label()` method helps you set labels directly, while `cols_hide()` manages column visibility.
 
+### `cols_label()`
+
+The `cols_label()` method assigns display labels to columns. These labels appear in the table while the underlying column names remain unchanged (useful for referencing columns in subsequent **Great Tables** method calls).
+
