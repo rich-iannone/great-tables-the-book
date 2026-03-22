@@ -50,3 +50,28 @@ revenue_data = pl.DataFrame({
 )
 ```
 
+### Bar plots
+
+Bar plots are effective for comparing discrete values or showing positive and negative changes:
+
+```{python}
+quarterly = pl.DataFrame({
+    "department": ["Engineering", "Sales", "Marketing", "Support"],
+    "quarterly_change": [
+        "5.2,3.1,-1.5,4.8",
+        "8.1,6.5,7.2,9.0",
+        "-2.1,1.5,3.8,-0.5",
+        "1.2,1.5,1.1,1.8",
+    ],
+    "ytd_total": [11.6, 30.8, 2.7, 5.6],
+})
+
+(
+    GT(quarterly, rowname_col="department")
+    .fmt_nanoplot(columns="quarterly_change", plot_type="bar")
+    .fmt_number(columns="ytd_total", decimals=1, pattern="{x}%")
+    .cols_label(quarterly_change="Q1–Q4 Change (%)", ytd_total="YTD")
+    .tab_header(title="Department Growth by Quarter")
+)
+```
+
