@@ -346,3 +346,18 @@ Rows are divided into groups based on the unique values in the `bdy_style` colum
 
 Since **Great Tables** constructs its display from the data you provide, the order of row groups and the order of rows within groups are determined by the order of rows in your input DataFrame. This means you control ordering through your data preparation step, using Polars or Pandas sorting before passing the data to `GT()`.
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("model", "mfr", "year", "hp", "msrp")
+        .filter(pl.col("mfr").is_in(["Ferrari", "Lamborghini", "Porsche"]))
+        .sort("mfr", "hp", descending=[False, True]),
+        rowname_col="model",
+        groupname_col="mfr"
+    )
+    .fmt_currency(columns="msrp", currency="USD", decimals=0)
+    .fmt_integer(columns="hp")
+)
+```
+
