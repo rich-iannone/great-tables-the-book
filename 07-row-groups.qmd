@@ -88,3 +88,28 @@ Now Ferrari appears first, followed by Porsche, then Ford, regardless of alphabe
 
 If you're working with Polars, you can also use its native group-by operations to prepare grouped data. The key insight is that *the order of rows in your DataFrame determines the order of groups and rows in your table*:
 
+```{python}
+population_data = (
+    pl.from_pandas(countrypops)
+    .filter(
+        (pl.col("year") == 2023)
+        & pl.col("country_code_2").is_in(["US", "CA", "MX", "GB", "FR", "DE"])
+    )
+    .with_columns(
+        region=pl.when(pl.col("country_code_2").is_in(["US", "CA", "MX"]))
+        .then(pl.lit("North America"))
+        .otherwise(pl.lit("Europe"))
+    )
+    .sort("region", "population", descending=[False, True])
+    .select("region", "country_name", "population")
+)
+
+(
+    GT(population_data, rowname_col="country_name", groupname_col="region")
+    .fmt_integer(columns="population")
+    .cols_label(population="Population (2023)")
+    .cols_hide(columns="region")
+    .tab_header(title="Population by Region")
+)
+```
+
