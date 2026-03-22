@@ -342,3 +342,7 @@ The most common way to create row groups is through the `groupname_col` argument
 
 Rows are divided into groups based on the unique values in the `bdy_style` column. The group labels appear as section headers within the table, visually separating the two body styles. We've hidden the `bdy_style` column since that information is now conveyed by the row group labels.
 
+### Controlling row group and row order
+
+Since **Great Tables** constructs its display from the data you provide, the order of row groups and the order of rows within groups are determined by the order of rows in your input DataFrame. This means you control ordering through your data preparation step, using Polars or Pandas sorting before passing the data to `GT()`.
+
