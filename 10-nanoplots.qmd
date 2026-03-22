@@ -119,3 +119,7 @@ Available reference line keywords: `"mean"`, `"median"`, `"min"`, `"max"`, `"q1"
 
 Widget A's trend largely stays above the 150 target line, while Widget B's trend falls well below it, and the visual contrast is immediate.
 
+## Customizing nanoplots with `nanoplot_options()`
+
+The `nanoplot_options()` function provides granular control over nanoplot appearance:
+
