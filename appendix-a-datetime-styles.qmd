@@ -68,3 +68,14 @@ For complete control, use the `format_str` parameter in `fmt_datetime()` with Py
 | `%Z` | Time zone name | UTC |
 | `%%` | Literal `%` | % |
 
+### Common format string patterns
+
+| Pattern | Output | Use Case |
+|---|---|---|
+| `"%Y-%m-%d"` | 2025-03-15 | ISO date |
+| `"%B %d, %Y"` | March 15, 2025 | American formal |
+| `"%d/%m/%Y"` | 15/03/2025 | European date |
+| `"%Y-%m-%d %H:%M"` | 2025-03-15 14:30 | Datetime (24h) |
+| `"%b %d at %I:%M %p"` | Mar 15 at 2:30 PM | Casual datetime |
+| `"%A, %B %d"` | Saturday, March 15 | Day-of-week emphasis |
+
