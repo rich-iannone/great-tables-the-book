@@ -31,3 +31,15 @@ The following presets are available for the `date_style` parameter. All examples
 | `"year_week"` | 2000-W09 | ISO year and week number |
 | `"year_quarter"` | 2000-Q1 | Year and quarter |
 
+## Time styles
+
+The following presets are available for the `time_style` parameter. All examples show the time 14:35:00.
+
+| Style Name | Example Output | Description |
+|---|---|---|
+| `"iso"` | 14:35:00 | ISO 8601 (24-hour with seconds) |
+| `"iso-short"` | 14:35 | ISO 8601 without seconds |
+| `"h_m_s_p"` | 2:35:00 PM | 12-hour with seconds and AM/PM |
+| `"h_m_p"` | 2:35 PM | 12-hour with AM/PM |
+| `"h_p"` | 2 PM | Hour only with AM/PM |
+
