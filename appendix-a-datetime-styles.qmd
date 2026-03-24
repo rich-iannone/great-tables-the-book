@@ -43,3 +43,28 @@ The following presets are available for the `time_style` parameter. All examples
 | `"h_m_p"` | 2:35 PM | 12-hour with AM/PM |
 | `"h_p"` | 2 PM | Hour only with AM/PM |
 
+## Custom format strings
+
+For complete control, use the `format_str` parameter in `fmt_datetime()` with Python's strftime codes:
+
+| Code | Meaning | Example |
+|---|---|---|
+| `%Y` | 4-digit year | 2025 |
+| `%y` | 2-digit year | 25 |
+| `%m` | Zero-padded month number | 03 |
+| `%d` | Zero-padded day | 05 |
+| `%B` | Full month name | March |
+| `%b` | Abbreviated month name | Mar |
+| `%A` | Full weekday name | Wednesday |
+| `%a` | Abbreviated weekday name | Wed |
+| `%H` | 24-hour hour | 14 |
+| `%I` | 12-hour hour | 02 |
+| `%M` | Minute | 35 |
+| `%S` | Second | 00 |
+| `%p` | AM/PM | PM |
+| `%j` | Day of year | 064 |
+| `%U` | Week number (Sunday start) | 09 |
+| `%W` | Week number (Monday start) | 09 |
+| `%Z` | Time zone name | UTC |
+| `%%` | Literal `%` | % |
+
