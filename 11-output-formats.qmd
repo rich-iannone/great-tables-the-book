@@ -65,3 +65,11 @@ For presentations, reports, and social media, PNG images are often the most port
 table.save("my_table.png")
 ```
 
+You can control the image quality and scaling:
+
+```python
+table.save("my_table.png", scale=2)  # 2x resolution for retina displays
+```
+
+A `scale` of `2` produces a high-DPI image that looks crisp on modern displays and in print.
+
