@@ -15,3 +15,20 @@ A table is only useful if it reaches its audience. Throughout this book, we've b
 
 The simplest output is no output method at all. When a **Great Tables** object is the last expression in a notebook cell, it renders automatically:
 
+```{python}
+cars = (
+    pl.from_pandas(gtcars)
+    .select("model", "mfr", "hp", "msrp")
+    .head(3)
+)
+
+(
+    GT(cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
+This automatic rendering works in Jupyter notebooks, JupyterLab, VS Code notebooks, Google Colab, and Quarto documents.
+
