@@ -22,3 +22,24 @@ basic_units_df = pl.DataFrame({
 )
 ```
 
+## Exponents and subscripts
+
+Here is a rendered comparison of temperature and prefix notations:
+
+```{python}
+temp_prefix_df = pl.DataFrame({
+    "notation": ["degC", "degF", "degK", "um", "ug", "umol/L"],
+    "description": [
+        "Degrees Celsius", "Degrees Fahrenheit", "Kelvin",
+        "Micrometer", "Microgram", "Micromolar concentration",
+    ],
+})
+
+(
+    GT(temp_prefix_df)
+    .fmt_units(columns="notation")
+    .cols_label(notation="Rendered", description="Description")
+    .tab_header(title="Temperature & Prefix Notation")
+)
+```
+
