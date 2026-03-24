@@ -145,6 +145,21 @@ Widget A's trend largely stays above the 150 target line, while Widget B's trend
 
 A reference area shades a band between two values, providing visual context for the "normal" range. Here we shade the interquartile range (Q1 to Q3) so that values outside the middle 50% stand out:
 
+```{python}
+(
+    GT(revenue_data.head(2), rowname_col="product")
+    .fmt_nanoplot(
+        columns="trend",
+        plot_type="line",
+        reference_area=["q1", "q3"]
+    )
+    .fmt_integer(columns="current")
+    .cols_label(trend="Trend (IQR shaded)", current="Current")
+)
+```
+
+The shaded area between Q1 and Q3 shows where most values fall, making outliers and trends more visible.
+
 ## Customizing nanoplots with `nanoplot_options()`
 
 The `nanoplot_options()` function provides granular control over nanoplot appearance:
