@@ -57,3 +57,11 @@ Use `save()` with an `.html` extension to write a complete HTML file:
 table.save("my_table.html")
 ```
 
+## PNG image output
+
+For presentations, reports, and social media, PNG images are often the most portable format. The `save()` method also supports `.png` output:
+
+```python
+table.save("my_table.png")
+```
+
