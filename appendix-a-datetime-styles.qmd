@@ -8,3 +8,26 @@ import polars as pl
 
 This appendix provides a complete reference for the date and time style presets available in `fmt_date()`, `fmt_time()`, and `fmt_datetime()`.
 
+## Date styles
+
+The following presets are available for the `date_style` parameter. All examples show the date February 29, 2000.
+
+| Style Name | Example Output | Description |
+|---|---|---|
+| `"iso"` | 2000-02-29 | ISO 8601 standard |
+| `"wday_month_day_year"` | Tuesday, February 29, 2000 | Full weekday, full month, day, year |
+| `"wd_m_day_year"` | Tue, Feb 29, 2000 | Abbreviated weekday, abbreviated month |
+| `"month_day_year"` | February 29, 2000 | Full month, day, year |
+| `"m_day_year"` | Feb 29, 2000 | Abbreviated month, day, year |
+| `"day_m_year"` | 29 Feb 2000 | Day, abbreviated month, year |
+| `"day_month_year"` | 29 February 2000 | Day, full month, year |
+| `"day_month"` | 29 February | Day, full month |
+| `"day_m"` | 29 Feb | Day, abbreviated month |
+| `"year"` | 2000 | Year only |
+| `"month"` | February | Full month only |
+| `"day"` | 29 | Day only |
+| `"year.mn.day"` | 2000/02/29 | Slash-separated, year first |
+| `"y.mn.day"` | 00/02/29 | Two-digit year, slash-separated |
+| `"year_week"` | 2000-W09 | ISO year and week number |
+| `"year_quarter"` | 2000-Q1 | Year and quarter |
+
