@@ -43,3 +43,24 @@ temp_prefix_df = pl.DataFrame({
 )
 ```
 
+## Greek letters
+
+Use colon-delimited names for Greek letters:
+
+| Input | Output |
+|---|---|
+| `":alpha:"` | α |
+| `":beta:"` | β |
+| `":gamma:"` | γ |
+| `":delta:"` | δ |
+| `":epsilon:"` | ε |
+| `":theta:"` | θ |
+| `":lambda:"` | λ |
+| `":mu:"` | μ |
+| `":pi:"` | π |
+| `":sigma:"` | σ |
+| `":omega:"` | ω |
+| `":Delta:"` | Δ |
+| `":Sigma:"` | Σ |
+| `":Omega:"` | Ω |
+
