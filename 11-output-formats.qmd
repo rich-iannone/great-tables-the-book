@@ -7,3 +7,5 @@ from great_tables.data import gtcars, exibble
 import polars as pl
 ```
 
+A table is only useful if it reaches its audience. Throughout this book, we've been creating tables that render beautifully in notebooks and Quarto documents. But your tables may need to travel further: into HTML pages, PNG images for presentations, LaTeX documents for academic papers, or email bodies. This chapter covers the output methods that take your **Great Tables** objects and export them to various formats.
+
