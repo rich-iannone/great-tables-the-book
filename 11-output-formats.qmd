@@ -1,0 +1,9 @@
+# Output formats {#sec-output-formats}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc
+from great_tables.data import gtcars, exibble
+import polars as pl
+```
+
