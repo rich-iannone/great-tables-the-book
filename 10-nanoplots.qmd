@@ -103,6 +103,8 @@ distributions = pl.DataFrame({
 )
 ```
 
+The bar plots reveal that Test A has consistently high scores, Test B has a tight cluster of moderate scores, and Test C has a wide spread of values.
+
 ## Reference lines and areas
 
 Reference lines and shaded areas add analytical context to nanoplots. A reference line might mark the mean, a threshold, or a target value. A reference area might highlight the interquartile range or a "normal" band.
@@ -238,6 +240,8 @@ custom_opts = nanoplot_options(
     .cols_label(trend="Trend", current="Current")
 )
 ```
+
+The red color scheme creates a visually distinct appearance compared to the default gray/blue. Each nanoplot now shows data points as red circles, connected by a red line, with a soft pink area beneath.
 
 ### Reusable options
 
