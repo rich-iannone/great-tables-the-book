@@ -82,3 +82,25 @@ Use colon-delimited names for Greek letters:
 | `"m/s"` | m/s | Division (solidus) |
 | `"kg*m/s^2"` | kg·m/s² | Combined |
 
+Here is a table showing a selection of common scientific units, properly rendered:
+
+```{python}
+common_units_df = pl.DataFrame({
+    "notation": [
+        "m s^-2", "kg*m/s^2", "W/m^2", "kg/m^3",
+        "umol/L", "degC/min", "J/mol*K", "km/h",
+    ],
+    "quantity": [
+        "Acceleration", "Force (Newton)", "Irradiance", "Density",
+        "Micromolar conc.", "Temp. rate", "Molar heat capacity", "Speed",
+    ],
+})
+
+(
+    GT(common_units_df)
+    .fmt_units(columns="notation")
+    .cols_label(notation="Rendered Units", quantity="Quantity")
+    .tab_header(title="Common Scientific Units")
+)
+```
+
