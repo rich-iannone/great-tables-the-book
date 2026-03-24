@@ -320,6 +320,8 @@ If you didn't set `rowname_col` or `groupname_col` in the `GT()` call, you can d
 )
 ```
 
+This produces the same result as using `GT(exibble, rowname_col="row", groupname_col="group")`. The `tab_stub()` method is useful when you want to build the table step by step, or when the decision about which columns serve as row labels or groups happens later in your pipeline.
+
 ### Row groups from data
 
 The most common way to create row groups is through the `groupname_col` argument, which references a column in your DataFrame that contains group labels. Let's look at how this works with the `gtcars` dataset, grouping cars by their body style:
