@@ -407,3 +407,5 @@ This chapter covered nanoplots in **Great Tables**:
 - **`nanoplot_options()`**: Fine-grained control over appearance, colors, and visibility
 - **Data formats**: Delimited strings or list columns
 
+Nanoplots bridge the gap between summary statistics and full visualizations. They show trends, distributions, and patterns at a glance, right alongside the numbers they represent.
+
