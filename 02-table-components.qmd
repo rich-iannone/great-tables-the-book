@@ -437,3 +437,5 @@ Or you can pass a dictionary using the `cases` parameter:
 )
 ```
 
+The dictionary approach is convenient when labels are generated programmatically or loaded from a configuration file.
+
