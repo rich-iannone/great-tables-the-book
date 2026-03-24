@@ -271,6 +271,8 @@ corporate_style = nanoplot_options(
 )
 ```
 
+The `corporate_style` object encapsulates the visual identity in one place. Any table in your project can reuse it, ensuring consistent nanoplot styling across an entire report or dashboard. Notice that the bar chart colors are part of the same options object: positive bars appear in dark blue and negative bars in red.
+
 ### Toggling layers
 
 Line plots consist of three layers: data points, the connecting line, and a filled area beneath the line. Each can be shown or hidden:
