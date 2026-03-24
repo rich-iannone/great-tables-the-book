@@ -64,3 +64,21 @@ Use colon-delimited names for Greek letters:
 | `":Sigma:"` | Σ |
 | `":Omega:"` | Ω |
 
+## Special symbols
+
+| Input | Output | Description |
+|---|---|---|
+| `":angstrom:"` | Å | Ångström unit |
+| `":ohm:"` | Ω | Ohm (resistance) |
+| `":micro:"` | µ | Micro prefix |
+| `":times:"` | × | Multiplication sign |
+| `":plusminus:"` | ± | Plus/minus |
+
+## Multiplication and division
+
+| Syntax | Result | Notes |
+|---|---|---|
+| `"m*s"` | m·s | Multiplication (interpunct) |
+| `"m/s"` | m/s | Division (solidus) |
+| `"kg*m/s^2"` | kg·m/s² | Combined |
+
