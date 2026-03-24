@@ -77,6 +77,8 @@ quarterly = pl.DataFrame({
 )
 ```
 
+Positive values appear as upward bars and negative values as downward bars, making it easy to spot quarters where a department shrank.
+
 ### Stacked bar charts
 
 Bar nanoplots can also reveal distribution patterns when each value represents an individual observation rather than a category. The height of each bar shows the magnitude of a single value, and the overall pattern reveals the spread and clustering of the data:
