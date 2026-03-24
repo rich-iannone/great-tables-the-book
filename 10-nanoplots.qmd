@@ -405,3 +405,5 @@ This chapter covered nanoplots in **Great Tables**:
 - **Reference lines**: Mark thresholds, means, medians, or custom values
 - **Reference areas**: Shade bands between two values (e.g., IQR)
 - **`nanoplot_options()`**: Fine-grained control over appearance, colors, and visibility
+- **Data formats**: Delimited strings or list columns
+
