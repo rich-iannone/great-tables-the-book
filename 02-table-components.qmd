@@ -415,3 +415,25 @@ There are two syntaxes for setting column labels. You can use keyword arguments:
 
 The raw column names (`mfr`, `mpg_c`, `mpg_h`) have been replaced with readable labels in the table display. Both syntaxes produce identical results, so choose whichever reads better in your code.
 
+Or you can pass a dictionary using the `cases` parameter:
+
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("mfr", "model", "year", "hp", "mpg_c", "mpg_h")
+        .head(5)
+    )
+    .cols_label(
+        cases={
+            "mfr": "Manufacturer",
+            "model": "Model",
+            "year": "Year",
+            "hp": "Horsepower",
+            "mpg_c": "City MPG",
+            "mpg_h": "Highway MPG",
+        }
+    )
+)
+```
+
