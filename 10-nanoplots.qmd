@@ -50,6 +50,8 @@ revenue_data = pl.DataFrame({
 )
 ```
 
+Each cell in the `trend` column now displays a line chart showing the revenue trajectory. The reader can immediately see that Widget A is growing steadily, Widget B is declining, Widget C is volatile but trending up, and Widget D shows consistent growth.
+
 ### Bar plots
 
 Bar plots are effective for comparing discrete values or showing positive and negative changes:
