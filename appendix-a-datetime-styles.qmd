@@ -1,0 +1,10 @@
+# Date and time styles reference {#sec-appendix-datetime}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html
+import polars as pl
+```
+
+This appendix provides a complete reference for the date and time style presets available in `fmt_date()`, `fmt_time()`, and `fmt_datetime()`.
+
