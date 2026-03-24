@@ -318,6 +318,53 @@ list_data = pl.DataFrame({
 )
 ```
 
+## Practical examples
+
+### Sales dashboard with sparklines
+
+Let's build a subscription revenue dashboard that combines nanoplots with numeric KPIs. Each product tier gets a sparkline showing its 10-month revenue trajectory alongside the current monthly recurring revenue (MRR) and year-over-year growth:
+
+```{python}
+dashboard = pl.DataFrame({
+    "product": ["Premium Plan", "Standard Plan", "Basic Plan", "Enterprise"],
+    "revenue_trend": [
+        "45,52,48,55,61,58,67,72,69,78",
+        "120,118,115,112,110,108,105,103,100,98",
+        "200,195,198,192,188,185,182,180,178,175",
+        "30,35,42,50,55,62,71,80,88,95",
+    ],
+    "mrr": [78000, 98000, 175000, 95000],
+    "growth": [12.5, -2.1, -1.5, 18.3],
+})
+
+(
+    GT(dashboard, rowname_col="product")
+    .fmt_nanoplot(
+        columns="revenue_trend",
+        plot_type="line",
+        options=nanoplot_options(
+            show_data_area=True,
+            data_area_fill_color="#E8F6FF",
+            data_line_stroke_color="#2196F3",
+            data_point_fill_color="#2196F3",
+            show_data_points=True,
+        )
+    )
+    .fmt_currency(columns="mrr", currency="USD", compact=True)
+    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
+    .cols_label(
+        revenue_trend="10-Month Trend",
+        mrr="MRR",
+        growth="Growth"
+    )
+    .tab_header(
+        title="Subscription Revenue Dashboard",
+        subtitle="Monthly recurring revenue by product tier"
+    )
+    .tab_source_note(source_note="MRR values in thousands. Growth is year-over-year.")
+)
+```
+
 ## Summary
 
 This chapter covered nanoplots in **Great Tables**:
