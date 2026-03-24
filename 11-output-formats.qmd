@@ -49,3 +49,11 @@ table = (
 html_string = table.as_raw_html()
 ```
 
+### `save()` to HTML files
+
+Use `save()` with an `.html` extension to write a complete HTML file:
+
+```python
+table.save("my_table.html")
+```
+
