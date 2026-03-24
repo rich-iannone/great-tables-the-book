@@ -6,3 +6,19 @@ from great_tables import GT, md, html
 import polars as pl
 ```
 
+Here is a table that renders basic units notation using `fmt_units()`:
+
+```{python}
+basic_units_df = pl.DataFrame({
+    "notation": ["m", "m/s", "m s^-1", "m^2", "E_h"],
+    "description": ["Plain text", "Division", "Negative exponent", "Positive exponent", "Subscript"],
+})
+
+(
+    GT(basic_units_df)
+    .fmt_units(columns="notation")
+    .cols_label(notation="Rendered", description="Description")
+    .tab_header(title="Basic Units Notation")
+)
+```
+
