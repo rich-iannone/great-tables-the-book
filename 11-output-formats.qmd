@@ -11,3 +11,7 @@ A table is only useful if it reaches its audience. Throughout this book, we've b
 
 **Great Tables** generates HTML by default. This makes it a natural fit for Jupyter notebooks, Quarto, web applications (Shiny, Streamlit, FastAPI), and any medium that can render HTML. For non-HTML contexts, **Great Tables** can export to PNG images, and the `as_raw_html()` method provides the raw HTML string for embedding in custom workflows.
 
+## Displaying in notebooks
+
+The simplest output is no output method at all. When a **Great Tables** object is the last expression in a notebook cell, it renders automatically:
+
