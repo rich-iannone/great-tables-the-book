@@ -461,3 +461,5 @@ The labels can include Markdown or HTML formatting when wrapped with the appropr
 
 The `md()` helper renders Markdown syntax, making `"Population"` bold and adding italics to the unit in `"Density"`. The `html()` helper allows raw HTML, which we use here to create a proper superscript for the squared unit in `"Area"`. Mixing these approaches gives you flexibility: Markdown for simple formatting and HTML when you need precise control over the output.
 
+**Important**: **Great Tables** always uses the original column name from the data for selection, not the display label. This means you can give columns clean display names while still referencing them by their original names in subsequent method calls.
+
