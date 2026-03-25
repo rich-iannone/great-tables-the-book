@@ -328,6 +328,8 @@ list_data = pl.DataFrame({
 )
 ```
 
+Both string-based and list-based formats produce the same result. Use whichever is more convenient for your data pipeline.
+
 ## Practical examples
 
 ### Sales dashboard with sparklines
