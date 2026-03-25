@@ -295,6 +295,8 @@ Line plots consist of three layers: data points, the connecting line, and a fill
 )
 ```
 
+With the connecting line hidden, the plot shows individual data points floating above a shaded area, emphasizing the spread of values rather than the trend between them. Experiment with different layer combinations to find the visual emphasis that best fits your data story.
+
 ## Data formats for nanoplots
 
 Nanoplot data can be supplied in several formats:
