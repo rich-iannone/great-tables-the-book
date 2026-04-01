@@ -484,3 +484,5 @@ Measurement units frequently appear in column labels, and it's often clearer to 
 )
 ```
 
+The `{{km^2}}` syntax automatically renders with proper superscript formatting for the squared kilometer unit, while `{{people/km^2}}` renders as a clean fraction with the exponent properly formatted. This is far easier than writing `html("Area (km<sup>2</sup>)")` and produces cleaner, more consistent results across different output formats.
+
