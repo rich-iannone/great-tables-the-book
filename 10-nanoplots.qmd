@@ -425,3 +425,4 @@ This chapter covered nanoplots in **Great Tables**:
 
 Nanoplots bridge the gap between summary statistics and full visualizations. They show trends, distributions, and patterns at a glance, right alongside the numbers they represent.
 
+In @sec-output-formats, we'll cover how to export your finished tables to different output formats: HTML files, images, and more.
