@@ -467,3 +467,20 @@ The `md()` helper renders Markdown syntax, making `"Population"` bold and adding
 
 Measurement units frequently appear in column labels, and it's often clearer to include them in the label itself. **Great Tables** supports a built-in units notation system that allows you to define units directly within column labels. To use this notation, surround the portion of text representing the units with `{{` and `}}`. This tells **Great Tables** to interpret that text as a units definition and render it with proper typography.
 
+```{python}
+(
+    GT(
+        pl.from_pandas(towny)
+        .select("name", "land_area_km2", "density_2021")
+        .head(5),
+        rowname_col="name"
+    )
+    .fmt_number(columns="land_area_km2", decimals=1)
+    .fmt_integer(columns="density_2021")
+    .cols_label(
+        land_area_km2="Land Area {{km^2}}",
+        density_2021="Density {{people/km^2}}"
+    )
+)
+```
+
