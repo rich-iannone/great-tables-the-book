@@ -510,3 +510,5 @@ measurements = pl.DataFrame({
 )
 ```
 
+This notation system makes it straightforward to include properly formatted units without needing to manually construct HTML or Unicode characters. The key syntax features include:
+
