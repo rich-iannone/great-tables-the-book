@@ -410,6 +410,8 @@ weather = pl.DataFrame({
 )
 ```
 
+The bar plots make seasonal patterns immediately visible: Phoenix and Denver show dramatic summer peaks, Miami stays relatively flat year-round, and Seattle's temperatures are moderate with a gentler summer bump. Each bar represents one month (January through December, left to right), so readers can quickly compare the same month across cities.
+
 ## Summary
 
 This chapter covered nanoplots in **Great Tables**:
