@@ -515,3 +515,8 @@ This notation system makes it straightforward to include properly formatted unit
 - **Exponents**: `^` for superscripts (e.g., `"m^2"`, `"s^-1"`)
 - **Subscripts**: `_` for subscripts (e.g., `"E_h"`)
 - **Division**: `/` for unit division
+- **Greek letters**: `:beta:`, `:sigma:`, `:Alpha:`, etc.
+- **Special conversions**: `u` → µ (in `"ug"`, `"um"`, `"uL"`), `deg` → ° (in `"degC"`, `"degF"`)
+- **Symbols**: `:angstrom:`, `:ohm:`, etc.
+- **Text formatting**: `*text*` for italics, `**text**` for bold
+
