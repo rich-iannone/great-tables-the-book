@@ -520,3 +520,5 @@ This notation system makes it straightforward to include properly formatted unit
 - **Symbols**: `:angstrom:`, `:ohm:`, etc.
 - **Text formatting**: `*text*` for italics, `**text**` for bold
 
+For a complete reference, see Appendix B.
+
