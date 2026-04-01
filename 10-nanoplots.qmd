@@ -377,6 +377,8 @@ dashboard = pl.DataFrame({
 )
 ```
 
+The sparklines immediately reveal the story behind the numbers: Premium Plan and Enterprise are growing (upward trends), while Standard and Basic are slowly declining. Without the nanoplots, a reader would see only the current MRR and growth numbers; the *trajectory* toward those numbers would be invisible.
+
 ### Temperature comparison with bar plots
 
 Bar nanoplots work well for cyclical data like monthly temperatures, where each bar represents a consistent time period. Here we visualize monthly high temperatures for four U.S. cities to show their seasonal patterns:
