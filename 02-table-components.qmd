@@ -526,3 +526,20 @@ For a complete reference, see Appendix B.
 
 Sometimes you need columns for calculations or row grouping but don't want them displayed. The `cols_hide()` method removes columns from the visual output while keeping them accessible for other **Great Tables** operations:
 
+```{python}
+(
+    GT(
+        pl.from_pandas(gtcars)
+        .select("mfr", "model", "year", "hp")
+        .head(6),
+        rowname_col="model",
+        groupname_col="mfr"
+    )
+    .cols_hide(columns="mfr")
+    .tab_style(
+        style=style.fill(color="lightblue"),
+        locations=loc.body(columns="hp", rows=pl.col("hp") > 500)
+    )
+)
+```
+
