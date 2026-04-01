@@ -522,3 +522,7 @@ This notation system makes it straightforward to include properly formatted unit
 
 For a complete reference, see Appendix B.
 
+### Hiding columns with `cols_hide()`
+
+Sometimes you need columns for calculations or row grouping but don't want them displayed. The `cols_hide()` method removes columns from the visual output while keeping them accessible for other **Great Tables** operations:
+
