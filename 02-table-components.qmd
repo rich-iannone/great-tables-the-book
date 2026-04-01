@@ -488,3 +488,25 @@ The `{{km^2}}` syntax automatically renders with proper superscript formatting f
 
 Here is a more complex example showing various features of units notation. We'll create a table of scientific measurements where each column label includes its unit, expressed through the `{{...}}` syntax:
 
+```{python}
+measurements = pl.DataFrame({
+    "measurement": ["Sample A", "Sample B", "Sample C"],
+    "velocity": [15.2, 18.7, 12.4],
+    "energy": [4.5, 5.2, 3.8],
+    "concentration": [2.3, 3.1, 2.7],
+    "temperature": [25.0, 30.0, 22.0],
+})
+
+(
+    GT(measurements, rowname_col="measurement")
+    .cols_label(
+        velocity="Velocity {{m/s}}",
+        energy="Energy {{E_h}}",
+        concentration="Concentration {{umol/L}}",
+        temperature="Temperature {{degC}}"
+    )
+    .fmt_number(columns=["velocity", "energy", "concentration"], decimals=1)
+    .fmt_number(columns="temperature", decimals=0)
+)
+```
+
