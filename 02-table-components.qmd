@@ -463,3 +463,7 @@ The `md()` helper renders Markdown syntax, making `"Population"` bold and adding
 
 **Important**: **Great Tables** always uses the original column name from the data for selection, not the display label. This means you can give columns clean display names while still referencing them by their original names in subsequent method calls.
 
+#### Incorporating units with units notation
+
+Measurement units frequently appear in column labels, and it's often clearer to include them in the label itself. **Great Tables** supports a built-in units notation system that allows you to define units directly within column labels. To use this notation, surround the portion of text representing the units with `{{` and `}}`. This tells **Great Tables** to interpret that text as a units definition and render it with proper typography.
+
