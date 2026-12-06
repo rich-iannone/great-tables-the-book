@@ -100,7 +100,7 @@ To see this in practice, here is a table built from Ontario municipal census dat
 
 ```{python}
 top_towns = (
-    pl.from_pandas(towny)
+    data.pl.towny
     .select("name", "population_2021", "density_2021", "land_area_km2")
     .sort("population_2021", descending=True)
     .head(6)
