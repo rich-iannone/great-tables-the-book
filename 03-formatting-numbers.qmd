@@ -35,7 +35,7 @@ Numbers are perhaps the most common type of data we encounter in tables. Raw num
 
 ### `fmt_number()`
 
-Number-based formatting in a GT table can be generally performed with the `fmt_number()` method. With this, any targeted numeric values can be rendered with a higher consideration for tabular presentation. Here are some of the main features:
+The `fmt_number()` method is the general-purpose number formatter. Its main features are:
 
 - choice of the number of decimal places, option to drop trailing zeros, and a choice of the decimal symbol
 - the option to enable/disable digit separators and also to choose the separator symbol
