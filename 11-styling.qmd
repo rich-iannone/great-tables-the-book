@@ -120,9 +120,9 @@ cars_table.tab_style(
 )
 ```
 
-Cars with more than 600 horsepower get a yellow background and bold text in the HP column. The Polars expression `pl.col("hp") > 600` in the `rows` parameter targets only the rows that meet the condition, leaving other rows unstyled.
+A rule can hold several declarations, each ending with a semicolon. End the last one with a semicolon too: the rule is joined to the cell's other styles as it is, and without one it runs into the next declaration, which breaks both. A declaration the browser can't read is skipped, with no error.
 
-#### Styling column labels
+## Locations
 
 You can style the column labels to make the header stand out. Here we apply a dark background with white bold text to all column labels at once:
 
