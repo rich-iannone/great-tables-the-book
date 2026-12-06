@@ -296,10 +296,12 @@ prices = pl.DataFrame({
 })
 
 (
-    GT(revenue, rowname_col="product")
-    .fmt_currency(columns="price", currency="USD")
-    .fmt_currency(columns="revenue", currency="USD", decimals=0)
-    .cols_label(price="Unit Price", revenue="Total Revenue")
+    GT(prices, rowname_col="item")
+    .fmt_currency(columns="usd", currency="USD")
+    .fmt_currency(columns="gbp", currency="GBP")
+    .fmt_currency(columns="eur", currency="EUR", locale="de")
+    .fmt_currency(columns="jpy", currency="JPY")
+    .cols_label(usd="US", gbp="UK", eur="Germany", jpy="Japan")
 )
 ```
 
