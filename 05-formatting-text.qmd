@@ -290,21 +290,21 @@ The `alt=` argument sets the alternative text that screen readers announce. In a
 
 ```{python}
 populations = (
-    pl.from_pandas(countrypops)
+    data.pl.countrypops
     .filter(
-        pl.col("country_code_2").is_in(["US", "GB", "FR", "DE", "JP", "BR", "IN", "CN"])
-        & (pl.col("year") == 2023)
+        pl.col("country_code_2").is_in(["IN", "CN", "US", "ID", "PK", "NG", "BR", "BD"])
+        & (pl.col("year") == 2025)
     )
-    .select("country_code_2", "country_name", "population")
     .sort("population", descending=True)
+    .select("country_code_2", "country_name", "population")
 )
 
 (
     GT(populations, rowname_col="country_name")
     .fmt_flag(columns="country_code_2")
     .fmt_integer(columns="population")
-    .cols_label(country_code_2="Flag", population="Population")
-    .tab_header(title="World Populations, 2023")
+    .cols_label(country_code_2="", population="Population")
+    .tab_header(title="The most populous countries, 2025")
 )
 ```
 
