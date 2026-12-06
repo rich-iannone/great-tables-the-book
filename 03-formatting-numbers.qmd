@@ -456,11 +456,11 @@ Many of the `fmt_*()` methods share the same arguments, and they work the same w
 
 ### Significant figures
 
-The `n_sigfig` parameter provides an alternative to fixed decimal places. Instead of always showing a set number of digits after the decimal point, it controls the total number of meaningful digits:
+`n_sigfig=` sets the number of significant figures instead of the number of decimal places. Values of very different sizes then keep the same precision:
 
 ```{python}
 measurements = pl.DataFrame({
-    "measurement": ["Distance", "Weight", "Temperature", "Voltage"],
+    "measurement": ["Distance (m)", "Mass (kg)", "Temperature (°F)", "Voltage (V)"],
     "value": [12345.6, 0.004532, 98.6, 3300000.0],
 })
 
