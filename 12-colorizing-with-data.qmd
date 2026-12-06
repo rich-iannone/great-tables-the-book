@@ -259,22 +259,84 @@ The bins are 0 to 500, 500 to 1,000, 1,000 to 2,000, and 2,000 to 5,000 people p
 `col_factor()` colors categories. Its levels are the values in `domain=`, in that order, and the level in each place gets the color in the same place of the palette. A value that isn't in the domain is colored as missing. Here each pizza type is given a color, with the four types in the domain:
 
 ```{python}
-scores = pl.DataFrame({
-    "student": ["Alice", "Bob", "Carol", "David", "Eve"],
-    "math": [95, 67, 82, 45, 91],
-    "science": [88, 72, 79, 55, 94],
-    "english": [91, 84, 68, 72, 87],
-})
+type_colors = col_factor(
+    palette="Set2",
+    domain=["classic", "chicken", "supreme", "veggie"],
+)
 
 (
-    GT(scores, rowname_col="student")
+    GT(pizzas, rowname_col="name")
+    .fmt_integer(columns="sold")
+    .cols_label(type="Type", sold="Pizzas sold")
+    .data_color(columns="type", fn=type_colors)
+)
+```
+
+The types get the first four colors of `"Set2"`, in the order of the domain. No veggie pizza is among the ten, but the domain keeps its place, so every table colored with `type_colors` gives each type the same color. Without `domain=`, the levels are taken in the order they appear.
+
+## The color of the text
+
+With `autocolor_text=True`, the default, the text in each colored cell is black or white, whichever contrasts more with its fill. `contrast_algo=` chooses how the contrast is measured:
+
+- `"apca"`, the default, is the Accessible Perceptual Contrast Algorithm, a newer method. It accounts for how the eye sees light text on a dark fill differently from dark text on a light fill.
+- `"wcag"` is the contrast ratio of WCAG 2, the accessibility guidelines in wide use today.
+
+The two agree on most fills but not on the mid-tones. In this table, each fill is colored with `fn=` (the values are the colors themselves), and the two columns use the two methods:
+
+```{python}
+fills = ["#08519C", "#3182BD", "#4A90D9", "#6BAED6", "#E66101", "#1A9641", "#D7191C"]
+swatches = pl.DataFrame({"apca": fills, "wcag": fills})
+
+(
+    GT(swatches)
+    .cols_label(apca="APCA", wcag="WCAG 2")
+    .data_color(columns="apca", fn=lambda colors: colors)
+    .data_color(columns="wcag", fn=lambda colors: colors, contrast_algo="wcag")
+)
+```
+
+For the dark blue, the light blue, and the red, the two methods give the same text. For the medium blues, the orange, and the green, APCA gives white text and WCAG 2 gives black. The WCAG 2 ratio is known to favor black text on mid-tone fills, where many readers find white text easier to read, and APCA was made in part to correct this. `contrast_algo="wcag"` is there for when a table has to meet WCAG 2.
+
+With `autocolor_text=False`, the text keeps the table's own text color, which can be hard to read on a dark fill. Use it with light palettes, or when another style sets the text color.
+
+## Combining with other styles
+
+`data_color()` adds its colors as styles on the cells, in the same way as `tab_style()` (@sec-styling). The rule for overlapping styles is the same: when two styles set the same property on a cell, the later one wins.
+
+- A `tab_style()` fill before `data_color()` is covered by its colors. After `data_color()`, it replaces them.
+- `data_color()` sets the text color of each cell it fills. A `style.fill()` added later keeps that text color, which may not suit the new fill, so add a `style.text(color=)` with it.
+- Styles that set other properties, such as `style.text(weight="bold")` or a border, combine with the colors in either order.
+
+Since the colors are styles, they're kept in HTML and in images, and left out of LaTeX output, with the same warning that @sec-styling describes. A table meant for LaTeX should not depend on its colors to carry meaning.
+
+## Putting it all together
+
+This table shows the solar zenith angle at 40°N, from the `sza` dataset: the angle between the sun and the point straight overhead, on the first day of each month. An angle of 0° puts the sun overhead, and 90° puts it on the horizon. The values are for the morning, in true solar time, and the afternoon mirrors them.
+
+```{python}
+hours = ["0500", "0600", "0700", "0800", "0900", "1000", "1100", "1200"]
+
+sza_40 = (
+    data.pl.sza
+    .filter(pl.col("latitude") == "40", pl.col("tst").is_in(hours))
+    .pivot(on="tst", index="month", values="sza")
+    .with_columns(pl.col("month").str.to_titlecase())
+)
+
+(
+    GT(sza_40, rowname_col="month")
+    .tab_header(title="The height of the sun at 40°N", subtitle="Solar zenith angle in degrees")
+    .fmt_number(columns=hours, decimals=0)
+    .sub_missing(columns=hours, missing_text="")
+    .cols_label(cases={hour: f"{int(hour[:2])}:00" for hour in hours})
     .data_color(
-        columns=["math", "science", "english"],
-        palette=["#FFCDD2", "white", "#E8F5E9"],
-        domain=[40, 100]
+        columns=hours,
+        palette="YlOrRd",
+        reverse=True,
+        domain=[0, 90],
+        na_color="#3B4252",
     )
-    .cols_label(math="Math", science="Science", english="English")
-    .tab_header(title="Student Grades")
+    .tab_source_note("Times are true solar time. Dark cells are before sunrise.")
 )
 ```
 
