@@ -361,11 +361,17 @@ By default, every column but the first is hidden. `hide_columns=` names the colu
 `cols_merge_range()` merges a start and an end into a range. The default separator is an en dash, which is right for ranges of positive numbers like "10–20". With negative numbers, an en dash next to a minus sign is hard to read, so `sep=` can change it:
 
 ```{python}
+week = pl.DataFrame({
+    "day": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "low": [-8.5, -6.0, -2.5, 0.5, 1.0],
+    "high": [-1.0, 2.5, 4.0, 7.5, 9.0],
+})
+
 (
-    GT(gtcars_mini.head(3))
-    .cols_move(columns=["hp", "mpg_c"], after="mfr")
-    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(week, rowname_col="day")
+    .fmt_number(columns=["low", "high"], decimals=1)
+    .cols_merge_range(col_begin="low", col_end="high", sep=" to ")
+    .cols_label(low="Temperature range (°C)")
 )
 ```
 
