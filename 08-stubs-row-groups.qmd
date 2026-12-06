@@ -27,9 +27,10 @@ cars = data.pl.gtcars.select("model", "mfr", "year", "hp", "msrp").head(5)
 
 (
     GT(cars, rowname_col="model")
-    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
-    .fmt_currency(columns="msrp", currency="USD")
+    .tab_stubhead(label="Model")
     .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
 )
 ```
 
