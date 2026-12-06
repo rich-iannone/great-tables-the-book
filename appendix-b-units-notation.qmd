@@ -1,3 +1,7 @@
+---
+jupyter: great-tables-book
+---
+
 # Units notation reference {#sec-appendix-units}
 
 ```{python}
