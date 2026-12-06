@@ -252,7 +252,7 @@ exp_table
 
 The rows are chosen here by name, since the stub holds the style names. The `"x10n"` style suits reports and papers. The letter styles are compact and familiar to programmers, but readers outside technical fields may not know them.
 
-## Currency formatting
+### `fmt_engineering()` and `fmt_number_si()`
 
 ### `fmt_currency()`
 
