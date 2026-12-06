@@ -205,9 +205,9 @@ Table headers are centered by default. The `opt_align_table_header()` method ali
 
 The title and subtitle now line up with the left edge of the table. A left-aligned header suits tables that sit within a report, where the text around the table is also left-aligned.
 
-## Adding source notes to the footer
+## Column labels and spanners
 
-The footer section of a table sits beneath the table body and provides space for supplementary information. Source notes are the primary footer content in **Great Tables**. They typically cite data origins, provide general disclaimers, or offer context that applies to the entire table.
+Column labels sit at the top of each column. By default they are the column names from the data. Spanner labels sit above the column labels and group several columns under one heading. Together, the column labels and spanners form the table's *boxhead*.
 
 ### `tab_source_note()`
 
