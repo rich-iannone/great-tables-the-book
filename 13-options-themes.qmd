@@ -34,3 +34,15 @@ If you want a consistent look without setting each option yourself, `opt_stylize
 )
 ```
 
+Let's apply style 1 with a blue color theme to see the effect:
+
+```{python}
+(
+    GT(cars_data.head(5), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .opt_stylize(style=1, color="blue")
+)
+```
+
