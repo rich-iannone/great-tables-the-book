@@ -75,3 +75,5 @@ performance = pl.DataFrame({
 )
 ```
 
+The diverging palette (red-yellow-green) shows which metrics are doing well (green) and which are doing poorly (red). Setting an explicit `domain` ensures consistent color mapping across all four quarters.
+
