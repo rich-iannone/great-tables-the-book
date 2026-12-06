@@ -22,3 +22,13 @@ While `data_color()` applies colors based on data values, `tab_style()` lets you
 )
 ```
 
+### Style specifications
+
+**Great Tables** provides three style helpers in the `style` module:
+
+- **`style.text()`**: Controls text appearance (color, size, weight, style, font)
+- **`style.fill()`**: Controls background color
+- **`style.borders()`**: Controls cell borders (sides, color, style, weight)
+
+These can be combined in a list to apply multiple styles simultaneously.
+
