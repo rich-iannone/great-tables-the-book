@@ -219,11 +219,19 @@ tasks = pl.DataFrame({
 )
 ```
 
-The stubhead label clarifies what the row names represent, which is especially helpful when it's not immediately obvious.
+### Groups as a column
 
-## Working without explicit row groups
+By default, each group label sits on its own row across the table. With `tab_options(row_group_as_column=True)`, the labels go in a column of their own at the left of the stub instead. Each label spans the rows of its group:
 
-Not every table needs row groups. Sometimes visual separation through careful row ordering and styling is more effective. Consider using row groups when:
+```{python}
+(
+    GT(cars_by_country, rowname_col="model", groupname_col="ctry_origin")
+    .tab_options(row_group_as_column=True)
+    .tab_stubhead(label="Country and model")
+    .fmt_currency(columns="msrp", decimals=0)
+    .cols_label(mfr="Manufacturer", msrp="MSRP")
+)
+```
 
 - **Natural categories exist**: Products by category, students by class, countries by region
 - **Comparison is the goal**: Group items to highlight within-group differences
