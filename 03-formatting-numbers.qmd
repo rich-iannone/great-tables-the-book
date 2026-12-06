@@ -371,9 +371,11 @@ drill_bits = pl.DataFrame({
 )
 ```
 
-Notice how the raw byte values are automatically converted to human-readable units: the tiny 1,024-byte log file is shown in kB, the images and documents in MB, and the large video file in GB. You don't need to compute the scale yourself, because `fmt_bytes()` picks it from the size of each value.
+Machinists read "5/16" faster than "0.3125", because the fraction is the name of the size. Setting `layout="diagonal"` draws the fractions with a raised numerator and a lowered denominator in HTML output.
 
-The `standard` argument controls whether to use decimal (powers of 1000: kB, MB, GB) or binary (powers of 1024: KiB, MiB, GiB) units. Decimal is more common in consumer-facing contexts, while binary is technically more precise for measuring computer memory. Let's see the same file sizes formatted using the binary standard:
+### `fmt_roman()` and `fmt_index()`
+
+`fmt_roman()` turns integers into Roman numerals, in upper case (`case="upper"`, the default) or lower case. `fmt_index()` turns integers into letters, so 1 becomes "A", 2 becomes "B", and so on. Both suit labels for parts, sections, and items in a list. Here they number the parts and appendices of this book:
 
 ```{python}
 (
