@@ -174,7 +174,7 @@ The `md()` and `html()` helper functions work with source notes, allowing you to
 )
 ```
 
-This example demonstrates two source notes added in sequence, both using Markdown formatting. The first contains a hyperlink, and the second uses italics. Source notes provide a clean way to document your data's provenance and add necessary context without cluttering the table itself. They appear in a dedicated footer area, visually separated from the data, making it clear that this information applies to the table as a whole rather than to specific cells or values.
+This example demonstrates two source notes added in sequence, both using Markdown formatting. The first contains a hyperlink, and the second uses italics. Source notes let you document where the data came from without cluttering the table. Because they sit in the footer, apart from the data, it's clear that they apply to the whole table rather than to particular cells.
 
 ## Grouping column labels with spanners
 
