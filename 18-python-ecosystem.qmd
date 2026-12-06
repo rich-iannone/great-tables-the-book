@@ -119,3 +119,34 @@ cars_data = (
 
 Polars expressions let you target rows by a condition instead of by integer index or string matching.
 
+## The `vals` module
+
+**Great Tables** includes a `vals` module that applies formatting functions to standalone values (outside of a table context). This is useful for formatting values in titles, subtitles, source notes, or any text:
+
+```{python}
+formatted_values = vals.fmt_currency([125000, 89000, 156000], currency="USD", compact=True)
+formatted_values
+```
+
+The function returns a list of formatted strings that can be used anywhere: in print statements, f-strings, or combined with other text.
+
+```{python}
+formatted_pcts = vals.fmt_percent([0.125, -0.032, 0.087], decimals=1)
+formatted_pcts
+```
+
+This is useful when you need formatted values in programmatically constructed strings:
+
+```{python}
+total_rev = 370000
+subtitle_text = f"Total revenue: {vals.fmt_currency([total_rev], currency='USD', compact=True)[0]}"
+
+(
+    GT(polars_data, rowname_col="product")
+    .fmt_currency(columns="revenue", currency="USD", compact=True)
+    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
+    .cols_label(revenue="Revenue", growth="Growth")
+    .tab_header(title="Product Revenue", subtitle=subtitle_text)
+)
+```
+
