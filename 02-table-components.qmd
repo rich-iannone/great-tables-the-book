@@ -398,7 +398,7 @@ base_table = (
 base_table.rm_header().rm_source_notes(source_notes=1)
 ```
 
-The `mfr` column is used for grouping (creating the Ferrari, Lamborghini, etc. row group headers) but is then hidden from the display since that information is already conveyed by the group labels. The `tab_style()` call demonstrates that hidden columns can still be referenced in other operations. Here, it highlights the `hp` column for rows where horsepower exceeds 500, even though the grouping column isn't visible.
+The header is gone, and so is the second source note (positions count from `0`). The `base_table` object itself is unchanged, because each method returns a new table.
 
 ## Putting it all together
 
