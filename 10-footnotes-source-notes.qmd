@@ -134,3 +134,44 @@ Global source note styling can also be set through `tab_options()`, which is use
 
 The `tab_options()` approach is less flexible than `tab_style()` (you can only set a few predefined properties), but it's simpler for common adjustments like font size. Use `tab_style()` when you need full control over the appearance.
 
+## Practical examples
+
+### Research table with citations
+
+Academic and policy tables often need multiple source notes serving different purposes: a primary source citation, a methodological note, and a data quality caveat. Here's a table of economic indicators with all three:
+
+```{python}
+research_data = pl.DataFrame({
+    "variable": ["GDP Growth", "Inflation Rate", "Unemployment", "Trade Balance", "Debt-to-GDP"],
+    "value_2022": [2.1, 8.0, 3.6, -3.6, 121.4],
+    "value_2023": [2.5, 4.1, 3.5, -3.0, 122.3],
+    "value_2024": [2.8, 2.9, 3.7, -2.8, 120.1],
+})
+
+(
+    GT(research_data, rowname_col="variable")
+    .cols_label(
+        value_2022="2022",
+        value_2023="2023",
+        value_2024="2024"
+    )
+    .tab_spanner(label="Fiscal Year", columns=["value_2022", "value_2023", "value_2024"])
+    .fmt_number(columns=["value_2022", "value_2023", "value_2024"], decimals=1)
+    .tab_header(
+        title="Key Economic Indicators",
+        subtitle="Annual percentage change unless otherwise noted"
+    )
+    .tab_source_note(
+        source_note=md("**Source:** International Monetary Fund, World Economic Outlook Database (October 2024).")
+    )
+    .tab_source_note(
+        source_note=md("*Note:* Trade Balance and Debt-to-GDP are expressed as percentage of GDP.")
+    )
+    .tab_source_note(
+        source_note="2024 values are provisional estimates."
+    )
+)
+```
+
+This example demonstrates a common pattern in research and policy tables: a primary source citation (bold), a methodological note (italic), and a data quality caveat (plain text).
+
