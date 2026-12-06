@@ -136,7 +136,7 @@ Many formatting methods take a `locale=` argument, which sets conventions such a
 )
 ```
 
-In this example, the `fmt_number()` and `fmt_date()` methods understand that the locale for this table is `"fr"` (French), so the appropriate formatting for that locale is apparent in the `num`, `currency`, and `date` columns.
+The `fmt_number()` and `fmt_date()` calls don't have a `locale=` argument, but both use French conventions. The numbers have a comma as the decimal mark and a space between groups of thousands, and the dates use French day and month names. A formatting method's own `locale=` still takes precedence over the table's.
 
 ## The table header and footer
 
