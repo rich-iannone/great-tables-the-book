@@ -254,7 +254,13 @@ The rows are chosen here by name, since the stub holds the style names. The `"x1
 
 ### `fmt_engineering()` and `fmt_number_si()`
 
-### `fmt_currency()`
+Engineering notation is a form of scientific notation in which the exponent is always a multiple of three. The mantissa then falls between 1 and 1,000, and each exponent matches an SI prefix: 10³ is kilo, 10⁻⁶ is micro, and so on. `fmt_engineering()` writes the power of ten. `fmt_number_si()` goes one step further and replaces it with the prefix, followed by a unit if you give one with `unit=`.
+
+```{python}
+components = pl.DataFrame({
+    "component": ["Resistor", "Capacitor", "Inductor", "Clock"],
+    "value": [4700.0, 4.7e-9, 2.2e-4, 2.4e9],
+}).with_columns(engineering=pl.col("value"), si=pl.col("value"))
 
 Financial data requires precise, locale-aware formatting with proper currency symbols. The `fmt_currency()` method supports over 100 currencies with correct symbol placement, decimal conventions, and grouping separators.
 
