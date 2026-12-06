@@ -99,3 +99,5 @@ Borders can separate rows or sections. Here we add a bottom border to the first 
 )
 ```
 
+The 2px dark border beneath the first row sets the leading entry apart. You can target any combination of sides (`"top"`, `"bottom"`, `"left"`, `"right"`) and use different colors, weights, and styles (`"solid"`, `"dashed"`, `"dotted"`).
+
