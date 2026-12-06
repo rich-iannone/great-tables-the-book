@@ -190,7 +190,7 @@ Here the word "gtcars" in the subtitle is red because of the inline `style` attr
 
 ### `opt_align_table_header()`
 
-By default, table headers are center-aligned, which works well for most tables. However, sometimes you may want to align the header text to the left or right to match your table's overall design or to create a specific visual effect. The `opt_align_table_header()` method accepts an `align` argument with values `"left"`, `"center"`, or `"right"`. Let's left-align a header to see the difference:
+Table headers are centered by default. The `opt_align_table_header()` method aligns them to the `"left"`, `"center"`, or `"right"` instead:
 
 ```{python}
 (
@@ -203,7 +203,7 @@ By default, table headers are center-aligned, which works well for most tables. 
 )
 ```
 
-The title and subtitle now align to the left edge of the table, creating a more document-like appearance. Left-aligned headers work well when the table is part of a larger report or when you want to establish a clear reading direction from left to right.
+The title and subtitle now line up with the left edge of the table. A left-aligned header suits tables that sit within a report, where the text around the table is also left-aligned.
 
 ## Adding source notes to the footer
 
