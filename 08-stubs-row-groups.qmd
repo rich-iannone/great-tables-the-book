@@ -38,7 +38,9 @@ The stub is set apart from the body by a vertical line, and its label, the stubh
 
 Row labels don't have to be unique, but it helps if they are. The `rows=` argument of the formatters and of `loc.body()` accepts row labels, as in `rows=["GT", "458 Italia"]`, and a label that appears twice selects both rows.
 
-The most natural way to create row groups is through the `groupname_col` parameter in `GT()`. This column's values become the group labels:
+### Formatting the stub
+
+The stub is left-aligned, whatever its type. Its values can be formatted like any column's. To refer to the stub without knowing its column name, use `stub` (imported from `great_tables`) in `columns=`. Here the stub holds doses, which `fmt_number()` gives one decimal place and a unit:
 
 ```{python}
 cars_grouped = (
