@@ -29,3 +29,12 @@ Missing values are perhaps the most common data quality issue you'll encounter. 
 )
 ```
 
+Let's see the default behavior by applying `sub_missing()` to the `exibble` dataset, which contains several `None` values scattered across different columns:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).head(6), rowname_col="row")
+    .sub_missing()
+)
+```
+
