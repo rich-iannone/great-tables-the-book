@@ -50,6 +50,12 @@ cities_table = (
 cities_table.data_color(columns="density_2021", palette="Blues")
 ```
 
+The lowest density, Ottawa's, gets the first color of the `"Blues"` palette, a near white. The highest, Toronto's, gets the last, a dark blue. Each value in between gets a color between the two, by where it falls in the range. Toronto stands out, and so do Mississauga and Brampton, whose densities are a little over half of Toronto's.
+
+The colors come from the values in the data, not from the formatted text, so formatting a column doesn't change its colors. The text in each cell is black or white, whichever is easier to read on its fill. This is covered later in the chapter.
+
+`columns=` takes the same values as it does in the formatters: a name, a list of names, or a Polars selector. Without it, every column of the body is colored, each with its own scale. The stub and the row group labels aren't colored.
+
 ```
 
 A simple example using the built-in `exibble` dataset:
