@@ -50,7 +50,7 @@ economic = pl.DataFrame({
 )
 ```
 
-This advantage grows with the data. Fifty rows and five columns are still easy to read in a table. The same information as prose (hundreds of words dense with numbers) would be close to unusable. Tables also support operations that prose cannot: vertical scanning for comparison, horizontal tracking for context, and the kind of rapid cross-referencing that lets a reader answer "Which year had the highest inflation?" in under a second.
+This advantage grows with the data. Fifty rows and five columns are still easy to read in a table. The same information as prose (hundreds of words dense with numbers) would be close to unusable. Tables also support ways of reading that prose doesn't: scanning down a column to compare values, reading across a row for context, and looking up one value by its row and column. A reader can answer "Which year had the highest inflation?" by running an eye down one column.
 
 Charts and graphs do a different job. They are good at showing the shape of a distribution, the direction of a trend, and how variables relate. But they give up precision. A bar chart showing that revenue was "around $1.2 million" is enough for seeing a pattern, but reconciliation, audits, and contracts need the table's $1,183,427. Many reports need both.
 
