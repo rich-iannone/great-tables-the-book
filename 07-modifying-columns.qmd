@@ -11,3 +11,7 @@ from great_tables.data import gtcars, exibble, towny, sp500
 import polars as pl
 ```
 
+Each column in a table represents a variable. How the columns are labeled, sized, aligned, ordered, and shown affects how easily readers can understand the table. The previous chapters covered formatting the *values* in cells. This chapter covers the columns themselves: how they're presented, arranged, and hidden.
+
+**Great Tables** has several methods for working with columns. You've already seen `cols_label()` and `cols_hide()` in @sec-table-components. This chapter covers them in more depth and introduces methods for setting widths, controlling alignment, and reordering columns.
+
