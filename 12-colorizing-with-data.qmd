@@ -30,3 +30,15 @@ The `data_color()` method maps data values to background colors. The result work
 )
 ```
 
+A simple example using the built-in `exibble` dataset:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
+    .data_color(
+        columns="num",
+        palette="Blues"
+    )
+)
+```
+
