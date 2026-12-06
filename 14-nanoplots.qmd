@@ -117,3 +117,5 @@ Available reference line keywords: `"mean"`, `"median"`, `"min"`, `"max"`, `"q1"
 )
 ```
 
+Widget A's trend mostly stays above the 150 target line, while Widget B's trend falls well below it.
+
