@@ -17,3 +17,34 @@ import polars as pl
 
 The `fmt_markdown()` method transforms Markdown syntax within cell values into properly rendered HTML. Use it when your data contains formatted text that should appear formatted in the table.
 
+```python
+.fmt_markdown(
+    columns="col_name",
+    rows=None
+)
+```
+
+```{python}
+products = pl.DataFrame({
+    "product": [
+        "**Premium** Widget",
+        "*Standard* Widget",
+        "~~Discontinued~~ Legacy Widget",
+        "[Online Store](https://example.com) Widget",
+    ],
+    "description": [
+        "Our **flagship** product with *premium* features",
+        "A reliable choice for `everyday` use",
+        "No longer available (see **Premium** instead)",
+        "Available for [purchase](https://example.com)",
+    ],
+    "price": [99.99, 49.99, 19.99, 79.99],
+})
+
+(
+    GT(products)
+    .fmt_markdown(columns=["product", "description"])
+    .fmt_currency(columns="price", currency="USD")
+)
+```
+
