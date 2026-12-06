@@ -242,3 +242,17 @@ Key syntax features:
 
 For a complete reference, see Appendix B.
 
+## Summary
+
+This chapter covered the non-numeric formatting methods in **Great Tables**:
+
+- **`fmt_date()`**: Date formatting with 35+ preset styles and locale support
+- **`fmt_time()`**: Time formatting with 12-hour and 24-hour options
+- **`fmt_datetime()`**: Combined date and time formatting with custom strftime patterns
+- **`fmt_markdown()`**: Rendering Markdown syntax in cells (bold, italic, links, code)
+- **`fmt_image()`**: Embedding images from file paths and URLs
+- **`fmt_flag()`**: Rendering country flags from ISO codes
+- **`fmt_icon()`**: Displaying Font Awesome icons with customizable colors
+- **`fmt_units()`**: Proper typesetting of physical units
+
+With these and the numeric formatters from @sec-formatting-numbers, you can format most kinds of data. @sec-substitution-transformation covers special values like missing data and zeros, and custom transformations after formatting.
