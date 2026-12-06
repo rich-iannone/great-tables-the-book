@@ -53,7 +53,39 @@ The default style is `"iso"`, which gives `2015-01-15`. That form is unambiguous
 
 Each named style has a fixed order of parts. `"month_day_year"` always puts the month first and `"day_month_year"` always puts the day first, whatever the locale. With a locale, the month and weekday names are translated but the order stays the same. In German, `"month_day_year"` gives "Februar 29, 2000", which no German reader would write.
 
-Locale-aware date formatting matters for international audiences. When you provide a `locale`, month and day names are translated, and the ordering of date components changes to match regional conventions. Here we format the same date for several countries, each seeing a familiar format:
+`"year_week"` gives the ISO 8601 week, which can belong to a different year than the date. December 30, 2024 falls in the first week of 2025, so it's shown as "2025-W01".
+
+### Flexible styles
+
+The second kind of style is named with letters that stand for the parts of a date. Each letter is a field, and repeating a letter asks for a longer form:
+
+- `y` is the year.
+- `M` is the month: `M` is a number, `MMM` is an abbreviated name, and `MMMM` is the full name.
+- `d` is the day of the month.
+- `E` is the abbreviated day of the week.
+- `Q` is the quarter: `QQQ` is short ("Q1") and `QQQQ` is long ("1st quarter").
+- `G` is the era ("AD").
+
+These are called flexible styles because the style only says *which* parts to show. The locale decides their order, punctuation, and spelling. Here are some of them for February 29, 2000, in English and German:
+
+| Style | English | German |
+|---|---|---|
+| `"yMd"` | 2/29/2000 | 29.2.2000 |
+| `"yMEd"` | Tue, 2/29/2000 | Di., 29.2.2000 |
+| `"yMMMd"` | Feb 29, 2000 | 29. Feb. 2000 |
+| `"yMMMEd"` | Tue, Feb 29, 2000 | Di., 29. Feb. 2000 |
+| `"yMMMM"` | February 2000 | Februar 2000 |
+| `"MMMMd"` | February 29 | 29. Februar |
+| `"yQQQQ"` | 1st quarter 2000 | 1. Quartal 2000 |
+| `"GyMMMd"` | Feb 29, 2000 AD | 29. Feb. 2000 n. Chr. |
+
+Notice that German puts the day first and writes "29. Feb." with periods, while English puts the month first. You get both from the same style name. If your table might be shown in more than one locale, flexible styles are the better choice. There are 24 of them in all, and @sec-appendix-datetime lists every date style with an example.
+
+## Times
+
+### `fmt_time()`
+
+`fmt_time()` works like `fmt_date()`, with `time_style=` in place of `date_style=`. It accepts time values, datetime values (only the time part is shown), and strings like `"14:35"` or `"14:35:00"`. Here are the times in `exibble`, shown on a 12-hour clock:
 
 ```{python}
 intl_dates = pl.DataFrame({
