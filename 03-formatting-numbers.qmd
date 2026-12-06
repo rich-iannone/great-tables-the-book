@@ -448,9 +448,9 @@ features = pl.DataFrame({
 )
 ```
 
-The green check marks and red crosses summarize each plan's features. The `colors` argument takes a list where the first element is the color for `True` values and the second is for `False` values. Symbols like these are easier to read than raw `True`/`False` text, and readers can quickly spot the missing features.
+Color is used here alongside the symbols, not in place of them. A reader who can't tell green from red can still tell a check mark from a cross.
 
-## Roman numerals
+## Options shared by the formatters
 
 ### `fmt_roman()`
 
