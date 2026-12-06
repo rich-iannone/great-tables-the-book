@@ -605,3 +605,11 @@ This table demonstrates:
 - formatted values (integers and currency)
 - a source note in the footer
 
+## Conclusion
+
+This chapter covered the structural parts of a GT table: the `GT()` constructor, the header, the footer, spanners, the stub, and row groups.
+
+These parts organize the data before any formatting or styling is applied. The header gives context, the stub and row groups organize the rows, column labels and spanners organize the columns, and the footer holds supporting information.
+
+The methods introduced here, including `GT()`, `tab_header()`, `tab_source_note()`, `tab_spanner()`, `tab_stub()`, and `cols_label()`, appear in almost every table in this book.
+
