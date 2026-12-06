@@ -81,9 +81,9 @@ exibble = data.pl.exibble
 GT(exibble)
 ```
 
-From this, we get a very simple table with column labels and all of the body cells below. This is the simplest form of a GT table: it doesn't restructure the data at all and closely resembles what you'd see when printing a DataFrame in the Python console. The key difference is that you now have a presentation-ready table that can be rendered in HTML. While this basic output is functional, the `GT()` constructor offers several arguments that let you add structure and context to your table right from the start.
+We get a simple table with column labels and all of the body cells below them. It doesn't restructure the data at all and looks much like a printed DataFrame. The difference is that it's now a GT object, which we can add parts to and format.
 
-This dataset has the `row` and `group` columns. The former contains unique values that are ideal for labeling rows, and this often happens in what is called the *stub* (a reserved area that serves to label rows). With `GT()`, we can immediately place the contents of the `row` column into the stub. To do this, we use the `rowname_col` argument with the name of the column to use as a string.
+This dataset has `row` and `group` columns. The values in `row` are unique, which makes them good labels for rows. Row labels go in the *stub*, an area on the left of the table set aside for them. To put the `row` column in the stub, pass its name to `rowname_col=`:
 
 ```{python}
 GT(exibble, rowname_col="row")
