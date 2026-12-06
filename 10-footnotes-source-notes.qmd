@@ -114,3 +114,23 @@ You can customize the appearance of source notes using `tab_style()` with the `l
 
 The source note now appears in gray italic text at a slightly smaller size, so it's less prominent than the data but still legible. Source notes should be readable without drawing attention away from the table.
 
+### Using `tab_options()` for source note styling
+
+Global source note styling can also be set through `tab_options()`, which is useful when you want a consistent look across many tables. Here we set just the font size:
+
+```{python}
+(
+    GT(cars.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="Performance Cars")
+    .tab_source_note(source_note="Source: Motor Trend Car Road Tests.")
+    .tab_options(
+        source_notes_font_size="12px",
+    )
+)
+```
+
+The `tab_options()` approach is less flexible than `tab_style()` (you can only set a few predefined properties), but it's simpler for common adjustments like font size. Use `tab_style()` when you need full control over the appearance.
+
