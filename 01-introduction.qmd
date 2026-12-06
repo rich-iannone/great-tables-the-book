@@ -117,7 +117,7 @@ top_towns = (
 )
 ```
 
-The resulting table is a far cry from a raw DataFrame dump. The header gives readers context before they encounter any data. Integer formatting with thousands separators makes population figures easy to scan. The blue color gradient on the density column draws the eye to the most densely populated municipalities, and the source note credits the data origin.
+This table is much easier to read than a printed DataFrame. The header tells readers what they're looking at before they reach the data. Integer formatting with thousands separators makes the population figures easy to scan. The blue gradient on the density column highlights the most densely populated municipalities, and the source note says where the data came from.
 
 The construction pipeline mirrors how people naturally reason about tables. "I need a title". "These columns should be formatted as integers". "This column should be color-coded". Each statement maps to a method call. The pipeline is reproducible (same code, same table), composable (steps can be added, removed, or reordered), and inspectable (each intermediate result can be rendered).
 
