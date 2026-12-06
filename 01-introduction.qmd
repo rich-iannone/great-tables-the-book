@@ -161,7 +161,7 @@ populations = (
     GT(populations, rowname_col="country_name")
     .fmt_flag(columns="country_code_2")
     .fmt_integer(columns="population")
-    .cols_label(country_code_2="", population="Population (2023)")
+    .cols_label(country_code_2="", population="Population (2025)")
     .tab_header(title="Population of Selected Countries")
 )
 ```
