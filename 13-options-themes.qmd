@@ -21,3 +21,16 @@ cars_data = (
 )
 ```
 
+## Pre-designed themes
+
+### `opt_stylize()`
+
+If you want a consistent look without setting each option yourself, `opt_stylize()` applies one of several pre-designed themes:
+
+```python
+.opt_stylize(
+    style=1,               # Style number (1–6)
+    color="blue"           # Color theme
+)
+```
+
