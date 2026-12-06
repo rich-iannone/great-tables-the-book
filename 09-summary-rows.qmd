@@ -226,3 +226,10 @@ def fmt_count_or_money(x):
 )
 ```
 
+A few things are worth noting:
+
+- The same list of expressions, `totals`, is used for the group and grand summary rows. Each is computed from its own rows.
+- `pl.len()` counts are integers and the revenue values are floats, so `fmt_count_or_money()` can tell them apart.
+- The group summary rows get a background color from `tab_options()`, and the grand summary row is bolded with `tab_style()`.
+- The average price of all classic pizzas, $14.78, is the revenue over the number sold. The mean of the five sizes' averages would be $21.19, since it gives the few XL and XXL pizzas as much weight as the many smaller ones.
+
