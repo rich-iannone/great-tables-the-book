@@ -2,7 +2,7 @@
 jupyter: great-tables-book
 ---
 
-# Formatting dates, times, and special values {#sec-formatting-dates-text}
+# Formatting dates, times, and durations {#sec-formatting-dates-text}
 
 ```{python}
 #| echo: false
