@@ -174,7 +174,7 @@ gtcars_mini = data.pl.gtcars.select("mfr", "model", "msrp").head(5)
 )
 ```
 
-If the table is intended solely as an HTML table, you could introduce your own HTML elements into the header. The `html()` helper function tells **Great Tables** to interpret the provided text as raw HTML, allowing for direct use of HTML tags like `<strong>` for bold text and `<span>` with inline styles for colored text.
+The `md()` helper turns `**gtcars**` into bold text and the backticks into code formatting. If the table will only be displayed as HTML, `html()` lets you use HTML tags and inline CSS directly:
 
 ```{python}
 (
