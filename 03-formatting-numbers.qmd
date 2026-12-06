@@ -161,13 +161,13 @@ India's 2025 population appears in the last row. In the Indian system it reads "
 
 ### `fmt_percent()`
 
-Let's create a simple performance table:
+`fmt_percent()` formats proportions as percentages. By default it multiplies each value by 100 and adds a percent sign, so `0.923` becomes "92.30%". Setting `force_sign=True` puts a plus sign on positive values, which helps in columns of changes where the direction matters as much as the size:
 
 ```{python}
 performance = pl.DataFrame({
-    "category": ["Sales", "Marketing", "Engineering", "Support"],
-    "completion_rate": [0.923, 0.856, 0.978, 0.912],
-    "growth": [0.054, -0.012, 0.089, 0.031],
+    "team": ["Sales", "Marketing", "Engineering", "Support"],
+    "completion": [0.923, 0.856, 0.978, 0.912],
+    "change": [0.054, -0.012, 0.089, 0.031],
 })
 
 (
