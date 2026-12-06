@@ -135,6 +135,35 @@ scores = pl.DataFrame({
 )
 ```
 
+Here, positive improvements get a `+` prefix, zero shows an em dash, and negative values display naturally. The lambda function handles all three cases in a single expression.
+
+The `fmt()` method is also useful for highly domain-specific formats that no built-in function handles. Here we format gene expression fold changes with directional arrows and magnitude multipliers:
+
+```{python}
+genes = pl.DataFrame({
+    "gene": ["TP53", "BRCA1", "EGFR", "KRAS", "MYC"],
+    "chromosome": ["17p13.1", "17q21.31", "7p11.2", "12p12.1", "8q24.21"],
+    "expression_fc": [2.5, -1.8, 3.2, -0.5, 4.1],
+})
+
+def format_fold_change(val):
+    if val > 0:
+        return f"↑ {val:.1f}×"
+    elif val < 0:
+        return f"↓ {abs(val):.1f}×"
+    else:
+        return "—"
+
+(
+    GT(genes, rowname_col="gene")
+    .fmt(columns="expression_fc", fns=format_fold_change)
+    .cols_label(chromosome="Location", expression_fc="Fold Change")
+    .tab_header(title="Gene Expression Changes")
+)
+```
+
+The arrows (↑/↓) combined with the fold-change multiplier make direction and magnitude immediately clear.
+
 ## Combining substitution and formatting
 
 The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting methods like `fmt_number()` work on the raw data values, and substitution methods like `sub_missing()` work on the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
