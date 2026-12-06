@@ -471,12 +471,13 @@ A few things are worth noting:
 
 ## Summary
 
-This chapter covered the methods for managing columns in **Great Tables**:
+This chapter covered the methods that change how columns are shown:
 
-- **`cols_label()`**: Assign rich labels with `md()`, `html()`, and units notation
-- **`cols_width()`**: Set explicit widths in pixels or percentages
-- **`cols_align()`**: Control alignment
-- **`cols_move_to_start()`**, **`cols_move_to_end()`**, **`cols_move()`**: Reorder columns
-- **`cols_hide()`**: Remove columns from display while preserving data
+- **Labels.** `cols_label()` sets labels, with `md()`, `html()`, and units notation in `{{ }}`. `cols_label_with()` makes labels from column names with a function, and `tab_spanner_label_with()` does the same for spanners. `cols_label_rotate()` turns labels sideways for narrow columns.
+- **Widths.** `cols_width()` sets widths in pixels or percentages, with `stub` for the stub.
+- **Alignment.** Columns are aligned by data type. `cols_align()` changes it, and `cols_align_decimal()` lines up decimal marks.
+- **Order.** `cols_move_to_start()`, `cols_move_to_end()`, `cols_move()`, and `cols_reorder()` move columns.
+- **Visibility.** `cols_hide()` hides columns that the table needs but the reader doesn't, and `cols_unhide()` shows them again.
+- **Merging.** `cols_merge()` combines columns with a pattern. `cols_merge_range()`, `cols_merge_uncert()`, and `cols_merge_n_pct()` make ranges, values with uncertainty, and counts with percentages.
 
 @sec-row-groups moves from columns to rows, covering row groups and the stub.
