@@ -46,11 +46,14 @@ films_table = (
 films_table
 ```
 
-## Pre-designed themes
+## Setting options with `tab_options()`
 
-### `opt_stylize()`
+`tab_options()` has about 160 options. Each name starts with the part of the table it applies to, then says what it sets. Some examples:
 
-If you want a consistent look without setting each option yourself, `opt_stylize()` applies one of several pre-designed themes:
+- `heading_background_color` is the background color of the heading.
+- `column_labels_font_weight` is the font weight of the column labels.
+- `table_body_hlines_color` is the color of the lines between the rows of the body.
+- `row_group_border_top_width` is the width of the border above each row group label.
 
 ```python
 .opt_stylize(
