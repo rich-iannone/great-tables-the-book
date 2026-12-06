@@ -181,7 +181,10 @@ The types appear in the order classic, chicken, supreme, so classic gets the fir
 
 The order of first appearance depends on how the data is sorted, so the same type can get a different color in another table. For a fixed order, use an ordered type:
 
-For complete control over the color gradient, pass a list of colors instead of a palette name. Here we create a simple white-to-blue gradient:
+- A Polars `Enum` holds its levels in a set order, and `data_color()` uses it.
+- A pandas `Categorical` with `ordered=True` does the same.
+
+The levels of an ordered type are used even when some of them don't appear in the column. Here the ten best-selling pizzas, counted separately for each size, are colored by size, with the sizes in an `Enum`:
 
 ```{python}
 (
