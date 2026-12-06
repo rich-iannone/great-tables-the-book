@@ -152,24 +152,17 @@ The labels take up much less width, and the table is narrower as a result. Rotat
 
 ```{python}
 (
-    GT(gtcars_mini.head(5))
-    .cols_label(
-        mfr="Manufacturer",
-        model="Model",
-        year="Year",
-        hp="HP",
-        mpg_c="MPG",
-        msrp="MSRP"
+    GT(
+        data.pl.towny.select(
+            "name", "population_2016", "population_2021", "density_2016", "density_2021"
+        ).head(4),
+        rowname_col="name",
     )
-    .cols_width(cases={
-        "mfr": "150px",
-        "model": "150px",
-        "year": "80px",
-        "hp": "80px",
-        "mpg_c": "80px",
-        "msrp": "120px",
-    })
-    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_integer(columns=cs.starts_with("population"))
+    .fmt_number(columns=cs.starts_with("density"), decimals=1)
+    .tab_spanner_delim(delim="_")
+    .tab_spanner_label_with(fn=str.capitalize)
+    .tab_spanner_label_with(fn=lambda label: label + " (per {{km^2}})", spanners="density")
 )
 ```
 
