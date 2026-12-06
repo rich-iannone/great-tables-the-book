@@ -20,7 +20,7 @@ This chapter corresponds to Chapter 5 (Substitution and text transformation) of 
 
 ## Three stages
 
-Missing values are perhaps the most common data quality issue you'll encounter. By default, missing values appear as blank cells in a table, which can be ambiguous. Does a blank cell mean "zero", "not applicable", "not measured", or "data unavailable"? The `sub_missing()` method removes this ambiguity.
+**Great Tables** decides what each cell shows in three stages:
 
 ```python
 .sub_missing(
