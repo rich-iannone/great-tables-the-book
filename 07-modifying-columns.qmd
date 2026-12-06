@@ -352,9 +352,13 @@ books = pl.DataFrame({
 )
 ```
 
-The MSRP now sits immediately to the right of the model name, so each car's price is next to its name.
+The two books without a subtitle show only their title, with no stray colon. Use `<< >>` around any column that might be missing. Outside of it, a missing value is written into the text.
 
-Multiple columns can be moved together by passing a list:
+By default, every column but the first is hidden. `hide_columns=` names the columns to hide instead, and `hide_columns=False` hides none. `rows=` limits the merge to some rows, and the other rows keep the value of the first column.
+
+### `cols_merge_range()`
+
+`cols_merge_range()` merges a start and an end into a range. The default separator is an en dash, which is right for ranges of positive numbers like "10–20". With negative numbers, an en dash next to a minus sign is hard to read, so `sep=` can change it:
 
 ```{python}
 (
