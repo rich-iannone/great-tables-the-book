@@ -115,6 +115,8 @@ When the built-in formatters don't quite fit, the `fmt()` method gives you full 
 )
 ```
 
+The function passed to `fns` receives the raw cell value and should return a string. This makes it possible to apply any Python logic to your formatting. In this example, we format an `improvement` column so that positive changes get a `+` prefix, zeros display as an em dash, and negatives show naturally:
+
 ## Combining substitution and formatting
 
 The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting methods like `fmt_number()` work on the raw data values, and substitution methods like `sub_missing()` work on the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
