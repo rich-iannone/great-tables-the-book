@@ -91,7 +91,8 @@ The library treats a table as a set of structural parts. Rather than a flat grid
 - **Stubhead**: the label for the stub area
 - **Row groups**: labeled clusters of related rows
 - **Body**: the data cells
-- **Footer**: source notes
+- **Summary rows**: rows of computed values, such as totals, for each group or for the whole table
+- **Footer**: footnotes and source notes
 
 Each component has dedicated methods. `tab_header()` sets the title. `cols_label()` names the columns. `tab_spanner()` groups them. `fmt_number()` formats values. `tab_style()` applies visual styling to targeted locations. As a result, the code for a table reads as a series of statements about what the table should contain and how it should look, rather than as cell-by-cell changes.
 
