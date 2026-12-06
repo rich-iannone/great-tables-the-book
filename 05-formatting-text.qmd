@@ -11,3 +11,9 @@ from great_tables.data import exibble, gtcars, towny, countrypops, metro
 import polars as pl
 ```
 
+## Markdown in cells
+
+### `fmt_markdown()`
+
+The `fmt_markdown()` method transforms Markdown syntax within cell values into properly rendered HTML. Use it when your data contains formatted text that should appear formatted in the table.
+
