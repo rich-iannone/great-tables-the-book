@@ -14,12 +14,6 @@ Before generating tables, it helps to know the parts that make up a table. Havin
 
 **Great Tables** supports all of these. The general approach is to start with the data, add the parts the table needs, and refine the presentation one step at a time.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to Chapter 2 (Table components) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
-:::
-
 ## The parts of a table
 
 These are the parts of a table, from top to bottom:
