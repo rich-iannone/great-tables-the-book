@@ -223,7 +223,7 @@ When dealing with very large or very small numbers, scientific notation provides
 
 ### `fmt_scientific()`
 
-The `fmt_scientific()` method formats numeric values in scientific notation (e.g., 2.5 × 10⁹). This is essential for scientific data, engineering measurements, and any context where values span many orders of magnitude.
+The `fmt_scientific()` method formats numeric values in scientific notation (e.g., 2.5 × 10⁹). It's suited to scientific data, engineering measurements, and any values that span many orders of magnitude.
 
 ```python
 .fmt_scientific(
