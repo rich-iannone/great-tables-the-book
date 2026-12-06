@@ -81,3 +81,5 @@ quarterly = pl.DataFrame({
 )
 ```
 
+Positive values appear as upward bars and negative values as downward bars, making it easy to spot quarters where a department shrank.
+
