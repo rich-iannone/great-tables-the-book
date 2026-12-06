@@ -167,23 +167,17 @@ Here the marks in the table are upright superscript letters, and the footer give
 )
 ```
 
-The source note now appears in gray italic text at a slightly smaller size, so it's less prominent than the data but still legible. Source notes should be readable without drawing attention away from the table.
+A string with any other characters raises an error. All three `opt_footnote_*()` methods are shortcuts for options of `tab_options()`: `footnotes_marks=`, `footnotes_spec_ref=`, `footnotes_spec_ftr=`, and `footnotes_order=`.
 
-### Using `tab_options()` for source note styling
+## Source notes
 
-Global source note styling can also be set through `tab_options()`, which is useful when you want a consistent look across many tables. Here we set just the font size:
+`tab_source_note()` adds a source note. Each call adds one more, in the order of the calls, and each starts on its own line. Like footnotes, source notes are shown as written unless they're wrapped in `md()` or `html()`:
 
 ```{python}
 (
-    GT(cars.head(4), rowname_col="model")
-    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_header(title="Performance Cars")
-    .tab_source_note(source_note="Source: Motor Trend Car Road Tests.")
-    .tab_options(
-        source_notes_font_size="12px",
-    )
+    towns_table
+    .tab_source_note(md("Source: Statistics Canada, *Census of Population*, 2016 and 2021."))
+    .tab_source_note(md("Data from the `towny` dataset in **Great Tables**."))
 )
 ```
 
