@@ -58,6 +58,20 @@ The colors come from the values in the data, not from the formatted text, so for
 
 Always give a palette for numbers. Without one, `data_color()` uses a palette of eight unrelated colors, from black to gray, that's made for categories. On numbers it gives a scale that runs from black through blue to gray, which is hard to read as more or less.
 
+## Palettes
+
+`palette=` takes the name of a palette or a list of colors.
+
+The names are the 35 palettes of [ColorBrewer](https://colorbrewer2.org) and the five viridis palettes. ColorBrewer has three kinds of palette:
+
+- **Sequential** palettes, like `"Blues"`, `"Greens"`, and `"YlOrRd"`, run from light to dark. They suit values that go from low to high.
+- **Diverging** palettes, like `"RdBu"`, `"PiYG"`, and `"BrBG"`, have a light color in the middle and a dark color at each end. They suit values on either side of a middle value, like a change that can be negative or positive.
+- **Qualitative** palettes, like `"Set2"` and `"Dark2"`, have unrelated colors. They suit categories, covered later in this chapter.
+
+The viridis palettes are `"viridis"`, `"plasma"`, `"inferno"`, `"magma"`, and `"cividis"`. They run from dark to light, and they stay readable for readers with color vision deficiencies and in grayscale. The `data_color()` reference page lists which ColorBrewer palettes are colorblind-friendly, and @sec-appendix-palettes shows every palette.
+
+A list can hold any CSS colors, such as names or hex codes. With two colors, the values run from one to the other. With more, the colors are spaced evenly along the range. Here the population runs from white to a dark green:
+
 ```
 
 A simple example using the built-in `exibble` dataset:
