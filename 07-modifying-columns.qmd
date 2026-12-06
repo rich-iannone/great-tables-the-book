@@ -213,7 +213,11 @@ Quarto processes the HTML tables in a document, and that processing can change o
 - Text is left-aligned. A text column whose values all look like numbers or dates, such as `"14:05"` or `"2024-01-15"`, is right-aligned.
 - Everything else is centered. This includes booleans, times, durations, and categorical columns.
 
-Let's center-align the year and performance columns while keeping the price right-aligned. This gives the table a cleaner look for the middle columns while preserving the natural alignment for monetary values:
+The label of a column is aligned the same way as its values. Formatting doesn't change the alignment, so a number formatted as currency is still right-aligned.
+
+### `cols_align()`
+
+`cols_align()` changes the alignment of columns, and of their labels, to `"left"`, `"center"`, or `"right"`. Short codes are often easier to read when they're centered:
 
 ```{python}
 (
