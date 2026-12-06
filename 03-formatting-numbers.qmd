@@ -565,9 +565,9 @@ Unlike the built-in formatters, `fmt()` passes missing values to your function, 
 A function given to `fmt()` can return HTML, and the HTML is inserted into the table as it is. This lets the display depend on the value in ways the built-in formatters can't:
 
 ```{python}
-items = pl.DataFrame({
-    "item": ["apple", "banana", "cherry"],
-    "count": [42, 17, 8],
+statuses = pl.DataFrame({
+    "service": ["Website", "Database", "Email", "Backups"],
+    "uptime": [0.9995, 0.9871, 0.9999, 0.9420],
 })
 
 (
