@@ -20,12 +20,6 @@ The previous chapters were about the values in the cells. This chapter is about 
 
 None of these methods change the data. A column keeps its name in the DataFrame, and you always use that name to refer to it in later method calls, whatever its label says and wherever it has been moved.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to Chapter 6 (Modifying columns) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
-:::
-
 ## Column labels
 
 ### `cols_label()`
