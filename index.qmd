@@ -6,3 +6,15 @@ A table is often the last step of an analysis. Python has good tools for manipul
 
 This book covers how to do that and why. You'll learn how to structure data for a table, format values so they're easy to read, and arrange a table so readers can find what they need. The same methods apply whether the table is going into a paper, a business report, a web dashboard, or a slide deck.
 
+## What you'll learn
+
+The book covers the whole **Great Tables** workflow:
+
+- the parts of a table, and how **Great Tables** lets you build complex layouts from them
+- formatting raw values as numbers, dates, times, and currencies
+- applying colors, fonts, borders, and spacing
+- adding source notes and conditional formatting without cluttering the table
+- putting nanoplots (sparklines and small bar charts) in table cells
+- preparing tables for different outputs (HTML, notebooks, Quarto documents) and how design choices affect readability
+- when to use each table feature so the table is clear and easy to read
+
