@@ -106,7 +106,9 @@ nitrate = pl.DataFrame({
 )
 ```
 
-The function passed to `fns` receives the raw cell value and should return a string. This makes it possible to apply any Python logic to your formatting. In this example, we format an `improvement` column so that positive changes get a `+` prefix, zeros display as an em dash, and negatives show naturally:
+The South well's reading becomes "<0.05". The threshold itself isn't counted as small, and neither is zero, so the reservoir's zero is left for `sub_zero()` if you want to replace it. `small_pattern=` changes the text, for example to `"below {x}"`. With `sign="-"`, the method looks at small negative values instead, and the default pattern becomes `">-{x}"`.
+
+`sub_large_vals()` is the opposite. It replaces values at or above `threshold=` (1e12 by default). The default pattern, `">={x}"`, is shown with a `≥` sign, and `large_pattern=` changes it. Some tests have an upper limit too. A common test for *E. coli* in water can't count past 2419.6 per 100 mL, so a result at that limit means "more than 2419.6":
 
 ```{python}
 scores = pl.DataFrame({
