@@ -201,7 +201,7 @@ concentrations = pl.DataFrame({
 )
 ```
 
-The resulting table shows the values exactly as provided, appended with the percent sign. Without `scale_values=False`, these values would have been multiplied by 100 again, producing erroneous results like `9,520%`. Always check whether your source data stores proportions (0--1) or already-scaled percentages (0--100) and set this argument accordingly.
+All three values are stored the same way, as a fraction of the whole. Each row is formatted in the unit that people in its field use, so readers see "35‰", "425 ppm", and "15 ppb" instead of three percentages with many leading zeros.
 
 ## Scientific notation
 
