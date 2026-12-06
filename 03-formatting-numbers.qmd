@@ -503,22 +503,23 @@ sales = pl.DataFrame({
 })
 
 (
-    GT(amounts, rowname_col="item")
-    .fmt_number(columns="value", decimals=2, locale="de")
+    GT(sales, rowname_col="product")
+    .fmt_currency(columns="revenue_cents", currency="USD", scale_by=0.01)
+    .cols_label(revenue_cents="Revenue")
 )
 ```
 
-With the German locale (`"de"`), the decimal separator becomes a comma and the thousands separator becomes a period, matching the conventions used in Germany and many other European countries.
+### Locales
 
-### The `scale_by` parameter
-
-The `scale_by` parameter multiplies values before formatting, which is useful for unit conversion:
+A locale sets the number conventions for a language and region: the decimal mark, the digit separator, and the grouping threshold. Every number formatter takes a `locale=` argument:
 
 ```{python}
-revenue_cents = pl.DataFrame({
-    "product": ["Widget", "Gadget", "Doohickey"],
-    "revenue_cents": [1523450, 897210, 284753],
-})
+amounts = pl.DataFrame({"value": [1234567.891, 9876.54, 42.1]}).with_columns(
+    en=pl.col("value"),
+    de=pl.col("value"),
+    fr=pl.col("value"),
+    de_ch=pl.col("value"),
+)
 
 (
     GT(revenue_cents, rowname_col="product")
