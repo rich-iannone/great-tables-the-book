@@ -60,3 +60,29 @@ cars_grouped = (
 
 Each manufacturer becomes a group header, with their models listed underneath. The `mfr` column is hidden since its data is now represented by the group labels.
 
+### Group ordering
+
+Row groups appear in the order they are first encountered in the data. To control the order, sort your DataFrame accordingly before passing it to `GT()`:
+
+```{python}
+# Define custom group order by sorting the data
+group_order = {"Ferrari": 1, "Porsche": 2, "Ford": 3}
+
+cars_ordered = (
+    cars_grouped
+    .with_columns(
+        sort_key=pl.col("mfr").replace_strict(group_order).cast(pl.Int32)
+    )
+    .sort("sort_key", "msrp", descending=[False, True])
+    .drop("sort_key")
+)
+
+(
+    GT(cars_ordered, rowname_col="model", groupname_col="mfr")
+    .cols_label(year="Year", hp="HP", msrp="MSRP")
+    .cols_hide(columns="mfr")
+    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_integer(columns="hp")
+)
+```
+
