@@ -221,10 +221,41 @@ air_quality = pl.DataFrame({
 }).with_columns(category=pl.col("aqi"))
 
 (
-    GT(genes, rowname_col="gene")
-    .fmt(columns="expression_fc", fns=format_fold_change)
-    .cols_label(chromosome="Location", expression_fc="Fold Change")
-    .tab_header(title="Gene Expression Changes")
+    GT(air_quality, rowname_col="city")
+    .text_case_when(
+        (lambda x: int(x) <= 50, "Good"),
+        (lambda x: int(x) <= 100, "Moderate"),
+        (lambda x: int(x) <= 150, "Unhealthy for some"),
+        (lambda x: int(x) <= 200, "Unhealthy"),
+        default="Very unhealthy or worse",
+        locations=loc.body(columns="category"),
+    )
+    .cols_align(align="left", columns="category")
+    .cols_label(aqi="AQI", category="Category")
+)
+```
+
+The `category` column started as numbers, so it would be right-aligned like one. `cols_align()`, covered in @sec-modifying-columns, sets it to the left like other text. The functions get text, so they have to turn it back into a number with `int()`. This works here because the column isn't formatted. After `fmt_integer()`, a value of 1500 would arrive as `"1,500"`, and `int()` would fail on the comma. Negative numbers would arrive with a minus sign (`−`) that Python doesn't read as one. When the choice depends on a number, it's usually easier to compute the category in Polars, with `pl.when()`, and keep `text_case_when()` for decisions about text.
+
+### `text_transform()`
+
+`text_transform()` applies any function to the text of the cells in `locations=`. The other three `text_*()` methods are built on it. In this table of `towny`'s longest names, the names are cut to 28 characters so that the column stays narrow:
+
+```{python}
+long_names = (
+    data.pl.towny
+    .filter(pl.col("name").str.len_chars() > 28)
+    .select("name", "census_div", "population_2021")
+)
+
+def shorten(x, limit=28):
+    return x if len(x) <= limit else x[: limit - 1].rstrip(" ,") + "…"
+
+(
+    GT(long_names)
+    .fmt_integer(columns="population_2021")
+    .text_transform(loc.body(columns="name"), shorten)
+    .cols_label(name="Name", census_div="Census division", population_2021="Population")
 )
 ```
 
