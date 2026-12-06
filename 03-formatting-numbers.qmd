@@ -531,38 +531,27 @@ amounts = pl.DataFrame({"value": [1234567.891, 9876.54, 42.1]}).with_columns(
 )
 ```
 
-The values stored in cents are scaled to dollars before being formatted as currency.
+German uses a period to group digits and a comma for decimals. French groups digits with a narrow space. Swiss German groups them with an apostrophe and uses a period for decimals. Some locales also have their own grouping threshold. Spanish (`"es"`) leaves four-digit numbers ungrouped, as `min_sep_threshold=2` does. When a locale is in effect, it takes precedence over `sep_mark=`, `dec_mark=`, and `min_sep_threshold=`.
+
+Setting the locale in every call is repetitive when a whole table follows one locale. Passing `locale=` to `GT()` (or calling `with_locale()`, as shown in @sec-table-components) sets it for every formatter in the table. A `locale=` given to a single formatter still overrides it.
 
 ## Custom formatting with `fmt()`
 
-When none of the built-in formatters quite fit your needs, the `fmt()` method provides a way to apply arbitrary formatting functions.
-
-```python
-.fmt(
-    fns=lambda x: f"Custom: {x}",
-    columns="col_name",
-    rows=None,
-    is_substitution=False
-)
-```
-
-The `fns` parameter accepts a function that receives the raw cell value and returns a formatted string:
+When no built-in formatter does what you need, `fmt()` applies a function of your own. The function receives each raw value and returns the text to display:
 
 ```{python}
 scores = pl.DataFrame({
-    "student": ["Alice", "Bob", "Carol", "David"],
-    "grade": [92.5, 78.3, 88.1, 65.7],
+    "student": ["Ana", "Ben", "Chloe", "Dev", "Emil"],
+    "score": [92.5, 78.3, 88.1, 65.7, None],
 })
 
 def letter_grade(x):
-    if x >= 90:
-        return f"A ({x:.0f})"
-    elif x >= 80:
-        return f"B ({x:.0f})"
-    elif x >= 70:
-        return f"C ({x:.0f})"
-    else:
-        return f"D ({x:.0f})"
+    if x is None:
+        return "absent"
+    for cutoff, letter in [(90, "A"), (80, "B"), (70, "C"), (60, "D")]:
+        if x >= cutoff:
+            return f"{letter} ({x:.0f})"
+    return f"F ({x:.0f})"
 
 (
     GT(scores, rowname_col="student")
