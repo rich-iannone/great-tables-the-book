@@ -192,3 +192,50 @@ common_units_df = pl.DataFrame({
 )
 ```
 
+## Using units notation in column labels
+
+In `cols_label()`, wrap units expressions in double curly braces inside `md()`:
+
+```python
+.cols_label(
+    velocity=md("Velocity {{m/s}}"),
+    temperature=md("Temp {{degC}}"),
+    concentration=md("Conc {{umol/L}}"),
+    energy=md("Energy {{kJ/mol}}"),
+)
+```
+
+Here is a table that uses units notation inside column labels:
+
+```{python}
+measurements_df = pl.DataFrame({
+    "substance": ["Ethanol", "Mercury", "Oxygen"],
+    "density": [789.0, 13546.0, 1.429],
+    "boiling_point": [78.37, 356.73, -182.96],
+    "molar_mass": [46.07, 200.59, 32.00],
+})
+
+(
+    GT(measurements_df)
+    .fmt_number(columns="density", decimals=1)
+    .fmt_number(columns="boiling_point", decimals=1)
+    .fmt_number(columns="molar_mass", decimals=2)
+    .cols_label(
+        substance="Substance",
+        density=md("Density {{kg/m^3}}"),
+        boiling_point=md("Boiling Point {{degC}}"),
+        molar_mass=md("Molar Mass {{g/mol}}"),
+    )
+    .tab_header(title="Physical Properties of Common Substances")
+)
+```
+
+## Using units notation in `fmt_units()`
+
+Apply `fmt_units()` to a column containing units notation strings:
+
+```python
+.fmt_units(columns="unit_col")
+```
+
+The formatter processes each cell value as a units notation string and renders it with proper typography.
