@@ -308,10 +308,7 @@ The stub holds a label for each row, just as the column labels identify the colu
 We've already set up both with `rowname_col=` and `groupname_col=` in `GT()`. The `tab_stub()` method does the same thing after the table has been created:
 
 ```{python}
-(
-    GT(exibble)
-    .tab_stub(rowname_col="row", groupname_col="group")
-)
+GT(exibble).tab_stub(rowname_col="row", groupname_col="group")
 ```
 
 This produces the same result as using `GT(exibble, rowname_col="row", groupname_col="group")`. The `tab_stub()` method is useful when you want to build the table step by step, or when the decision about which columns serve as row labels or groups happens later in your pipeline.
