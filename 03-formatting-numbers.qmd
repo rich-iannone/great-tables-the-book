@@ -159,27 +159,7 @@ India's 2025 population appears in the last row. In the Indian system it reads "
 
 ## Percentages and parts per
 
-Percentages are common in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
-
-```python
-.fmt_percent(
-    columns="col_name",
-    rows=None,
-    decimals=2,
-    drop_trailing_zeros=False,
-    drop_trailing_dec_mark=True,
-    scale_values=True,     # Multiply by 100 (for proportional data)
-    use_seps=True,
-    accounting=False,
-    pattern="{x}",
-    sep_mark=",",
-    dec_mark=".",
-    force_sign=False,
-    placement="right",     # "right" (23%) or "left" (%23)
-    incl_space=False,      # Space between value and %
-    locale=None
-)
-```
+### `fmt_percent()`
 
 Let's create a simple performance table:
 
