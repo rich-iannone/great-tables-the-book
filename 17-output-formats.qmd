@@ -87,3 +87,124 @@ table.save("my_table.png", scale=2)  # 2x resolution for retina displays
 
 A `scale` of `2` produces a high-DPI image that looks crisp on modern displays and in print.
 
+## Using tables in web frameworks
+
+### Shiny for Python
+
+**Great Tables** works with Shiny for Python:
+
+```python
+from shiny import App, render, ui
+from great_tables import GT
+
+app_ui = ui.page_fluid(
+    ui.output_table("my_table")
+)
+
+def server(input, output, session):
+    @output
+    @render.table
+    def my_table():
+        return (
+            GT(data)
+            .fmt_number(columns="value", decimals=2)
+        )
+
+app = App(app_ui, server)
+```
+
+The `render.table` decorator knows how to handle **Great Tables** objects, rendering them as interactive HTML within the Shiny application.
+
+### Streamlit
+
+For Streamlit applications, use `as_raw_html()` with `st.html()`:
+
+```python
+import streamlit as st
+from great_tables import GT
+
+table = GT(data).fmt_number(columns="value", decimals=2)
+st.html(table.as_raw_html())
+```
+
+Because `as_raw_html()` returns self-contained HTML with inline styles, the table renders directly in the Streamlit app without needing any additional configuration.
+
+### FastAPI / Flask
+
+For API responses or server-rendered pages:
+
+```python
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+from great_tables import GT
+
+app = FastAPI()
+
+@app.get("/table", response_class=HTMLResponse)
+def get_table():
+    table = GT(data).fmt_number(columns="value", decimals=2)
+    return table.as_raw_html()
+```
+
+This pattern works equally well with Flask's `make_response()`. Since the HTML output is a self-contained fragment, it can be returned directly as an HTML response or embedded within a larger page template.
+
+## Quarto integration
+
+**Great Tables** works natively with Quarto documents. Tables render automatically in code cells, and Quarto handles the HTML embedding. This book itself is a Quarto project using **Great Tables** throughout.
+
+For Quarto-specific features:
+
+- **Cross-references**: Use `#| label: tbl-my-table` and `#| tbl-cap: "My caption"` in the code cell options to enable cross-referencing with `@tbl-my-table`
+- **Figure-like captions**: Use Quarto's table caption system for consistent document styling
+- **Multiple formats**: Quarto can render to HTML, PDF (via LaTeX), and other formats, but HTML tables render best in HTML output
+
+```python
+#| label: tbl-example
+#| tbl-cap: "A summary of key metrics"
+
+GT(data).fmt_number(columns="value", decimals=2)
+```
+
+With this setup, you can reference the table elsewhere in your document using `@tbl-example`, and Quarto will automatically number it and create a hyperlink.
+
+## Email and reports
+
+For email bodies or automated reports, combine `as_raw_html()` with your email library:
+
+```python
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from great_tables import GT
+
+# Create the table
+table_html = (
+    GT(data)
+    .fmt_number(columns="value", decimals=2)
+    .tab_header(title="Weekly Report")
+    .as_raw_html()
+)
+
+# Compose the email
+msg = MIMEMultipart("alternative")
+msg["Subject"] = "Weekly Report"
+html_body = f"<html><body><h1>Report</h1>{table_html}</body></html>"
+msg.attach(MIMEText(html_body, "html"))
+```
+
+Since the HTML output uses inline styles, it renders correctly in most email clients (Gmail, Outlook, Apple Mail).
+
+## Summary
+
+This chapter covered how to export and display **Great Tables** in various contexts:
+
+- **Notebook display**: Automatic rendering as the last cell expression
+- **`as_raw_html()`**: Get the HTML string for custom embedding
+- **`save()`**: Export to `.html` files or `.png` images
+- **Web frameworks**: Integration with Shiny, Streamlit, FastAPI, and Flask
+- **Quarto**: Native support with cross-references and captions
+- **Email**: Self-contained HTML for email bodies
+
+Because **Great Tables** produces HTML first, your tables can be used anywhere HTML can be displayed. Where HTML isn't an option, you can export a PNG image.
+
+@sec-python-ecosystem covers how **Great Tables** works with Polars, Pandas, and other Python libraries.
