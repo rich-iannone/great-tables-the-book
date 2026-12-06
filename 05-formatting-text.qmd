@@ -332,29 +332,11 @@ rivers = pl.DataFrame({
 )
 ```
 
-The `"FR,DE,IT"` value in the European route cell renders as three side-by-side flag icons, clearly showing all countries involved. Both 2-letter (e.g., `"US"`, `"GB"`) and 3-letter (e.g., `"USA"`, `"GBR"`) ISO codes are supported.
-
-## Icons in cells
+A code that **Great Tables** doesn't recognize is shown as text, so a mistake in the data is easy to spot.
 
 ### `fmt_icon()`
 
-The `fmt_icon()` method renders Font Awesome icons in table cells. Icons are a compact way to show states, categories, and actions.
-
-```python
-.fmt_icon(
-    columns="col_name",
-    rows=None,
-    height=None,
-    sep=" ",
-    stroke_color=None,
-    stroke_width=None,
-    stroke_alpha=None,
-    fill_color=None,       # Single color or dict mapping icons to colors
-    fill_alpha=None,
-    margin_left=None,
-    margin_right=None
-)
-```
+`fmt_icon()` shows icons from Font Awesome (version 7). Each cell holds the name of an icon, such as `"circle-check"`, and several can be given with commas between them. The icons are included with **Great Tables**, so no web requests are made.
 
 Let's create a service health dashboard where each service's status is shown by a colored icon:
 
