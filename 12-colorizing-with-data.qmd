@@ -206,11 +206,57 @@ pizza_sizes = (
 )
 ```
 
-The two-color list creates a linear gradient from white (low values) to blue (high values). You can use as many colors as you like: three colors create a diverging scale, five or more create smooth multi-stop gradients. The `domain` parameter fixes the value range, so that `0` maps to white and `10,000` maps to blue regardless of the actual data range.
+The five sizes are spread along `"Purples"`, from S, the lightest, to XXL, the darkest. Only S, M, and L appear, but they keep the colors they'd have with all five, so a larger size is always a darker purple. An unordered Polars `Categorical` is taken in the order of first appearance, like text.
 
-### Value-based body styling
+Booleans are colored as numbers, with `False` at the low end and `True` at the high end. Other types, such as dates, raise an error.
 
-Styling body cells based on their values is a common use case. You can use `data_color()` with a diverging palette to show which values are high and which are low. Here we color student grades on a red-to-green gradient:
+## Custom color mapping
+
+`fn=` takes a function that chooses the colors itself. It gets the values of a column as a list, with `None` for missing values, and returns a list with a color for each one. A `None` in the returned list gets `na_color=`. Here the growth is colored by whether it's above or below 5%:
+
+```{python}
+cities_table.data_color(
+    columns="pop_change_2016_2021_pct",
+    fn=lambda values: ["#D9F0D3" if x > 0.05 else "#FDE0EF" for x in values],
+)
+```
+
+With `fn=`, the arguments that build a scale, `palette=`, `domain=`, `midpoint=`, `reverse=`, and `truncate=`, are not used. `alpha=` and the text color still work.
+
+Three helpers make functions for `fn=`. They're imported from `great_tables`, and each takes a palette as `data_color()` does.
+
+### `col_numeric()`
+
+`col_numeric()` makes a continuous scale, like the one `data_color()` makes, with the same `domain=`, `midpoint=`, `reverse=`, and `truncate=`. It adds `stops=`, which places each color of the palette at a value. A stop is a number or a percentage of the range, such as `"0%"` or `"100%"`. Repeating a stop makes a sharp change there. Here the colors change at 0, from reds below it to greens above:
+
+```{python}
+cities_table.data_color(
+    columns=cs.starts_with("pop_change"),
+    fn=col_numeric(
+        palette=["#B2182B", "#FDDBC7", "#D9F0D3", "#1B7837"],
+        stops=[-0.15, 0, 0, 0.15],
+    ),
+)
+```
+
+Each value from −15% to 0 gets a red, and each value from 0 to 15% gets a green, so Mississauga's small loss is a different color from the small gains. A function made by `col_numeric()` can be given to several `data_color()` calls, or several tables, and it colors them all on the same scale. `stops=` can't be used with `domain=` or `midpoint=`, since the stops set both.
+
+### `col_bin()`
+
+`col_bin()` sorts the values into bins and gives each bin one color. `bins=` is the number of bins, 7 by default, or a list of the edges between them. Each bin includes its lower edge but not its upper one, and the last bin includes both. `right=True` turns this around, so each bin includes its upper edge. Here the densities are put into four bins:
+
+```{python}
+cities_table.data_color(
+    columns="density_2021",
+    fn=col_bin(palette="YlGnBu", bins=[0, 500, 1000, 2000, 5000]),
+)
+```
+
+The bins are 0 to 500, 500 to 1,000, 1,000 to 2,000, and 2,000 to 5,000 people per km², and their colors are spread along the palette. Bins with round edges are easier to explain than a continuous scale, since a reader can learn what each color means. A value outside the bins is colored as missing, unless `truncate=True`.
+
+### `col_factor()`
+
+`col_factor()` colors categories. Its levels are the values in `domain=`, in that order, and the level in each place gets the color in the same place of the palette. A value that isn't in the domain is colored as missing. Here each pizza type is given a color, with the four types in the domain:
 
 ```{python}
 scores = pl.DataFrame({
