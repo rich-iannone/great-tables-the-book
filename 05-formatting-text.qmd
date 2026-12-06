@@ -50,3 +50,22 @@ products = pl.DataFrame({
 
 The Markdown syntax in the `product` and `description` columns is rendered as formatted HTML: bold text, italic text, strikethrough, code formatting, and hyperlinks all display correctly. Without `fmt_markdown()`, you would see the raw Markdown asterisks and brackets.
 
+## Images in cells
+
+### `fmt_image()`
+
+The `fmt_image()` method embeds images directly into table cells, either from local file paths or URLs.
+
+```python
+.fmt_image(
+    columns="col_name",
+    rows=None,
+    height=None,           # Image height (str like "50px" or int)
+    width=None,            # Image width
+    sep=" ",               # Separator between multiple images
+    path=None,             # Base path to prepend
+    file_pattern="{}",     # Pattern to map values to filenames
+    encode=True            # Base64 encode local images
+)
+```
+
