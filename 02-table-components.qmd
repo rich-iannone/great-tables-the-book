@@ -290,11 +290,12 @@ towny_pop = (
     .head(10)
 )
 
+pop_cols = [col for col in towny_pop.columns if col.startswith("population")]
+
 (
-    GT(towny_df)
+    GT(towny_pop, rowname_col="name")
     .tab_spanner_delim(delim="_")
-    .fmt_integer(columns=["population_1996", "population_2001", "population_2006",
-                           "population_2011", "population_2016", "population_2021"])
+    .fmt_integer(columns=pop_cols)
 )
 ```
 
