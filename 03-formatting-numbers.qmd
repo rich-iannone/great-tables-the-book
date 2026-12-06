@@ -15,7 +15,7 @@ How the values in the body and the stub are presented matters a great deal in a 
 
 **Great Tables** takes a systematic approach to rendering values. In this chapter and the next, we'll cover the formatting methods (`fmt_*()`) that convert raw data values into polished, reader-friendly presentations. In @sec-substitution-transformation, we'll cover substitution functions (`sub_*()`) and custom formatting with `fmt()`, which provide additional stages of value refinement. And the rendering of values via methods in those groups operates in that order (i.e., formatting first, then substitution).
 
-Why such rigor and formality in what might be thought of as a mundane operation? Well, we all want flexibility in how we present our data. After all, the presentation of data in the body is of paramount importance, so we need a system that gives us a wealth of functionality and opportunities for fine adjustments and tweaks where necessary. We also want **Great Tables** to be easy to use, so the opportunity is there to use a little or a lot of this machinery.
+Formatting values may seem like a minor task, but it's where most of the decisions in a table are made, so it needs to be flexible. **Great Tables** offers many options for adjusting how values look, and you can use as few or as many of them as you need.
 
 Here's an example where we format columns and substitute missing values:
 
