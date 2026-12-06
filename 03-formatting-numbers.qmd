@@ -84,7 +84,7 @@ for d in range(4):
 pi_table
 ```
 
-With `compact=True`, population values in the millions and billions are automatically scaled and decorated with `"M"` and `"B"` suffixes respectively. This makes the table much easier to scan. Readers can quickly compare `"1.39B"` to `"331M"` without mentally parsing strings of digits.
+## Numbers
 
 We can combine compact formatting with significant figures for even cleaner output:
 
