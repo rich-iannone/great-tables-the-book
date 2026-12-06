@@ -480,4 +480,4 @@ This chapter covered the methods that change how columns are shown:
 - **Visibility.** `cols_hide()` hides columns that the table needs but the reader doesn't, and `cols_unhide()` shows them again.
 - **Merging.** `cols_merge()` combines columns with a pattern. `cols_merge_range()`, `cols_merge_uncert()`, and `cols_merge_n_pct()` make ranges, values with uncertainty, and counts with percentages.
 
-@sec-row-groups moves from columns to rows, covering row groups and the stub.
+@sec-row-groups turns from columns to rows: the stub, which labels them, and row groups, which organize them.
