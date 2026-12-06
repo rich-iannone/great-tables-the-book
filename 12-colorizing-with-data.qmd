@@ -347,3 +347,17 @@ A few things are worth noting:
 - `domain=[0, 90]` is the full range of the angle, rather than the range of these values. The same code with another latitude gives colors that can be compared with these.
 - The missing values are the times before sunrise. A dark `na_color=` makes them look like night, and `sub_missing()` leaves them empty. The source note says what the dark cells mean.
 
+## Summary
+
+This chapter covered coloring cells by their values:
+
+- **`data_color()`.** It fills the cells of the chosen columns with colors from a palette, by their values in the data. The text in each cell is set to black or white to stay readable.
+- **Palettes.** A palette is a ColorBrewer or viridis name, or a list of colors. `reverse=True` turns it around. Give a palette for numbers, since the default is made for categories.
+- **The domain.** It's the range of each column's values, unless `domain=` sets one for all the columns. Values outside it are colored as missing, unless `truncate=True`.
+- **Diverging scales.** `midpoint=` puts the middle color at a value, with a symmetric domain or, with `domain=`, two sides scaled separately.
+- **Rows.** `direction="row"` gives each row its own scale.
+- **Categories.** Text is colored by level, in the order of first appearance or the order of a Polars `Enum` or ordered pandas `Categorical`.
+- **Custom mapping.** `fn=` takes a function of the values. `col_numeric()`, `col_bin()`, and `col_factor()` make such functions, with stops, bins, and fixed levels.
+- **Text contrast.** `contrast_algo=` is `"apca"` or `"wcag"`, and `autocolor_text=False` keeps the table's text color.
+- **Other styles.** The colors are styles, so the later style wins, and they're left out of LaTeX output.
+
