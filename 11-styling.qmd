@@ -245,6 +245,65 @@ Styles from `tab_style()` are set on the cells themselves, so they also take the
 When more than one is given, `fn=` is used over `pattern=`, and `pattern=` over `values=`. `columns=` and `rows=` limit the cells that are checked. Here the horsepower and torque values over 500 are bolded:
 
 ```{python}
+cars_table.tab_style_body(
+    style=style.text(weight="bold"),
+    columns=["hp", "trq"],
+    fn=lambda x: x > 500,
+)
+```
+
+Without `columns=`, the function would be called on every cell, and the years and prices would also be over 500. If the function raises an error, as `x > 500` does for a string, the cell doesn't match. Missing values never match.
+
+Because matching uses the values in the data, a pattern can't find text that a formatter adds. `pattern=r"\$"` matches none of the prices here, since their values are numbers like 447000.0.
+
+### Styling rows and columns
+
+`targets=` says what to style when a cell matches: `"cell"` (the default), `"row"`, or `"column"`, or a list of these. `extents=` says which parts to style: `"body"` (the default), `"stub"`, or both, in a list. With `"stub"`, a match also styles the row's label. Here the rows of the Italian manufacturers are filled, along with their labels:
+
+```{python}
+cars_table.tab_style_body(
+    style=style.fill(color="#F3E5E5"),
+    values=["Ferrari", "Lamborghini", "Maserati"],
+    targets="row",
+    extents=["body", "stub"],
+)
+```
+
+The row and column of a match only reach as far as `columns=` and `rows=`. With `columns="hp"` and `targets="row"`, only the `hp` cells of the matching rows would be styled. To match in one column and style whole rows, use `tab_style()` with an expression in `rows=`, as in the section on choosing rows. The values in the stub aren't checked, even with `extents=["body", "stub"]`.
+
+## Fonts
+
+`style.text(font=)` takes the name of a font family. The font is used if the reader's computer has it, so it's best to end the list with a generic family like `serif`, `sans-serif`, or `monospace`, which every browser has.
+
+A Google Font works on any computer with an internet connection. `google_font()`, imported from `great_tables`, takes the name of a font from [Google Fonts](https://fonts.google.com/), and the table loads it when it's shown. Here the models in the stub are set in IBM Plex Mono:
+
+```{python}
+cars_table.tab_style(
+    style=style.text(font=google_font("IBM Plex Mono")),
+    locations=loc.stub(),
+)
+```
+
+Write a new `style.text()` for each table that uses a Google Font. `tab_style()` changes the style object it's given, so a second table styled with the same object gets the font's name but doesn't load the font. To set the font of the whole table, use `opt_table_font()` (@sec-options-themes).
+
+## Styles in other output formats
+
+Styles are made for HTML, and they're kept when a table is saved as an image, since the image is made from the HTML. They aren't carried to LaTeX output yet. `as_latex()` gives a warning, "Styles are not yet supported in LaTeX output.", and leaves the styles out. A table meant for LaTeX should not depend on its styles to carry meaning. @sec-output-formats covers the output formats.
+
+## Putting it all together
+
+This table shows the ten busiest stations of the Paris Métro, from the `metro` dataset, with the lines that stop at each one. The stations that are also mainline railway stations are filled, and the stations on line 14, the Métro's fully automated line, are in bold.
+
+```{python}
+stations = (
+    data.pl.metro
+    .sort("passengers", descending=True, nulls_last=True)
+    .head(10)
+    .select("name", "lines", "connect_rer", "connect_other", "passengers")
+)
+
+mainline = pl.col("connect_other").is_not_null()
+
 (
     GT(cars_data.head(4), rowname_col="model")
     .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
