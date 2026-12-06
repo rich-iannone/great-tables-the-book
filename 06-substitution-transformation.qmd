@@ -259,9 +259,9 @@ def shorten(x, limit=28):
 )
 ```
 
-The arrows (↑/↓) combined with the fold-change multiplier make direction and magnitude immediately clear.
+Cutting a name loses information, so only do it when the reader doesn't need the whole name, or can find it elsewhere.
 
-## Combining substitution and formatting
+### What the functions receive
 
 The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting methods like `fmt_number()` work on the raw data values, and substitution methods like `sub_missing()` work on the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
 
