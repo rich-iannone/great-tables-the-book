@@ -2,7 +2,7 @@
 jupyter: great-tables-book
 ---
 
-# Source notes {#sec-source-notes}
+# Footnotes and source notes {#sec-source-notes}
 
 ```{python}
 #| echo: false
