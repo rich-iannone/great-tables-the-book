@@ -166,7 +166,7 @@ populations = (
 )
 ```
 
-Notice how the flag column (`country_code_2`) is formatted with `fmt_flag()`, which converts ISO country codes into rendered flag icons (no image files or manual HTML needed). The population figures use `fmt_integer()` to add thousands separators, making billion-scale numbers immediately readable.
+The flag column (`country_code_2`) is formatted with `fmt_flag()`, which turns ISO country codes into flag icons without any image files or hand-written HTML. The population figures use `fmt_integer()` to add thousands separators, so a ten-digit number like India's population is easy to read.
 
 Polars expressions work in **Great Tables**' row targeting. Where you might specify `rows=[0, 1, 2]` with integer indices, you can instead write `rows=pl.col("population") > 100_000_000` to select rows by their values. `fmt_*()`, `tab_style()`, and `data_color()` all accept Polars expressions for row selection.
 
