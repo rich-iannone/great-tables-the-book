@@ -181,44 +181,26 @@ A string with any other characters raises an error. All three `opt_footnote_*()`
 )
 ```
 
-The `tab_options()` approach is less flexible than `tab_style()` (you can only set a few predefined properties), but it's simpler for common adjustments like font size. Use `tab_style()` when you need full control over the appearance.
+A source note is the place for anything that applies to the whole table: where the data came from, when it was collected, and how it was processed. It's also a good place for a link to the source, with Markdown's `[text](url)`.
 
-## Practical examples
+To put all the source notes on one line, use `tab_options(source_notes_multiline=False)`. `source_notes_sep=` sets the text between them, a single space by default. This only applies to HTML output. In LaTeX, each note stays on its own line.
 
-### Research table with citations
+## Styling the footer
 
-Academic and policy tables often need multiple source notes serving different purposes: a primary source citation, a methodological note, and a data quality caveat. Here's a table of economic indicators with all three:
+Three locations target the footer for `tab_style()`:
+
+- `loc.footnotes()` is the footnotes.
+- `loc.source_notes()` is the source notes.
+- `loc.footer()` is both.
+
+Here the source notes are made gray and the footnotes a little smaller:
 
 ```{python}
-research_data = pl.DataFrame({
-    "variable": ["GDP Growth", "Inflation Rate", "Unemployment", "Trade Balance", "Debt-to-GDP"],
-    "value_2022": [2.1, 8.0, 3.6, -3.6, 121.4],
-    "value_2023": [2.5, 4.1, 3.5, -3.0, 122.3],
-    "value_2024": [2.8, 2.9, 3.7, -2.8, 120.1],
-})
-
 (
-    GT(research_data, rowname_col="variable")
-    .cols_label(
-        value_2022="2022",
-        value_2023="2023",
-        value_2024="2024"
-    )
-    .tab_spanner(label="Fiscal Year", columns=["value_2022", "value_2023", "value_2024"])
-    .fmt_number(columns=["value_2022", "value_2023", "value_2024"], decimals=1)
-    .tab_header(
-        title="Key Economic Indicators",
-        subtitle="Annual percentage change unless otherwise noted"
-    )
-    .tab_source_note(
-        source_note=md("**Source:** International Monetary Fund, World Economic Outlook Database (October 2024).")
-    )
-    .tab_source_note(
-        source_note=md("*Note:* Trade Balance and Debt-to-GDP are expressed as percentage of GDP.")
-    )
-    .tab_source_note(
-        source_note="2024 values are provisional estimates."
-    )
+    towns_table
+    .tab_source_note(md("Source: Statistics Canada, *Census of Population*, 2016 and 2021."))
+    .tab_style(style=style.text(color="#666666"), locations=loc.source_notes())
+    .tab_style(style=style.text(size="small"), locations=loc.footnotes())
 )
 ```
 
