@@ -12,7 +12,8 @@ import polars as pl
 
 Dates and times are hard to show well because there are so many correct ways to write them. The date `2025-06-15` can be "June 15, 2025", "15 June 2025", "6/15/2025", "15.6.2025", or "Sun, Jun 15", and each is right for some reader. A table that uses the wrong one can be misread: "6/5/2025" is June 5 in the United States and 6 May in most of Europe. This chapter covers the methods that format dates, times, and datetimes, the styles and patterns they accept, and how locales change the result. It also covers `fmt_duration()`, which shows lengths of time such as "2h 45m".
 
-Most datasets are mostly numbers, but tables often contain other types of data too. Dates tell us *when* something happened. Text gives names, descriptions, and category labels. Images and icons show things that words and numbers can't. Flags identify countries quickly. This chapter covers the methods for formatting these non-numeric values.
+::: {.callout-note}
+## In the **gt** book
 
 These formatters work like the numeric ones from the previous chapter. They don't change the underlying data, they support locales where that makes sense, and they're used the same way in a **Great Tables** pipeline. Each also handles problems specific to its type of data. Date formatters have to follow different international conventions (is January 5th written as 1/5 or 5/1?). Text formatters can render Markdown. Image formatters put graphics in cells. And `fmt_flag()` and `fmt_icon()` turn codes and names in the data into pictures.
 
