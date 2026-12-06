@@ -147,6 +147,8 @@ car_comparison = (
 )
 ```
 
+Row groups separate the two manufacturers, and column spanners group related metrics (`"Performance"` for HP and torque, `"Fuel Economy"` for city and highway MPG). Readers can compare cars within and across brands and see which columns belong together.
+
 ## Stubhead label
 
 When your table has both a stub and column labels, the stub area has no label by default. The `tab_stubhead()` method adds one, clarifying what the row names represent. Let's add a `"Model"` label to the stub area of the car table:
