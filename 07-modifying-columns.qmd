@@ -249,6 +249,37 @@ Multiple columns can be moved together by passing a list:
 
 The column-moving functions are especially useful when your DataFrame has columns in a logical order for analysis (e.g., alphabetical or by data source) but needs a different order for presentation (e.g., most important first).
 
+## Hiding columns
+
+### `cols_hide()`
+
+Sometimes a column is needed for formatting or computation but shouldn't appear in the final table. The `cols_hide()` method removes columns from the display while keeping their data available for other operations. In this example, we've computed a power-to-price ratio from two existing columns, then hidden the less relevant `year` and `mpg_c` columns to keep the table focused:
+
+```{python}
+cars_with_ratio = (
+    gtcars_mini
+    .with_columns(
+        power_to_price=(pl.col("hp") / pl.col("msrp") * 1000)
+    )
+)
+
+(
+    GT(cars_with_ratio.head(5))
+    .cols_label(
+        mfr="Manufacturer",
+        model="Model",
+        hp="HP",
+        msrp="MSRP",
+        power_to_price="HP per $1K"
+    )
+    .cols_hide(columns=["year", "mpg_c"])
+    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_number(columns="power_to_price", decimals=2)
+)
+```
+
+The `year` and `mpg_c` columns are hidden from the display, keeping the table focused on the power-to-price comparison. The hidden columns can still be used in styling or formatting methods. Readers don't see them, but the rest of the code can still use them.
+
 ## Putting it all together
 
 This example uses labels, widths, alignment, moving, and hiding together. It takes Ontario municipality data and prepares it for presentation by renaming columns with units notation, hiding the website column, explicitly sizing the numeric columns, and moving the density column next to population:
