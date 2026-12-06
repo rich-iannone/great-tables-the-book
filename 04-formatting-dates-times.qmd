@@ -99,3 +99,5 @@ For complete control over the datetime format, use the `format_str` argument wit
 )
 ```
 
+The strftime format string gives you complete flexibility: `"%B %d, %Y at %I:%M %p"` produces output like "January 15, 2015 at 2:35 PM", with the literal word "at" embedded between the date and time. Here are the most commonly used strftime codes:
+
