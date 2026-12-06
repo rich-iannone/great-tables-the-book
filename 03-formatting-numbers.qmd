@@ -13,7 +13,7 @@ import polars as pl
 
 How the values in the body and the stub are presented matters a great deal in a display table. The header, the footer, and the column labels need attention too, but the data values carry most of the information. Values that aren't presented carefully can be hard to read or, worse, misleading.
 
-**Great Tables** takes a systematic approach to rendering values. In this chapter and the next, we'll cover the formatting methods (`fmt_*()`) that convert raw data values into polished, reader-friendly presentations. In @sec-substitution-transformation, we'll cover substitution functions (`sub_*()`) and custom formatting with `fmt()`, which provide additional stages of value refinement. And the rendering of values via methods in those groups operates in that order (i.e., formatting first, then substitution).
+**Great Tables** handles values in defined stages. This chapter and the next cover the formatting methods (`fmt_*()`), which turn raw data values into readable text. @sec-substitution-transformation covers the substitution methods (`sub_*()`) and custom formatting with `fmt()`. Formatting is applied first, then substitution.
 
 Formatting values may seem like a minor task, but it's where most of the decisions in a table are made, so it needs to be flexible. **Great Tables** offers many options for adjusting how values look, and you can use as few or as many of them as you need.
 
