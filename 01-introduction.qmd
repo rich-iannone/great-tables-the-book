@@ -69,7 +69,7 @@ The most common approach, letting a DataFrame render in a Jupyter notebook via i
 - **`itables`** adds interactive DataTables.js widgets to notebooks but focuses on interactivity rather than static presentation quality.
 - **`Plotly`** can produce figure-based tables through `go.Table`, but these are images rendered through a plotting engine and they lack the semantic structure (selectable text, accessibility, proper HTML) of real tables.
 
-None of these tools provides the full workflow that publication-quality tables demand: starting from raw data, defining structural components (headers, footers, stubs, spanners), applying type-aware formatting, styling with precision targeting, and rendering to portable output formats. This gap is what **Great Tables** fills.
+None of these tools provides the full workflow that publication-quality tables demand: starting from raw data, defining structural components (headers, footers, stubs, spanners), applying type-aware formatting, styling with precision targeting, and rendering to portable output formats. **Great Tables** was written to provide that workflow.
 
 ## What Great Tables is
 
