@@ -34,3 +34,22 @@ cars = (
 )
 ```
 
+This automatic rendering works in Jupyter notebooks, JupyterLab, VS Code notebooks, Google Colab, and Quarto documents.
+
+## HTML output
+
+### `as_raw_html()`
+
+The `as_raw_html()` method returns the complete HTML markup as a string. This is useful for embedding tables in web applications, HTML email bodies, or any context where you need the raw HTML:
+
+```python
+table = (
+    GT(cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+
+html_string = table.as_raw_html()
+```
+
