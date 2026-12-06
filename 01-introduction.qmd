@@ -185,8 +185,6 @@ The book is organized into six parts.
 
 The appendices are reference material: date and time styles (@sec-appendix-datetime), units notation (@sec-appendix-units), color palettes (@sec-appendix-palettes), the built-in datasets (@sec-appendix-datasets), and a quick reference to the API (@sec-appendix-api).
 
-Most chapters have a counterpart in the book on **gt**, the R package that **Great Tables** is modeled on. A note near the start of each of those chapters names the matching **gt** chapter, for readers who use both languages.
-
 Each chapter includes code examples that you can run directly. The examples use the datasets that ship with **Great Tables**, along with small DataFrames built with Polars. No external downloads are needed.
 
 ## References
