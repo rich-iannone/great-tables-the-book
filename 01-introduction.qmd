@@ -20,7 +20,7 @@ This chapter corresponds to Chapter 1 (Introduction) of [*Creating Effective Dis
 
 ## Why tables still matter
 
-Data professionals spend enormous effort learning to wrangle, model, and visualize data. Far less attention goes to *presenting* it. This is odd, given how often the final output of an analysis is a table rather than a chart or a model: a grid of values that someone else will read, compare, and act on. Regression coefficients, financial summaries, experimental results, inventory reports, and API usage metrics all take tabular form, and all of them benefit from careful presentation.
+Data professionals spend a lot of effort learning to wrangle, model, and visualize data. Far less attention goes to *presenting* it. This is odd, given how often the final output of an analysis is a table rather than a chart or a model: a grid of values that someone else will read, compare, and act on. Regression coefficients, financial summaries, experimental results, inventory reports, and API usage metrics all take tabular form, and all of them benefit from careful presentation.
 
 Yet most analytical tools give little attention to how tables look. A Pandas DataFrame renders in a notebook with generic styling. A dictionary printed to the console is barely legible. These defaults treat a table as intermediate output rather than something to be read. This book takes the opposite view: a table is written for a reader, and it deserves the same care as the text around it.
 
