@@ -34,3 +34,5 @@ cars = (
 )
 ```
 
+The `model` column moves into the stub, providing clear row identification. Without a stub, the model names would simply be another data column.
+
