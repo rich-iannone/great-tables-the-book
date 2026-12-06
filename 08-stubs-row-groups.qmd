@@ -170,9 +170,9 @@ weather = (
 )
 ```
 
-The computed `region` column groups the six countries into two regions. Within each region, countries are sorted by population in descending order (thanks to the `.sort()` call). The grouping is defined in your data code rather than in the table code. You can use any Polars expression to define groups.
+The group labels are the dates, formatted by `fmt_date()`. A formatter applied to the group column formats the group labels, so they can be written in any style the formatters support. Each label is taken from the formatted value in the group's first row.
 
-## Multiple levels of grouping
+### The order of groups
 
 While **Great Tables** supports a single level of row groups through `groupname_col`, you can add structure in other ways. Combining column spanners with row groups groups the rows by category and the columns by topic. Here we compare BMW and Audi models, with row groups separating the manufacturers and column spanners organizing performance and fuel economy metrics:
 
