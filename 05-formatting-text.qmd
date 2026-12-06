@@ -111,11 +111,29 @@ libraries = pl.DataFrame({
         "https://arrow.apache.org/docs/python",
         "https://posit-dev.github.io/great-tables",
     ],
-    "description": [
-        "Our **flagship** product with *premium* features",
-        "A reliable choice for `everyday` use",
-        "No longer available (see **Premium** instead)",
-        "Available for [purchase](https://example.com)",
+})
+
+GT(libraries, rowname_col="library").fmt_url(columns="site")
+```
+
+Long addresses take up a lot of room. The `label=` argument changes the text that is shown. A string gives every link the same text. A function receives each URL and returns its label, so this one shows only the domain:
+
+```{python}
+(
+    GT(libraries, rowname_col="library")
+    .fmt_url(columns="site", label=lambda url: url.split("//")[1].split("/")[0])
+)
+```
+
+A cell can also give its own label in Markdown link form, `[label](url)`. This is useful when each link needs different text:
+
+```{python}
+docs = pl.DataFrame({
+    "topic": ["Getting started", "Reference", "Examples"],
+    "link": [
+        "[Quick start](https://posit-dev.github.io/great-tables/get-started)",
+        "[Formatters](https://posit-dev.github.io/great-tables/reference)",
+        "https://posit-dev.github.io/great-tables/examples",
     ],
     "price": [99.99, 49.99, 19.99, 79.99],
 })
