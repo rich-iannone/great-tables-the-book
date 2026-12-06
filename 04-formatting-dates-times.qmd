@@ -18,3 +18,19 @@ These formatters work like the numeric ones from the previous chapter. They don'
 
 We'll start with dates, times, and datetimes, where the main question is which of many valid formats to use for a value. Then we cover Markdown formatting and images, followed by the formatters for country flags and icons. Finally, we cover `fmt_units()`, which typesets physical units.
 
+## Date formatting
+
+### `fmt_date()`
+
+The `fmt_date()` method formats date values using one of many preset styles. Input can be date objects or character strings in ISO 8601 format (`YYYY-MM-DD`).
+
+```python
+.fmt_date(
+    columns="col_name",
+    rows=None,
+    date_style="iso",     # Preset style name
+    pattern="{x}",
+    locale=None
+)
+```
+
