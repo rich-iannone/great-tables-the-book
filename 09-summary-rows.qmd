@@ -54,3 +54,9 @@ The expression is run on the table's data with `select()`, so it can use anythin
 
 The "Total" column on the right is a summary *column*, computed in Polars with `pl.sum_horizontal()` before the table was made. It's an ordinary column of the data, so the grand summary rows summarize it too.
 
+### Formatting the summary values
+
+The body's formatters don't apply to summary rows. Without `fmt=`, the totals above would be shown as Polars returns them, like `195919.5` for the chicken pizzas. `fmt=` takes a formatter from `vals`, which @sec-formatting-numbers introduced. To give it arguments, wrap it in a `lambda`, as above, or use `functools.partial()`.
+
+The function given to `fmt=` gets a list holding one value and has to return a list of strings, as the `vals` functions do. A function that returns a plain string won't work, since only its first character is used.
+
