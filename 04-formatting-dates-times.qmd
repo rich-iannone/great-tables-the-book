@@ -79,6 +79,22 @@ intl_dates = pl.DataFrame({
 
 All four rows share the same underlying date (`2025-06-15`), but the formatted output adapts to the specified style. To use different locales per row, you can format date columns separately or use a different locale for each table.
 
+## Time formatting
+
+### `fmt_time()`
+
+Time formatting follows similar principles to date formatting. The `fmt_time()` method formats time values using preset styles, handling both 12-hour and 24-hour clock formats.
+
+```python
+.fmt_time(
+    columns="col_name",
+    rows=None,
+    time_style="iso",
+    pattern="{x}",
+    locale=None
+)
+```
+
 ## Combined datetime formatting
 
 ### `fmt_datetime()`
