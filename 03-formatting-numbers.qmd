@@ -233,12 +233,14 @@ The exponent tells the reader the size of each value, and the mantissa gives its
 
 The `exp_style=` argument sets how the exponent is written. The default, `"x10n"`, uses a multiplication sign and a superscript. `"low-ten"` writes a small subscript 10 before the exponent. A single letter such as `"e"` or `"E"` gives the notation used in programming languages, with the exponent padded to two digits. Adding `1` after the letter (as in `"e1"`) removes the padding. Here is each style applied to the same two values:
 
-The `exp_style` argument controls how the exponent is displayed:
+```{python}
+styles = ["x10n", "low-ten", "e", "E", "e1"]
 
-- `"x10n"` (default): 2.5 × 10⁹, publication-quality with proper typography
-- `"e"`: 2.5e9, compact, common in programming contexts
-- `"E"`: 2.5E9, uppercase variant
-- `"low-ten"`: 2.5 ×10⁹, alternative typographic style
+exp_demo = pl.DataFrame({
+    "exp_style": styles,
+    "large": [2.998e8] * 5,
+    "small": [6.626e-34] * 5,
+})
 
 To see these differences side by side, let's format the same value (the speed of light) using three different exponent styles, applying each style to a different row with the `rows` argument:
 
