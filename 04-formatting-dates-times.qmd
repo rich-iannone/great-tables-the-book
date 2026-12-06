@@ -207,7 +207,11 @@ GT(exibble_datetimes.head(3)).fmt_datetime(
 
 The first value is "Jan 1 at 2 o'clock AM". Without the quotes around "at", the `a` would be read as the AM/PM field, and `t` isn't a field at all, so `fmt_datetime()` raises an error that points to the stray letter.
 
-For complete control over the datetime format, use the `format_str` argument with strftime codes. This is useful when you need a specific layout that doesn't match any preset combination:
+A pattern takes the locale into account for names and words, so `format_str="EEEE, d MMMM y"` with `locale="de"` gives "Sonntag, 15 Juni 2025". It doesn't reorder the fields, though. A pattern is shown in the order you write it, in every locale. Use a pattern when you need an exact layout, and a flexible style when you want each locale's usual order.
+
+### `strftime` patterns
+
+`format_str=` also accepts the format codes used by Python's `strftime()`. Any string that contains a `%` is treated that way:
 
 ```{python}
 (
