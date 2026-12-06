@@ -80,7 +80,7 @@ None of these tools provides the full workflow that publication-quality tables d
 
 ## What Great Tables is
 
-**Great Tables** is a Python library for constructing publication-quality display tables. Its design is informed by the *Manual of Tabular Presentation* (Jenkinson, 1949), a 266-page guide from the U.S. Bureau of the Census that collected decades of practice in table structure and typography. The manual gave names to the parts of a table (stub, boxhead, spanner, field) and set out design principles based on experience. **Great Tables** implements those ideas in code.
+**Great Tables** is a Python library for building display tables. It is the Python counterpart of the **gt** package for R, and the two share the same model of what a table is. That model draws on the *Manual of Tabular Presentation* (Jenkinson, 1949), a 266-page guide from the U.S. Bureau of the Census that collected decades of practice in table structure and typography. The manual gave names to the parts of a table (stub, boxhead, spanner, field) and set out design principles based on experience. **Great Tables** puts those ideas into code.
 
 The library treats a table as a set of structural parts. Rather than a flat grid of cells styled one at a time, a table in **Great Tables** is divided into distinct regions:
 
