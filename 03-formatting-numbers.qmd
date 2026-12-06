@@ -39,32 +39,9 @@ The `columns=` argument takes a column name or a list of names. It also takes Po
 ```{python}
 import polars.selectors as cs
 
-The `fmt_number()` method is the general-purpose number formatter. Its main features are:
-
-- choice of the number of decimal places, option to drop trailing zeros, and a choice of the decimal symbol
-- the option to enable/disable digit separators and also to choose the separator symbol
-- we can choose to scale targeted values by a multiplier value
-- compact numbers: larger figures (thousands, millions, etc.) can be autoscaled and decorated with the appropriate suffixes
-- with a text pattern, the formatted values can be decorated with literal characters
-- locale-based formatting: providing a locale ID will result in number formatting specific to the chosen locale
-
-```python
-.fmt_number(
-    columns="col_name",      # Can be a list: ["col1", "col2"]
-    rows=None,               # Optional: specific rows to format
-    decimals=2,              # Number of decimal places
-    n_sigfig=None,           # Alternative: significant figures
-    drop_trailing_zeros=False,
-    drop_trailing_dec_mark=True,
-    use_seps=True,           # Use digit group separators
-    accounting=False,        # Parentheses for negative values
-    scale_by=1.0,            # Multiply values before formatting
-    compact=False,           # Use compact notation (1.23K, 1.23M)
-    pattern="{x}",           # Pattern for decoration
-    sep_mark=",",            # Thousands separator
-    dec_mark=".",             # Decimal mark
-    force_sign=False,        # Show + for positive values
-    locale=None              # Locale like "en", "fr"
+(
+    GT(data.pl.exibble.select("char", "num", "currency"))
+    .fmt_number(columns=cs.numeric(), decimals=1)
 )
 ```
 
