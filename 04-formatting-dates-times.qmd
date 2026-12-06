@@ -60,3 +60,22 @@ Different date styles serve different purposes. Here are some of the most common
 | `"year_week"` | 2000-W09 |
 | `"year_quarter"` | 2000-Q1 |
 
+## Combined datetime formatting
+
+### `fmt_datetime()`
+
+When you have full datetime values, `fmt_datetime()` combines date and time formatting. This method offers two approaches: using preset styles for the date and time components separately, or using a custom format string for complete control.
+
+```python
+.fmt_datetime(
+    columns="col_name",
+    rows=None,
+    date_style="iso",
+    time_style="iso",
+    format_str=None,      # Optional: strftime format string
+    sep=" ",              # Separator between date and time
+    pattern="{x}",
+    locale=None
+)
+```
+
