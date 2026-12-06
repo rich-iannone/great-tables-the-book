@@ -206,7 +206,7 @@ Here the source notes are made gray and the footnotes a little smaller:
 
 `tab_options()` also has options for the source notes: `source_notes_font_size=`, `source_notes_padding=`, `source_notes_background_color=`, and the `source_notes_border_*` options for the borders. There are no options of this kind for the footnotes, so `tab_style()` is the way to change them. @sec-styling covers `tab_style()`, and @sec-options-themes covers the options.
 
-### Dashboard summary with data provenance
+## Choosing where a note goes
 
 In business dashboards, source notes are often used to record when the data was extracted and what time periods it covers, so readers know how current the numbers are:
 
