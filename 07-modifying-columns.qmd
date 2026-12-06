@@ -6,9 +6,14 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html, style, loc
-from great_tables.data import gtcars, exibble, towny, sp500
+import warnings
+
+from great_tables import GT, data, html, loc, md, px, pct, stub, style
 import polars as pl
+import polars.selectors as cs
+
+# See the "Column widths in Quarto" note in this chapter
+warnings.filterwarnings("ignore", message=r"Rendering table with \.cols_width\(\)")
 ```
 
 Each column in a table represents a variable. How the columns are labeled, sized, aligned, ordered, and shown affects how easily readers can understand the table. The previous chapters covered formatting the *values* in cells. This chapter covers the columns themselves: how they're presented, arranged, and hidden.
