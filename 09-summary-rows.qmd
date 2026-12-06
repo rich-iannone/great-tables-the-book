@@ -172,3 +172,11 @@ Here the totals in the `towns` table are bolded and the grand summary row gets a
 
 `tab_options()` has options for all the summary rows at once, such as `summary_row_background_color=`, `grand_summary_row_background_color=`, and `summary_row_text_transform=`. @sec-styling covers `tab_style()`, and @sec-options-themes covers the options.
 
+## Summarizing in the DataFrame instead
+
+Summary rows aren't the only way to show aggregates. Some are better computed in Polars:
+
+- **Summary columns.** There's no method for them, so compute them with `with_columns()`, as the "Total" column of the first table was. Row totals, differences between columns, and rates like the `change` column all belong here.
+- **Totals of rows that aren't shown.** Summary rows are computed from the table's data. A table of the ten largest towns would show the total of those ten. If the total should cover every town, compute it from the full data and put it in a source note or the subtitle.
+- **Columns with different formats.** A total row can be added to the data with `pl.concat()`. It's then a body row, so each column's formatters apply to it, and `fmt_count_or_pct()` isn't needed. It's also treated as data, though, so it's styled like the other rows, it's marked as a data row in HTML, and any method that uses the column's values, like `data_color()` (@sec-colorizing), counts it as one more value.
+
