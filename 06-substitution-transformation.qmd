@@ -137,19 +137,30 @@ In both methods, the threshold is written in its shortest form: `0.05`, `1000`, 
 Every match is replaced by `replacement=`. Surveys often use codes like these for answers that aren't numbers:
 
 ```{python}
-genes = pl.DataFrame({
-    "gene": ["TP53", "BRCA1", "EGFR", "KRAS", "MYC"],
-    "chromosome": ["17p13.1", "17q21.31", "7p11.2", "12p12.1", "8q24.21"],
-    "expression_fc": [2.5, -1.8, 3.2, -0.5, 4.1],
+survey = pl.DataFrame({
+    "respondent": ["R-101", "R-102", "R-103", "R-104", "R-105"],
+    "age": [34, -99, 51, 28, -98],
+    "income": [52000, 61000, -99, -98, 47000],
+    "region": ["North", "South", "n/a", "East", "N/A"],
 })
 
-def format_fold_change(val):
-    if val > 0:
-        return f"↑ {val:.1f}×"
-    elif val < 0:
-        return f"↓ {abs(val):.1f}×"
-    else:
-        return "—"
+(
+    GT(survey, rowname_col="respondent")
+    .fmt_integer(columns="age")
+    .fmt_currency(columns="income", decimals=0)
+    .sub_values(columns=["age", "income"], values=-99, replacement="Refused")
+    .sub_values(columns=["age", "income"], values=-98, replacement="Don't know")
+    .sub_values(columns="region", pattern=r"(?i)^n/a$", replacement="Not given")
+)
+```
+
+The `(?i)` makes the pattern ignore case, so it matches both `"n/a"` and `"N/A"`. The `^` and `$` make it match the whole value. Without them, the pattern would also match a value like `"n/a (moved)"`.
+
+Missing values are never matched by `values=` or `pattern=`. Use `sub_missing()` for those. A function given to `fn=` does get them, as `None`, so it has to handle them, as in `fn=lambda x: x is not None and x < 0`. If the function raises a `TypeError` or `ValueError` for a value, that value isn't replaced.
+
+When a table has codes like these, it's often better to fix the data before building the table. Turning `-99` into a missing value in Polars keeps it out of any totals or averages you compute later. `sub_values()` is best when the codes should stay in the data and only their display needs to change.
+
+## Transforming text
 
 (
     GT(genes, rowname_col="gene")
