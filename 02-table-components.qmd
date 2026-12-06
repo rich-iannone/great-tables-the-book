@@ -274,35 +274,7 @@ exibble_narrow = exibble.head(3)
 )
 ```
 
-The result is a two-level hierarchy: the `"Numbers and Text"` spanner sits on level two, spanning over the `"Numeric Values"` and `"Text Values"` spanners on level one. Notice that we gave each lower-level spanner an explicit `id` (e.g., `"num_spanner"`) so we could reference them by ID in the `spanners` argument of the higher-level spanner. Alternatively, we could have given those column names to the `columns` argument and achieved the same result. You could actually use a combination of `spanners` and `columns` to define where the spanner should be placed.
-
-Remember that the approach taken by `tab_spanner()` is to keep stacking atop existing spanners. If there is space next to a spanner on the first level, you can use the `level` argument to force a new spanner into that level (so long as there is space). In the following example, we create two spanners for numeric and text values, then use `level=1` to place a date/time spanner alongside them on the same level rather than above:
-
-```{python}
-exibble_narrow = pl.from_pandas(exibble).head(3)
-
-(
-    GT(exibble_narrow)
-    .tab_spanner(
-        label="Numeric Values",
-        columns=["num", "currency"],
-        id="num_spanner"
-    )
-    .tab_spanner(
-        label="Text Values",
-        columns=["char", "fctr"],
-        id="text_spanner"
-    )
-    .tab_spanner(
-        label="Date and Time Columns",
-        columns=["date", "time", "datetime"],
-        level=1,
-        id="date_time_spanner"
-    )
-)
-```
-
-All three spanners now sit on the same level, each covering a contiguous group of columns. The `level=1` argument tells **Great Tables** to place the `"Date and Time Columns"` spanner at the first level above the column labels (the same level occupied by the other two spanners) rather than stacking it on top. If the specified `level` has no room for the new spanner, you'll get an error stating which columns can't be used for it.
+"Numbers and Text" sits on the second level, over "Numeric Values" and "Text Values". We gave those two spanners explicit IDs so the fourth call could refer to them with `spanners=`. Giving the same columns to `columns=` would have had the same result. A spanner's ID defaults to its label, but an explicit ID is easier to refer to when the label is long or contains markup. The `level=` argument places a spanner on a particular level, with `0` just above the column labels.
 
 ### `tab_spanner_delim()`
 
