@@ -275,18 +275,24 @@ typography:
     size: 14px
 ```
 
-The table now renders in IBM Plex Sans, a typeface designed for data-heavy interfaces. Google Fonts are fetched over the network, so the table viewer needs internet access.
+`Theme.from_brand()` takes the path of the file:
 
-System font stacks are also available via the `stack` parameter for reliable cross-platform rendering without any network dependency:
+```python
+brand = Theme.from_brand("_brand.yml")
+```
+
+It uses five of the file's fields. `color.background` becomes `background`, `color.foreground` becomes `foreground`, `color.primary` becomes `accent`, `typography.base.family` becomes `font`, and `typography.base.size` becomes `font_size`. A color that names an entry of `color.palette`, like `navy` here, becomes that entry's color. This file gives the same theme as the one below, which is applied to the table:
 
 ```{python}
-(
-    GT(cars_data.head(4), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .opt_table_font(stack="rounded-sans")
+brand = Theme(
+    background="#FDF6E3",
+    foreground="#073642",
+    accent="#001F3F",
+    font="Inter",
+    font_size="14px",
 )
+
+films_table.opt_theme(brand)
 ```
 
 Font stacks like `"rounded-sans"`, `"humanist-sans"`, `"geometric-humanist"`, and `"monospace-code"` each map to a list of widely available system fonts, so the table looks much the same on any operating system.
