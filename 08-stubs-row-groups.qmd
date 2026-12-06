@@ -34,9 +34,9 @@ cars = data.pl.gtcars.select("model", "mfr", "year", "hp", "msrp").head(5)
 )
 ```
 
-The `model` column moves into the stub, providing clear row identification. Without a stub, the model names would simply be another data column.
+The stub is set apart from the body by a vertical line, and its label, the stubhead, sits above it. In HTML, the stub's cells are written as row headers. Screen readers can then announce a row's label along with each value in the row.
 
-## Creating row groups from data
+Row labels don't have to be unique, but it helps if they are. The `rows=` argument of the formatters and of `loc.body()` accepts row labels, as in `rows=["GT", "458 Italia"]`, and a label that appears twice selects both rows.
 
 The most natural way to create row groups is through the `groupname_col` parameter in `GT()`. This column's values become the group labels:
 
