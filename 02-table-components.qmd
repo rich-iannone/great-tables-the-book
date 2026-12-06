@@ -12,7 +12,7 @@ import polars as pl
 
 Before generating tables, it helps to know the parts that make up a table. Having names for them makes it easier to talk about how a table is put together, what each part is for, and how the parts work together. Tables serve several purposes. We may want to present raw data values as they are, so that others can analyze them. We could summarize the results of an analysis and present those. Or we could gather varied information on a topic into one well-designed table that readers want to spend time with and learn from.
 
-**Great Tables** supports all of these. The general approach is to combine table parts and refine the presentation one step at a time. These are the parts of a table, from top to bottom:
+**Great Tables** supports all of these. The general approach is to start with the data, add the parts the table needs, and refine the presentation one step at a time.
 
 - the Table Header (optional), with a title and possibly a subtitle
 - the Stub and the Stub Head (optional), with row labels, optionally within row groups that have row group labels
