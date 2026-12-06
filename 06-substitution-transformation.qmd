@@ -66,17 +66,7 @@ Results that are missing haven't come back from the lab yet, so they read "Pendi
 
 ### `sub_zero()`
 
-Zero values deserve special attention. In many contexts, a zero carries a specific meaning, but in others it represents the absence of a quantity and might be better displayed as a dash or empty cell. The `sub_zero()` method handles this.
-
-```python
-.sub_zero(
-    columns=None,
-    rows=None,
-    zero_text="nil"        # Replacement text (default: "nil")
-)
-```
-
-Consider a warehouse inventory table where most cells are zero. The table would be dominated by `0` values that obscure the meaningful nonzero quantities. By substituting zeros with dashes, the nonzero values stand out:
+`sub_zero()` replaces zeros. Its default text is "nil", and `zero_text=` changes it. In a table where most cells are zero, replacing them lets the other values stand out:
 
 ```{python}
 inventory = pl.DataFrame({
