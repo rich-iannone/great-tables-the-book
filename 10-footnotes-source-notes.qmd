@@ -146,11 +146,18 @@ The symbols are used up quickly, so after the last one they're repeated: \*\*, �
 towns_table.opt_footnote_marks("standard")
 ```
 
-The `md()` helper renders Markdown syntax: bold text, italic text, and clickable hyperlinks all work within source notes. This is particularly useful for adding citations with links to original sources.
+Numbers suit tables with many notes, and the symbols suit tables with only a few. Letters or symbols are a good choice when many of the marks are on numbers, since a small number beside a value is easy to misread as one of its digits. The marks can also be a list of your own, like `["†", "‡"]`, which is repeated in the same way.
 
-## Styling source notes
+### The look of the marks
 
-You can customize the appearance of source notes using `tab_style()` with the `loc.source_notes()` location helper. This lets you change the font size, color, style, or weight of all source notes at once. Here we make the source note gray and italic:
+By default, the marks are superscript and italic, both in the table and in the footer. `opt_footnote_spec()` changes their look, with `spec_ref=` for the marks in the table and `spec_ftr=` for the marks in the footer. Each takes a short string made of these characters:
+
+- `^` makes the mark superscript. Without it, the mark is on the baseline, at the size of the text.
+- `b` makes it bold, and `i` makes it italic.
+- `(x)` puts the mark in parentheses, and `[x]` puts it in square brackets. The `x` stands for the mark and can be left out, as in `()`.
+- `.` puts a period after it.
+
+Here the marks in the table are upright superscript letters, and the footer gives each letter followed by a period, on the baseline:
 
 ```{python}
 (
