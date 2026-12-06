@@ -67,33 +67,55 @@ The `style` module has four kinds of style: `style.text()`, `style.fill()`, `sty
 - `stretch=` makes the text narrower or wider, with a keyword like `"condensed"` or a percentage. It only works with fonts that come in several widths.
 - `whitespace=` sets how spaces and line breaks are shown. `"nowrap"` keeps the text on one line, and `"pre"` keeps every space and line break as it is in the text.
 
-### Examples
-
-#### Highlighting specific cells
-
-Let's highlight high-horsepower cars by applying a yellow background and bold text to any cell in the `hp` column where the value exceeds 600:
+Here the column labels are made small, bold, and gray, in capitals:
 
 ```{python}
-cars_data = (
-    pl.from_pandas(gtcars)
-    .select("model", "mfr", "hp", "msrp")
-    .sort("hp", descending=True)
-    .head(6)
+cars_table.tab_style(
+    style=style.text(size="small", weight="bold", color="#555555", transform="uppercase"),
+    locations=loc.column_labels(),
+)
+```
+
+### Fill
+
+`style.fill()` sets the background color of a cell. A fill also sets the color of the text, so that it stays readable: the text is dark on a light fill and light on a dark one. Here a dark fill on the stubhead and the column labels makes their text white, without a `style.text()`:
+
+```{python}
+cars_table.tab_style(
+    style=style.fill(color="#1F3A5F"),
+    locations=[loc.stubhead(), loc.column_labels()],
 )
 
-(
-    GT(cars_data, rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="Horsepower", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_style(
-        style=style.fill(color="lightyellow"),
-        locations=loc.body(columns="hp", rows=pl.col("hp") > 600)
-    )
-    .tab_style(
-        style=style.text(weight="bold"),
-        locations=loc.body(columns="hp", rows=pl.col("hp") > 600)
-    )
+The dark and light colors are the table's own text colors, #333333 and white unless they're changed. If a cell has a text color from `style.text()`, in the same call or in another one, the fill leaves the text color alone.
+
+### Borders
+
+`style.borders()` adds lines along the sides of a cell. Its arguments are:
+
+- `sides=` is `"all"`, the default, or one of `"top"`, `"bottom"`, `"left"`, and `"right"`, or a list of them.
+- `color=` is the color of the line. The default is black.
+- `style=` is `"solid"`, the default, or `"dashed"`, `"dotted"`, `"double"`, or `"hidden"`.
+- `weight=` is the width of the line, as a CSS length. The default is `"1px"`, and a number is taken as pixels.
+
+Here a line is drawn above and below the row of the Aventador, the car with the most horsepower:
+
+```{python}
+cars_table.tab_style(
+    style=style.borders(sides=["top", "bottom"], color="#1F3A5F", weight=2),
+    locations=[loc.stub(rows=["Aventador"]), loc.body(rows=["Aventador"])],
+)
+```
+
+The style is given to two locations, the row's label and its cells, so the lines run across the whole row. Locations are covered in the next section.
+
+### CSS
+
+`style.css()` takes a CSS rule and puts it on the cells as it's written. It's for properties that the other styles don't have. Here the manufacturers are set in small capitals, with `font-variant`:
+
+```{python}
+cars_table.tab_style(
+    style=style.css("font-variant: small-caps;"),
+    locations=loc.body(columns="mfr"),
 )
 ```
 
