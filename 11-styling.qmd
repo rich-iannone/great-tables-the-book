@@ -336,3 +336,22 @@ mainline = pl.col("connect_other").is_not_null()
 
 A few things are worth noting:
 
+- The fill uses an expression on `connect_other`, a column that's hidden. The data says which stations are mainline stations, so the table code doesn't have to list them.
+- `pattern=r"\b14\b"` finds 14 in the text of the `lines` column, like `"3, 12, 13, 14"`. Each `\b` matches the edge of a word, so the pattern only finds 14 as a whole number.
+- With `extents=["body", "stub"]`, the station names are bolded along with their lines, so the line 14 stations can be found down the stub.
+- The `lines` column holds text made of numbers, which is right-aligned by default (@sec-modifying-columns). `cols_align()` puts it on the left, so each list starts in the same place.
+- A source note says what the fill and the bold mean. Readers can't be expected to guess it, and a style alone isn't seen by everyone, such as readers using a screen reader.
+
+## Summary
+
+This chapter covered styling parts of a table:
+
+- **`tab_style()`.** It takes a style, or a list of them, and a location, or a list of them. Each call adds to the table's styles.
+- **Styles.** `style.text()` changes the text, `style.fill()` the background (with a readable text color), and `style.borders()` the lines around a cell. `style.css()` takes any other CSS rule.
+- **Locations.** Each part of a table has a `loc` function, from `loc.title()` to `loc.source_notes()`, and `loc.header()`, `loc.column_header()`, and `loc.footer()` cover several parts at once.
+- **Rows.** `rows=` takes labels, positions, Polars expressions, or functions. A style's values can also come from an expression or from `from_column()`.
+- **Overlaps.** When two styles set the same property on a cell, the later call wins.
+- **`tab_style_body()`.** It styles body cells that match `values=`, `pattern=`, or `fn=`, and can extend each match to its row, its column, or its row label.
+- **Output.** Styles are kept in HTML and images, but not in LaTeX.
+
+@sec-colorizing covers `data_color()`, which fills cells with colors chosen from their values.
