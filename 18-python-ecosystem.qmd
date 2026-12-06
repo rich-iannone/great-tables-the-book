@@ -152,6 +152,52 @@ subtitle_text = f"Total revenue: {vals.fmt_currency([total_rev], currency='USD',
 
 The subtitle now contains a properly formatted currency value built from `vals.fmt_currency()`. Using the same formatter for the subtitle and the table body keeps the two consistent, which is harder to do when formatting strings by hand.
 
+## Building reusable table themes
+
+As you create more tables, you'll settle on styles you prefer. You can put these in reusable functions:
+
+```{python}
+def corporate_table(data, rowname_col=None, title=None, subtitle=None):
+    """Create a table with corporate styling."""
+    tbl = GT(data, rowname_col=rowname_col)
+    
+    if title:
+        tbl = tbl.tab_header(title=title, subtitle=subtitle)
+    
+    tbl = (
+        tbl
+        .opt_table_font(font=google_font("Inter"))
+        .opt_horizontal_padding(scale=1.2)
+        .opt_vertical_padding(scale=0.8)
+        .tab_options(
+            heading_background_color="#1a1a2e",
+            column_labels_background_color="#16213e",
+            column_labels_font_weight="bold",
+        )
+        .tab_style(
+            style=style.text(color="white"),
+            locations=loc.column_labels()
+        )
+    )
+    
+    return tbl
+
+# Use the theme
+(
+    corporate_table(
+        polars_data,
+        rowname_col="product",
+        title="Q4 Product Summary",
+        subtitle="Revenue and growth metrics"
+    )
+    .fmt_currency(columns="revenue", currency="USD", compact=True)
+    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
+    .cols_label(revenue="Revenue", growth="Growth")
+)
+```
+
+Since `GT` methods return the table object, your theme function can apply base styling and the caller can chain additional formatting.
+
 ## Table factories for repeated reports
 
 When you generate the same type of table repeatedly (daily reports, weekly dashboards), create a factory function:
