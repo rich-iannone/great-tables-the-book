@@ -150,6 +150,8 @@ dense_table = (
 dense_table
 ```
 
+A scale of `0.5` creates a compact table, and `2.0` would create a spacious one. The default is `1.0`. Compact tables are useful for dashboards or side-by-side comparisons where screen space is limited.
+
 ### Row striping
 
 Alternating row colors improve readability for wide tables by helping the reader's eye track across columns. The `opt_row_striping()` method adds subtle shading to every other row:
