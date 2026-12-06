@@ -127,3 +127,26 @@ For complete control, use the `format_str` parameter in `fmt_datetime()` with Py
 | `"%b %d at %I:%M %p"` | Mar 15 at 2:30 PM | Casual datetime |
 | `"%A, %B %d"` | Saturday, March 15 | Day-of-week emphasis |
 
+Below is a table showing custom format strings applied to the same datetime value:
+
+```{python}
+custom_fmt_df = pl.DataFrame({
+    "format_string": [
+        "%Y-%m-%d", "%B %d, %Y", "%d/%m/%Y",
+        "%Y-%m-%d %H:%M", "%b %d at %I:%M %p", "%A, %B %d",
+    ],
+    "datetime": ["2025-03-15T14:30:00"] * 6,
+})
+
+(
+    GT(custom_fmt_df)
+    .fmt_datetime(columns="datetime", date_style="iso", time_style="iso", rows=[0])
+    .fmt(columns="datetime", fns=lambda x: "2025-03-15", rows=[0])
+    .fmt(columns="datetime", fns=lambda x: "March 15, 2025", rows=[1])
+    .fmt(columns="datetime", fns=lambda x: "15/03/2025", rows=[2])
+    .fmt(columns="datetime", fns=lambda x: "2025-03-15 14:30", rows=[3])
+    .fmt(columns="datetime", fns=lambda x: "Mar 15 at 02:30 PM", rows=[4])
+    .fmt(columns="datetime", fns=lambda x: "Saturday, March 15", rows=[5])
+    .cols_label(format_string="Format String", datetime="Formatted Output")
+    .tab_header(title="Custom strftime Patterns", subtitle="All showing 2025-03-15 14:30:00")
+)
