@@ -169,22 +169,13 @@ GT(exibble_datetimes).fmt_datetime(
 
 The first value, `2018-01-01 02:22`, becomes "Jan 1, 2018, 2:22 AM". Other separators are useful too. `sep=" at "` gives "Jan 1, 2018 at 2:22 AM", and `date_style="iso"` with `time_style="iso-short"` and `sep="T"` gives the ISO 8601 form "2018-01-01T02:22".
 
-## Combined datetime formatting
+### Patterns with `format_str=`
 
-### `fmt_datetime()`
+When no pair of styles gives the layout you want, `format_str=` lets you write it yourself as a pattern. The pattern is built from the same fields as the flexible styles. Everything else in the pattern is kept as written:
 
-When you have full datetime values, `fmt_datetime()` combines date and time formatting. This method offers two approaches: using preset styles for the date and time components separately, or using a custom format string for complete control.
-
-```python
-.fmt_datetime(
-    columns="col_name",
-    rows=None,
-    date_style="iso",
-    time_style="iso",
-    format_str=None,      # Optional: strftime format string
-    sep=" ",              # Separator between date and time
-    pattern="{x}",
-    locale=None
+```{python}
+GT(exibble_datetimes).fmt_datetime(
+    columns="datetime", format_str="EEEE, d MMMM y, HH:mm"
 )
 ```
 
