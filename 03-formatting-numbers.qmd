@@ -359,15 +359,15 @@ Use the standard your readers expect. macOS and most storage makers use decimal 
 Some measurements are traditionally given as fractions, such as inches in carpentry and machining, or cups in recipes. `fmt_fraction()` writes decimal values as mixed fractions. The `accuracy=` argument controls the denominator. `"low"` (the default) allows denominators up to 9, `"med"` up to 99, and `"high"` up to 999. A whole number fixes the denominator, so `accuracy=16` gives sixteenths, reduced where possible:
 
 ```{python}
-file_sizes = pl.DataFrame({
-    "file": ["document.pdf", "image.png", "video.mp4", "database.sqlite", "log.txt"],
-    "size_bytes": [245760, 3145728, 1073741824, 52428800, 1024],
-})
+drill_bits = pl.DataFrame({
+    "inches": [0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.5],
+}).with_columns(mm=pl.col("inches") * 25.4)
 
 (
-    GT(file_sizes, rowname_col="file")
-    .fmt_bytes(columns="size_bytes", standard="decimal")
-    .cols_label(size_bytes="File Size")
+    GT(drill_bits)
+    .fmt_fraction(columns="inches", accuracy=16)
+    .fmt_number(columns="mm", decimals=2)
+    .cols_label(inches="Size (in)", mm="Size (mm)")
 )
 ```
 
