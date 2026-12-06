@@ -72,15 +72,15 @@ films_table.tab_options(
 )
 ```
 
-Let's apply style 1 with a blue color theme to see the effect:
+The heading's text turned white. When an option sets a dark background, the text on it is given a light color, so it stays readable. The `table_font_color` option sets the color of the text on a light background, and `table_font_color_light` sets the color used on a dark one.
+
+The `table_*` options apply to the whole table. `table_background_color` is the background of every part that has no background of its own, and `table_font_names`, `table_font_size`, and `table_font_color` set the text everywhere. A part's own option takes precedence over the `table_*` one:
 
 ```{python}
-(
-    GT(cars_data.head(5), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .opt_stylize(style=1, color="blue")
+films_table.tab_options(
+    table_background_color="#FFFBF0",
+    table_font_size="14px",
+    heading_background_color="#EAD9B5",
 )
 ```
 
