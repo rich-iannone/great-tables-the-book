@@ -175,3 +175,31 @@ research_data = pl.DataFrame({
 
 This example demonstrates a common pattern in research and policy tables: a primary source citation (bold), a methodological note (italic), and a data quality caveat (plain text).
 
+### Dashboard summary with data provenance
+
+In business dashboards, source notes are often used to record when the data was extracted and what time periods it covers, so readers know how current the numbers are:
+
+```{python}
+kpi_data = pl.DataFrame({
+    "metric": ["Monthly Active Users", "Revenue per User", "Churn Rate", "NPS Score"],
+    "current": [2450000.0, 12.50, 4.2, 72.0],
+    "previous": [2380000.0, 11.80, 4.5, 68.0],
+})
+
+(
+    GT(kpi_data, rowname_col="metric")
+    .cols_label(current="Current Period", previous="Previous Period")
+    .fmt_integer(columns=["current", "previous"], rows=[0])
+    .fmt_currency(columns=["current", "previous"], rows=[1], currency="USD")
+    .fmt_number(columns=["current", "previous"], rows=[2], decimals=1, pattern="{x}%")
+    .fmt_integer(columns=["current", "previous"], rows=[3])
+    .tab_header(title="Key Performance Indicators")
+    .tab_source_note(
+        source_note=md("Data extracted from internal analytics platform on **2025-01-15**.")
+    )
+    .tab_source_note(
+        source_note="Current period: Dec 2024. Previous period: Nov 2024."
+    )
+)
+```
+
