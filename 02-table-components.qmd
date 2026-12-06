@@ -303,7 +303,7 @@ A single "population" spanner now covers the six columns, and the column labels 
 
 ## The stub and row groups
 
-The stub is a special column on the left side of the table that holds row labels. When present, the stub serves as an identifier for each row, similar to how column labels identify columns. Row groups take this organization further by dividing rows into named sections, each with its own header row. Together, the stub and row groups create vertical structure in a table, making it easier to navigate and understand large datasets.
+The stub holds a label for each row, just as the column labels identify the columns. Row groups divide the rows into named sections, each introduced by a row group label. Together they give the table its vertical structure.
 
 The stub is created when you designate a column for row labels using `rowname_col` in `GT()`. Once a stub exists, you can add a stubhead label (a header for the stub column itself). Row groups appear as labeled sections that visually separate different categories of data and are set up using the `groupname_col` argument.
 
