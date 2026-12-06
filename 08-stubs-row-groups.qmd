@@ -198,7 +198,11 @@ In the data, the United States came first, since the first car in `gtcars` is th
 
 The names in the list are the group values as they are in the data, before any formatting. For a column of numbers, they're numbers, and for a date column, they're dates.
 
-When your table has both a stub and column labels, the stub area has no label by default. The `tab_stubhead()` method adds one, clarifying what the row names represent. Let's add a `"Model"` label to the stub area of the car table:
+Sorting the data in Polars works too, and it's the way to set the order of rows within each group. To sort by a custom order, cast the column to a `pl.Enum` with the categories in that order, then sort by it.
+
+### Missing group values
+
+Rows with a missing value in the group column are put in a group of their own, after the others. Its label is empty. `sub_missing()` on the group column gives it a label, and `None` in `row_group_order()` sets its place:
 
 ```{python}
 (
