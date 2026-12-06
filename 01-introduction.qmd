@@ -45,7 +45,7 @@ economic = pl.DataFrame({
 
 This advantage grows with the data. Fifty rows and five columns are still easy to read in a table. The same information as prose (hundreds of words dense with numbers) would be close to unusable. Tables also support operations that prose cannot: vertical scanning for comparison, horizontal tracking for context, and the kind of rapid cross-referencing that lets a reader answer "Which year had the highest inflation?" in under a second.
 
-Charts and graphs occupy a different niche. They are good at revealing distributional shape, trend direction, and correlation structure: the qualitative skeleton of data. But they sacrifice precision. A bar chart communicating that revenue was "around $1.2 million" is adequate for pattern recognition; a table reporting $1,183,427 is necessary for reconciliation, audit, or contractual compliance. The two formats are complementary, not competing. Effective data communication often requires both.
+Charts and graphs do a different job. They are good at showing the shape of a distribution, the direction of a trend, and how variables relate. But they give up precision. A bar chart showing that revenue was "around $1.2 million" is enough for seeing a pattern, but reconciliation, audits, and contracts need the table's $1,183,427. Many reports need both.
 
 ## A short history of tabular presentation
 
