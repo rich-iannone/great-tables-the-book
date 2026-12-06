@@ -138,7 +138,7 @@ Many formatting methods take a `locale=` argument, which sets conventions such a
 
 The `fmt_number()` and `fmt_date()` calls don't have a `locale=` argument, but both use French conventions. The numbers have a comma as the decimal mark and a space between groups of thousands, and the dates use French day and month names. A formatting method's own `locale=` still takes precedence over the table's.
 
-## The table header and footer
+The `with_locale()` method sets the same default after the table has been created. A formatter uses the locale the table has when the formatter is called, so call `with_locale()` before the formatters it should affect:
 
 A table can have a header with a title and an optional subtitle. The header is optional and appears above the column labels. The title and subtitle can use Markdown formatting, and if the table will be output as HTML, they can also contain HTML.
 
