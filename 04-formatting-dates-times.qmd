@@ -214,13 +214,12 @@ A pattern takes the locale into account for names and words, so `format_str="EEE
 `format_str=` also accepts the format codes used by Python's `strftime()`. Any string that contains a `%` is treated that way:
 
 ```{python}
-(
-    GT(pl.from_pandas(exibble).select("row", "datetime").head(4), rowname_col="row")
-    .fmt_datetime(columns="datetime", format_str="%B %d, %Y at %I:%M %p")
+GT(exibble_datetimes.head(3)).fmt_datetime(
+    columns="datetime", format_str="%B %d, %Y at %I:%M %p"
 )
 ```
 
-The strftime format string gives you complete flexibility: `"%B %d, %Y at %I:%M %p"` produces output like "January 15, 2015 at 2:35 PM", with the literal word "at" embedded between the date and time. Here are the most commonly used strftime codes:
+These are the most common codes:
 
 | Code | Meaning | Example |
 |---|---|---|
