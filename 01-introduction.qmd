@@ -70,11 +70,11 @@ Python has excellent tools for data manipulation (Pandas, Polars), statistical m
 
 The most common approach, letting a DataFrame render in a Jupyter notebook via its default `_repr_html_()` method, produces functional output but nothing approaching publication quality. There are no titles, no source notes, no control over number formatting, no column spanners, and minimal styling. Alternatives exist but tend to be specialized:
 
-- **`Pandas.style`** provides conditional formatting and CSS-based styling, but its API is oriented toward highlighting cells rather than building complete tables. It has no concept of headers, footers, spanners, or source notes.
-- **`tabulate`** generates plain-text or lightweight HTML/Markdown tables, optimized for terminal output rather than publication.
-- **`Rich`** renders well-formatted tables in the terminal but does not target HTML, notebooks, or document workflows.
-- **`itables`** adds interactive DataTables.js widgets to notebooks but focuses on interactivity rather than static presentation quality.
-- **`Plotly`** can produce figure-based tables through `go.Table`, but these are images rendered through a plotting engine and they lack the semantic structure (selectable text, accessibility, proper HTML) of real tables.
+- **Pandas `Styler`** (the `.style` accessor) adds number formatting, CSS styling, and conditional highlighting, and it can set a caption and display multi-level column headers. It has no notion of a subtitle, a stubhead, footnotes, or source notes, and it applies only to Pandas DataFrames.
+- **`tabulate`** prints rows and columns as plain text, Markdown, HTML, or LaTeX. It's meant for quick output, and it has no table parts beyond a header row.
+- **Rich** draws well-formatted tables in the terminal. It's designed for console output rather than for documents.
+- **itables** displays DataFrames as interactive DataTables widgets, with sorting, searching, and paging. Its focus is browsing data rather than presenting it.
+- **Plotly** can draw a table inside a figure with `go.Table`. The result is a graphic, not an HTML table, so it lacks the structure that screen readers and copy-and-paste depend on.
 
 None of these tools covers the whole process that a publication-quality table needs: starting from raw data, defining the table's parts (headers, footers, stubs, spanners), formatting values by type, styling chosen parts of the table, and writing the result to the formats people actually use. **Great Tables** was written to cover that process. It also makes interactive tables, so the same table definition can be published as a static table or browsed interactively.
 
