@@ -117,13 +117,10 @@ ecoli = pl.DataFrame({
 })
 
 (
-    GT(scores, rowname_col="student")
-    .fmt(
-        columns="improvement",
-        fns=lambda x: f"+{x}" if x > 0 else ("—" if x == 0 else str(x))
-    )
-    .cols_label(score="Score", improvement="Change")
-    .tab_header(title="Student Performance")
+    GT(ecoli, rowname_col="site")
+    .fmt_number(columns="ecoli", decimals=1)
+    .sub_large_vals(columns="ecoli", threshold=2419.6, large_pattern=">{x}")
+    .cols_label(ecoli="E. coli (per 100 mL)")
 )
 ```
 
