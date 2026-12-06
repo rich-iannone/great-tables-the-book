@@ -2,3 +2,14 @@
 jupyter: great-tables-book
 ---
 
+# Source notes {#sec-source-notes}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc
+from great_tables.data import gtcars, exibble, towny, sp500
+import polars as pl
+```
+
+Source notes tell readers where the data came from, when it was collected, and what caveats apply. Without them, readers can't tell how far to trust a table, however well it's formatted.
+
