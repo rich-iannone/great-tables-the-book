@@ -51,7 +51,7 @@ The default style is `"iso"`, which gives `2015-01-15`. That form is unambiguous
 | `"year_week"` | 2000-W09 |
 | `"year_quarter"` | 2000-Q1 |
 
-For a complete reference of all available date styles, see Appendix A.
+Each named style has a fixed order of parts. `"month_day_year"` always puts the month first and `"day_month_year"` always puts the day first, whatever the locale. With a locale, the month and weekday names are translated but the order stays the same. In German, `"month_day_year"` gives "Februar 29, 2000", which no German reader would write.
 
 Locale-aware date formatting matters for international audiences. When you provide a `locale`, month and day names are translated, and the ordering of date components changes to match regional conventions. Here we format the same date for several countries, each seeing a familiar format:
 
