@@ -12,21 +12,15 @@ import polars as pl
 
 Some things a reader needs to know don't fit in a table's cells or labels. A column label might need a definition, a value might need an explanation, and the whole table needs to say where its data came from. The *footer* at the bottom of the table holds two kinds of notes for this. *Footnotes* are tied to particular parts of the table by marks, like the small numbers in a printed book. *Source notes* apply to the whole table and have no marks. When a table has both, the footnotes come first.
 
-In **Great Tables**, source notes live in the footer area at the bottom of the table. They carry no footnote marks (they apply to the entire table, not individual cells) and appear in the order they are added. This chapter covers how to add, format, and style source notes effectively.
+::: {.callout-note}
+## In the **gt** book
 
-## Adding source notes
+This chapter corresponds to Chapter 9 (Footnotes and source notes) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
+:::
 
-### `tab_source_note()`
+## Adding footnotes
 
-The `tab_source_note()` method adds a note to the footer area of the table:
-
-```python
-.tab_source_note(
-    source_note="Your source text here"
-)
-```
-
-Let's add a simple source note to a table of high-performance cars. The note will cite the data's origin:
+`tab_footnote()` adds a footnote. It takes the text of the note and the location to mark, given with the `loc` functions that @sec-table-components introduced. This table shows the six largest municipalities in Ontario, from `towny`, with a footnote on a column label and another on one cell:
 
 ```{python}
 cars = (
