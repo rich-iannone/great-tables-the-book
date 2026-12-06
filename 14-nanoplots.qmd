@@ -2,3 +2,12 @@
 jupyter: great-tables-book
 ---
 
+# Nanoplots {#sec-nanoplots}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc, nanoplot_options
+from great_tables.data import towny, sp500
+import polars as pl
+```
+
