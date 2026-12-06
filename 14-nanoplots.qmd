@@ -387,3 +387,17 @@ weather = pl.DataFrame({
 
 The bar plots show the seasonal patterns: Phoenix and Denver have large summer peaks, Miami stays relatively flat year-round, and Seattle's temperatures are moderate with a gentler summer bump. Each bar represents one month (January through December, left to right), so readers can quickly compare the same month across cities.
 
+## Summary
+
+This chapter covered nanoplots in **Great Tables**:
+
+- **`fmt_nanoplot()`**: Creates inline charts from numeric data in cells
+- **Plot types**: Line plots (`"line"`), bar plots (`"bar"`), box plots (`"boxplot"`)
+- **Reference lines**: Mark thresholds, means, medians, or custom values
+- **Reference areas**: Shade bands between two values (e.g., IQR)
+- **`nanoplot_options()`**: Fine-grained control over appearance, colors, and visibility
+- **Data formats**: Delimited strings or list columns
+
+Nanoplots sit between summary statistics and full charts. They show trends and distributions next to the numbers they describe.
+
+@sec-output-formats covers exporting finished tables to HTML files, images, and other formats.
