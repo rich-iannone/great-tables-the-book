@@ -21,7 +21,7 @@ Once we have the input data for the table to present, we need to decide which of
 
 ## Making a table: start with `GT()`
 
-When you provide table data to the `GT()` constructor, it generates a GT table object. This function is the initial step in a typical **Great Tables** workflow. Once you possess the GT table object, you have the ability to perform styling transformations before rendering it as a display table.
+Passing table data to the `GT()` constructor creates a GT table object. This is the first step in a typical **Great Tables** workflow. You then call methods on the GT object to format and style it before it's rendered as a display table.
 
 Here is the constructor's signature:
 
