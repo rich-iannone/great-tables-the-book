@@ -2,7 +2,7 @@
 jupyter: great-tables-book
 ---
 
-# Table styling and options {#sec-styling}
+# Styling the table {#sec-styling}
 
 ```{python}
 #| echo: false
