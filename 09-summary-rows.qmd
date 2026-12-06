@@ -101,3 +101,36 @@ The summary rows are computed from each group's rows in the table, and they move
 
 Group summary rows also work with `tab_options(row_group_as_column=True)`, where they sit inside their group's cell, with their labels in the stub. With a stub of more than one column, each summary label spans all of the stub's columns.
 
+## Summaries built from several columns
+
+Summary values don't have to come from one column each. An expression can use any columns of the data, including hidden ones, and `alias()` names the column it fills. `fns=` also takes a list of expressions for one row, so each column can be computed in its own way.
+
+This matters for rates and averages. The rate of growth of a group isn't the mean of its members' rates, since a large town and a village would count the same. It's the growth of the group's total. Here a `change` column gives each municipality's growth from 2001 to 2021, and the summary rows compute it from the sums:
+
+```{python}
+towns_change = towns.select(
+    "census_div", "name", "population_2001", "population_2021",
+    change=pl.col("population_2021") / pl.col("population_2001") - 1,
+)
+
+total_row = [
+    pl.col("population_2001", "population_2021").sum(),
+    (pl.col("population_2021").sum() / pl.col("population_2001").sum() - 1).alias("change"),
+]
+
+def fmt_count_or_pct(x):
+    if isinstance(x[0], int):
+        return vals.fmt_integer(x)
+    return vals.fmt_percent(x, decimals=1)
+
+(
+    GT(towns_change, rowname_col="name", groupname_col="census_div")
+    .tab_stubhead(label="Municipality")
+    .fmt_integer(columns=["population_2001", "population_2021"])
+    .fmt_percent(columns="change", decimals=1)
+    .summary_rows(fns={"Total": total_row}, fmt=fmt_count_or_pct)
+    .grand_summary_rows(fns={"All three": total_row}, fmt=fmt_count_or_pct)
+    .cols_label(population_2001="2001", population_2021="2021", change="Change")
+)
+```
+
