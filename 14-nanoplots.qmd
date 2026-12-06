@@ -11,3 +11,7 @@ from great_tables.data import towny, sp500
 import polars as pl
 ```
 
+Some patterns are easier to see than to read. A column of numbers can tell you that revenue went up, but a tiny line chart in the same row shows you *how* it went up: was it a steady climb, a sudden spike, or a volatile zigzag? Nanoplots ("word-sized graphics" in Edward Tufte's terminology) are small charts placed in table cells. Readers get the exact numbers and the shape of the data in the same row.
+
+**Great Tables** supports nanoplots through the `fmt_nanoplot()` method. You can create line plots, bar plots, and box plots, all rendered as small SVG graphics that sit next to your data. This chapter covers how to create nanoplots, customize them, and use them well.
+
