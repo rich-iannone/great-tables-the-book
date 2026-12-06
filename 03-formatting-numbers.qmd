@@ -624,11 +624,28 @@ largest = (
 total_text = vals.fmt_number([total_2025], compact=True, n_sigfig=3)[0]
 
 (
-    GT(data)
-    .fmt(
-        fns=lambda x: f"<span style='color: {'green' if x == 'active' else 'red'};'>{x}</span>",
-        columns="status"
+    GT(largest, rowname_col="country_name")
+    .tab_header(
+        title="The ten most populous countries in 2025",
+        subtitle=f"Compared with the {total_text} people in all 215 countries in the data",
     )
+    .fmt_integer(columns="rank")
+    .fmt_number(columns="population", scale_by=1 / 1e6, decimals=1)
+    .fmt_percent(columns="share", decimals=1)
+    .fmt_percent(columns="growth", decimals=0, force_sign=True)
+    .fmt_percent(
+        columns="growth",
+        rows=pl.col("growth").abs() < 0.05,
+        decimals=1,
+        force_sign=True,
+    )
+    .cols_label(
+        rank="Rank",
+        population="Population (millions)",
+        share="Share of total",
+        growth="Growth since 2015",
+    )
+    .tab_source_note(source_note="Data: the countrypops dataset in Great Tables.")
 )
 ```
 
