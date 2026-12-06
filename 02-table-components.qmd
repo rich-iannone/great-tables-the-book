@@ -257,9 +257,7 @@ Let's take a few columns from `gtcars` and put the performance figures under one
 
 The six performance columns are now grouped under "Performance", separate from the year and body style. With the default `gather=True`, columns given to a spanner are moved next to each other if they aren't already, so the spanner always covers one block of columns.
 
-With the default `gather=True` option, columns selected for a particular spanner will be moved so that there is no separation between them. This behavior ensures the spanner visually covers a contiguous block of columns.
-
-Consecutive calls of `tab_spanner()` can stack spanners on top of each other. If a new spanner shares one or more columns with an existing spanner, the new one is placed a level above it. Let's look at an example where we set up three level-one spanners for row information, numeric values, and text values, then place a level-two spanner that groups the numeric and text spanners together:
+A spanner goes on the lowest level where it fits. A spanner over other spanners goes on the level above them. Here we add three spanners just above the column labels, then a fourth one over two of them:
 
 ```{python}
 exibble_narrow = pl.from_pandas(exibble).head(3)
