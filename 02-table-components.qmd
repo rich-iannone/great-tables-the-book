@@ -89,9 +89,9 @@ This dataset has `row` and `group` columns. The values in `row` are unique, whic
 GT(exibble, rowname_col="row")
 ```
 
-This sets up a table with a stub. The row labels are placed within the stub column, and a vertical dividing line has been placed on the right-hand side.
+The row labels are now in the stub column, and a vertical line separates the stub from the body.
 
-The `group` column can be used to divide the rows into discrete groups. Within that column, we see repetitions of the values `"grp_a"` and `"grp_b"`. These serve both as ID values and the initial label for the groups. With the `groupname_col` argument in `GT()`, we can set up the row groups immediately upon creation of the table.
+The `group` column can be used to divide the rows into groups. It contains the values `"grp_a"` and `"grp_b"`, which serve both as group IDs and as the initial group labels. Pass its name to `groupname_col=` to set up row groups:
 
 ```{python}
 GT(exibble, rowname_col="row", groupname_col="group")
