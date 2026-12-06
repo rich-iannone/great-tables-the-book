@@ -17,13 +17,33 @@ import polars as pl
 This table lists eight films from the competition at the Cannes Film Festival in 1994 and 1995, from the `films` dataset. It has a heading, a stub, row groups, column labels, and a source note, so the options for each of those parts can be seen. It's saved as `films_table`:
 
 ```{python}
-#| echo: false
-cars_data = (
-    pl.from_pandas(gtcars)
-    .select("model", "mfr", "hp", "msrp")
-    .sort("hp", descending=True)
-    .head(6)
+picks = [
+    "Pulp Fiction", "Three Colours: Red", "Burnt by the Sun", "To Live",
+    "Underground", "La haine", "Dead Man", "Ed Wood",
+]
+
+cannes = (
+    data.pl.films
+    .filter(pl.col("year").is_in([1994, 1995]), pl.col("title").is_in(picks))
+    .select("year", "title", "director", "countries_of_origin", "run_time")
 )
+
+films_table = (
+    GT(cannes, rowname_col="title", groupname_col="year")
+    .tab_header(
+        title="Films in competition at Cannes",
+        subtitle="A selection from 1994 and 1995",
+    )
+    .tab_stubhead(label="Film")
+    .cols_label(
+        director="Director",
+        countries_of_origin="Countries",
+        run_time="Run time",
+    )
+    .tab_source_note(source_note="Countries are given as ISO 3166 codes.")
+)
+
+films_table
 ```
 
 ## Pre-designed themes
