@@ -13,7 +13,7 @@ import polars as pl
 
 ## Why tables still matter
 
-Data professionals spend enormous effort learning to wrangle, model, and visualize data. Far less attention goes to *presenting* it. This asymmetry is puzzling when you consider how often the final output of an analysis is not a chart or a model but a table: a structured grid of values meant to be read, compared, and acted upon by another human being. Regression coefficients, financial summaries, experimental results, inventory reports, API usage metrics, all of these naturally take tabular form, and all of them benefit from careful presentation.
+Data professionals spend enormous effort learning to wrangle, model, and visualize data. Far less attention goes to *presenting* it. This is odd, given how often the final output of an analysis is a table rather than a chart or a model: a grid of values that someone else will read, compare, and act on. Regression coefficients, financial summaries, experimental results, inventory reports, and API usage metrics all take tabular form, and all of them benefit from careful presentation.
 
 Yet the default output of most analytical tools treats tables as an afterthought. A Pandas DataFrame renders in a notebook with generic styling. A dictionary dumped to the console is barely legible. The implicit message is that tables are raw material, not finished products. This book takes the opposite view: a well-constructed table is an act of communication, and communication deserves craft.
 
