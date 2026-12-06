@@ -461,9 +461,9 @@ The table uses:
 - a footnote on the average price column
 - a source note in the footer
 
-## Conclusion
+The veggie group has no XL or XXL rows, because no veggie pizzas were sold in those sizes. The table shows only the combinations present in the data.
 
-This chapter covered the structural parts of a GT table: the `GT()` constructor, the header, the footer, spanners, the stub, and row groups.
+## Summary
 
 These parts organize the data before any formatting or styling is applied. The header gives context, the stub and row groups organize the rows, column labels and spanners organize the columns, and the footer holds supporting information.
 
