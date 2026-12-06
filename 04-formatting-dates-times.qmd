@@ -88,9 +88,25 @@ Notice that German puts the day first and writes "29. Feb." with periods, while 
 `fmt_time()` works like `fmt_date()`, with `time_style=` in place of `date_style=`. It accepts time values, datetime values (only the time part is shown), and strings like `"14:35"` or `"14:35:00"`. Here are the times in `exibble`, shown on a 12-hour clock:
 
 ```{python}
-intl_dates = pl.DataFrame({
-    "country": ["United States", "France", "Germany", "Japan"],
-    "event_date": ["2025-06-15", "2025-06-15", "2025-06-15", "2025-06-15"],
+exibble_times = data.pl.exibble.select("char", "time")
+
+GT(exibble_times).fmt_time(columns="time", time_style="hm")
+```
+
+The time styles follow the same two patterns as the date styles. The named styles are `"iso"` (14:35:00), `"iso-short"` (14:35), `"h_m_s_p"` (2:35:00 PM), `"h_m_p"` (2:35 PM), and `"h_p"` (2 PM). The flexible styles use these fields:
+
+- `H` is the hour on a 24-hour clock and `h` is the hour on a 12-hour clock.
+- `m` is minutes and `s` is seconds.
+- `B` is a period of the day, such as "in the afternoon".
+- `E` is the day of the week.
+- `v` is the time zone.
+
+So `"Hm"` gives "14:35", `"hms"` gives "2:35:00 PM", and `"Bhm"` gives "2:35 in the afternoon". This table shows several of them side by side:
+
+```{python}
+times = ["06:10", "12:00", "14:35", "21:30"]
+time_demo = pl.DataFrame({
+    "iso": times, "Hm": times, "hm": times, "Bhm": times, "h": times,
 })
 
 (
