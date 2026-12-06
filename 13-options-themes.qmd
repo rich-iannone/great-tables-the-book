@@ -379,7 +379,70 @@ The added CSS is placed after the CSS that the table makes, so a rule that targe
 
 The table's own classes, like `gt_title`, `gt_col_heading`, `gt_row`, and `gt_sourcenote`, can be found by inspecting a table in the browser. They may change between releases, so CSS that targets them should be checked after an upgrade.
 
-Most finished tables use several of these methods together. This regional revenue table uses data coloring, header styles, a Google Font, and adjusted padding:
+## Pages with many tables
+
+Each table in HTML comes with all of its CSS, and most of that CSS is the same for every table. On a page with many tables, the page can hold that CSS once. `shared_css()` returns it, and a table made with `opt_shared_css()` leaves it out:
+
+```{python}
+from great_tables import shared_css
+
+full = films_table.as_raw_html()
+lean = films_table.opt_shared_css().as_raw_html()
+
+len(full), len(lean), len(shared_css())
+```
+
+Without the shared CSS, this table's HTML is about a sixth of its full size. A table with no theme and no options has no CSS of its own. A table with a theme, with options, or with CSS from `opt_css()` keeps the CSS for those, and they take precedence over the shared CSS.
+
+The shared CSS is a string. It goes into a `<style>` element in the page's `<head>`, or into a `.css` file, after the page's other stylesheets:
+
+```python
+tables = "".join(
+    t.opt_shared_css().as_raw_html() for t in [table_1, table_2, table_3]
+)
+
+page = f"""
+<html>
+<head><style>{shared_css()}</style></head>
+<body>{tables}</body>
+</html>
+"""
+```
+
+In a notebook, `shared_css()` in a cell of its own shows as a `<style>` element. The tables are unstyled if that cell's output is cleared.
+
+The shared CSS can hold a theme for the page's tables. Give the theme to `shared_css()`, and give the same theme to each table with `opt_shared_css(theme=)`. The tables then have the theme without repeating its CSS.
+
+A table still comes with all of its CSS, whatever `opt_shared_css()` says, where its HTML has to work alone. That's the case for a page that the table makes with `as_raw_html(make_page=True)`, for `show()`, for email HTML from `inline_css=True`, and for images saved with `gtsave()`.
+
+## Which setting wins
+
+A value can come from several places. For each option, the first of these that has a value is used:
+
+1. `tab_options()`, or an `opt_*()` method, including `opt_stylize()`.
+2. In dark mode, an option in the theme's `dark=`.
+3. An option in the theme.
+4. In dark mode, the theme's `dark=` color token, then the built-in dark color.
+5. The theme's token.
+6. The default.
+
+So an option set on the table takes precedence over the same option in its theme, and an option in a theme takes precedence over the token that would set it. Here the theme's `border` token sets every light gray line, and `tab_options()` changes the lines between the rows:
+
+```{python}
+films_table.opt_theme(Theme(border="#C0392B")).tab_options(
+    table_body_hlines_color="#EEEEEE"
+)
+```
+
+The lines between the rows are a pale gray, and the other lines are red. The order of the calls doesn't matter, since the theme is kept apart from the table's options. `opt_theme()` before or after `tab_options()` gives the same table.
+
+The padding and font shortcuts compute their values from the table's options, not from the theme. `opt_vertical_padding(scale=2)` on a table whose theme sets `data_row_padding="3px"` doubles the default 8 pixels, and the rows get 16 pixels.
+
+`tab_style()` is applied on top of all of these, so a style on a cell takes precedence over the options and the theme.
+
+## Putting it all together
+
+A theme can be written once and used for every table in a report. This one sets a font stack, the border and stripe colors, tighter rows, a left-aligned heading, and bold column labels, with colors for dark mode:
 
 ```{python}
 sales_data = pl.DataFrame({
