@@ -67,6 +67,31 @@ Column labels can include Markdown or HTML formatting using the `md()` and `html
 
 The `md()` helper renders Markdown syntax (bold, italic, line breaks), while `html()` allows any HTML markup. The `&shy;` entity (soft hyphen) is especially useful in narrow columns: it inserts a potential line break that only appears when the column is too narrow for the full word.
 
+#### Units notation in labels
+
+When your columns represent physical measurements, units notation typesets the units properly. Wrap the units expression in double curly braces within `md()`:
+
+```{python}
+physics_data = pl.DataFrame({
+    "material": ["Steel", "Aluminum", "Copper"],
+    "density": [7850, 2700, 8960],
+    "conductivity": [50.2, 237.0, 401.0],
+    "specific_heat": [0.49, 0.90, 0.39],
+})
+
+(
+    GT(physics_data, rowname_col="material")
+    .cols_label(
+        density=md("Density {{kg/m^3}}"),
+        conductivity=md("Thermal Conductivity {{W/m*K}}"),
+        specific_heat=md("Specific Heat {{J/g*degC}}")
+    )
+    .fmt_number(columns="density", use_seps=True, decimals=0)
+    .fmt_number(columns="conductivity", decimals=1)
+    .fmt_number(columns="specific_heat", decimals=2)
+)
+```
+
 ## Column alignment
 
 ### `cols_align()`
