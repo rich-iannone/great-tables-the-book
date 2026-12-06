@@ -20,6 +20,41 @@ Before generating tables, it helps to know the parts that make up a table. Havin
 This chapter corresponds to Chapter 2 (Table components) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
 :::
 
+## The parts of a table
+
+These are the parts of a table, from top to bottom:
+
+- the **table header** (optional), with a title and possibly a subtitle
+- the **column labels**, optionally grouped under **spanner labels**
+- the **stub** (optional), with a label for each row, and its **stubhead** label above it
+- **row groups** (optional), each introduced by a row group label
+- the **table body**, with the columns and rows of cells, and any **summary rows**
+- the **table footer** (optional), with footnotes and source notes
+
+The following table labels each part with its own name. It's built with the methods covered in this chapter:
+
+```{python}
+#| echo: false
+parts = pl.DataFrame({
+    "group": ["Row group label", "Row group label"],
+    "stub": ["Row label", "Row label"],
+    "col_a": ["Cell", "Cell"],
+    "col_b": ["Cell", "Cell"],
+    "col_c": ["Cell", "Cell"],
+})
+
+(
+    GT(parts, rowname_col="stub", groupname_col="group")
+    .tab_header(title="Title", subtitle="Subtitle")
+    .tab_stubhead(label="Stubhead label")
+    .tab_spanner(label="Spanner label", columns=["col_a", "col_b"])
+    .cols_label(col_a="Column label", col_b="Column label", col_c="Column label")
+    .tab_footnote(footnote="Footnote", locations=loc.column_labels(columns="col_c"))
+    .tab_source_note(source_note="Source note")
+)
+```
+
+Once we have the input data for the table, we need to decide which of these parts to use. Most of the methods that add or change a part begin with `tab_`, and a part is only displayed when it has content. For example, there's no footer unless you add a footnote or a source note. Every table starts with the `GT()` class.
 
 ## Making a table: start with `GT()`
 
