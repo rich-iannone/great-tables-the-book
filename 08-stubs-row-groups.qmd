@@ -65,16 +65,23 @@ A stub can have more than one column. Passing a list of columns to `rowname_col=
 Quarterly results are a good fit, since each quarter belongs to a year. This table uses daily prices from `sp500` to find the open, high, low, and close of the S&P 500 index in each quarter of 2024 and 2025:
 
 ```{python}
-# Define custom group order by sorting the data
-group_order = {"Ferrari": 1, "Porsche": 2, "Ford": 3}
-
-cars_ordered = (
-    cars_grouped
-    .with_columns(
-        sort_key=pl.col("mfr").replace_strict(group_order).cast(pl.Int32)
+quarters = (
+    data.pl.sp500
+    .with_columns(pl.col("date").str.to_date())
+    .filter(pl.col("date").dt.year().is_between(2024, 2025))
+    .sort("date")
+    .group_by(
+        year=pl.col("date").dt.year(),
+        quarter=pl.col("date").dt.quarter(),
+        maintain_order=True,
     )
-    .sort("sort_key", "msrp", descending=[False, True])
-    .drop("sort_key")
+    .agg(
+        open=pl.col("open").first(),
+        high=pl.col("high").max(),
+        low=pl.col("low").min(),
+        close=pl.col("close").last(),
+    )
+    .with_columns(change=pl.col("close") / pl.col("open") - 1)
 )
 
 (
