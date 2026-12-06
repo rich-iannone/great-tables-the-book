@@ -106,16 +106,11 @@ As a reminder, units are separated by spaces, `^` makes an exponent, `_` makes a
 `cols_label_with()` makes labels with a function. The function gets each column's name and returns its label. This turns every snake_case name in a table into a readable label at once:
 
 ```{python}
-labels = {
-    "mfr": "Manufacturer",
-    "model": "Model",
-    "year": "Year",
-    "hp": "Horsepower",
-}
-
 (
-    GT(gtcars_mini.select("mfr", "model", "year", "hp").head(3))
-    .cols_label(**labels)
+    GT(data.pl.gtcars.select("model", "year", "bdy_style", "hp", "trq", "ctry_origin").head(4))
+    .fmt_integer(columns=["hp", "trq"])
+    .cols_label_with(fn=lambda name: name.replace("_", " ").capitalize())
+    .cols_label(bdy_style="Body style", hp="Horsepower", trq="Torque", ctry_origin="Country")
 )
 ```
 
