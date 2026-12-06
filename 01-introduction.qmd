@@ -182,7 +182,7 @@ The book is organized into six parts.
 
 **Part I: Getting Started** (Chapters 1–2) introduces the library and its structural model. Chapter 2 covers the basic components: the `GT()` constructor, headers, column labels, spanners, stubs, and row groups.
 
-**Part II: Formatting Data** (Chapters 3–5) covers the `fmt_*()` family of methods. Chapter 3 treats numeric formatting (decimals, currencies, percentages, scientific notation, bytes). Chapter 4 covers dates, times, Markdown, images, flags, icons, and units notation. Chapter 5 addresses substitution functions for missing and zero values, plus custom formatting with `fmt()`.
+**Part IV, Styling and Presentation,** covers how a table looks. @sec-styling applies styles to chosen parts of a table with `tab_style()`. @sec-colorizing colors cells by their values. @sec-options-themes covers table-wide options, fonts, and themes. @sec-nanoplots places small line, bar, and box plots inside cells.
 
 **Part III: Table Structure** (Chapters 6–7) covers column-level operations (labeling, width, alignment, ordering, hiding) and row-level organization (groups, stubs, ordering).
 
