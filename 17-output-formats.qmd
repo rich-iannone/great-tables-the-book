@@ -65,3 +65,25 @@ table.save("my_table.html")
 
 The resulting HTML file is self-contained and can be opened in any browser. This is useful for sharing tables via email, uploading to web servers, or archiving.
 
+## PNG image output
+
+For presentations, reports, and social media, PNG images are often the most portable format. The `save()` method also supports `.png` output:
+
+```python
+table.save("my_table.png")
+```
+
+PNG export requires a browser engine under the hood (typically handled by the `selenium` package). Make sure it's installed:
+
+```bash
+pip install selenium
+```
+
+You can control the image quality and scaling:
+
+```python
+table.save("my_table.png", scale=2)  # 2x resolution for retina displays
+```
+
+A `scale` of `2` produces a high-DPI image that looks crisp on modern displays and in print.
+
