@@ -2,3 +2,5 @@
 jupyter: great-tables-book
 ---
 
+# Interactive tables {#sec-interactive-tables}
+
