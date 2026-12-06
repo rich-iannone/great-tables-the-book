@@ -471,42 +471,12 @@ constants = data.pl.constants.filter(
 ).select("name", "value", "units")
 
 (
-    GT(sales_data, rowname_col="region")
-    .tab_header(
-        title="Regional Revenue by Quarter",
-        subtitle="All figures in USD"
-    )
-    .tab_spanner(label="2024 Revenue", columns=["q1_revenue", "q2_revenue", "q3_revenue", "q4_revenue"])
-    .cols_label(
-        q1_revenue="Q1", q2_revenue="Q2",
-        q3_revenue="Q3", q4_revenue="Q4"
-    )
-    .fmt_currency(
-        columns=["q1_revenue", "q2_revenue", "q3_revenue", "q4_revenue"],
-        currency="USD",
-        compact=True
-    )
-    .data_color(
-        columns=["q1_revenue", "q2_revenue", "q3_revenue", "q4_revenue"],
-        palette="Greens",
-        domain=[90000, 165000]
-    )
-    .tab_style(
-        style=[
-            style.fill(color="#1a5276"),
-            style.text(color="white", weight="bold")
-        ],
-        locations=loc.column_labels()
-    )
-    .tab_style(
-        style=[
-            style.fill(color="#1a5276"),
-            style.text(color="white")
-        ],
-        locations=loc.spanner_labels(ids=["2024 Revenue"])
-    )
-    .opt_table_font(font=google_font("Inter"))
-    .opt_horizontal_padding(scale=1.2)
+    GT(constants, rowname_col="name")
+    .tab_header(title="Five of the defining constants of the SI")
+    .fmt_scientific(columns="value", decimals=4)
+    .fmt_units(columns="units")
+    .cols_label(value="Value", units="Units")
+    .opt_theme(house)
 )
 ```
 
