@@ -377,11 +377,15 @@ The first note contains a link and the second is in italics. Because source note
 
 ## Removing parts
 
-For a complete reference, see Appendix B.
+Each part added with a `tab_*()` method can be removed again with a matching `rm_*()` method:
 
-### Hiding columns with `cols_hide()`
+- `rm_header()` removes the title and subtitle
+- `rm_stubhead()` removes the stubhead label
+- `rm_spanners()` removes spanners, either all of them, those with given IDs (`spanners=`), or those on given levels (`levels=`)
+- `rm_footnotes()` removes footnotes, either all of them or those at given positions
+- `rm_source_notes()` removes source notes, either all of them or those at given positions
 
-Sometimes you need columns for calculations or row grouping but don't want them displayed. The `cols_hide()` method removes columns from the visual output while keeping them accessible for other **Great Tables** operations:
+These are useful when one function builds a table and another adapts it. A report might share a base table across several outputs and drop the header in one where the surrounding page already has a title:
 
 ```{python}
 (
