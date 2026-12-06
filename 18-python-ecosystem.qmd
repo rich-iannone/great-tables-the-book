@@ -36,3 +36,23 @@ polars_data = pl.DataFrame({
 )
 ```
 
+The Polars DataFrame is handed directly to `GT()`, and its column types are used to inform default formatting behavior. This is the pattern used throughout most of this book.
+
+### Pandas workflow
+
+```{python}
+# Pandas DataFrame (also accepted directly)
+pandas_data = pd.DataFrame({
+    "product": ["Widget A", "Widget B", "Widget C"],
+    "revenue": [125000, 89000, 156000],
+    "growth": [12.5, -3.2, 8.7],
+})
+
+(
+    GT(pandas_data, rowname_col="product")
+    .fmt_currency(columns="revenue", currency="USD", compact=True)
+    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
+    .cols_label(revenue="Revenue", growth="Growth")
+)
+```
+
