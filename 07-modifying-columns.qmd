@@ -176,15 +176,18 @@ By default, each column is as wide as its content needs. `cols_width()` sets wid
 
 ```{python}
 (
-    GT(gtcars_mini.head(3))
-    .cols_label(mfr="Manufacturer", model="Model", msrp="Price")
-    .cols_width(cases={
-        "mfr": "25%",
-        "model": "25%",
-        "msrp": "20%",
+    GT(gtcars_mini, rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .cols_width({
+        stub: px(140),
+        "mfr": px(120),
+        "year": px(70),
+        "hp": px(70),
+        "mpg_c": px(70),
+        "msrp": px(110),
     })
-    .cols_hide(columns=["year", "hp", "mpg_c"])
-    .fmt_currency(columns="msrp", currency="USD")
 )
 ```
 
