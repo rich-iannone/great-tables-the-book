@@ -134,6 +134,23 @@ budget = pl.DataFrame({
 )
 ```
 
+The `level` column says how far each row should be indented. It's hidden, but the Polars expressions in `rows=` can still use it. Keeping the level in the data like this means the table code doesn't need to list the rows by name.
+
+`indent=` takes a level from 0 (no indent) to 5. It can also be `"increase"`, the default, or `"decrease"`, which move the rows one level from where they are. Calling `tab_stub_indent(rows=["Fire"])` twice would indent that row by two levels. Indentation is also kept in LaTeX output. With a hierarchical stub, it's applied to the column of row labels.
+
+## Row groups
+
+Row groups divide the rows into sections, each with a label row across the table. They're made by giving a column to `groupname_col=`. As with the stub, the column is no longer shown in the body, so there's no need to hide it.
+
+This table shows weather observations from Gibraltar on three days in May 2023, four for each day. The dates are the groups and the times are the row labels:
+
+```{python}
+weather = (
+    data.pl.gibraltar
+    .with_columns(pl.col("date").str.to_date())
+    .filter(
+        pl.col("date") <= pl.date(2023, 5, 3),
+        pl.col("time").is_in(["05:50", "11:50", "17:50", "23:50"]),
     )
     .sort("region", "population", descending=[False, True])
     .select("region", "country_name", "population")
