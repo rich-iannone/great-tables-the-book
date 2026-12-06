@@ -522,9 +522,12 @@ amounts = pl.DataFrame({"value": [1234567.891, 9876.54, 42.1]}).with_columns(
 )
 
 (
-    GT(revenue_cents, rowname_col="product")
-    .fmt_currency(columns="revenue_cents", currency="USD", scale_by=0.01)
-    .cols_label(revenue_cents="Revenue")
+    GT(amounts.drop("value"))
+    .fmt_number(columns="en", locale="en")
+    .fmt_number(columns="de", locale="de")
+    .fmt_number(columns="fr", locale="fr")
+    .fmt_number(columns="de_ch", locale="de-CH")
+    .cols_label(en="en", de="de", fr="fr", de_ch="de-CH")
 )
 ```
 
