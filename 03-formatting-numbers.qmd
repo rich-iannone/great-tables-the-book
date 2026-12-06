@@ -69,21 +69,19 @@ A Polars expression is usually the clearest choice, because it says which rows a
 
 ### The last call wins
 
-To present large numbers in a shorter form, use the `compact` option. Let's use the `countrypops` dataset to demonstrate:
+The example above formats the `num` column twice. When two formatters target the same cell, the one called last decides how the cell looks. That makes it easy to set a general format for a column and then override it for some rows. The order matters, though. If the two calls above were swapped, the second call (with `decimals=2` for every row) would replace the first.
+
+Each method returns a new table and leaves the original one unchanged. This lets you build up a table in steps, including in a loop:
 
 ```{python}
-pop_wide = (
-    pl.from_pandas(countrypops)
-    .filter(pl.col("country_code_3").is_in(["CHN", "IND", "USA", "PAK", "IDN"]))
-    .filter((pl.col("year") > 1975) & (pl.col("year") % 10 == 0))
-    .pivot(on="year", index="country_code_3", values="population")
-    .sort("country_code_3")
-)
+values = pl.DataFrame({"dec": [0, 1, 2, 3], "value": [3.14159265] * 4})
 
-(
-    GT(pop_wide, rowname_col="country_code_3")
-    .fmt_number(compact=True)
-)
+pi_table = GT(values, rowname_col="dec")
+
+for d in range(4):
+    pi_table = pi_table.fmt_number(columns="value", rows=[d], decimals=d)
+
+pi_table
 ```
 
 With `compact=True`, population values in the millions and billions are automatically scaled and decorated with `"M"` and `"B"` suffixes respectively. This makes the table much easier to scan. Readers can quickly compare `"1.39B"` to `"331M"` without mentally parsing strings of digits.
