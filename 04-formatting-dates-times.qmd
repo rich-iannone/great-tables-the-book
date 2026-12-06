@@ -10,6 +10,7 @@ from great_tables import GT, data, vals
 import polars as pl
 ```
 
+Dates and times are hard to show well because there are so many correct ways to write them. The date `2025-06-15` can be "June 15, 2025", "15 June 2025", "6/15/2025", "15.6.2025", or "Sun, Jun 15", and each is right for some reader. A table that uses the wrong one can be misread: "6/5/2025" is June 5 in the United States and 6 May in most of Europe. This chapter covers the methods that format dates, times, and datetimes, the styles and patterns they accept, and how locales change the result. It also covers `fmt_duration()`, which shows lengths of time such as "2h 45m".
 
 Most datasets are mostly numbers, but tables often contain other types of data too. Dates tell us *when* something happened. Text gives names, descriptions, and category labels. Images and icons show things that words and numbers can't. Flags identify countries quickly. This chapter covers the methods for formatting these non-numeric values.
 
