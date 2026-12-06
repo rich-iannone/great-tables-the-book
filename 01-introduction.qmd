@@ -59,7 +59,7 @@ Computers set these conventions back for a while. Early computer-generated table
 
 ## Tables in Python's ecosystem
 
-Python's data ecosystem has world-class tools for data manipulation (Pandas, Polars), statistical modeling (scikit-learn, statsmodels), and visualization (Matplotlib, Plotly, Altair). Its tools for *tabular presentation*, however, have historically been less developed.
+Python has excellent tools for data manipulation (Pandas, Polars), statistical modeling (scikit-learn, statsmodels), and visualization (Matplotlib, Plotly, Altair). Its tools for *tabular presentation*, however, have historically been less developed.
 
 The most common approach, letting a DataFrame render in a Jupyter notebook via its default `_repr_html_()` method, produces functional output but nothing approaching publication quality. There are no titles, no source notes, no control over number formatting, no column spanners, and minimal styling. Alternatives exist but tend to be specialized:
 
