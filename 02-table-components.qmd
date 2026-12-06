@@ -279,7 +279,7 @@ All three spanners now sit on the same level, each covering a contiguous group o
 
 ### `tab_spanner_delim()`
 
-The `tab_spanner_delim()` method can take specially-crafted column names and generate one or more spanner column labels (along with relabeling the column labels).
+The `tab_spanner_delim()` method generates one or more spanner labels from column names that contain a delimiter, and it relabels the columns as well.
 
 It splits each column name at the delimiter and places the pieces from top to bottom, with the first pieces as the higher-level spanners and the last as the column label. Adjacent columns with the same piece at a level share a single spanner. For instance, having three side-by-side column names `rating_1`, `rating_2`, and `rating_3` will result in a spanner with the label `"rating"` above columns with the labels `"1"`, `"2"`, and `"3"`.
 
