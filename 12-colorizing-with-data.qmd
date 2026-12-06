@@ -19,17 +19,37 @@ A column of numbers is read one value at a time. Coloring each cell by its value
 This chapter corresponds to Chapter 8 (Table styling and options) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). That chapter also covers `tab_style()` and the options for the whole table, which are in @sec-styling and @sec-options-themes here.
 :::
 
-```python
-.data_color(
-    columns=None,          # Columns to color
-    rows=None,             # Rows to target
-    palette=None,          # Color palette name or list of colors
-    domain=None,           # Value range for mapping [min, max]
-    na_color=None,         # Color for missing values
-    alpha=None,            # Transparency (0–1)
-    reverse=False,         # Reverse the palette direction
-    autocolor_text=True    # Auto-adjust text color for contrast
+## Coloring a column
+
+This table shows the ten most populous municipalities in Ontario, from the `towny` dataset, with their population in 2021, their density, and their growth over two census periods. It's saved as `cities_table`, so the sections below can color it:
+
+```{python}
+cities = (
+    data.pl.towny
+    .sort("population_2021", descending=True)
+    .head(10)
+    .select(
+        "name", "population_2021", "density_2021",
+        "pop_change_2011_2016_pct", "pop_change_2016_2021_pct",
+    )
 )
+
+cities_table = (
+    GT(cities, rowname_col="name")
+    .fmt_integer(columns=["population_2021", "density_2021"])
+    .fmt_percent(columns=cs.starts_with("pop_change"), decimals=1)
+    .cols_label(
+        population_2021="Population",
+        density_2021="People per km²",
+        pop_change_2011_2016_pct="2011–2016",
+        pop_change_2016_2021_pct="2016–2021",
+    )
+    .tab_spanner(label="Growth", columns=cs.starts_with("pop_change"))
+)
+
+cities_table.data_color(columns="density_2021", palette="Blues")
+```
+
 ```
 
 A simple example using the built-in `exibble` dataset:
