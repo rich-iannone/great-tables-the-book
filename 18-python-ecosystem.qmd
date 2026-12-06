@@ -2,3 +2,13 @@
 jupyter: great-tables-book
 ---
 
+# Great Tables in the Python ecosystem {#sec-python-ecosystem}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc, google_font, nanoplot_options, vals
+from great_tables.data import gtcars, exibble, towny, countrypops
+import polars as pl
+import pandas as pd
+```
+
