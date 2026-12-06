@@ -35,6 +35,30 @@ The following presets are available for the `date_style` parameter. All examples
 | `"year_week"` | 2000-W09 | ISO year and week number |
 | `"year_quarter"` | 2000-Q1 | Year and quarter |
 
+Here's a table that demonstrates a selection of these date styles applied to the same date:
+
+```{python}
+date_styles_df = pl.DataFrame({
+    "style": [
+        "iso", "wday_month_day_year", "m_day_year",
+        "day_month_year", "year.mn.day", "year_week",
+    ],
+    "date": ["2000-02-29"] * 6,
+})
+
+(
+    GT(date_styles_df)
+    .fmt_date(columns="date", date_style="iso", rows=[0])
+    .fmt_date(columns="date", date_style="wday_month_day_year", rows=[1])
+    .fmt_date(columns="date", date_style="m_day_year", rows=[2])
+    .fmt_date(columns="date", date_style="day_month_year", rows=[3])
+    .fmt_date(columns="date", date_style="year.mn.day", rows=[4])
+    .fmt_date(columns="date", date_style="year_week", rows=[5])
+    .cols_label(style="Style", date="Formatted Output")
+    .tab_header(title="Date Style Comparison", subtitle="All showing February 29, 2000")
+)
+```
+
 ## Time styles
 
 The following presets are available for the `time_style` parameter. All examples show the time 14:35:00.
