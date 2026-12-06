@@ -146,9 +146,8 @@ With `as_button=True`, the links look like buttons, with white text on a steel b
 
 ```{python}
 (
-    GT(products)
-    .fmt_markdown(columns=["product", "description"])
-    .fmt_currency(columns="price", currency="USD")
+    GT(libraries, rowname_col="library")
+    .fmt_url(columns="site", label="Visit", as_button=True, button_width="80px")
 )
 ```
 
