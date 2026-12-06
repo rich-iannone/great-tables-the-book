@@ -122,6 +122,12 @@ cities_table.data_color(
 )
 ```
 
+Without `domain=`, the midpoint makes the domain the same on both sides of it. The largest value here is 10.6%, Brampton's, so the domain is −10.6% to 10.6%. Mississauga's −0.5% is close to 0 and gets a faint red, while the gains run from pale to dark blue.
+
+With `domain=` too, the two sides are scaled separately: the low end of the domain gets the first color, the midpoint gets the middle one, and the high end gets the last. `domain=[-0.05, 0.15], midpoint=0` spreads the reds over −5% to 0 and the blues over 0 to 15%. The midpoint has to be inside the domain, and `midpoint=` only works with numbers.
+
+A symmetric domain shows the size of each change fairly, with a loss of 2% as strong as a gain of 2%. Separate sides show more detail when the changes are mostly on one side, but a small loss can then look as strong as a large gain. Say which one a table uses, in a source note.
+
 (
     GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
     .data_color(
