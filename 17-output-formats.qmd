@@ -11,3 +11,7 @@ from great_tables.data import gtcars, exibble
 import polars as pl
 ```
 
+The tables in this book so far have been displayed in notebooks and Quarto documents. You may also need them in HTML pages, PNG images for presentations, LaTeX documents for academic papers, or email bodies. This chapter covers the methods that export **Great Tables** objects to these formats.
+
+**Great Tables** generates HTML by default. This means it works well in Jupyter notebooks, Quarto, web applications (Shiny, Streamlit, FastAPI), and any medium that can render HTML. For non-HTML contexts, **Great Tables** can export to PNG images, and the `as_raw_html()` method provides the raw HTML string for embedding in custom workflows.
+
