@@ -15,3 +15,22 @@ Columns usually represent variables, and rows represent individual observations.
 
 In **Great Tables**, row groups are primarily determined by your data rather than by explicit method calls. A grouping column in your DataFrame naturally becomes the source of row group labels. This chapter covers how to create row groups, control their ordering, work with the stub, and create effective visual structure through row organization.
 
+## The stub
+
+The stub is the leftmost area of the table, containing row labels. You create a stub by specifying `rowname_col` in the `GT()` constructor:
+
+```{python}
+cars = (
+    pl.from_pandas(gtcars)
+    .select("model", "mfr", "year", "hp", "msrp")
+    .head(6)
+)
+
+(
+    GT(cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_integer(columns="hp")
+)
+```
+
