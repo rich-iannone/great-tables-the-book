@@ -328,7 +328,11 @@ income = pl.DataFrame({
 
 The two costs appear as "($320,000)" and "($95,000)". A parenthesis is harder to miss than a minus sign, and it's what readers of financial reports expect. The same argument is available in `fmt_number()`, `fmt_integer()`, and `fmt_percent()`.
 
-For accounting notation (parentheses for negative values), use `accounting=True`:
+## File sizes
+
+### `fmt_bytes()`
+
+`fmt_bytes()` formats a count of bytes as a file or memory size, choosing the unit for each value. The `standard=` argument picks between decimal units (kB, MB, GB, each 1,000 times the last) and binary units (KiB, MiB, GiB, each 1,024 times the last). This table formats the same sizes both ways:
 
 ```{python}
 financials = pl.DataFrame({
