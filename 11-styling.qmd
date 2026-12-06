@@ -11,3 +11,14 @@ from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
 import polars as pl
 ```
 
+## Targeted styling with `tab_style()`
+
+While `data_color()` applies colors based on data values, `tab_style()` lets you apply *any* style to *any* part of the table. It pairs a style specification (what the style looks like) with a location (where to apply it).
+
+```python
+.tab_style(
+    style=style.something(...),    # Style specification
+    locations=loc.something(...)   # Location target
+)
+```
+
