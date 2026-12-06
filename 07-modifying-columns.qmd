@@ -78,3 +78,21 @@ Column labels can include Markdown or HTML formatting using the `md()` and `html
 )
 ```
 
+### Decimal alignment through formatting
+
+For tables with decimal numbers that vary in precision, using consistent formatting combined with right-alignment ensures that decimal points align visually:
+
+```{python}
+measurements = pl.DataFrame({
+    "sample": ["A", "B", "C", "D", "E"],
+    "measurement": [1.5, 12.345, 0.0042, 100.1, 8.67],
+})
+
+(
+    GT(measurements, rowname_col="sample")
+    .fmt_number(columns="measurement", decimals=4)
+    .cols_align(align="right", columns="measurement")
+    .cols_label(measurement="Measurement")
+)
+```
+
