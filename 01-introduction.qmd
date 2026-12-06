@@ -148,10 +148,10 @@ The code follows the way people think about a table: "I need a title", "these co
 from great_tables.data import countrypops
 
 populations = (
-    pl.from_pandas(countrypops)
+    data.pl.countrypops
     .filter(
         pl.col("country_code_2").is_in(["US", "DE", "JP", "BR", "IN"])
-        & (pl.col("year") == 2023)
+        & (pl.col("year") == 2025)
     )
     .select("country_name", "country_code_2", "population")
     .sort("population", descending=True)
