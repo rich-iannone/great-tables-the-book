@@ -159,3 +159,20 @@ The `fmt_units()` method formats text in **Great Tables**' units notation syntax
 )
 ```
 
+Let's format a table of physical quantities where the `unit` column contains raw units notation strings that will be rendered with proper typography:
+
+```{python}
+measurements = pl.DataFrame({
+    "quantity": ["Velocity", "Acceleration", "Energy", "Concentration", "Temperature"],
+    "unit": ["m s^-1", "m s^-2", "E_h", "umol/L", "degC"],
+    "value": [343.0, 9.81, 4.36, 2.5, 25.0],
+})
+
+(
+    GT(measurements, rowname_col="quantity")
+    .fmt_units(columns="unit")
+    .fmt_number(columns="value", decimals=2)
+    .cols_label(unit="Unit", value="Value")
+)
+```
+
