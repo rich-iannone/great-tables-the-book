@@ -70,7 +70,7 @@ A label can use Markdown with `md()` or HTML with `html()`. A line break is a co
 )
 ```
 
-The `md()` helper renders Markdown syntax (bold, italic, line breaks), while `html()` allows any HTML markup. The `&shy;` entity (soft hyphen) is especially useful in narrow columns: it inserts a potential line break that only appears when the column is too narrow for the full word.
+For a long single word, the soft hyphen `&shy;` inside `html()` marks a place where the word may break, as in `html("Horse&shy;power")`. The hyphen only appears if the column is too narrow for the whole word.
 
 #### Units notation in labels
 
