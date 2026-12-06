@@ -122,12 +122,23 @@ The function only gets each column's name, not its current label. So `cols_label
 
 A table with many narrow columns, like a sports league table, often has labels that are much wider than the values below them. `cols_label_rotate()` turns the labels so that they read from bottom to top:
 
-```python
-.cols_width(
-    cases={
-        "column_name": "width_value",
-        ...
-    }
+```{python}
+standings = pl.DataFrame({
+    "team": ["Manchester City", "Arsenal", "Liverpool", "Aston Villa", "Tottenham", "Chelsea"],
+    "played": [38, 38, 38, 38, 38, 38],
+    "won": [28, 28, 24, 20, 20, 18],
+    "drawn": [7, 5, 10, 8, 6, 9],
+    "lost": [3, 5, 4, 10, 12, 11],
+    "goals_for": [96, 91, 86, 76, 74, 77],
+    "goals_against": [34, 29, 41, 61, 61, 63],
+    "points": [91, 89, 82, 68, 66, 63],
+})
+
+(
+    GT(standings, rowname_col="team")
+    .tab_header(title="Premier League 2023–24", subtitle="The top six")
+    .cols_label_with(fn=lambda name: name.replace("_", " ").capitalize())
+    .cols_label_rotate()
 )
 ```
 
