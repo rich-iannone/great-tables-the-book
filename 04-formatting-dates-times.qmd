@@ -115,6 +115,7 @@ Let's format time values from the `exibble` dataset into a friendly 12-hour cloc
 ```
 
 The times now display in 12-hour format with AM/PM indicators, which is much more readable for general audiences than raw 24-hour strings like `"14:35:00"`. For technical or international contexts where 24-hour time is preferred, the `"iso"` or `"iso-short"` styles are better choices.
+
 ## Combined datetime formatting
 
 ### `fmt_datetime()`
