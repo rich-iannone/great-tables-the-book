@@ -94,3 +94,27 @@ For complete control over the color gradient, pass a list of colors instead of a
 
 The two-color list creates a linear gradient from white (low values) to blue (high values). You can use as many colors as you like: three colors create a diverging scale, five or more create smooth multi-stop gradients. The `domain` parameter fixes the value range, so that `0` maps to white and `10,000` maps to blue regardless of the actual data range.
 
+### Value-based body styling
+
+Styling body cells based on their values is a common use case. You can use `data_color()` with a diverging palette to show which values are high and which are low. Here we color student grades on a red-to-green gradient:
+
+```{python}
+scores = pl.DataFrame({
+    "student": ["Alice", "Bob", "Carol", "David", "Eve"],
+    "math": [95, 67, 82, 45, 91],
+    "science": [88, 72, 79, 55, 94],
+    "english": [91, 84, 68, 72, 87],
+})
+
+(
+    GT(scores, rowname_col="student")
+    .data_color(
+        columns=["math", "science", "english"],
+        palette=["#FFCDD2", "white", "#E8F5E9"],
+        domain=[40, 100]
+    )
+    .cols_label(math="Math", science="Science", english="English")
+    .tab_header(title="Student Grades")
+)
+```
+
