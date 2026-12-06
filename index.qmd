@@ -26,3 +26,8 @@ This book is for Python users who want to make better tables. That includes anal
 
 Some familiarity with Python and with **Polars** or **Pandas** helps, but the book gives enough background to get started. Much of it is about the reasoning behind good table design, which applies whatever your technical background.
 
+## About this book
+
+This website is free to use and will stay free. You can read it from start to finish as a tutorial, or return to a chapter when you have a specific table problem. Each chapter builds on the earlier ones, but most can also be read on their own.
+
+All code is shown in full, and the datasets are either built into **Great Tables** or created in the examples. You can run every example, change it, and adapt it to your own data.
