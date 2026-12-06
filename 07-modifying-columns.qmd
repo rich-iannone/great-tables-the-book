@@ -287,10 +287,16 @@ Columns can also be put in order in Polars, with `select()`, before the table is
 
 ```{python}
 (
-    GT(gtcars_mini.head(3))
-    .cols_move_to_end(columns="mfr")
-    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(data.pl.gtcars.select("mfr", "model", "ctry_origin", "hp", "msrp").head(8), rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=loc.body(rows=pl.col("ctry_origin") == "Italy"),
+    )
+    .cols_hide(columns="ctry_origin")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .tab_source_note("Italian cars are shown in bold.")
 )
 ```
 
