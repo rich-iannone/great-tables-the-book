@@ -193,8 +193,11 @@ concentrations = pl.DataFrame({
 })
 
 (
-    GT(already_pct, rowname_col="metric")
-    .fmt_percent(columns="value", decimals=1, scale_values=False)
+    GT(concentrations, rowname_col="measure")
+    .fmt_partsper(columns="fraction", rows=[0], to_units="per-mille", decimals=0)
+    .fmt_partsper(columns="fraction", rows=[1], to_units="ppm", decimals=0)
+    .fmt_partsper(columns="fraction", rows=[2], to_units="ppb", decimals=0)
+    .cols_label(fraction="Concentration")
 )
 ```
 
