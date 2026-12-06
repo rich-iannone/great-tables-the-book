@@ -85,6 +85,7 @@ cars_table.tab_style(
     style=style.fill(color="#1F3A5F"),
     locations=[loc.stubhead(), loc.column_labels()],
 )
+```
 
 The dark and light colors are the table's own text colors, #333333 and white unless they're changed. If a cell has a text color from `style.text()`, in the same call or in another one, the fill leaves the text color alone.
 
