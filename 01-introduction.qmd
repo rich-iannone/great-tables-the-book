@@ -180,7 +180,7 @@ The book is organized into six parts.
 
 **Part II, Formatting Data,** covers the `fmt_*()` methods that turn raw values into readable text. @sec-formatting-numbers treats numbers, currencies, percentages, and scientific notation. @sec-formatting-dates-text covers dates, times, and durations. @sec-formatting-text covers text, Markdown, links, units, chemical formulas, images, flags, and icons. @sec-substitution-transformation covers replacing missing, zero, and out-of-range values and transforming formatted text.
 
-**Part I: Getting Started** (Chapters 1–2) introduces the library and its structural model. Chapter 2 covers the basic components: the `GT()` constructor, headers, column labels, spanners, stubs, and row groups.
+**Part III, Table Structure,** covers the shape of a table. @sec-modifying-columns deals with column labels, widths, alignment, order, hiding, and merging. @sec-row-groups covers the stub and row groups. @sec-summary-rows adds summary rows for groups and for the whole table. @sec-source-notes covers footnotes and source notes.
 
 **Part IV, Styling and Presentation,** covers how a table looks. @sec-styling applies styles to chosen parts of a table with `tab_style()`. @sec-colorizing colors cells by their values. @sec-options-themes covers table-wide options, fonts, and themes. @sec-nanoplots places small line, bar, and box plots inside cells.
 
