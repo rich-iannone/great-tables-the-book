@@ -184,3 +184,16 @@ Conversely, skip row groups when:
 - **Categories are uneven**: One group of 50 items and another of 2 creates awkward visual balance
 - **Flat comparison is needed**: Sometimes readers need to compare across would-be groups
 
+## Summary
+
+This chapter covered row organization in **Great Tables**:
+
+- **`rowname_col`**: The `GT()` parameter that creates the stub
+- **`groupname_col`**: The `GT()` parameter that creates row groups from a data column
+- **Group ordering**: Controlled by the order of rows in your DataFrame
+- **`tab_stubhead()`**: Labels the stub area
+- **Data-driven grouping**: Using Polars expressions to create grouping columns
+
+**Great Tables** takes its row structure from your DataFrame. By preparing your data before passing it to `GT()`, you control both the grouping and the order of rows, using the Polars or Pandas code you already write.
+
+@sec-styling covers color, borders, fonts, and other styling.
