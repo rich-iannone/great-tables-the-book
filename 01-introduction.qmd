@@ -113,8 +113,8 @@ top_towns = (
     )
     .cols_label(
         population_2021="Population",
-        density_2021=md("Density {{/km^2}}"),
-        land_area_km2=md("Area {{km^2}}")
+        density_2021="Density (per {{km^2}})",
+        land_area_km2="Area ({{km^2}})"
     )
     .fmt_integer(columns="population_2021")
     .fmt_number(columns="density_2021", decimals=1)
