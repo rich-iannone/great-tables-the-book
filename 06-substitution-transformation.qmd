@@ -322,9 +322,12 @@ water = pl.DataFrame({
 )
 ```
 
-The numeric values are formatted first: temperature gets one decimal with a `°C` suffix, humidity is rounded to a whole number with `%`, and pressure shows one decimal with `hPa`. Then `sub_missing()` replaces any remaining missing cells with `"No reading"`. Because the formatting step skips `None` values (there's nothing to format), the substitution step can fill those cells. Every cell now shows either a formatted measurement or a note that the reading is missing.
+A few things are worth noting:
 
-## Summary
+- The nitrate reading at OAK-02 shows "<0.05". The two *E. coli* results at the limit show ">2419.6", and the source note says what that means.
+- One `sub_missing()` call covers every column, since the reason is the same for all of them.
+- The group labels `elm_creek` and `oak_river` become "Elm Creek" and "Oak River". This changes the display only. The data, and any code that refers to the groups, still use the original values.
+- The method calls are grouped by stage to make the chain easy to read. Because the stages always run in the same order, the groups could be in any order and the table would be the same.
 
 This chapter covered the tools for handling special values and custom formatting:
 
