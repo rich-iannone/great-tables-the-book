@@ -15,3 +15,19 @@ Some patterns are easier to see than to read. A column of numbers can tell you t
 
 **Great Tables** supports nanoplots through the `fmt_nanoplot()` method. You can create line plots, bar plots, and box plots, all rendered as small SVG graphics that sit next to your data. This chapter covers how to create nanoplots, customize them, and use them well.
 
+## Creating nanoplots with `fmt_nanoplot()`
+
+The `fmt_nanoplot()` method converts numeric data in a column into an inline chart. The data is typically stored as a string of comma-separated or space-separated values:
+
+```python
+.fmt_nanoplot(
+    columns="col_name",
+    rows=None,
+    plot_type="line",       # "line", "bar", or "boxplot"
+    plot_height="2em",      # Height of the nanoplot
+    reference_line=None,    # Add a reference line
+    reference_area=None,    # Add a shaded reference band
+    options=None            # nanoplot_options() for fine control
+)
+```
+
