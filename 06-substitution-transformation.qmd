@@ -11,3 +11,5 @@ from great_tables.data import exibble
 import polars as pl
 ```
 
+Real data has gaps and oddities. Values are missing, zeros appear where a blank would be clearer, and some raw values need explaining before a reader can use them. This chapter covers how to handle these cases: substitution methods that replace specific values with something clearer, and the `fmt()` method, which gives you full control over cell content.
+
