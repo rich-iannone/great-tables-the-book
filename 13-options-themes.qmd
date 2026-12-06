@@ -99,29 +99,24 @@ films_table.tab_options(
 )
 ```
 
-Style 3 with green produces a distinctly different look. Experiment with the 36 combinations (6 styles x 6 colors) to find one that fits your context.
+The vertical lines are off by default, since their style is `"none"`. The border options of the table itself are `table_border_top_*`, `table_border_bottom_*`, `table_border_left_*`, and `table_border_right_*`. The top and bottom borders are drawn by default, and the left and right ones aren't.
 
-## Global table options
+### Size and placement
 
-### `tab_options()`
-
-The `tab_options()` method controls dozens of global table properties. Rather than styling individual cells, it sets defaults that apply across the entire table. Here we customize the heading background, column label styling, base font size, and row padding:
+`table_width` sets the width of the table, as a length or a percentage. By default the table is as wide as its contents, and it's centered on the page. `table_margin_left` and `table_margin_right` move it, so `table_margin_left="0px"` puts it at the left edge:
 
 ```{python}
-(
-    GT(cars_data.head(5), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_header(title="Performance Cars", subtitle="Top models by horsepower")
-    .tab_options(
-        heading_background_color="#1B4F72",
-        column_labels_background_color="#2E86C1",
-        column_labels_font_weight="bold",
-        table_font_size="14px",
-        data_row_padding="8px",
-    )
-)
+films_table.tab_options(table_width="80%", table_margin_left="0px")
+```
+
+`table_layout` is `"fixed"` by default, which lets column widths set with `cols_width()` (@sec-modifying-columns) be kept. With `"auto"`, the browser sizes the columns by their contents.
+
+### Spacing
+
+The padding options set the space around the text of each part. `data_row_padding` is the space above and below the text of each body row, and `data_row_padding_horizontal` is the space at its sides. The heading, column labels, row group labels, summary rows, and source notes have padding options of their own. A number is taken as pixels:
+
+```{python}
+films_table.tab_options(data_row_padding=2, row_group_padding=2)
 ```
 
 The `tab_options()` parameter names follow a `component_property` naming convention. Some commonly used options:
