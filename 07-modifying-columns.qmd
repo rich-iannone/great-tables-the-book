@@ -254,9 +254,14 @@ In the first column, it takes a moment to see that 103 is the largest value. In 
 
 ## Moving columns
 
-### `cols_move_to_start()`
+Four methods change the order of columns:
 
-Moves one or more columns to the beginning (leftmost position) of the table. This is useful when you want to emphasize a particular column by placing it first. Here we move the `msrp` column to the front:
+- `cols_move_to_start()` moves columns to the start.
+- `cols_move_to_end()` moves columns to the end.
+- `cols_move()` moves columns to just after the column given in `after=`.
+- `cols_reorder()` sets the order of every column at once.
+
+When several columns are moved together, they keep the order they're given in. Here the model goes first, followed by the manufacturer, and the price is moved next to them:
 
 ```{python}
 (
