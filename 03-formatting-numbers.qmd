@@ -716,7 +716,7 @@ This chapter covered the numeric formatting methods in **Great Tables**:
 - **`fmt_roman()`**: Roman numeral conversion
 - **`fmt()`**: Custom formatting with arbitrary Python functions
 
-The key principles to remember:
+Some general points:
 
 1. **Formatting doesn't change your data**---it only affects how values are displayed
 2. **Target precisely** with `columns` and `rows` parameters
