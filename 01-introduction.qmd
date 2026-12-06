@@ -96,7 +96,7 @@ The library treats a table as a set of structural parts. Rather than a flat grid
 
 Each component has dedicated methods. `tab_header()` sets the title. `cols_label()` names the columns. `tab_spanner()` groups them. `fmt_number()` formats values. `tab_style()` applies visual styling to targeted locations. As a result, the code for a table reads as a series of statements about what the table should contain and how it should look, rather than as cell-by-cell changes.
 
-To see this in practice, here is a table built from Ontario municipal census data. The pipeline begins with a Polars DataFrame, then adds a header, formats numbers, applies color, and attaches a source note, each step addressing a different structural component:
+To see this in practice, here is a table built from Ontario municipal census data. The code starts with the bundled `towny` dataset as a Polars DataFrame, then adds a header, formats numbers, applies color, and attaches a source note. Each step addresses a different part of the table:
 
 ```{python}
 top_towns = (
