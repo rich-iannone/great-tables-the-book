@@ -143,7 +143,7 @@ The footer section of a table sits beneath the table body and provides space for
 
 ### `tab_source_note()`
 
-It's possible to add a source note to the footer of the GT table with `tab_source_note()`. Several of these can be added to the footer; to do that, we can simply use multiple calls of `tab_source_note()` (they will be inserted in the order provided). We can use Markdown formatting for the note, or we can include HTML formatting.
+The `tab_source_note()` method adds a source note to the table footer. To add several, call `tab_source_note()` once for each (they appear in the order of the calls). We can use Markdown formatting for the note, or we can include HTML formatting.
 
 With three columns from the `gtcars` dataset, let's create a GT table. We can use the `tab_source_note()` method to add a source note to the table footer. Here we are citing the data source but this method can be used for any text you'd prefer to display in the footer section.
 
