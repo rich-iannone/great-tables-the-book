@@ -70,7 +70,7 @@ Results that are missing haven't come back from the lab yet, so they read "Pendi
 
 ```{python}
 inventory = pl.DataFrame({
-    "product": ["Widget A", "Widget B", "Widget C", "Widget D", "Widget E"],
+    "product": ["Tent", "Sleeping bag", "Stove", "Lantern", "Water filter"],
     "in_stock": [150, 0, 42, 0, 88],
     "on_order": [0, 200, 0, 0, 50],
     "backordered": [0, 0, 0, 15, 0],
@@ -78,14 +78,9 @@ inventory = pl.DataFrame({
 
 (
     GT(inventory, rowname_col="product")
-    .sub_zero(zero_text="—")
     .fmt_integer(columns=["in_stock", "on_order", "backordered"])
-    .cols_label(
-        in_stock="In Stock",
-        on_order="On Order",
-        backordered="Backordered"
-    )
-    .tab_header(title="Warehouse Inventory")
+    .sub_zero(zero_text="·")
+    .cols_label(in_stock="In stock", on_order="On order", backordered="Backordered")
 )
 ```
 
