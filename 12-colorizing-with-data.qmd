@@ -361,3 +361,4 @@ This chapter covered coloring cells by their values:
 - **Text contrast.** `contrast_algo=` is `"apca"` or `"wcag"`, and `autocolor_text=False` keeps the table's text color.
 - **Other styles.** The colors are styles, so the later style wins, and they're left out of LaTeX output.
 
+@sec-options-themes covers the options that change the look of the whole table, and the themes that set many of them at once.
