@@ -163,10 +163,10 @@ A table can have a header with a title and an optional subtitle. The header sits
 The `tab_header()` method adds a title and, optionally, a subtitle. Both accept plain text, Markdown (with the `md()` helper), or HTML (with the `html()` helper):
 
 ```{python}
+gtcars_mini = data.pl.gtcars.select("mfr", "model", "msrp").head(5)
+
 (
-    GT(
-        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
-    )
+    GT(gtcars_mini)
     .tab_header(
         title=md("Data listing from **gtcars**"),
         subtitle=md("`gtcars` is a dataset in Great Tables")
