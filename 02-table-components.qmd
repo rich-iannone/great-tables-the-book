@@ -148,9 +148,11 @@ The `with_locale()` method sets the same default after the table has been create
 )
 ```
 
-### `tab_header()`
+The `id=` argument, and the equivalent `with_id()` method, set the ID of the table's HTML element. Without one, **Great Tables** generates a random ID. A fixed ID is useful when you write your own CSS for the table or need to find it on a web page:
 
-The `tab_header()` method adds a header section to your GT table, which can include a title and subtitle. These elements appear above the column labels and help provide context for the data presented. The header is particularly useful for giving tables descriptive names, explaining their purpose, or noting important details about the data source or time period.
+```python
+GT(exibble).with_id("exibble-table")
+```
 
 Use the `gtcars` dataset to create a GT table. Add a header to the table with the `tab_header()` method. We'll add a title and the optional subtitle as well. With the `md()` helper function, we can make sure the Markdown formatting is interpreted and transformed.
 
