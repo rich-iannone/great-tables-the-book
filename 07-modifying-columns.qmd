@@ -79,7 +79,7 @@ The stub has no column label. Its heading, the stubhead, is set with `tab_stubhe
 Text inside `{{ }}` in a label is read as units notation, which @sec-formatting-text introduced. It works in a plain string, with no need for `md()`:
 
 ```{python}
-physics_data = pl.DataFrame({
+materials = pl.DataFrame({
     "material": ["Steel", "Aluminum", "Copper"],
     "density": [7850, 2700, 8960],
     "conductivity": [50.2, 237.0, 401.0],
@@ -87,15 +87,15 @@ physics_data = pl.DataFrame({
 })
 
 (
-    GT(physics_data, rowname_col="material")
-    .cols_label(
-        density=md("Density {{kg/m^3}}"),
-        conductivity=md("Thermal Conductivity {{W/m*K}}"),
-        specific_heat=md("Specific Heat {{J/g*degC}}")
-    )
-    .fmt_number(columns="density", use_seps=True, decimals=0)
+    GT(materials, rowname_col="material")
+    .fmt_integer(columns="density")
     .fmt_number(columns="conductivity", decimals=1)
     .fmt_number(columns="specific_heat", decimals=2)
+    .cols_label(
+        density="Density ({{kg/m^3}})",
+        conductivity="Thermal conductivity ({{W m^-1 K^-1}})",
+        specific_heat="Specific heat ({{J g^-1 degC^-1}})",
+    )
 )
 ```
 
