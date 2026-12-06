@@ -124,7 +124,7 @@ A rule can hold several declarations, each ending with a semicolon. End the last
 
 ## Locations
 
-You can style the column labels to make the header stand out. Here we apply a dark background with white bold text to all column labels at once:
+The `loc` module has a function for each part of a table. In this table, each part holds the name of the location that targets it:
 
 ```{python}
 (
