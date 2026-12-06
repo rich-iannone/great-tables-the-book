@@ -314,23 +314,15 @@ Three other arguments come up often. `use_subunits=False` drops the decimal part
 Financial statements usually show negative amounts in parentheses rather than with a minus sign. Setting `accounting=True` does this:
 
 ```{python}
-intl_prices = pl.DataFrame({
-    "item": ["Coffee", "Bread", "Milk", "Eggs"],
-    "us_price": [4.50, 3.99, 5.29, 6.49],
-    "uk_price": [3.80, 1.20, 1.45, 2.50],
-    "eu_price": [3.50, 2.10, 1.89, 3.20],
+income = pl.DataFrame({
+    "line": ["Revenue", "Cost of goods sold", "Operating expenses", "Net income"],
+    "amount": [500000, -320000, -95000, 85000],
 })
 
 (
-    GT(intl_prices, rowname_col="item")
-    .fmt_currency(columns="us_price", currency="USD")
-    .fmt_currency(columns="uk_price", currency="GBP")
-    .fmt_currency(columns="eu_price", currency="EUR")
-    .cols_label(
-        us_price="United States",
-        uk_price="United Kingdom",
-        eu_price="Eurozone"
-    )
+    GT(income, rowname_col="line")
+    .fmt_currency(columns="amount", currency="USD", decimals=0, accounting=True)
+    .cols_label(amount="2025")
 )
 ```
 
