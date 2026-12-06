@@ -110,12 +110,12 @@ pop_wide = (
 )
 
 (
-    GT(pop_wide, rowname_col="country_code_3")
-    .fmt_number(compact=True, n_sigfig=3)
+    GT(pop_wide, rowname_col="country_name")
+    .fmt_number(columns=cs.numeric(), compact=True, n_sigfig=3)
 )
 ```
 
-Using `n_sigfig=3` ensures each value displays exactly three significant figures, providing appropriate precision for population estimates without spurious digits.
+With `compact=True`, values in the millions get an "M" suffix and values in the billions get a "B". Setting `n_sigfig=3` gives each value three significant figures, whatever its size. Population estimates aren't precise to the last person anyway, so three figures is enough to compare countries and see the trend. The table shows India overtaking China between 2015 and 2025.
 
 ### `fmt_integer()`
 
