@@ -248,7 +248,9 @@ water = pl.DataFrame({
 )
 ```
 
-Decimal alignment makes it immediately clear which values are larger and which are smaller, without requiring the reader to scan for the decimal point.
+In the first column, it takes a moment to see that 103 is the largest value. In the second, the digits line up by place value, so the size of each number is clear.
+
+`cols_align_decimal()` works on the formatted text, so it can come anywhere in the chain. It handles negative numbers, percentages, and missing values, and it also works in LaTeX output. It only changes numeric columns. The decimal mark comes from the table's locale, or from `locale=` or `dec_mark=`.
 
 ## Moving columns
 
