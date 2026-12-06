@@ -359,9 +359,9 @@ The `tab_footnote()` method adds a footnote and places a mark at the locations i
 )
 ```
 
-The `{{km^2}}` syntax automatically renders with proper superscript formatting for the squared kilometer unit, while `{{people/km^2}}` renders as a clean fraction with the exponent properly formatted. This is far easier than writing `html("Area (km<sup>2</sup>)")` and produces cleaner, more consistent results across different output formats.
+The mark appears next to the "MSRP" label, and the same mark introduces the footnote in the footer. Footnotes can also mark the title, spanners, row labels, and individual cells. @sec-source-notes covers the locations, the choice of marks, and how footnotes are ordered.
 
-Here is a more complex example showing various features of units notation. We'll create a table of scientific measurements where each column label includes its unit, expressed through the `{{...}}` syntax:
+### `tab_source_note()`
 
 ```{python}
 measurements = pl.DataFrame({
