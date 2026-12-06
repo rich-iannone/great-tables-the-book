@@ -82,3 +82,20 @@ cars_data = (
 
 Cars with more than 600 horsepower get a yellow background and bold text in the HP column. The Polars expression `pl.col("hp") > 600` in the `rows` parameter targets only the rows that meet the condition, leaving other rows unstyled.
 
+#### Adding borders
+
+Borders can separate rows or sections. Here we add a bottom border to the first data row to separate the top-ranked car from the rest:
+
+```{python}
+(
+    GT(cars_data.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_style(
+        style=style.borders(sides="bottom", color="#2C3E50", weight="2px"),
+        locations=loc.body(rows=[0])
+    )
+)
+```
+
