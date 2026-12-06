@@ -70,7 +70,7 @@ Only use `escape=False` on text you control. The output of a function given to `
 
 ### `fmt_markdown()`
 
-The `fmt_markdown()` method transforms Markdown syntax within cell values into properly rendered HTML. Use it when your data contains formatted text that should appear formatted in the table.
+`fmt_markdown()` reads each cell as Markdown and renders it. Emphasis, links, and code spans work, and so do lists:
 
 ```python
 .fmt_markdown(
