@@ -15,7 +15,8 @@ Dates and times are hard to show well because there are so many correct ways to 
 ::: {.callout-note}
 ## In the **gt** book
 
-These formatters work like the numeric ones from the previous chapter. They don't change the underlying data, they support locales where that makes sense, and they're used the same way in a **Great Tables** pipeline. Each also handles problems specific to its type of data. Date formatters have to follow different international conventions (is January 5th written as 1/5 or 5/1?). Text formatters can render Markdown. Image formatters put graphics in cells. And `fmt_flag()` and `fmt_icon()` turn codes and names in the data into pictures.
+This chapter corresponds to the first half of Chapter 4 (Formatting dates, text, and special values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). The second half is covered in @sec-formatting-text.
+:::
 
 We'll start with dates, times, and datetimes, where the main question is which of many valid formats to use for a value. Then we cover Markdown formatting and images, followed by the formatters for country flags and icons. Finally, we cover `fmt_units()`, which typesets physical units.
 
