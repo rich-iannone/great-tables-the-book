@@ -465,7 +465,7 @@ The veggie group has no XL or XXL rows, because no veggie pizzas were sold in th
 
 ## Summary
 
-These parts organize the data before any formatting or styling is applied. The header gives context, the stub and row groups organize the rows, column labels and spanners organize the columns, and the footer holds supporting information.
+This chapter covered the parts of a table and the methods that create them:
 
 The methods introduced here, including `GT()`, `tab_header()`, `tab_source_note()`, `tab_spanner()`, `tab_stub()`, and `cols_label()`, appear in almost every table in this book.
 
