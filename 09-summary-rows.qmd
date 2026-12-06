@@ -92,3 +92,12 @@ towns = (
 )
 ```
 
+The summary rows are computed from each group's rows in the table, and they move with their group if `row_group_order()` changes the order. The grand summary row uses every row, whatever its group.
+
+`summary_rows()` has two arguments that `grand_summary_rows()` doesn't need:
+
+- `groups=` takes a list of the groups to summarize. The default is every group. The names are the group values as they are in the data, like the names given to `row_group_order()`, and a name that isn't a group is skipped.
+- `side="top"` puts the summary rows above each group's rows, just under its label.
+
+Group summary rows also work with `tab_options(row_group_as_column=True)`, where they sit inside their group's cell, with their labels in the stub. With a stub of more than one column, each summary label spans all of the stub's columns.
+
