@@ -305,7 +305,7 @@ prices = pl.DataFrame({
 )
 ```
 
-The `price` column displays with two decimal places (the default for USD), while `revenue` rounds to whole dollars for a cleaner display of larger sums.
+The yen prices have no decimal places, because the yen has no subunits in use. The euro column uses `locale="de"`, so its values follow German conventions, with a comma as the decimal mark. A currency code sets the symbol and the subunits, and a locale sets how the number around them is written.
 
 For international data, you can specify different currencies for each column. Here we create a price comparison table that shows grocery prices across three currency regions, each formatted with the correct symbol:
 
