@@ -153,6 +153,23 @@ Use colon-delimited names for Greek letters:
 | `"m/s"` | m/s | Division (solidus) |
 | `"kg*m/s^2"` | kg·m/s² | Combined |
 
+## Common unit examples
+
+| Input | Rendered | Description |
+|---|---|---|
+| `"m s^-1"` | m s⁻¹ | Velocity |
+| `"m s^-2"` | m s⁻² | Acceleration |
+| `"kg*m/s^2"` | kg·m/s² | Force (Newton) |
+| `"J/mol*K"` | J/mol·K | Molar heat capacity |
+| `"W/m^2"` | W/m² | Irradiance |
+| `"kg/m^3"` | kg/m³ | Density |
+| `"mol/L"` | mol/L | Molar concentration |
+| `"umol/L"` | µmol/L | Micromolar concentration |
+| `"mg/dL"` | mg/dL | Mass concentration |
+| `"mL/min"` | mL/min | Flow rate |
+| `"degC/min"` | °C/min | Temperature rate |
+| `"km/h"` | km/h | Speed |
+
 Here is a table showing a selection of common scientific units, properly rendered:
 
 ```{python}
