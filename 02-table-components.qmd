@@ -388,19 +388,11 @@ Each part added with a `tab_*()` method can be removed again with a matching `rm
 These are useful when one function builds a table and another adapts it. A report might share a base table across several outputs and drop the header in one where the surrounding page already has a title:
 
 ```{python}
-(
-    GT(
-        pl.from_pandas(gtcars)
-        .select("mfr", "model", "year", "hp")
-        .head(6),
-        rowname_col="model",
-        groupname_col="mfr"
-    )
-    .cols_hide(columns="mfr")
-    .tab_style(
-        style=style.fill(color="lightblue"),
-        locations=loc.body(columns="hp", rows=pl.col("hp") > 500)
-    )
+base_table = (
+    GT(gtcars_mini)
+    .tab_header(title="Five cars from gtcars")
+    .tab_source_note(source_note="Data from edmunds.com.")
+    .tab_source_note(source_note="Prices shown are MSRP in USD.")
 )
 ```
 
