@@ -15,3 +15,22 @@ The tables in this book so far have been displayed in notebooks and Quarto docum
 
 **Great Tables** generates HTML by default. This means it works well in Jupyter notebooks, Quarto, web applications (Shiny, Streamlit, FastAPI), and any medium that can render HTML. For non-HTML contexts, **Great Tables** can export to PNG images, and the `as_raw_html()` method provides the raw HTML string for embedding in custom workflows.
 
+## Displaying in notebooks
+
+The simplest output is no output method at all. When a **Great Tables** object is the last expression in a notebook cell, it renders automatically:
+
+```{python}
+cars = (
+    pl.from_pandas(gtcars)
+    .select("model", "mfr", "hp", "msrp")
+    .head(3)
+)
+
+(
+    GT(cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
