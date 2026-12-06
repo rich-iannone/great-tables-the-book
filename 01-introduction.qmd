@@ -174,7 +174,11 @@ The library renders HTML by default, making it immediately usable in Jupyter, Ju
 
 ## What this book covers
 
-The book is organized into five parts:
+The book is organized into six parts.
+
+**Part I, Getting Started,** has this chapter and @sec-table-components, which tours the parts of a table and the methods that create each one.
+
+**Part II, Formatting Data,** covers the `fmt_*()` methods that turn raw values into readable text. @sec-formatting-numbers treats numbers, currencies, percentages, and scientific notation. @sec-formatting-dates-text covers dates, times, and durations. @sec-formatting-text covers text, Markdown, links, units, chemical formulas, images, flags, and icons. @sec-substitution-transformation covers replacing missing, zero, and out-of-range values and transforming formatted text.
 
 **Part I: Getting Started** (Chapters 1–2) introduces the library and its structural model. Chapter 2 covers the basic components: the `GT()` constructor, headers, column labels, spanners, stubs, and row groups.
 
