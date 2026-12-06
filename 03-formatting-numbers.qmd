@@ -242,20 +242,12 @@ exp_demo = pl.DataFrame({
     "small": [6.626e-34] * 5,
 })
 
-To see these differences side by side, let's format the same value (the speed of light) using three different exponent styles, applying each style to a different row with the `rows` argument:
+exp_table = GT(exp_demo, rowname_col="exp_style")
 
-```{python}
-sci_demo = pl.DataFrame({
-    "style": ["x10n", "e", "E"],
-    "value": [2.998e8, 2.998e8, 2.998e8],
-})
+for s in styles:
+    exp_table = exp_table.fmt_scientific(columns=["large", "small"], rows=[s], exp_style=s)
 
-(
-    GT(sci_demo)
-    .fmt_scientific(columns="value", rows=[0], exp_style="x10n")
-    .fmt_scientific(columns="value", rows=[1], exp_style="e")
-    .fmt_scientific(columns="value", rows=[2], exp_style="E")
-)
+exp_table
 ```
 
 The `"x10n"` style produces publication-quality output with a proper multiplication sign and superscript exponent, making it ideal for reports and papers. The `"e"` and `"E"` styles are more compact and familiar to programmers, often appearing in code output and log files. Choose the style that best matches the expectations of your audience.
