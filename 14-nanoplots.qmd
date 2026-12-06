@@ -31,3 +31,28 @@ The `fmt_nanoplot()` method converts numeric data in a column into an inline cha
 )
 ```
 
+### Line plots
+
+```{python}
+revenue_data = pl.DataFrame({
+    "product": ["Widget A", "Widget B", "Widget C", "Widget D"],
+    "trend": [
+        "120,135,142,138,155,168,172",
+        "95,92,88,85,82,79,75",
+        "50,55,48,62,70,65,80",
+        "200,195,210,205,220,215,230",
+    ],
+    "current": [172, 75, 80, 230],
+})
+
+(
+    GT(revenue_data, rowname_col="product")
+    .fmt_nanoplot(columns="trend", plot_type="line")
+    .fmt_integer(columns="current")
+    .cols_label(trend="12-Week Trend", current="Current")
+    .tab_header(title="Product Revenue Trends")
+)
+```
+
+Each cell in the `trend` column now displays a line chart showing the revenue trajectory. You can see that Widget A is growing steadily, Widget B is declining, Widget C is volatile but trending up, and Widget D shows consistent growth.
+
