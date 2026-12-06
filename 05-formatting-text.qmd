@@ -357,18 +357,17 @@ health = pl.DataFrame({
 })
 
 (
-    GT(status_data, rowname_col="service")
+    GT(health, rowname_col="service")
     .fmt_icon(
-        columns="status_icon",
+        columns="icon",
         fill_color={
-            "circle-check": "green",
-            "circle-xmark": "red",
-            "triangle-exclamation": "orange",
-        }
+            "circle-check": "seagreen",
+            "circle-xmark": "firebrick",
+            "triangle-exclamation": "darkorange",
+        },
     )
-    .fmt_percent(columns="uptime", decimals=2, scale_values=False)
-    .cols_label(status_icon="Status", uptime="Uptime")
-    .tab_header(title="Service Health Dashboard")
+    .fmt_percent(columns="uptime", decimals=2)
+    .cols_label(icon="", status="Status", uptime="Uptime")
 )
 ```
 
