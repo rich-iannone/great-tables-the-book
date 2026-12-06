@@ -79,19 +79,34 @@ The other locations, such as `loc.footer()`, are for styling. A footnote on one 
 Here the table gets a title, a stubhead, and a spanner, and footnotes on each kind of part:
 
 ```{python}
-(
-    GT(cars, rowname_col="model")
-    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_header(
-        title="Top Performance Cars",
-        subtitle="Ranked by horsepower"
+towns_table = (
+    GT(largest, rowname_col="name")
+    .tab_header(title="The largest municipalities in Ontario")
+    .tab_stubhead(label="Municipality")
+    .tab_spanner(label="Population", columns=["population_2016", "population_2021"])
+    .cols_hide(columns="status")
+    .fmt_integer(columns=["population_2016", "population_2021", "density_2021"])
+    .cols_label(population_2016="2016", population_2021="2021", density_2021="Density")
+    .tab_footnote("Ranked by population in 2021.", locations=loc.title())
+    .tab_footnote(
+        "From the 2016 and 2021 censuses.",
+        locations=loc.spanner_labels(ids=["Population"]),
     )
-    .tab_source_note(source_note="Source: Motor Trend Car Road Tests dataset.")
-    .tab_source_note(source_note="MSRP values as of original publication date.")
-    .tab_source_note(source_note="HP measured at the crankshaft.")
+    .tab_footnote(
+        "Residents per square kilometer of land, in 2021.",
+        locations=loc.column_labels(columns="density_2021"),
+    )
+    .tab_footnote(
+        "A single-tier municipality, which isn't part of a county or region.",
+        locations=loc.stub(rows=pl.col("status") == "single-tier"),
+    )
+    .tab_footnote(
+        "The only one of these municipalities to lose residents.",
+        locations=loc.body(columns="population_2021", rows=["Mississauga"]),
+    )
 )
+
+towns_table
 ```
 
 Three source notes appear in the footer, each on its own line.
