@@ -142,7 +142,7 @@ The code follows the way people think about a table: "I need a title", "these co
 
 ## Working with Python data
 
-**Great Tables** works with both Polars and Pandas DataFrames as input. Throughout this book, we use Polars as the primary data manipulation library, reflecting its growing adoption for performance-sensitive work. The following example demonstrates the full workflow: filtering the built-in `countrypops` dataset to five countries, sorting by population, then building a table with country flags, formatted numbers, and a header:
+**Great Tables** accepts Polars and Pandas DataFrames, PyArrow tables, and other eager DataFrames that the Narwhals compatibility library supports. This book uses Polars for most examples and shows Pandas or PyArrow where they behave differently. The datasets that ship with **Great Tables** come in both Polars and Pandas versions: `data.pl.countrypops` is a Polars DataFrame and `data.pd.countrypops` is the same data in Pandas. @sec-appendix-datasets describes them all.
 
 ```{python}
 from great_tables.data import countrypops
