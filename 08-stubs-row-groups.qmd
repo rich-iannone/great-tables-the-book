@@ -58,11 +58,11 @@ doses = pl.DataFrame({
 )
 ```
 
-Each manufacturer becomes a group header, with their models listed underneath. The `mfr` column is hidden since its data is now represented by the group labels.
+## Hierarchical stubs
 
-### Group ordering
+A stub can have more than one column. Passing a list of columns to `rowname_col=` makes a *hierarchical* stub. The last column holds the row labels, and the columns before it are outer levels, given from the outermost in. When neighboring rows have the same value in an outer level, the value is shown once, in a cell that spans those rows.
 
-Row groups appear in the order they are first encountered in the data. To control the order, sort your DataFrame accordingly before passing it to `GT()`:
+Quarterly results are a good fit, since each quarter belongs to a year. This table uses daily prices from `sp500` to find the open, high, low, and close of the S&P 500 index in each quarter of 2024 and 2025:
 
 ```{python}
 # Define custom group order by sorting the data
