@@ -64,12 +64,12 @@ Here is the constructor's signature:
 
 ```python
 GT(
-    data,                    # DataFrame (Polars or Pandas)
-    rowname_col=None,        # Column to use as row labels (stub)
-    groupname_col=None,      # Column to create row groups
-    auto_align=True,         # Auto-align based on data types
-    locale=None,             # Default locale for formatting
-    id=None                  # Optional table ID
+    data,                # A Polars, Pandas, or PyArrow table
+    rowname_col=None,    # Column (or list of columns) for the stub
+    groupname_col=None,  # Column whose values form row groups
+    auto_align=True,     # Align columns based on their data types
+    id=None,             # An ID for the table's HTML
+    locale=None          # Default locale for formatting
 )
 ```
 
