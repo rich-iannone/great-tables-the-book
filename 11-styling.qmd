@@ -127,17 +127,34 @@ A rule can hold several declarations, each ending with a semicolon. End the last
 The `loc` module has a function for each part of a table. In this table, each part holds the name of the location that targets it:
 
 ```{python}
+#| echo: false
+diagram = pl.DataFrame({
+    "group": ["loc.row_groups()"] * 2,
+    "row": ["loc.stub()"] * 2,
+    "a": ["loc.body()"] * 2,
+    "b": ["loc.body()"] * 2,
+})
+
+summary_cells = [pl.lit("loc.summary()").alias("a"), pl.lit("loc.summary()").alias("b")]
+grand_cells = [pl.lit("loc.grand_summary()").alias("a"), pl.lit("loc.grand_summary()").alias("b")]
+
 (
-    GT(cars_data.head(3), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="Horsepower", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(diagram, rowname_col="row", groupname_col="group")
+    .tab_header(title="loc.title()", subtitle="loc.subtitle()")
+    .tab_stubhead(label="loc.stubhead()")
+    .tab_spanner(label="loc.spanner_labels()", columns=["a", "b"])
+    .cols_label(a="loc.column_labels()", b="loc.column_labels()")
+    .summary_rows(fns={"loc.summary_stub()": summary_cells})
+    .grand_summary_rows(fns={"loc.grand_summary_stub()": grand_cells})
+    .tab_footnote("loc.footnotes()")
+    .tab_source_note("loc.source_notes()")
     .tab_style(
-        style=[
-            style.fill(color="#2C3E50"),
-            style.text(color="white", weight="bold")
+        style=style.text(font="monospace", size="small"),
+        locations=[
+            loc.header(), loc.stubhead(), loc.column_header(), loc.row_groups(),
+            loc.stub(), loc.body(), loc.summary(), loc.summary_stub(),
+            loc.grand_summary(), loc.grand_summary_stub(), loc.footer(),
         ],
-        locations=loc.column_labels()
     )
 )
 ```
