@@ -2,3 +2,5 @@
 jupyter: great-tables-book
 ---
 
+# Interactive tables in apps and with large data {#sec-interactive-apps}
+
