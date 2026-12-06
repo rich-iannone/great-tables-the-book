@@ -209,22 +209,7 @@ The title and subtitle now line up with the left edge of the table. A left-align
 
 Column labels sit at the top of each column. By default they are the column names from the data. Spanner labels sit above the column labels and group several columns under one heading. Together, the column labels and spanners form the table's *boxhead*.
 
-### `tab_source_note()`
-
-The `tab_source_note()` method adds a source note to the table footer. To add several, call `tab_source_note()` once for each (they appear in the order of the calls). We can use Markdown formatting for the note, or we can include HTML formatting.
-
-With three columns from the `gtcars` dataset, let's create a GT table. We can use the `tab_source_note()` method to add a source note to the table footer. Here we are citing the data source but this method can be used for any text you'd prefer to display in the footer section.
-
-```{python}
-(
-    GT(
-        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
-    )
-    .tab_source_note(source_note="From edmunds.com")
-)
-```
-
-The source note appears in a smaller font below the table body, clearly separated from the data. This is a good place for brief attributions or disclaimers that apply to the entire table.
+### `cols_label()`
 
 The `md()` and `html()` helper functions work with source notes, allowing you to add styled text, links, or other formatting. Here's an example using Markdown to create a clickable link:
 
