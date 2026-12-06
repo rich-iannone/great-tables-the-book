@@ -20,10 +20,27 @@ This chapter corresponds to Chapter 8 (Table styling and options) of [*Creating 
 
 ## Adding a style
 
-```python
-.tab_style(
-    style=style.something(...),    # Style specification
-    locations=loc.something(...)   # Location target
+This table shows the first car from each of eight manufacturers in `gtcars`. It's saved as `cars_table`, so the sections below can add styles to it:
+
+```{python}
+cars = (
+    data.pl.gtcars
+    .group_by("mfr", maintain_order=True)
+    .head(1)
+    .select("model", "mfr", "year", "hp", "trq", "msrp")
+    .head(8)
+)
+
+cars_table = (
+    GT(cars, rowname_col="model")
+    .fmt_integer(columns=["hp", "trq"])
+    .fmt_currency(columns="msrp", decimals=0)
+    .cols_label(mfr="Manufacturer", year="Year", hp="HP", trq="Torque", msrp="MSRP")
+)
+
+cars_table.tab_style(
+    style=[style.fill(color="#FFF3B0"), style.text(weight="bold")],
+    locations=loc.body(columns="hp", rows=pl.col("hp") > 600),
 )
 ```
 
