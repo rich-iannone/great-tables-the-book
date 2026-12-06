@@ -500,4 +500,4 @@ This chapter covered the options and themes that set the look of a whole table:
 - **Shared CSS.** On a page with many tables, `shared_css()` gives the common CSS once, and `opt_shared_css()` leaves it out of each table.
 - **Which setting wins.** Options set on the table, then the theme's options, then its tokens, then the defaults. `tab_style()` is applied on top.
 
-@sec-source-notes covers source notes, which give attribution and context in the table footer.
+@sec-nanoplots covers nanoplots, the small line, bar, and box plots that can be placed in the cells of a table.
