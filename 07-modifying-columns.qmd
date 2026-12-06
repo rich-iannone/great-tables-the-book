@@ -168,7 +168,11 @@ The labels take up much less width, and the table is narrower as a result. Rotat
 
 The first call capitalizes every spanner label. The second is limited to the density spanner with `spanners=` and adds its units. Unlike `cols_label_with()`, the function gets the current label, so the second call works on "Density". A spanner's ID doesn't change when it's relabeled, so `spanners="density"` still finds it.
 
-When using percentages, they should add up to 100% (or less) for the columns you specify. Unspecified columns share the remaining space:
+## Column widths
+
+### `cols_width()`
+
+By default, each column is as wide as its content needs. `cols_width()` sets widths yourself, in pixels or as percentages. It takes a dictionary or keyword arguments, and each width is a string like `"120px"` or `"20%"`. The `px()` and `pct()` helpers make the same strings, so `px(120)` is `"120px"`.
 
 ```{python}
 (
