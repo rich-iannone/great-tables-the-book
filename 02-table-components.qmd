@@ -97,9 +97,9 @@ The `group` column can be used to divide the rows into groups. It contains the v
 GT(exibble, rowname_col="row", groupname_col="group")
 ```
 
-If you'd rather perform the set up of row groups later (i.e., not in the `GT()` call), this is possible with use of the `tab_stub()` method.
+The columns used for the stub and for row groups don't appear as columns in the body. Their values have moved to the stub and to the row group labels.
 
-### Additional `GT()` options
+### Hierarchical stubs
 
 By default, values in the body of a GT table (and their column labels) are automatically aligned. The alignment is governed by the types of values in a column. If you'd like to disable this form of auto-alignment, the `auto_align=False` option can be used. Let's see what happens when we turn it off:
 
