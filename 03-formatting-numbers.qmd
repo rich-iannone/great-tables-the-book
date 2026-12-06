@@ -123,14 +123,17 @@ With `compact=True`, values in the millions get an "M" suffix and values in the 
 
 ```{python}
 (
-    GT(pl.from_pandas(exibble).select("num", "char"))
-    .fmt_integer(columns="num")
+    GT(pop_wide, rowname_col="country_name")
+    .fmt_integer(columns=cs.numeric(), scale_by=1 / 1e6)
+    .tab_spanner(label="Population (millions)", columns=cs.numeric())
 )
 ```
 
-The values are now displayed as whole numbers. Notice that the original decimal values have been rounded to the nearest integer.
+The `scale_by=` argument multiplies each value before it's formatted. Here it converts people to millions of people. The unit then goes in the spanner label, so the cells don't need to repeat it.
 
-For population data where we want to express values in millions, we can combine `fmt_integer()` with the `scale_by` argument:
+### Digit grouping
+
+By default, digits are grouped in threes with commas. Two arguments change this. `system="ind"` uses the Indian numbering system, where the last three digits form a group and the rest are grouped in twos. `min_sep_threshold=` sets how large a number must be before it gets separators at all. The default, `1`, groups numbers of four digits or more. With `min_sep_threshold=2`, grouping starts at five digits, so "1234" is left as it is, which some style guides prefer.
 
 ```{python}
 pop_recent = (
