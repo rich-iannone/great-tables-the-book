@@ -220,11 +220,7 @@ Column names in a DataFrame are often short and written for code (`mfr`, `msrp`)
 )
 ```
 
-This example demonstrates two source notes added in sequence, both using Markdown formatting. The first contains a hyperlink, and the second uses italics. Source notes let you document where the data came from without cluttering the table. Because they sit in the footer, apart from the data, it's clear that they apply to the whole table rather than to particular cells.
-
-## Grouping column labels with spanners
-
-Column spanners are horizontal labels that stretch across multiple columns, grouping them under a common heading. They create visual hierarchy in the column header area (sometimes called the *boxhead*) and help readers understand relationships between columns. For example, columns showing different years of population data might be grouped under a `"Population"` spanner, while density columns might share a `"Density"` spanner.
+The new labels only change what's displayed. In later method calls you still refer to the columns by their names in the data. @sec-modifying-columns covers `cols_label()` in detail, including Markdown labels and units notation, along with the other `cols_*()` methods.
 
 ### `tab_spanner()`
 
