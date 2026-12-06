@@ -34,3 +34,12 @@ The `fmt_date()` method formats date values using one of many preset styles. Inp
 )
 ```
 
+Let's format dates from the `exibble` dataset in several common styles:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "date").head(4), rowname_col="row")
+    .fmt_date(columns="date", date_style="month_day_year")
+)
+```
+
