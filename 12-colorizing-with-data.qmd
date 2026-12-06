@@ -76,7 +76,15 @@ A list can hold any CSS colors, such as names or hex codes. With two colors, the
 cities_table.data_color(columns="population_2021", palette=["white", "#1B7837"])
 ```
 
-A simple example using the built-in `exibble` dataset:
+Toronto has more than twice the population of any other city here, so the others are pale.
+
+The colors in between are mixed in the CIELAB color space, which is made so that equal steps look like equal changes. This is how **gt** mixes them too, so the same palette gives the same colors in both.
+
+`reverse=True` turns a palette around, so the first color goes to the highest value. `palette="viridis", reverse=True` puts the light yellow on the lowest values and the dark purple on the highest.
+
+## The domain
+
+The range of values that a palette spans is called its *domain*. By default, it's the range of the values in the column, from the lowest to the highest. When several columns are colored in one call, each column gets its own domain:
 
 ```{python}
 (
