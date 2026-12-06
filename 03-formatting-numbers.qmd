@@ -356,7 +356,7 @@ Use the standard your readers expect. macOS and most storage makers use decimal 
 
 ### `fmt_fraction()`
 
-Let's format a table of file sizes. The raw data is stored in bytes, and `fmt_bytes()` will automatically select the most readable unit for each value (bytes for very small files, kilobytes, megabytes, or gigabytes for larger ones):
+Some measurements are traditionally given as fractions, such as inches in carpentry and machining, or cups in recipes. `fmt_fraction()` writes decimal values as mixed fractions. The `accuracy=` argument controls the denominator. `"low"` (the default) allows denominators up to 9, `"med"` up to 99, and `"high"` up to 999. A whole number fixes the denominator, so `accuracy=16` gives sixteenths, reduced where possible:
 
 ```{python}
 file_sizes = pl.DataFrame({
