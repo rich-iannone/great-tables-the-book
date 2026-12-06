@@ -307,7 +307,11 @@ prices = pl.DataFrame({
 
 The yen prices have no decimal places, because the yen has no subunits in use. The euro column uses `locale="de"`, so its values follow German conventions, with a comma as the decimal mark. A currency code sets the symbol and the subunits, and a locale sets how the number around them is written.
 
-For international data, you can specify different currencies for each column. Here we create a price comparison table that shows grocery prices across three currency regions, each formatted with the correct symbol:
+Three other arguments come up often. `use_subunits=False` drops the decimal part. `decimals=` overrides the currency's usual number of decimal places, which is useful for large amounts where cents add nothing. `placement="right"` puts the symbol after the value.
+
+### Accounting notation
+
+Financial statements usually show negative amounts in parentheses rather than with a minus sign. Setting `accounting=True` does this:
 
 ```{python}
 intl_prices = pl.DataFrame({
