@@ -12,12 +12,6 @@ import polars as pl
 
 A table's defaults give it a plain, even look, and the options in @sec-options-themes change that look for the whole table. Sometimes one part of a table should look different from the rest: a column label in bold, a row that stands out, a value in red. `tab_style()` does this. It takes a *style*, which says what to change, and one or more *locations*, which say where. This chapter covers the styles, every location, ways to choose rows from the data, and `tab_style_body()`, which styles cells by their values.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to Chapter 8 (Table styling and options) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). That chapter also covers coloring cells by their values and the options for the whole table, which are in @sec-colorizing and @sec-options-themes here.
-:::
-
 ## Adding a style
 
 This table shows the first car from each of eight manufacturers in `gtcars`. It's saved as `cars_table`, so the sections below can add styles to it:
