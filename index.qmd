@@ -4,3 +4,5 @@ This is "Creating Effective Display Tables with **Great Tables**", a book about 
 
 A table is often the last step of an analysis. Python has good tools for manipulating and modeling data, but turning the results into clear tables has been harder. **Great Tables** lets you build a table in layers: you start with the data, then add parts and styles one at a time until the table looks the way you want.
 
+This book covers how to do that and why. You'll learn how to structure data for a table, format values so they're easy to read, and arrange a table so readers can find what they need. The same methods apply whether the table is going into a paper, a business report, a web dashboard, or a slide deck.
+
