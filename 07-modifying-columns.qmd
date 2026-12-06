@@ -142,7 +142,13 @@ standings = pl.DataFrame({
 )
 ```
 
-Width values can be pixel strings (e.g., `"200px"`) or percentage strings (e.g., `"30%"`):
+The labels take up much less width, and the table is narrower as a result. Rotated text is harder to read than level text, so use this when the labels are short and the table would otherwise be too wide. Each label stays on one line.
+
+`dir=` sets the direction. The default, `"sideways-lr"`, reads from bottom to top, and `"sideways-rl"` reads from top to bottom. When labels have different lengths, the row of labels is as tall as the longest one. By default the shorter ones sit at the bottom. `align=` moves them: `"left"` puts them where their text starts, `"center"` in the middle, and `"right"` where their text ends.
+
+### `tab_spanner_label_with()`
+
+`tab_spanner_label_with()` does for spanner labels what `cols_label_with()` does for column labels. It's most useful after `tab_spanner_delim()`, which makes spanner labels from parts of the column names (@sec-table-components). Those parts are usually lowercase:
 
 ```{python}
 (
