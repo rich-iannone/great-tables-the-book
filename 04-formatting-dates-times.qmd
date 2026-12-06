@@ -2,3 +2,12 @@
 jupyter: great-tables-book
 ---
 
+# Formatting dates, times, and special values {#sec-formatting-dates-text}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc, nanoplot_options
+from great_tables.data import exibble, gtcars, towny, countrypops, metro
+import polars as pl
+```
+
