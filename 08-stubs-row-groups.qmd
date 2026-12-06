@@ -43,20 +43,18 @@ Row labels don't have to be unique, but it helps if they are. The `rows=` argume
 The stub is left-aligned, whatever its type. Its values can be formatted like any column's. To refer to the stub without knowing its column name, use `stub` (imported from `great_tables`) in `columns=`. Here the stub holds doses, which `fmt_number()` gives one decimal place and a unit:
 
 ```{python}
-cars_grouped = (
-    pl.from_pandas(gtcars)
-    .select("mfr", "model", "year", "hp", "msrp")
-    .filter(pl.col("mfr").is_in(["Ford", "Ferrari", "Porsche"]))
-    .sort("mfr", "msrp", descending=[False, True])
-)
+doses = pl.DataFrame({
+    "dose": [0.5, 1.0, 2.5, 5.0],
+    "response": [12.1, 25.4, 47.9, 71.3],
+    "n": [24, 24, 23, 24],
+})
 
 (
-    GT(cars_grouped, rowname_col="model", groupname_col="mfr")
-    .cols_label(year="Year", hp="HP", msrp="MSRP")
-    .cols_hide(columns="mfr")
-    .fmt_currency(columns="msrp", currency="USD")
-    .fmt_integer(columns="hp")
-    .tab_header(title="Exotic and Sport Cars by Manufacturer")
+    GT(doses, rowname_col="dose")
+    .tab_stubhead(label="Dose")
+    .fmt_number(columns=stub, decimals=1, pattern="{x} mg")
+    .fmt_number(columns="response", decimals=1)
+    .cols_label(response="Mean response (%)", n="Patients")
 )
 ```
 
