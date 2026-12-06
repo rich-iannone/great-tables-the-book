@@ -143,9 +143,15 @@ grouping = pl.DataFrame({"value": [1234, 12345, 1234567, 1463865525]}).with_colu
 )
 
 (
-    GT(pop_recent, rowname_col="country_code_3")
-    .fmt_integer(scale_by=1 / 1e6)
-    .tab_spanner(label="Population (Millions)", columns=["2000", "2005", "2010", "2015", "2020"])
+    GT(grouping.drop("value"))
+    .fmt_integer(columns="intl")
+    .fmt_integer(columns="ind", system="ind")
+    .fmt_integer(columns="threshold", min_sep_threshold=2)
+    .cols_label(
+        intl='system="intl"',
+        ind='system="ind"',
+        threshold="min_sep_threshold=2",
+    )
 )
 ```
 
