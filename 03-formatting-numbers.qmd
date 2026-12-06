@@ -210,20 +210,20 @@ All three values are stored the same way, as a fraction of the whole. Each row i
 Values that span many orders of magnitude are hard to compare as plain numbers. Scientific notation writes each one as a number between 1 and 10 (the mantissa) times a power of ten. `fmt_scientific()` produces it:
 
 ```{python}
-measurements = pl.DataFrame({
+constants = pl.DataFrame({
     "quantity": [
         "Speed of light",
-        "Planck's constant",
-        "Avogadro's number",
+        "Planck constant",
+        "Avogadro constant",
         "Electron mass",
-        "Earth's mass",
+        "Mass of the Earth",
     ],
     "value": [2.998e8, 6.626e-34, 6.022e23, 9.109e-31, 5.972e24],
     "unit": ["m/s", "J·s", "mol⁻¹", "kg", "kg"],
 })
 
 (
-    GT(measurements, rowname_col="quantity")
+    GT(constants, rowname_col="quantity")
     .fmt_scientific(columns="value", decimals=3)
     .cols_label(value="Value", unit="Unit")
 )
