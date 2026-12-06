@@ -92,6 +92,8 @@ physics_data = pl.DataFrame({
 )
 ```
 
+The double curly braces `{{...}}` activate units notation parsing, rendering exponents as superscripts, degree symbols, and proper typography (covered in greater detail in Appendix B).
+
 ## Column alignment
 
 ### `cols_align()`
