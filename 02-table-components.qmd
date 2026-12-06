@@ -126,7 +126,7 @@ GT(exibble, rowname_col="row", auto_align=False)
 
 With auto-alignment off, all body values and column labels are centered regardless of their data type. Row labels in the stub stay left-aligned, because `auto_align=` has no effect on the stub. The automatic alignment is easier to read, so there's rarely a reason to turn it off. @sec-modifying-columns shows how to set the alignment of individual columns.
 
-However you create the GT table object, many methods are available for customizing it further. Formatting body cells is commonly done with the family of formatting methods (e.g., `fmt_number()`, `fmt_date()`, etc.). The library supports formatting with internationalization ('i18n' features) and so locale-aware methods come with a `locale` argument. To avoid having to use that argument repeatedly, the `GT()` constructor has its own `locale` argument. Setting a locale there will make it available globally. Here's an example of how that works in practice when setting `locale="fr"` in `GT()` and using formatting methods:
+Many formatting methods take a `locale=` argument, which sets conventions such as the decimal mark and the names of months. Setting `locale=` in `GT()` makes it the default for every formatting method in the table, so you don't have to repeat it. Here's a table with `locale="fr"`:
 
 ```{python}
 (
