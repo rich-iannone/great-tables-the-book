@@ -334,5 +334,5 @@ mainline = pl.col("connect_other").is_not_null()
 )
 ```
 
-The 2px dark border beneath the first row sets the leading entry apart. You can target any combination of sides (`"top"`, `"bottom"`, `"left"`, `"right"`) and use different colors, weights, and styles (`"solid"`, `"dashed"`, `"dotted"`).
+A few things are worth noting:
 
