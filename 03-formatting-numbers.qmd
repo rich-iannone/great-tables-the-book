@@ -721,7 +721,7 @@ Some general points:
 1. **Formatting doesn't change your data.** It only affects how values are displayed.
 2. **Target precisely** with `columns` and `rows` parameters
 3. **Use locale** for internationally appropriate formatting
-4. **Combine methods** freely; each call adds to the presentation without overwriting other columns
+4. **Combine methods** freely. Each call formats its own columns without affecting the others.
 5. **Use `pattern`** to add units, labels, or other decorative text
 
 In @sec-formatting-dates-text, we'll extend these ideas to non-numeric data types: dates, times, Markdown text, images, country flags, and icons.
