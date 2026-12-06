@@ -84,17 +84,18 @@ films_table.tab_options(
 )
 ```
 
-The table receives a coordinated set of colors, borders, and background fills in the blue family. Available colors include `"blue"`, `"cyan"`, `"pink"`, `"green"`, `"red"`, and `"gray"`. Styles range from 1 (subtle) to 6 (more prominent).
+The heading has a tan background of its own, and the rest of the table is cream.
 
-Here's the same table with a different style and color to show the variety:
+### Lines and borders
+
+Each border has a `_style`, a `_width`, and a `_color`. The style is a CSS border style, such as `"solid"`, `"dashed"`, `"dotted"`, `"double"`, or `"none"`. Here the lines between the rows are dashed, the vertical lines between the columns are turned on, and the border under the column labels is thicker:
 
 ```{python}
-(
-    GT(cars_data.head(5), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .opt_stylize(style=3, color="green")
+films_table.tab_options(
+    table_body_hlines_style="dashed",
+    table_body_vlines_style="solid",
+    column_labels_border_bottom_width="3px",
+    column_labels_border_bottom_color="#1F3A5F",
 )
 ```
 
