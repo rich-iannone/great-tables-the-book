@@ -123,7 +123,9 @@ The `B` styles read naturally in prose-like tables such as itineraries, where "9
 
 ### Time zones
 
-### `fmt_time()`
+The styles that end in `v` (`"Hmv"`, `"hmv"`, `"Hmsv"`, `"hmsv"`) add the time zone. They're meant for datetimes that carry a time zone, such as a Polars column with type `Datetime(time_zone="America/New_York")`. A value without a time zone is treated as UTC, so `"14:35"` with `"hmv"` gives "2:35 PM UTC".
+
+A Polars column holds a single time zone, so to show one moment in several cities you convert it into one column per city. This table shows two meeting times for a team spread across three offices:
 
 Time formatting follows similar principles to date formatting. The `fmt_time()` method formats time values using preset styles, handling both 12-hour and 24-hour clock formats.
 
