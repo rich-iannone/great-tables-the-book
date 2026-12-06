@@ -223,3 +223,5 @@ sales_data = pl.DataFrame({
 )
 ```
 
+This table uses green data coloring to show revenue magnitude, dark headers for contrast, a Google Font, and slightly increased padding for readability.
+
