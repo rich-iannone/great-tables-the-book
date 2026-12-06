@@ -208,29 +208,61 @@ Here the source notes are made gray and the footnotes a little smaller:
 
 ## Choosing where a note goes
 
-In business dashboards, source notes are often used to record when the data was extracted and what time periods it covers, so readers know how current the numbers are:
+A table can carry extra text in three places: the subtitle, a footnote, and a source note. Some things to consider when choosing:
+
+- **The subtitle** is for what every reader needs to read the table correctly, such as the units of every value or the period covered.
+- **A footnote** is for something about one part of the table: the definition of a column, a value that's estimated or unusual, or a row that's an exception. Readers who don't need it can skip it.
+- **A source note** is for things about the whole table that most readers can skip: the source, the method, and the date the data was taken.
+
+Footnotes are best kept few and short. A table where most cells have marks is hard to read, and a note that applies to every row is better as a source note, or as part of the column label.
+
+## Putting it all together
+
+This table shows the S&P 500 index in each year from 2016 to 2025, from the daily prices in `sp500`. Footnotes define the change column and give the dates of two notable lows, and two source notes say how the table was made. The marks are the standard symbols.
 
 ```{python}
-kpi_data = pl.DataFrame({
-    "metric": ["Monthly Active Users", "Revenue per User", "Churn Rate", "NPS Score"],
-    "current": [2450000.0, 12.50, 4.2, 72.0],
-    "previous": [2380000.0, 11.80, 4.5, 68.0],
-})
+years = (
+    data.pl.sp500
+    .with_columns(pl.col("date").str.to_date())
+    .filter(pl.col("date").dt.year().is_between(2016, 2025))
+    .sort("date")
+    .group_by(year=pl.col("date").dt.year(), maintain_order=True)
+    .agg(
+        open=pl.col("open").first(),
+        high=pl.col("high").max(),
+        low=pl.col("low").min(),
+        close=pl.col("close").last(),
+    )
+    .with_columns(change=pl.col("close") / pl.col("open") - 1)
+)
 
 (
-    GT(kpi_data, rowname_col="metric")
-    .cols_label(current="Current Period", previous="Previous Period")
-    .fmt_integer(columns=["current", "previous"], rows=[0])
-    .fmt_currency(columns=["current", "previous"], rows=[1], currency="USD")
-    .fmt_number(columns=["current", "previous"], rows=[2], decimals=1, pattern="{x}%")
-    .fmt_integer(columns=["current", "previous"], rows=[3])
-    .tab_header(title="Key Performance Indicators")
-    .tab_source_note(
-        source_note=md("Data extracted from internal analytics platform on **2025-01-15**.")
+    GT(years, rowname_col="year")
+    .tab_header(title="S&P 500 by year", subtitle="Index points, 2016 to 2025")
+    .fmt_number(columns=["open", "high", "low", "close"], decimals=2)
+    .fmt_percent(columns="change", decimals=1, force_sign=True)
+    .cols_label(open="Open", high="High", low="Low", close="Close", change="Change")
+    .tab_footnote(
+        "From the open on the first trading day to the close on the last.",
+        locations=loc.column_labels(columns="change"),
     )
-    .tab_source_note(
-        source_note="Current period: Dec 2024. Previous period: Nov 2024."
+    .tab_footnote(
+        "Reached on March 23, 2020.",
+        locations=loc.body(columns="low", rows=pl.col("year") == 2020),
     )
+    .tab_footnote(
+        "Reached on April 7, 2025.",
+        locations=loc.body(columns="low", rows=pl.col("year") == 2025),
+    )
+    .tab_footnote(
+        "The index fell in these years.",
+        locations=loc.stub(rows=pl.col("change") < 0),
+        placement="right",
+    )
+    .tab_source_note(md("Computed from the daily prices in the `sp500` dataset of **Great Tables**."))
+    .tab_source_note("The high and low are the highest and lowest prices during each year.")
+    .opt_footnote_marks("standard")
+    .tab_style(style=style.text(color="#666666"), locations=loc.source_notes())
 )
 ```
 
