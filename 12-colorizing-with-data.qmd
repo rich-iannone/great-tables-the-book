@@ -110,6 +110,18 @@ Some other arguments change what's colored and how:
 - **Rows.** `rows=` takes the same values as it does in the formatters, so `rows=pl.col("population_2021") > 500_000` colors the larger cities only. The domain then comes from the chosen rows, and the other rows keep their plain look.
 - **Transparency.** `alpha=` makes the fills partly transparent, from 0 (clear) to 1 (solid). The table's background shows through. The text color is chosen as if the fill were on white.
 
+## Diverging scales
+
+A diverging palette puts its middle color at the middle of the domain. For growth, the middle should be at 0, so that a loss and a gain get different colors. `midpoint=` sets it:
+
+```{python}
+cities_table.data_color(
+    columns="pop_change_2016_2021_pct",
+    palette="RdBu",
+    midpoint=0,
+)
+```
+
 (
     GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
     .data_color(
