@@ -365,16 +365,11 @@ The mark appears next to the "MSRP" label, and the same mark introduces the foot
 
 The `tab_source_note()` method adds a source note to the footer. Each call adds one note, and the notes appear in the order of the calls. Like the header, a source note can use `md()` or `html()`:
 
+```{python}
 (
-    GT(measurements, rowname_col="measurement")
-    .cols_label(
-        velocity="Velocity {{m/s}}",
-        energy="Energy {{E_h}}",
-        concentration="Concentration {{umol/L}}",
-        temperature="Temperature {{degC}}"
-    )
-    .fmt_number(columns=["velocity", "energy", "concentration"], decimals=1)
-    .fmt_number(columns="temperature", decimals=0)
+    GT(gtcars_mini)
+    .tab_source_note(source_note=md("Data from [edmunds.com](https://www.edmunds.com)."))
+    .tab_source_note(source_note=md("*Prices shown are MSRP in USD.*"))
 )
 ```
 
