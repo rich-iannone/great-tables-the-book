@@ -410,20 +410,7 @@ Past 26, `fmt_index()` continues by repeating letters ("AA", "BB", and so on). S
 
 ### `fmt_tf()`
 
-The `fmt_tf()` method formats True/False boolean values into a variety of display styles, from text labels to unicode symbols.
-
-```python
-.fmt_tf(
-    columns="col_name",
-    rows=None,
-    tf_style="true-false",
-    pattern="{x}",
-    true_val=None,        # Override text for True
-    false_val=None,       # Override text for False
-    na_val=None,          # Text for missing values
-    colors=None           # [true_color, false_color, na_color]
-)
-```
+Boolean columns display as "True" and "False" by default. `fmt_tf()` replaces them with words or symbols. The `tf_style=` argument selects a pair:
 
 Available `tf_style` options include:
 
