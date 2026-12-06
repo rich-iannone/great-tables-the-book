@@ -588,10 +588,40 @@ The function is used for every output format, so HTML written this way only work
 The `vals` module has functions that apply the same formatting to values outside a table, such as `vals.fmt_number()`, `vals.fmt_currency()`, and `vals.fmt_percent()`. Each one takes a list of values and returns a list of strings:
 
 ```{python}
-data = pl.DataFrame({
-    "name": ["Widget A", "Widget B"],
-    "status": ["active", "inactive"],
-})
+vals.fmt_currency([1234.5, -99, 1500000], currency="USD", accounting=True)
+```
+
+These functions are useful for numbers that appear in a title, a subtitle, or a source note, or in the text around a table. Using the same formatter for both keeps the numbers consistent. Like the table formatters, the `vals` functions return HTML for symbols such as the multiplication sign in scientific notation, so their output is meant for HTML contexts.
+
+## Putting it all together
+
+This table ranks the ten most populous countries in 2025. It shows each country's population, its share of the total, and its growth over ten years. It uses several of the formatters in this chapter, a Polars expression to target rows, and `vals` to put the total in the subtitle.
+
+```{python}
+countrypops = data.pl.countrypops
+total_2025 = countrypops.filter(pl.col("year") == 2025)["population"].sum()
+
+pop_2015 = countrypops.filter(pl.col("year") == 2015).select(
+    "country_code_3", pop_2015="population"
+)
+
+largest = (
+    countrypops
+    .filter(pl.col("year") == 2025)
+    .join(pop_2015, on="country_code_3")
+    .sort("population", descending=True)
+    .head(10)
+    .with_row_index("rank", offset=1)
+    .select(
+        "rank",
+        "country_name",
+        "population",
+        share=pl.col("population") / total_2025,
+        growth=pl.col("population") / pl.col("pop_2015") - 1,
+    )
+)
+
+total_text = vals.fmt_number([total_2025], compact=True, n_sigfig=3)[0]
 
 (
     GT(data)
