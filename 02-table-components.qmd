@@ -342,13 +342,11 @@ Row groups appear in the order their values first appear in the data, and rows k
 
 ## The footer: footnotes and source notes
 
-The `md()` helper renders Markdown syntax, making `"Population"` bold and adding italics to the unit in `"Density"`. The `html()` helper allows raw HTML, which we use here to create a proper superscript for the squared unit in `"Area"`. Mixing these approaches gives you flexibility: Markdown for simple formatting and HTML when you need precise control over the output.
+The footer sits below the table body. It holds two kinds of notes. Footnotes explain particular parts of the table and are linked to them by marks. Source notes apply to the whole table and usually say where the data came from. When a table has both, the footnotes come first.
 
-**Important**: **Great Tables** always uses the original column name from the data for selection, not the display label. This means you can give columns clean display names while still referencing them by their original names in subsequent method calls.
+### `tab_footnote()`
 
-#### Incorporating units with units notation
-
-Measurement units frequently appear in column labels, and it's often clearer to include them in the label itself. **Great Tables** supports a built-in units notation system that allows you to define units directly within column labels. To use this notation, surround the portion of text representing the units with `{{` and `}}`. This tells **Great Tables** to interpret that text as a units definition and render it with proper typography.
+The `tab_footnote()` method adds a footnote and places a mark at the locations it refers to. Locations are given with the `loc` module. Here, `loc.column_labels()` puts a mark on the `msrp` column label:
 
 ```{python}
 (
