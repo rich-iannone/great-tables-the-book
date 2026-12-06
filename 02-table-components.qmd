@@ -407,12 +407,18 @@ Let's combine the parts covered in this chapter in one table. We'll summarize th
 Pizza sizes have a natural order (S, M, L, XL, XXL) that alphabetical sorting would scramble. Casting the `size` column to a Polars `Enum` with the sizes in order makes `sort()` use that order:
 
 ```{python}
+sizes = ["S", "M", "L", "XL", "XXL"]
+
 pizza_summary = (
-    pl.from_pandas(pizzaplace)
+    data.pl.pizzaplace
     .filter(pl.col("type").is_in(["classic", "veggie"]))
+    .with_columns(
+        pl.col("type").str.to_titlecase(),
+        pl.col("size").cast(pl.Enum(sizes)),
+    )
     .group_by("type", "size")
     .agg(
-        pl.len().alias("orders"),
+        pl.len().alias("pizzas"),
         pl.col("price").sum().alias("revenue"),
         pl.col("price").mean().alias("avg_price"),
     )
