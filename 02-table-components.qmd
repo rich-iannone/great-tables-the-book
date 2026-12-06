@@ -311,50 +311,7 @@ We've already set up both with `rowname_col=` and `groupname_col=` in `GT()`. Th
 GT(exibble).tab_stub(rowname_col="row", groupname_col="group")
 ```
 
-This produces the same result as using `GT(exibble, rowname_col="row", groupname_col="group")`. The `tab_stub()` method is useful when you want to build the table step by step, or when the decision about which columns serve as row labels or groups happens later in your pipeline.
-
-### Row groups from data
-
-The most common way to create row groups is through the `groupname_col` argument, which references a column in your DataFrame that contains group labels. Let's look at how this works with the `gtcars` dataset, grouping cars by their body style:
-
-```{python}
-(
-    GT(
-        pl.from_pandas(gtcars)
-        .select("model", "mfr", "bdy_style", "year", "hp", "msrp")
-        .filter(pl.col("bdy_style").is_in(["coupe", "convertible"]))
-        .head(10),
-        rowname_col="model",
-        groupname_col="bdy_style"
-    )
-    .cols_hide(columns="bdy_style")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD", decimals=0)
-)
-```
-
-Rows are divided into groups based on the unique values in the `bdy_style` column. The group labels appear as section headers within the table, visually separating the two body styles. We've hidden the `bdy_style` column since that information is now conveyed by the row group labels.
-
-### Controlling row group and row order
-
-Since **Great Tables** constructs its display from the data you provide, the order of row groups and the order of rows within groups are determined by the order of rows in your input DataFrame. This means you control ordering through your data preparation step, using Polars or Pandas sorting before passing the data to `GT()`.
-
-```{python}
-(
-    GT(
-        pl.from_pandas(gtcars)
-        .select("model", "mfr", "year", "hp", "msrp")
-        .filter(pl.col("mfr").is_in(["Ferrari", "Lamborghini", "Porsche"]))
-        .sort("mfr", "hp", descending=[False, True]),
-        rowname_col="model",
-        groupname_col="mfr"
-    )
-    .fmt_currency(columns="msrp", currency="USD", decimals=0)
-    .fmt_integer(columns="hp")
-)
-```
-
-Here, groups appear alphabetically by manufacturer (because we sorted by `mfr` first), and within each group, cars are sorted from highest to lowest horsepower (because we sorted by `hp` in descending order). This approach keeps your table-building logic clean: data ordering lives in the data preparation step, while table presentation concerns (formatting, styling) live in the GT pipeline.
+The result is the same as `GT(exibble, rowname_col="row", groupname_col="group")`.
 
 ### `tab_stubhead()`
 
