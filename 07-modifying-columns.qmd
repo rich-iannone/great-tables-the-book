@@ -191,7 +191,17 @@ By default, each column is as wide as its content needs. `cols_width()` sets wid
 )
 ```
 
-Setting column widths is particularly important when tables will be displayed in constrained spaces (dashboards, reports, slides) or when consistent column sizing across multiple tables matters.
+To set the width of the stub, use `stub` as the key. It's imported from `great_tables`, and it can't be confused with a data column that happens to be named `"stub"`.
+
+When every column has a width, as here, the table uses exactly those widths. A value that doesn't fit its column overflows it, so leave enough room. When only some columns have widths, the others are sized by their content. Setting widths is most useful when the table has to fit a given space, or when several tables should line up with each other.
+
+Percentage widths are shares of the table's width. They work best when the table has a width of its own, set with `tab_options(table_width=...)` (@sec-styling). With `table_width="100%"`, a column at `"25%"` takes a quarter of the page.
+
+::: {.callout-note}
+## Column widths in Quarto
+
+Quarto processes the HTML tables in a document, and that processing can change or drop pixel widths. When a table with pixel widths is rendered in Quarto, **Great Tables** warns about this. There are three ways to avoid the problem: use only percentage widths, call `tab_options(quarto_disable_processing=True)` on the table, or turn off Quarto's table processing for the whole document by adding `html-table-processing: none` to its YAML header. This book does the last of these. The warning still appears in that case, because **Great Tables** can't see the YAML setting, so the book hides it.
+:::
 
 ## Column alignment
 
