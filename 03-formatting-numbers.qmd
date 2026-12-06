@@ -670,4 +670,4 @@ This chapter covered the formatters for numbers:
 
 Every formatter targets cells with `columns=` and `rows=`, the last formatter called on a cell decides how it looks, and the underlying data never changes. Most formatters share `decimals=`, `n_sigfig=`, `pattern=`, `scale_by=`, `force_sign=`, and `locale=`.
 
-In @sec-formatting-dates-text, we'll extend these ideas to non-numeric data types: dates, times, Markdown text, images, country flags, and icons.
+@sec-formatting-dates-text applies the same approach to dates, times, and durations.
