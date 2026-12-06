@@ -231,7 +231,7 @@ constants = pl.DataFrame({
 
 The exponent tells the reader the size of each value, and the mantissa gives its digits. The Planck constant and the mass of the Earth differ by 58 orders of magnitude, and the table still shows both clearly.
 
-#### Exponent styles
+The `exp_style=` argument sets how the exponent is written. The default, `"x10n"`, uses a multiplication sign and a superscript. `"low-ten"` writes a small subscript 10 before the exponent. A single letter such as `"e"` or `"E"` gives the notation used in programming languages, with the exponent padded to two digits. Adding `1` after the letter (as in `"e1"`) removes the padding. Here is each style applied to the same two values:
 
 The `exp_style` argument controls how the exponent is displayed:
 
