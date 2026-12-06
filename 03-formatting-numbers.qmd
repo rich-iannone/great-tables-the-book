@@ -171,13 +171,10 @@ performance = pl.DataFrame({
 })
 
 (
-    GT(performance, rowname_col="category")
-    .fmt_percent(columns="completion_rate", decimals=1)
-    .fmt_percent(columns="growth", decimals=1, force_sign=True)
-    .cols_label(
-        completion_rate="Completion Rate",
-        growth="Growth"
-    )
+    GT(performance, rowname_col="team")
+    .fmt_percent(columns="completion", decimals=1)
+    .fmt_percent(columns="change", decimals=1, force_sign=True)
+    .cols_label(completion="Completion rate", change="Change from last year")
 )
 ```
 
