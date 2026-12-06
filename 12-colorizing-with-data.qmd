@@ -100,6 +100,16 @@ cities_table.data_color(
 )
 ```
 
+Now the same color means the same growth in both columns, and Brampton's 13.3% for 2011–2016 is darker than its 10.6% for 2016–2021. A domain also keeps the colors the same from one table to the next, as when the same table is made for each year.
+
+Mississauga's −0.5% is gray, since it's below the domain. A value outside the domain gets the color for missing values, so the reader can tell that it's off the scale. With `truncate=True`, it gets the color at the nearer end of the domain instead, here the lightest green.
+
+Some other arguments change what's colored and how:
+
+- **Missing values.** A missing value gets `na_color=`, which is a mid gray (`"#808080"`) by default. A light gray, like `na_color="#F2F2F2"`, is often a better choice, since a dark fill draws the eye to cells that have nothing in them.
+- **Rows.** `rows=` takes the same values as it does in the formatters, so `rows=pl.col("population_2021") > 500_000` colors the larger cities only. The domain then comes from the chosen rows, and the other rows keep their plain look.
+- **Transparency.** `alpha=` makes the fills partly transparent, from 0 (clear) to 1 (solid). The table's background shows through. The text color is chosen as if the fill were on white.
+
 (
     GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
     .data_color(
