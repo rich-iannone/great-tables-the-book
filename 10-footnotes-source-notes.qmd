@@ -109,11 +109,17 @@ towns_table = (
 towns_table
 ```
 
-Three source notes appear in the footer, each on its own line.
+The table is saved as `towns_table`, so the sections below can change its options. Some things to notice in it:
 
-### Rich formatting in source notes
+- **One note, many marks.** The single-tier footnote marks four row labels, chosen with an expression on the hidden `status` column. The note appears once in the footer, and all four labels share its mark. The same happens when a list of locations is given to one `tab_footnote()` call, or when the same text is used in two calls.
+- **The order of the marks.** Marks are numbered in reading order, not in the order the footnotes were added. The heading comes first, then the stubhead, the spanners, and the column labels. The stub and body follow, row by row and from left to right, and the summary rows come last. The footer lists the notes in the order of their marks. One exception is row group labels: all of their notes are numbered before the notes in the stub and body.
+- **Several notes on one cell.** A cell with two footnotes gets both marks, separated by a comma, like "1,2".
 
-Source notes support Markdown and HTML formatting through the `md()` and `html()` helpers:
+A footnote on a hidden column is left out, mark and note. So is a footnote on a part that the table doesn't have, like a subtitle in a table without one.
+
+## Footnotes without marks
+
+When `locations=` is left out, the footnote has no mark. It's still a footnote, listed with the others, but it refers to nothing in particular. It's an alternative to a source note for a general remark about the table:
 
 ```{python}
 (
