@@ -363,14 +363,7 @@ The mark appears next to the "MSRP" label, and the same mark introduces the foot
 
 ### `tab_source_note()`
 
-```{python}
-measurements = pl.DataFrame({
-    "measurement": ["Sample A", "Sample B", "Sample C"],
-    "velocity": [15.2, 18.7, 12.4],
-    "energy": [4.5, 5.2, 3.8],
-    "concentration": [2.3, 3.1, 2.7],
-    "temperature": [25.0, 30.0, 22.0],
-})
+The `tab_source_note()` method adds a source note to the footer. Each call adds one note, and the notes appear in the order of the calls. Like the header, a source note can use `md()` or `html()`:
 
 (
     GT(measurements, rowname_col="measurement")
