@@ -234,3 +234,183 @@ These are the most common codes:
 | `%S` | Second | 03 |
 | `%p` | AM or PM | AM |
 
+Words outside the codes, like "at" above, need no quotes. `strftime` patterns aren't localized, so month and weekday names stay in English, and combining one with `locale=` raises an error. Use them when you already have a `strftime` string from elsewhere in your code. For new tables, a CLDR pattern does the same job and also works with locales.
+
+## Durations
+
+### `fmt_duration()`
+
+A duration is a length of time rather than a point in time: how long a task took, how long a flight lasts, or how long until a deadline. `fmt_duration()` shows durations in units from weeks down to seconds. It accepts numbers and `timedelta` values. For numbers, `input_units=` says what unit they are in, and it's required, since `90` could be 90 seconds or 90 days.
+
+`duration_style=` chooses one of four styles. This table shows each of them for the same four values, given in minutes:
+
+```{python}
+minutes = [45, 135, 1500, 10250]
+duration_demo = pl.DataFrame({
+    "narrow": minutes, "wide": minutes, "colon-sep": minutes, "iso": minutes,
+})
+
+(
+    GT(duration_demo)
+    .fmt_duration(columns="narrow", input_units="minutes", duration_style="narrow")
+    .fmt_duration(columns="wide", input_units="minutes", duration_style="wide")
+    .fmt_duration(columns="colon-sep", input_units="minutes", duration_style="colon-sep")
+    .fmt_duration(columns="iso", input_units="minutes", duration_style="iso")
+)
+```
+
+- **narrow** (the default) uses one-letter units: "2h 15m".
+- **wide** spells out the units: "2 hours 15 minutes".
+- **colon-sep** reads like a stopwatch, in the form `HH:MM:SS`. Durations of a day or more get the number of days in front, followed by a slash: "1/01:00:00".
+- **iso** follows ISO 8601: "PT2H15M". Use it when the table will be read by a program as well as by people.
+
+### Choosing the units
+
+By default, `fmt_duration()` uses the largest units that fit and leaves out any unit whose value is zero. So 1,500 minutes becomes "1d 1h", not "0w 1d 1h 0m 0s". Three options change this:
+
+- `output_units=` limits the units used. With `output_units=["hours", "minutes"]`, 1,500 minutes is "25h" and 10,250 minutes is "170h 50m". The largest unit absorbs anything larger.
+- `max_output_units=` caps how many units are shown. With `max_output_units=1`, 135 minutes becomes "2h". Smaller units are dropped, not rounded, so the result can read a little short.
+- `trim_zero_units=False` keeps the units whose value is zero. You can also give `"leading"`, `"trailing"`, or `"internal"` (or a list of them) to remove only the zeros in those positions.
+
+For the colon-separated style, `output_units=` accepts four combinations: `["minutes", "seconds"]` for `MM:SS`, `["hours", "minutes"]` for `HH:MM`, `["hours", "minutes", "seconds"]` for `HH:MM:SS`, and `["days", "hours", "minutes"]`.
+
+A duration above zero but smaller than one of the smallest unit shown is written with a less-than sign. Half a second is "<1s", and 30 seconds with `output_units=["minutes"]` is "<1m". This keeps a short duration from looking like no time at all.
+
+`fmt_duration()` also shares some options with the number formatters. `force_sign=True` adds a plus sign to positive durations, which is useful for differences such as "+1h 30m" against a schedule. `locale=` translates the unit words in the wide style, so with `locale="de"` a duration of 3,725 seconds is "1 Stunde 2 Minuten 5 Sekunden".
+
+### Duration columns
+
+Polars has a `Duration` type, and `fmt_duration()` reads it directly. You don't need `input_units=` for it. A list of `timedelta` values becomes a `Duration` column:
+
+```{python}
+finishers = pl.DataFrame({
+    "runner": ["Bib 112", "Bib 7", "Bib 3051", "Bib 208", "Bib 1460"],
+    "finish": [
+        dt.timedelta(hours=2, minutes=9, seconds=44),
+        dt.timedelta(hours=2, minutes=14, seconds=2),
+        dt.timedelta(hours=2, minutes=58, seconds=31),
+        dt.timedelta(hours=3, minutes=41, seconds=7),
+        dt.timedelta(hours=5, minutes=2, seconds=50),
+    ],
+})
+
+(
+    GT(finishers, rowname_col="runner")
+    .fmt_duration(columns="finish", duration_style="colon-sep")
+    .cols_label(finish="Finish time")
+    .tab_header(title="Marathon finish times", subtitle="Illustrative data")
+)
+```
+
+Race times are usually written as hours, minutes, and seconds, so the colon-separated style suits them. In practice a `Duration` column often comes from subtracting one datetime column from another, as the example at the end of this chapter does.
+
+## Locales and word order
+
+A locale changes three things in a date: the names of months and weekdays, the words and punctuation around them, and (for the flexible styles) the order of the parts. Here is the same date in six locales, with one named style and three flexible styles:
+
+```{python}
+locales = ["en", "en-GB", "de", "fr", "es", "ja"]
+styles = ["month_day_year", "yMd", "yMMMd", "yMMMEd"]
+
+one_date = pl.DataFrame({"locale": locales}).with_columns(
+    pl.lit("2025-06-15").alias(style) for style in styles
+)
+
+locale_table = GT(one_date, rowname_col="locale")
+
+for i, locale in enumerate(locales):
+    for style in styles:
+        locale_table = locale_table.fmt_date(
+            columns=style, rows=i, date_style=style, locale=locale
+        )
+
+locale_table
+```
+
+Each cell is formatted by its own call to `fmt_date()`, with `rows=` choosing the row and `locale=` set to that row's locale. The first column shows the problem with named styles. "Juni 15, 2025" and "junio 15, 2025" use the right words in the wrong order. The flexible styles give each locale its usual form: "15. Juni 2025" in German, "15 jun 2025" in Spanish, and "2025年6月15日" in Japanese. The `"yMd"` column also shows how much numeric dates vary. American English writes "6/15/2025" and British English writes "15/06/2025".
+
+Times change with the locale too. `"hm"` gives "午後2:35" in Japanese, where the period of the day comes first, and `"H"` gives "14 Uhr" in German.
+
+Most tables use a single locale. Rather than passing `locale=` to every formatter, you can set it once with `GT(df, locale="de")`. Every formatter in the table then uses that locale unless its own `locale=` says otherwise. This applies to the number formatters from @sec-formatting-numbers as well.
+
+## Formatting values outside a table
+
+The `vals` functions from @sec-formatting-numbers include `vals.fmt_date()`, `vals.fmt_time()`, `vals.fmt_datetime()`, and `vals.fmt_duration()`. They take a value or a list of values and return a list of strings:
+
+```{python}
+vals.fmt_date("2025-06-15", date_style="yMMMEd", locale="fr")
+```
+
+They are useful for dates in a title or a note, as in the next example.
+
+## Putting it all together
+
+The table below lists support tickets resolved in one week. The time each ticket took is computed with Polars by subtracting the time it was opened from the time it was resolved:
+
+```{python}
+tickets = (
+    pl.DataFrame({
+        "ticket": ["SUP-1042", "SUP-1043", "SUP-1044", "SUP-1045", "SUP-1046"],
+        "priority": ["High", "Low", "Medium", "High", "Low"],
+        "opened": [
+            dt.datetime(2025, 6, 9, 8, 12),
+            dt.datetime(2025, 6, 9, 16, 40),
+            dt.datetime(2025, 6, 10, 11, 5),
+            dt.datetime(2025, 6, 11, 22, 18),
+            dt.datetime(2025, 6, 12, 9, 30),
+        ],
+        "resolved": [
+            dt.datetime(2025, 6, 9, 10, 57),
+            dt.datetime(2025, 6, 12, 13, 15),
+            dt.datetime(2025, 6, 10, 17, 48),
+            dt.datetime(2025, 6, 12, 1, 33),
+            dt.datetime(2025, 6, 13, 15, 0),
+        ],
+    })
+    .with_columns(time_taken=pl.col("resolved") - pl.col("opened"))
+)
+
+week_start, week_end = vals.fmt_date(["2025-06-09", "2025-06-13"], date_style="MMMMd")
+
+(
+    GT(tickets, rowname_col="ticket")
+    .tab_header(
+        title="Resolved support tickets",
+        subtitle=f"Week of {week_start} to {week_end}, 2025",
+    )
+    .fmt_datetime(
+        columns=["opened", "resolved"],
+        date_style="MMMEd",
+        time_style="hm",
+        sep=", ",
+    )
+    .fmt_duration(
+        columns="time_taken", duration_style="wide", max_output_units=2
+    )
+    .cols_label(
+        priority="Priority",
+        opened="Opened",
+        resolved="Resolved",
+        time_taken="Time to resolve",
+    )
+)
+```
+
+Each formatter does one job:
+
+- **Opened** and **Resolved** use `"MMMEd"` for the date, which gives the weekday, month, and day. The year is left out because the subtitle gives it. `"hm"` gives a 12-hour time, and `sep=", "` puts a comma between the two parts.
+- **Time to resolve** is a Polars `Duration` column, so `fmt_duration()` needs no `input_units=`. The wide style reads as plain words, and `max_output_units=2` keeps each value to two units. "2 days 20 hours" is precise enough for this table, and the minutes would only add clutter.
+- **The subtitle** gets its dates from `vals.fmt_date()`, using the same kind of style as the table, so the title and the body agree.
+
+## Summary
+
+This chapter covered the formatters for dates, times, and durations:
+
+- `fmt_date()` and `fmt_time()`, with named styles that have a fixed order and flexible styles (`"yMMMd"`, `"hm"`, and so on) whose order comes from the locale
+- `fmt_datetime()`, which pairs a date style with a time style or takes a pattern in `format_str=`, written either with CLDR fields (which work with locales) or with `strftime` codes (which don't)
+- the `v` time styles and the `z` and `xxx` pattern fields for time zones
+- `fmt_duration()` for lengths of time, with narrow, wide, colon-separated, and ISO styles, control over the units shown, and direct support for Polars `Duration` columns
+
+All of these formatters accept a `locale=`, and `GT(locale=)` sets one for the whole table. When a table could be shown in more than one locale, use the flexible styles, which put the parts of a date in the order each locale expects.
+
+@sec-formatting-text covers text, links, images, flags, icons, and the other values that aren't numbers or dates.
