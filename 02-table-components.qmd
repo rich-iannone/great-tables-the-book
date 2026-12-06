@@ -101,7 +101,24 @@ The columns used for the stub and for row groups don't appear as columns in the 
 
 ### Hierarchical stubs
 
-By default, values in the body of a GT table (and their column labels) are automatically aligned. The alignment is governed by the types of values in a column. If you'd like to disable this form of auto-alignment, the `auto_align=False` option can be used. Let's see what happens when we turn it off:
+Passing a list of columns to `rowname_col=` creates a stub with several levels. The last column holds the row labels, and the columns before it are outer levels. Repeated values in an outer level are merged across adjacent rows:
+
+```{python}
+cars = (
+    data.pl.gtcars
+    .filter(pl.col("mfr").is_in(["Lamborghini", "Porsche"]))
+    .select("mfr", "model", "trim", "year")
+    .sort("mfr", "model")
+)
+
+GT(cars, rowname_col=["mfr", "model"])
+```
+
+Each manufacturer's name appears once, next to all of its models. @sec-row-groups covers hierarchical stubs and when to use them instead of row groups.
+
+### Other `GT()` options
+
+By default, values in the body of a table (and their column labels) are aligned according to the type of data in each column. Numbers are right-aligned and text is left-aligned. You can turn this off with `auto_align=False`:
 
 ```{python}
 GT(exibble, rowname_col="row", auto_align=False)
