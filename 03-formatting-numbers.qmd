@@ -700,7 +700,7 @@ data = pl.DataFrame({
 )
 ```
 
-The HTML `<span>` tag with an inline `style` attribute lets us apply color directly to cell text. This technique is powerful but should be used sparingly. For more systematic styling, the `tab_style()` method (covered in @sec-styling) provides a cleaner, more maintainable approach. Reserve `fmt()` with HTML for cases where the formatting logic depends on the cell value itself.
+The HTML `<span>` tag with an inline `style` attribute lets us apply color directly to cell text. This works, but use it sparingly. For more systematic styling, the `tab_style()` method (covered in @sec-styling) provides a cleaner, more maintainable approach. Reserve `fmt()` with HTML for cases where the formatting logic depends on the cell value itself.
 
 ## Summary
 
