@@ -239,7 +239,37 @@ The look of the group labels is set with `tab_style()` and `loc.row_groups()` (@
 
 ## Choosing a structure
 
-## Summary
+Row groups, hierarchical stubs, and indentation can all show that some rows belong together. Some things to consider when choosing:
+
+- **Row groups** suit a few large groups. The label rows make each group easy to find, and long groups are easy to scan. They take more height than the other two.
+- **Hierarchical stubs** suit many small groups, or more than one level. They're compact, and each level has its own column and stubhead label.
+- **Indentation** suits a hierarchy where the parent rows have values, like totals and subtotals. It keeps a single stub column.
+
+They can also be combined. A table can have row groups and a hierarchical stub, and the merged cells of the stub start again in each group.
+
+Not every table needs this structure. In a short table, groups add labels without making anything easier to find. When readers need to compare rows across what would be the groups, such as ranking all cars by price, a single sorted list is better. Groups of very different sizes also look odd, with one group of thirty rows next to one of two.
+
+## Putting it all together
+
+This table shows the solar zenith angle, the angle between the sun and a line straight up, from the `sza` dataset. The angles are for the first day of four months, at four latitudes in the northern hemisphere, every hour from 5:00 to noon in true solar time. The latitudes are row groups, shown as a column and ordered from north to south. The months are the row labels.
+
+```{python}
+months = {"mar": "March", "jun": "June", "sep": "September", "dec": "December"}
+
+sza_wide = (
+    data.pl.sza
+    .filter(
+        pl.col("month").is_in(list(months)),
+        pl.col("tst").str.ends_with("00"),
+        pl.col("tst") >= "0500",
+    )
+    .with_columns(
+        pl.col("latitude").cast(pl.Int32),
+        pl.col("month").replace_strict(months),
+    )
+    .pivot(on="tst", index=["latitude", "month"], values="sza")
+)
+times = [col for col in sza_wide.columns if col not in ("latitude", "month")]
 
 This chapter covered row organization in **Great Tables**:
 
