@@ -182,3 +182,11 @@ def country_comparison_table(countries: list[str], year: int):
 country_comparison_table(["US", "CA", "MX"], 2023)
 ```
 
+The factory function contains all the data filtering, formatting, and styling code. Calling it with different parameters gives us a consistent table for any region.
+
+Let's try it with a set of European countries:
+
+```{python}
+country_comparison_table(["DE", "FR", "GB", "IT", "ES"], 2023)
+```
+
