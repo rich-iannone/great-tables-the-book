@@ -64,6 +64,8 @@ lab_results = pl.DataFrame({
 )
 ```
 
+Here, missing results show "Pending" while missing reference ranges show "N/A", each conveying the appropriate meaning. Notice that the numeric `result` column is also formatted with `fmt_number()`. The missing values are handled by `sub_missing()` while the present values get proper decimal formatting.
+
 ### `sub_zero()`
 
 Zero values deserve special attention. In many contexts, a zero carries a specific meaning, but in others it represents the absence of a quantity and might be better displayed as a dash or empty cell. The `sub_zero()` method handles this.
