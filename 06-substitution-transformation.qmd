@@ -263,9 +263,20 @@ Cutting a name loses information, so only do it when the reader doesn't need the
 
 ### What the functions receive
 
-The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting methods like `fmt_number()` work on the raw data values, and substitution methods like `sub_missing()` work on the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
+The text given to the `text_*()` methods is the cell's text as it will be written to the page. That has a few consequences:
 
-In practice, **Great Tables** handles this well, but it's still worth thinking about the order. Here's an example where we format sensor readings with units and substitute missing values with a descriptive message:
+- Characters that HTML escapes arrive escaped. A cell holding `AT&T` arrives as `AT&amp;T`, so `text_case_match(("AT&T", "AT and T"))` won't match it. In LaTeX output it arrives as `AT\&T`.
+- Formatter output arrives with its HTML, such as the `<em>` tags from `fmt_markdown()` or the `<span>` tags from `fmt_units()`.
+- Negative numbers formatted by **Great Tables** use a true minus sign (`−`), not a hyphen.
+- Missing values without a `sub_missing()` are skipped. After `sub_missing()`, the em dash arrives as `&mdash;`.
+
+Text returned by the functions isn't escaped. That lets a transformation add HTML, like `text_replace("(berry)", r"<mark>\1</mark>")`, but it also means the function shouldn't add text from an outside source without escaping it.
+
+When several transformations apply to the same cell, they run in the order they were called, each one working on the result of the one before.
+
+## Putting it all together
+
+This table reports water quality at six sampling sites on two rivers. It uses all three stages. The formatters set the decimals. The substitutions mark values below the detection limit, results at the test's upper limit, and samples that weren't taken. The text transformations write out the result codes and tidy the river names.
 
 ```{python}
 readings = pl.DataFrame({
