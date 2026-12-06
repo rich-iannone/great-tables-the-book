@@ -25,10 +25,9 @@ This chapter corresponds to the first half of Chapter 4 (Formatting dates, text,
 `fmt_date()` formats dates with a style chosen by `date_style=`. It accepts date values, datetime values (only the date part is shown), and strings in ISO 8601 form (`YYYY-MM-DD`). The `date` column of `exibble` holds strings like that:
 
 ```{python}
-(
-    GT(pl.from_pandas(exibble).select("row", "date").head(4), rowname_col="row")
-    .fmt_date(columns="date", date_style="month_day_year")
-)
+exibble_dates = data.pl.exibble.select("char", "date")
+
+GT(exibble_dates).fmt_date(columns="date", date_style="month_day_year")
 ```
 
 The `date` column now displays in "Month Day, Year" format (e.g., "January 15, 2015" instead of "2015-01-15"), a common style in American English contexts. The raw ISO 8601 strings are now easier for most readers to read.
