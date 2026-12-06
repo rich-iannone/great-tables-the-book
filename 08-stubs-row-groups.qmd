@@ -300,6 +300,11 @@ A few things are worth noting:
 
 This chapter covered the stub and row groups:
 
-**Great Tables** takes its row structure from your DataFrame. By preparing your data before passing it to `GT()`, you control both the grouping and the order of rows, using the Polars or Pandas code you already write.
+- **The stub.** `rowname_col=` (in `GT()` or `tab_stub()`) sets the row labels, and `tab_stubhead()` labels them. Use `stub` in `columns=` to format the stub.
+- **Hierarchical stubs.** A list of columns in `rowname_col=` makes a stub with several levels, with repeated values merged. `stub(n)` refers to one level, counting from the right.
+- **Indentation.** `tab_stub_indent()` indents row labels by level, from 0 to 5.
+- **Row groups.** `groupname_col=` divides the rows into groups. Formatters applied to the group column format the group labels.
+- **Group order.** Groups follow the data's order unless `row_group_order()` sets another one. Rows with a missing group form a group of their own, which `sub_missing()` can label.
+- **Groups as a column.** `tab_options(row_group_as_column=True)` puts the group labels in a column beside the stub.
 
-@sec-styling covers color, borders, fonts, and other styling.
+@sec-summary-rows adds summary rows to the groups, such as a total or an average for each one.
