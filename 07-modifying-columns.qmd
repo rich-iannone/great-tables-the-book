@@ -221,11 +221,10 @@ The label of a column is aligned the same way as its values. Formatting doesn't 
 
 ```{python}
 (
-    GT(gtcars_mini.head(5))
-    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
-    .cols_align(align="center", columns=["year", "hp", "mpg_c"])
-    .cols_align(align="right", columns="msrp")
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(data.pl.gtcars.select("model", "year", "drivetrain", "trsmn", "hp").head(5), rowname_col="model")
+    .fmt_integer(columns="hp")
+    .cols_align(align="center", columns=["drivetrain", "trsmn"])
+    .cols_label(year="Year", drivetrain="Drive", trsmn="Gearbox", hp="HP")
 )
 ```
 
