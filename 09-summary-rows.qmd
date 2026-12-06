@@ -60,3 +60,9 @@ The body's formatters don't apply to summary rows. Without `fmt=`, the totals ab
 
 The function given to `fmt=` gets a list holding one value and has to return a list of strings, as the `vals` functions do. A function that returns a plain string won't work, since only its first character is used.
 
+Some other things to know about the summary values:
+
+- Missing values are skipped when Polars aggregates, so a column with some missing values is summarized from the rest. If every value is missing, `sum()` gives 0 and `mean()` gives a null, which is shown as "None".
+- The default `missing_text=` is `"---"`, and it's shown as three hyphens. To leave the cells blank, use `missing_text=""`, or give an em dash (`"—"`) to match `sub_missing()`.
+- `side="top"` puts grand summary rows at the top of the table, above the first row group. Rows from separate calls can go on different sides.
+
