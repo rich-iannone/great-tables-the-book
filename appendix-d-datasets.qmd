@@ -2,3 +2,155 @@
 jupyter: great-tables-book
 ---
 
+# Built-in datasets {#sec-appendix-datasets}
+
+```{python}
+#| echo: false
+from great_tables import GT
+from great_tables.data import countrypops, sza, gtcars, sp500, pizzaplace, exibble, towny, metro, peeps, films, reactions, photolysis, nuclides, constants, illness, gibraltar
+import polars as pl
+```
+
+**Great Tables** ships with several built-in datasets for learning and experimentation. All datasets are available as Pandas DataFrames from `great_tables.data`. This appendix documents each one.
+
+## Importing datasets
+
+```python
+from great_tables.data import exibble, gtcars, countrypops
+import polars as pl
+
+# Use directly as Pandas
+GT(exibble)
+
+# Convert to Polars
+pl.from_pandas(gtcars)
+```
+
+## `exibble`
+
+A small example tibble for testing. Contains various column types including numeric, character, factor, date, time, and datetime.
+
+```{python}
+GT(pl.from_pandas(exibble).head(4)).tab_header(title="exibble")
+```
+
+**Columns**: `num`, `char`, `fctr`, `date`, `time`, `datetime`, `row`, `group`
+**Rows**: 8
+**Use cases**: Testing formatters, demonstrating basic table features, quick prototyping
+
+## `gtcars`
+
+Specifications and prices for luxury and exotic cars.
+
+```{python}
+GT(pl.from_pandas(gtcars).select("mfr", "model", "year", "hp", "msrp").head(5)).tab_header(title="gtcars")
+```
+
+**Columns**: `mfr`, `model`, `year`, `trim`, `bdy_style`, `hp`, `hp_rpm`, `trq`, `trq_rpm`, `mpg_c`, `mpg_h`, `drivetrain`, `trsmn`, `ctry_origin`, `msrp`
+**Rows**: 47
+**Use cases**: Column formatting, sorting, filtering, grouping by manufacturer or country
+
+## `countrypops`
+
+Country population data from the World Bank (1960–2023).
+
+```{python}
+(
+    GT(pl.from_pandas(countrypops).filter(pl.col("country_code_2") == "US").tail(5))
+    .tab_header(title="countrypops (US, recent)")
+)
+```
+
+**Columns**: `country_name`, `country_code_2`, `country_code_3`, `year`, `population`
+**Rows**: ~12,000+
+**Use cases**: Time series, population visualizations, flag formatting, filtering/grouping by country
+
+## `sp500`
+
+Daily stock market data for the S&P 500 index.
+
+```{python}
+GT(pl.from_pandas(sp500).head(5)).tab_header(title="sp500")
+```
+
+**Columns**: `date`, `open`, `high`, `low`, `close`, `volume`, `adj_close`
+**Rows**: ~2,500+
+**Use cases**: Financial tables, date formatting, nanoplots, data coloring
+
+## `towny`
+    
+Population and demographic data for municipalities in Ontario, Canada.
+
+```{python}
+GT(pl.from_pandas(towny).select("name", "status", "population_2021", "density_2021", "land_area_km2").head(5)).tab_header(title="towny")
+```
+
+**Columns**: `name`, `website`, `status`, `csd_type`, `census_div`, `latitude`, `longitude`, `land_area_km2`, `population_1996` through `population_2021`, `density_1996` through `density_2021`, `pop_change_*`
+**Rows**: ~400+
+**Use cases**: Geographic data, wide tables, column spanners, data coloring across many columns
+
+## `metro`
+
+Metropolitan area data with demographic and economic information.
+
+```{python}
+GT(pl.from_pandas(metro).head(5).select("name", "caption", "latitude", "longitude")).tab_header(title="metro")
+```
+
+**Columns**: `name`, `caption`, `latitude`, `longitude`, and various demographic fields
+**Rows**: ~50+
+**Use cases**: Geographic tables, coordinate formatting
+
+## `sza`
+
+Solar zenith angle data by month and time of day.
+
+```{python}
+GT(pl.from_pandas(sza).head(5)).tab_header(title="sza")
+```
+
+**Columns**: `latitude`, `month`, `tst` (true solar time), `sza` (solar zenith angle)
+**Rows**: ~800+
+**Use cases**: Heatmap-style data coloring, pivoted tables, scientific data
+
+## `pizzaplace`
+
+A year's worth of pizza sales data from a fictional pizza restaurant.
+
+```{python}
+GT(pl.from_pandas(pizzaplace).head(5)).tab_header(title="pizzaplace")
+```
+
+**Columns**: `id`, `date`, `time`, `name`, `size`, `type`, `price`
+**Rows**: ~49,000+
+**Use cases**: Large dataset handling, aggregation, grouping, date/time formatting
+
+## `illness`
+
+Data on infectious diseases by year.
+
+```{python}
+GT(pl.from_pandas(illness).head(5).select("test", "units", "day_3", "day_4", "day_5")).tab_header(title="illness")
+```
+
+**Columns**: `test`, `units`, `day_3` through `day_9`
+**Rows**: ~40+
+**Use cases**: Medical/scientific tables, data coloring, column spanners for time periods
+
+## Other datasets
+
+Additional datasets include:
+
+- **`peeps`**: Fictional person data with names, addresses, and other personal attributes  
+- **`films`**: Movie data with titles, years, ratings
+- **`reactions`**: Chemical reaction data
+- **`photolysis`**: Photolysis reaction rate data
+- **`nuclides`**: Nuclear data for isotopes
+- **`constants`**: Physical and mathematical constants
+- **`gibraltar`**: Weather observations from Gibraltar
+
+All follow the same import pattern:
+
+```python
+from great_tables.data import peeps, films, constants
+```
