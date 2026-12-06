@@ -58,3 +58,27 @@ pandas_data = pd.DataFrame({
 
 The result is identical to the Polars version. You can use whichever DataFrame library you already use. **Great Tables** handles both.
 
+### Built-in datasets
+
+The built-in datasets in **Great Tables** are Pandas DataFrames. To use them with Polars operations, convert them:
+
+```{python}
+# Convert built-in dataset to Polars
+gtcars_pl = pl.from_pandas(gtcars)
+
+# Now use Polars operations for data wrangling
+top_cars = (
+    gtcars_pl
+    .filter(pl.col("hp") > 500)
+    .select("model", "mfr", "hp", "msrp")
+    .sort("hp", descending=True)
+)
+
+(
+    GT(top_cars, rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
