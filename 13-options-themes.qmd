@@ -6,8 +6,7 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html, style, loc, google_font
-from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
+from great_tables import GT, Theme, data, google_font, loc, system_fonts
 import polars as pl
 ```
 
