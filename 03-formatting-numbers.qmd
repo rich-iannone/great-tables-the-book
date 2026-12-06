@@ -651,19 +651,14 @@ total_text = vals.fmt_number([total_2025], compact=True, n_sigfig=3)[0]
 
 Each column has a format chosen for what the reader needs from it:
 
+- **Population** is scaled to millions with one decimal place. The unit goes in the column label, so the cells stay short and their decimal points line up.
+- **Share of total** is a percentage with one decimal place. That's enough to tell Pakistan's share from Nigeria's.
+- **Growth since 2015** uses `force_sign=True`, so growth and decline read differently. Most values are rounded to whole percents. A second call to `fmt_percent()` gives one decimal place to values within five percent of zero, so China's "+1.9%" and Russia's "−0.8%" don't lose most of their precision by rounding to "+2%" and "−1%". Because the second call comes later, it wins for those rows.
+- **The subtitle** gets the total ("8.19B") from `vals.fmt_number()`, with the same `compact=True` and `n_sigfig=3` used for the population table earlier in the chapter.
+
 ## Summary
 
-This chapter covered the numeric formatting methods in **Great Tables**:
-
-- **`fmt_number()`**: General-purpose number formatting with decimals, separators, compact notation, and significant figures
-- **`fmt_integer()`**: Whole number formatting with rounding and separators
-- **`fmt_percent()`**: Percentage formatting with automatic scaling from proportions
-- **`fmt_scientific()`**: Scientific notation with multiple exponent styles
-- **`fmt_currency()`**: Currency formatting with 100+ currencies and locale-aware symbols
-- **`fmt_bytes()`**: File/memory size formatting with automatic unit selection
-- **`fmt_tf()`**: Boolean formatting with symbol and text style options
-- **`fmt_roman()`**: Roman numeral conversion
-- **`fmt()`**: Custom formatting with arbitrary Python functions
+This chapter covered the formatters for numbers:
 
 Some general points:
 
