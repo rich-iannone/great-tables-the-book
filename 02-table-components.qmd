@@ -219,7 +219,7 @@ The six performance-related columns are now grouped under a single `"performance
 
 With the default `gather=True` option, columns selected for a particular spanner will be moved so that there is no separation between them. This behavior ensures the spanner visually covers a contiguous block of columns.
 
-It's possible to stack multiple spanners atop each other with consecutive calls of `tab_spanner()`. It's a bit like playing Tetris: putting a spanner down anywhere there is another spanner (i.e., there are one or more shared columns) means that second spanner will reside a level above the prior. Let's look at an example where we set up three level-one spanners for row information, numeric values, and text values, then place a level-two spanner that groups the numeric and text spanners together:
+Consecutive calls of `tab_spanner()` can stack spanners on top of each other. If a new spanner shares one or more columns with an existing spanner, the new one is placed a level above it. Let's look at an example where we set up three level-one spanners for row information, numeric values, and text values, then place a level-two spanner that groups the numeric and text spanners together:
 
 ```{python}
 exibble_narrow = pl.from_pandas(exibble).head(3)
