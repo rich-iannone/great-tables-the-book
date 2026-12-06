@@ -530,7 +530,7 @@ The integer values `1` through `5` are now displayed as `I` through `V`. This on
 
 ## Common formatting options
 
-Several options are shared across many `fmt_*()` methods. Understanding these cross-cutting concerns will help you use any formatting method more effectively.
+Many `fmt_*()` methods share the same options. Once you know them, they work the same way in any formatting method.
 
 ### Accounting notation
 
