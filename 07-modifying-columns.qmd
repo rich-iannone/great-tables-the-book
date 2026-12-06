@@ -52,9 +52,13 @@ gtcars_mini = data.pl.gtcars.select("mfr", "model", "year", "hp", "mpg_c", "msrp
 
 The labels can also be given as a dictionary. That's necessary when a column name isn't a valid Python name, like `"2021 total"` or `"class"`, and it's handy when the labels come from somewhere else, like a file that describes the data:
 
-#### Rich labels with `md()` and `html()`
+```python
+labels = {"mfr": "Manufacturer", "model": "Model", "msrp": "MSRP"}
 
-Column labels can include Markdown or HTML formatting using the `md()` and `html()` helper functions. This lets you add bold text, line breaks, or soft hyphens directly in your column headers:
+GT(gtcars_mini).cols_label(labels)
+```
+
+A label can use Markdown with `md()` or HTML with `html()`. A line break is a common use, since it lets a long label sit over a narrow column:
 
 ```{python}
 (
