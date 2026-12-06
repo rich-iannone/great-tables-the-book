@@ -12,12 +12,6 @@ import polars as pl
 
 Columns hold variables and rows hold observations. @sec-modifying-columns covered the columns. This chapter is about the rows, and the two parts of a table that organize them. The *stub* labels each row, and *row groups* divide the rows into named sections. @sec-table-components showed how to set up both with `rowname_col=` and `groupname_col=`. Here we'll go further: stubs with more than one column, indented row labels, the order and labels of row groups, and how to choose between these structures.
 
-::: {.callout-note}
-## In the **gt** book
-
-[*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/) has no chapter on this topic. It introduces the stub and row groups in Chapter 2 (Table components).
-:::
-
 ## The stub
 
 A stub is made by giving a column to `rowname_col=`, either in `GT()` or in `tab_stub()`. That column's values become the row labels, and the column is no longer shown in the body. A good stub column holds a short name for each row, like a model of car or a country:
