@@ -121,7 +121,7 @@ time_demo = pl.DataFrame({
 
 The `B` styles read naturally in prose-like tables such as itineraries, where "9:30 at night" is clearer than "9:30 PM" to some readers. The styles that start with `E` (`"EHm"`, `"Ehm"`, and so on) show the weekday, so they need a date. A plain time like `"14:35"` has no weekday, and `fmt_time()` raises an error if you ask for one. Use datetime values with those styles.
 
-## Time formatting
+### Time zones
 
 ### `fmt_time()`
 
