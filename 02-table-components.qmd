@@ -224,7 +224,7 @@ The new labels only change what's displayed. In later method calls you still ref
 
 ### `tab_spanner()`
 
-With the `tab_spanner()` method, you can insert a spanner above column labels or existing spanners in the column header area of a GT table.
+The `tab_spanner()` method adds a spanner label above a set of columns:
 
 ```python
 .tab_spanner(
