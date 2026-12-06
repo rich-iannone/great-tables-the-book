@@ -10,6 +10,20 @@ from great_tables import GT, md, html
 import polars as pl
 ```
 
+This appendix provides a complete reference for the units notation syntax used in `fmt_units()` and `cols_label()` (within `md("{{...}}")` delimiters).
+
+## Basic syntax
+
+Units notation converts text patterns into properly typeset scientific and physical units.
+
+| Input | Output | Description |
+|---|---|---|
+| `"m"` | m | Plain text (no transformation) |
+| `"m/s"` | m/s | Division |
+| `"m s^-1"` | m s⁻¹ | Negative exponent (superscript) |
+| `"m^2"` | m² | Positive exponent |
+| `"E_h"` | E_h (subscript h) | Subscript |
+
 Here is a table that renders basic units notation using `fmt_units()`:
 
 ```{python}
