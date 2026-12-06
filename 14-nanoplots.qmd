@@ -286,3 +286,20 @@ The most common format: values separated by commas, spaces, or semicolons in a s
 "120;135;142;138;155"     # Semicolon-separated
 ```
 
+### Lists in Polars
+
+When constructing DataFrames in Polars, you can use list-type columns:
+
+```{python}
+list_data = pl.DataFrame({
+    "group": ["A", "B"],
+    "values": ["10,20,30,25,35", "50,45,55,40,60"],
+})
+
+(
+    GT(list_data, rowname_col="group")
+    .fmt_nanoplot(columns="values", plot_type="line")
+    .cols_label(values="Trend")
+)
+```
+
