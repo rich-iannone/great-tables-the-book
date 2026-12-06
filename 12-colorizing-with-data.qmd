@@ -13,12 +13,6 @@ import polars.selectors as cs
 
 A column of numbers is read one value at a time. Coloring each cell by its value lets the reader see the high and low values, and the pattern across many rows, before reading any of them. `data_color()` does this. It takes the columns to color and a palette, and fills each cell with a color chosen from its value. This chapter covers palettes, the range of values that a palette spans, diverging scales, coloring across rows, categories, custom mappings, and the color of the text in a colored cell.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to Chapter 8 (Table styling and options) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). That chapter also covers `tab_style()` and the options for the whole table, which are in @sec-styling and @sec-options-themes here.
-:::
-
 ## Coloring a column
 
 This table shows the ten most populous municipalities in Ontario, from the `towny` dataset, with their population in 2021, their density, and their growth over two census periods. It's saved as `cities_table`, so the sections below can color it:
