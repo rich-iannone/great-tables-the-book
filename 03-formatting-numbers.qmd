@@ -12,7 +12,8 @@ import polars as pl
 
 The values in the body of a table carry most of its information, and how they are shown decides how easily a reader can use them. A raw value like `1463865525` makes the reader count digits. The same value shown as "1,463,865,525", or as "1.46B" when only the size matters, can be read at once. This chapter covers the methods that turn numbers into text: plain numbers, percentages, scientific notation, currencies, file sizes, fractions, Roman numerals, and true/false values. It also covers how to write your own formatter with `fmt()`.
 
-**Great Tables** handles values in defined stages. This chapter and the next cover the formatting methods (`fmt_*()`), which turn raw data values into readable text. @sec-substitution-transformation covers the substitution methods (`sub_*()`) and custom formatting with `fmt()`. Formatting is applied first, then substitution.
+::: {.callout-note}
+## In the **gt** book
 
 This chapter corresponds to Chapter 3 (Formatting numeric values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
 :::
