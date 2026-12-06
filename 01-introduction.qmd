@@ -38,7 +38,7 @@ economic = pl.DataFrame({
     GT(economic, rowname_col="year")
     .tab_header(
         title="Key Economic Indicators",
-        subtitle="Annual percentage change"
+        subtitle="Annual rates, in percent"
     )
     .fmt_number(columns=["gdp_growth", "inflation", "unemployment"], decimals=1)
     .cols_label(
