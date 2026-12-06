@@ -150,3 +150,35 @@ subtitle_text = f"Total revenue: {vals.fmt_currency([total_rev], currency='USD',
 )
 ```
 
+## Table factories for repeated reports
+
+When you generate the same type of table repeatedly (daily reports, weekly dashboards), create a factory function:
+
+```{python}
+def country_comparison_table(countries: list[str], year: int):
+    """Generate a country population comparison table for a given year."""
+    data = (
+        pl.from_pandas(countrypops)
+        .filter(
+            pl.col("country_code_2").is_in(countries)
+            & (pl.col("year") == year)
+        )
+        .select("country_name", "country_code_2", "population")
+        .sort("population", descending=True)
+    )
+    
+    return (
+        GT(data, rowname_col="country_name")
+        .fmt_flag(columns="country_code_2")
+        .fmt_integer(columns="population")
+        .cols_label(country_code_2="", population="Population")
+        .tab_header(
+            title=f"Population Comparison ({year})",
+        )
+        .tab_source_note(source_note="Source: World Bank Open Data")
+    )
+
+# Generate tables for different regions
+country_comparison_table(["US", "CA", "MX"], 2023)
+```
+
