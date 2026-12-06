@@ -34,7 +34,10 @@ Formatting changes what the table displays, not the data it holds. The DataFrame
 
 ### Choosing columns
 
-### `fmt_number()`
+The `columns=` argument takes a column name or a list of names. It also takes Polars selectors, which choose columns by their type or by a pattern in their names. This formats every numeric column of a table at once:
+
+```{python}
+import polars.selectors as cs
 
 The `fmt_number()` method is the general-purpose number formatter. Its main features are:
 
