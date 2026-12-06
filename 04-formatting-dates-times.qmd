@@ -43,3 +43,20 @@ Let's format dates from the `exibble` dataset in several common styles:
 )
 ```
 
+The `date` column now displays in "Month Day, Year" format (e.g., "January 15, 2015" instead of "2015-01-15"), a common style in American English contexts. The raw ISO 8601 strings are now easier for most readers to read.
+
+Different date styles serve different purposes. Here are some of the most commonly used:
+
+| Style Name | Example Output |
+|---|---|
+| `"iso"` | 2000-02-29 |
+| `"wday_month_day_year"` | Tuesday, February 29, 2000 |
+| `"wd_m_day_year"` | Tue, Feb 29, 2000 |
+| `"month_day_year"` | February 29, 2000 |
+| `"m_day_year"` | Feb 29, 2000 |
+| `"day_month_year"` | 29 February 2000 |
+| `"day_m_year"` | 29 Feb 2000 |
+| `"year.mn.day"` | 2000/02/29 |
+| `"year_week"` | 2000-W09 |
+| `"year_quarter"` | 2000-Q1 |
+
