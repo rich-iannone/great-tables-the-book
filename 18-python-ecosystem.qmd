@@ -238,3 +238,56 @@ Let's try it with a set of European countries:
 country_comparison_table(["DE", "FR", "GB", "IT", "ES"], 2023)
 ```
 
+The same factory produces consistent tables for any set of countries and years. This pattern is especially useful for automated reporting where the same table structure is populated with different data on a regular schedule.
+
+## Working with computed columns
+
+A common pattern is computing new columns before creating the table, using Polars or Pandas for the calculations:
+
+```{python}
+enriched_data = (
+    pl.from_pandas(gtcars)
+    .select("model", "mfr", "hp", "trq", "msrp")
+    .with_columns(
+        hp_per_dollar=(pl.col("hp") / pl.col("msrp") * 10000).round(2),
+        power_ratio=(pl.col("hp") / pl.col("trq")).round(2),
+    )
+    .sort("hp_per_dollar", descending=True)
+    .head(8)
+)
+
+(
+    GT(enriched_data, rowname_col="model")
+    .cols_label(
+        mfr="Manufacturer",
+        hp="HP",
+        trq="Torque",
+        msrp="MSRP",
+        hp_per_dollar="HP per $10K",
+        power_ratio="HP/Torque"
+    )
+    .fmt_integer(columns=["hp", "trq"])
+    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_number(columns=["hp_per_dollar", "power_ratio"], decimals=2)
+    .data_color(columns="hp_per_dollar", palette="Greens")
+    .tab_header(
+        title="Best Power-to-Price Ratio",
+        subtitle="Cars ranked by horsepower per $10,000"
+    )
+)
+```
+
+The computed columns (`hp_per_dollar` and `power_ratio`) provide derived metrics that wouldn't exist in the raw data. By performing the calculations with Polars before passing the DataFrame to `GT()`, we keep the transformation logic separate from the presentation logic. The `data_color()` method then adds a color scale to the HP-per-dollar column, making it easy to spot the best value.
+
+## Summary
+
+This chapter covered how **Great Tables** integrates with the Python ecosystem:
+
+- **Polars and Pandas**: Both are accepted as input, and Polars expressions work for row targeting
+- **Built-in datasets**: Pandas DataFrames convertible to Polars via `pl.from_pandas()`
+- **`vals` module**: Format standalone values outside table context
+- **Reusable themes**: Wrap styling in functions for consistent branding
+- **Table factories**: Create parameterized functions for repeated report generation
+- **Computed columns**: Use DataFrame operations before table creation
+
+**Great Tables** is designed to fit into the data work you already do. It takes the DataFrames you've created with Polars or Pandas and turns them into publication-quality tables, without switching to another tool.
