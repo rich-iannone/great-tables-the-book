@@ -36,3 +36,25 @@ cars = (
 
 The `model` column moves into the stub, providing clear row identification. Without a stub, the model names would simply be another data column.
 
+## Creating row groups from data
+
+The most natural way to create row groups is through the `groupname_col` parameter in `GT()`. This column's values become the group labels:
+
+```{python}
+cars_grouped = (
+    pl.from_pandas(gtcars)
+    .select("mfr", "model", "year", "hp", "msrp")
+    .filter(pl.col("mfr").is_in(["Ford", "Ferrari", "Porsche"]))
+    .sort("mfr", "msrp", descending=[False, True])
+)
+
+(
+    GT(cars_grouped, rowname_col="model", groupname_col="mfr")
+    .cols_label(year="Year", hp="HP", msrp="MSRP")
+    .cols_hide(columns="mfr")
+    .fmt_currency(columns="msrp", currency="USD")
+    .fmt_integer(columns="hp")
+    .tab_header(title="Exotic and Sport Cars by Manufacturer")
+)
+```
+
