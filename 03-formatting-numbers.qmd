@@ -429,21 +429,22 @@ Symbols are well suited to feature comparisons, where readers scan for gaps. The
 
 ```{python}
 features = pl.DataFrame({
-    "feature": ["Dark mode", "Offline sync", "Encryption", "API access", "Analytics"],
-    "free_tier": [True, False, False, False, True],
-    "pro_tier": [True, True, True, False, True],
+    "feature": ["Dark mode", "Offline sync", "Encryption", "API access", "Audit log"],
+    "free": [True, False, False, False, False],
+    "pro": [True, True, True, False, None],
     "enterprise": [True, True, True, True, True],
 })
 
 (
     GT(features, rowname_col="feature")
     .fmt_tf(
-        columns=["free_tier", "pro_tier", "enterprise"],
+        columns=["free", "pro", "enterprise"],
         tf_style="check-mark",
-        colors=["green", "red"]
+        na_val="planned",
+        colors=["seagreen", "firebrick", "gray"],
     )
-    .cols_label(free_tier="Free", pro_tier="Pro", enterprise="Enterprise")
-    .tab_header(title="Feature Comparison")
+    .cols_label(free="Free", pro="Pro", enterprise="Enterprise")
+    .tab_header(title="Features by plan")
 )
 ```
 
