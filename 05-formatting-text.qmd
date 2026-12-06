@@ -371,9 +371,9 @@ health = pl.DataFrame({
 )
 ```
 
-The `fill_color` parameter accepts a dictionary mapping icon names to colors, making it easy to use color-coding alongside the icons. In this dashboard, green check marks indicate healthy services, a red cross marks the failed cache, and an orange warning triangle flags the degraded scheduler. You can also pass a single color string to color all icons uniformly.
+Icons are always hidden from screen readers, and there is no option to give them a label. The icons above repeat what the `status` column says, so nothing is lost. Don't let an icon be the only place a piece of information appears. Color alone has the same problem for readers who can't tell the colors apart, which is another reason to keep the text.
 
-Multiple icons per cell are supported by separating icon names with commas.
+Other arguments set the icon size (`height=`), outline (`stroke_color=`, `stroke_width=`, and `stroke_alpha=`), fill opacity (`fill_alpha=`), and the space around each icon (`margin_left=` and `margin_right=`).
 
 ## Units notation
 
