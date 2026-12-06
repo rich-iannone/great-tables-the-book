@@ -305,11 +305,7 @@ A single "population" spanner now covers the six columns, and the column labels 
 
 The stub holds a label for each row, just as the column labels identify the columns. Row groups divide the rows into named sections, each introduced by a row group label. Together they give the table its vertical structure.
 
-The stub is created when you designate a column for row labels using `rowname_col` in `GT()`. Once a stub exists, you can add a stubhead label (a header for the stub column itself). Row groups appear as labeled sections that visually separate different categories of data and are set up using the `groupname_col` argument.
-
-### Setting up the stub and row groups with `tab_stub()`
-
-If you didn't set `rowname_col` or `groupname_col` in the `GT()` call, you can do so after the fact with the `tab_stub()` method:
+We've already set up both with `rowname_col=` and `groupname_col=` in `GT()`. The `tab_stub()` method does the same thing after the table has been created:
 
 ```{python}
 (
