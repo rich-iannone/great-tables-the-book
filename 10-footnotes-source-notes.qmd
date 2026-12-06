@@ -161,16 +161,9 @@ Here the marks in the table are upright superscript letters, and the footer give
 
 ```{python}
 (
-    GT(cars.head(4), rowname_col="model")
-    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_header(title="Performance Cars")
-    .tab_source_note(source_note="Source: Motor Trend Car Road Tests dataset.")
-    .tab_style(
-        style=style.text(color="#666666", style="italic", size="11px"),
-        locations=loc.source_notes()
-    )
+    towns_table
+    .opt_footnote_marks("letters")
+    .opt_footnote_spec(spec_ref="^x", spec_ftr="x.")
 )
 ```
 
