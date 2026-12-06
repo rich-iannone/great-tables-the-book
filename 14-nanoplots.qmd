@@ -274,3 +274,15 @@ With the connecting line hidden, the plot shows individual data points above a s
 
 ## Data formats for nanoplots
 
+Nanoplot data can be supplied in several formats:
+
+### Delimited strings
+
+The most common format: values separated by commas, spaces, or semicolons in a single column:
+
+```python
+"120,135,142,138,155"     # Comma-separated
+"120 135 142 138 155"     # Space-separated
+"120;135;142;138;155"     # Semicolon-separated
+```
+
