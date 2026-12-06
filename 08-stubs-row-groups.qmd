@@ -119,6 +119,34 @@ population_data = (
 
 The computed `region` column groups the six countries into two regions. Within each region, countries are sorted by population in descending order (thanks to the `.sort()` call). The grouping is defined in your data code rather than in the table code. You can use any Polars expression to define groups.
 
+## Multiple levels of grouping
+
+While **Great Tables** supports a single level of row groups through `groupname_col`, you can add structure in other ways. Combining column spanners with row groups groups the rows by category and the columns by topic. Here we compare BMW and Audi models, with row groups separating the manufacturers and column spanners organizing performance and fuel economy metrics:
+
+```{python}
+car_comparison = (
+    pl.from_pandas(gtcars)
+    .select("mfr", "model", "year", "hp", "trq", "mpg_c", "mpg_h", "msrp")
+    .filter(pl.col("mfr").is_in(["BMW", "Audi"]))
+    .sort("mfr", "msrp")
+)
+
+(
+    GT(car_comparison, rowname_col="model", groupname_col="mfr")
+    .tab_spanner(label="Performance", columns=["hp", "trq"])
+    .tab_spanner(label="Fuel Economy", columns=["mpg_c", "mpg_h"])
+    .cols_label(
+        year="Year", hp="HP", trq="Torque",
+        mpg_c="City", mpg_h="Highway", msrp="MSRP"
+    )
+    .cols_hide(columns="mfr")
+    .fmt_integer(columns=["hp", "trq"])
+    .fmt_number(columns=["mpg_c", "mpg_h"], decimals=1)
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_header(title="German Luxury Cars: BMW vs. Audi")
+)
+```
+
 ## Stubhead label
 
 When your table has both a stub and column labels, the stub area has no label by default. The `tab_stubhead()` method adds one, clarifying what the row names represent. Let's add a `"Model"` label to the stub area of the car table:
