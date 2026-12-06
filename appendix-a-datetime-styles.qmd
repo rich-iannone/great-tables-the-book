@@ -71,6 +71,26 @@ The following presets are available for the `time_style` parameter. All examples
 | `"h_m_p"` | 2:35 PM | 12-hour with AM/PM |
 | `"h_p"` | 2 PM | Hour only with AM/PM |
 
+Here are all five time styles applied to a single time value:
+
+```{python}
+time_styles_df = pl.DataFrame({
+    "style": ["iso", "iso-short", "h_m_s_p", "h_m_p", "h_p"],
+    "time": ["14:35:00"] * 5,
+})
+
+(
+    GT(time_styles_df)
+    .fmt_time(columns="time", time_style="iso", rows=[0])
+    .fmt_time(columns="time", time_style="iso-short", rows=[1])
+    .fmt_time(columns="time", time_style="h_m_s_p", rows=[2])
+    .fmt_time(columns="time", time_style="h_m_p", rows=[3])
+    .fmt_time(columns="time", time_style="h_p", rows=[4])
+    .cols_label(style="Style", time="Formatted Output")
+    .tab_header(title="Time Style Comparison", subtitle="All showing 14:35:00")
+)
+```
+
 ## Custom format strings
 
 For complete control, use the `format_str` parameter in `fmt_datetime()` with Python's strftime codes:
