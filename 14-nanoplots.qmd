@@ -354,3 +354,34 @@ dashboard = pl.DataFrame({
 
 The sparklines show that Premium Plan and Enterprise are growing, while Standard and Basic are slowly declining. Without the nanoplots, a reader would see only the current MRR and growth numbers, not the *trajectory* that led to them.
 
+### Temperature comparison with bar plots
+
+Bar nanoplots work well for cyclical data like monthly temperatures, where each bar represents a consistent time period. Here we visualize monthly high temperatures for four U.S. cities to show their seasonal patterns:
+
+```{python}
+weather = pl.DataFrame({
+    "city": ["Phoenix", "Seattle", "Miami", "Denver"],
+    "monthly_highs": [
+        "67,71,78,87,97,104,106,104,100,89,76,66",
+        "47,50,54,59,65,70,76,76,71,60,51,46",
+        "76,78,80,83,87,90,92,92,90,86,82,78",
+        "45,48,55,62,71,82,90,88,79,66,52,44",
+    ],
+    "avg_annual": [87, 60, 84, 65],
+})
+
+(
+    GT(weather, rowname_col="city")
+    .fmt_nanoplot(
+        columns="monthly_highs",
+        plot_type="bar",
+        options=nanoplot_options(
+            data_bar_fill_color="#FF6B35",
+        )
+    )
+    .fmt_integer(columns="avg_annual", pattern="{x}°F")
+    .cols_label(monthly_highs="Monthly High Temps (°F)", avg_annual="Annual Avg")
+    .tab_header(title="Monthly High Temperatures by City")
+)
+```
+
