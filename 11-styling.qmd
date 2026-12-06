@@ -86,6 +86,28 @@ cars_data = (
 
 Cars with more than 600 horsepower get a yellow background and bold text in the HP column. The Polars expression `pl.col("hp") > 600` in the `rows` parameter targets only the rows that meet the condition, leaving other rows unstyled.
 
+#### Styling column labels
+
+You can style the column labels to make the header stand out. Here we apply a dark background with white bold text to all column labels at once:
+
+```{python}
+(
+    GT(cars_data.head(3), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="Horsepower", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .tab_style(
+        style=[
+            style.fill(color="#2C3E50"),
+            style.text(color="white", weight="bold")
+        ],
+        locations=loc.column_labels()
+    )
+)
+```
+
+All column labels receive a dark background with white bold text. Notice that the `style` argument accepts a list of style helpers. Here `style.fill()` and `style.text()` are combined to set both the background and text properties in one `tab_style()` call.
+
 #### Adding borders
 
 Borders can separate rows or sections. Here we add a bottom border to the first data row to separate the top-ranked car from the rest:
