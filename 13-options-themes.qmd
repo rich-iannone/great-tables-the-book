@@ -55,10 +55,20 @@ films_table
 - `table_body_hlines_color` is the color of the lines between the rows of the body.
 - `row_group_border_top_width` is the width of the border above each row group label.
 
-```python
-.opt_stylize(
-    style=1,               # Style number (1–6)
-    color="blue"           # Color theme
+The parts are `container`, `table`, `heading`, `column_labels`, `row_group`, `stub`, `stub_row_group`, `table_body`, `data_row`, `summary_row`, `grand_summary_row`, `footnotes`, `source_notes`, and `row_striping`. There are also `quarto_*` options for Quarto and `ihtml_*` options for interactive tables (@sec-interactive-tables).
+
+Every option is `None` by default, which leaves it as it is. Calling `tab_options()` again changes only the options it's given. A misspelled name raises an error, so a typo doesn't pass unnoticed.
+
+### Colors and fonts
+
+Here the heading, the column labels, and the row group labels each get a background color, and the column labels are bold:
+
+```{python}
+films_table.tab_options(
+    heading_background_color="#1F3A5F",
+    column_labels_background_color="#DCE6F2",
+    column_labels_font_weight="bold",
+    row_group_background_color="#F2F2F2",
 )
 ```
 
