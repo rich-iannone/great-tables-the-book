@@ -42,9 +42,9 @@ exibble_mini = data.pl.exibble.select("num", "char", "date", "currency")
 GT(exibble_mini).sub_missing()
 ```
 
-Every `None`/`NaN` value across all columns is replaced with an em dash (—), a typographic convention that clearly signals "no data". Without this substitution, those cells would appear blank, leaving the reader uncertain whether the value is zero, unmeasured, or simply absent.
+Without `sub_missing()`, these cells would show "None", which looks like a value. The dash says that nothing is there.
 
-You can customize the replacement text for different columns, using different messages to convey different meanings. In this lab results table, we use `"Pending"` for missing test results (they haven't been processed yet) and `"N/A"` for missing reference ranges (they don't apply):
+A dash doesn't say *why* nothing is there, though. When the reason matters, give it with `missing_text=`. Different columns can have different reasons, so `sub_missing()` can be called once per column, or per group of columns:
 
 ```{python}
 lab_results = pl.DataFrame({
