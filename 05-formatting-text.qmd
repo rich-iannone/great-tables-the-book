@@ -338,13 +338,22 @@ A code that **Great Tables** doesn't recognize is shown as text, so a mistake in
 
 `fmt_icon()` shows icons from Font Awesome (version 7). Each cell holds the name of an icon, such as `"circle-check"`, and several can be given with commas between them. The icons are included with **Great Tables**, so no web requests are made.
 
-Let's create a service health dashboard where each service's status is shown by a colored icon:
+Many icons come in a regular (outlined) style and a solid style. When both exist, the regular one is used. To pick a style, write it before the name, as in `"fas fa-star"` or `"fa-solid fa-star"` for solid and `"far fa-star"` for regular. Older Font Awesome names, like `"check-circle"` and `"exclamation-triangle"`, are also accepted. A name that isn't known raises an error.
+
+`fill_color=` takes one color for all icons, or a dictionary that gives each icon name its own color:
 
 ```{python}
-status_data = pl.DataFrame({
-    "service": ["Web Server", "Database", "Cache", "Queue", "Scheduler"],
-    "status_icon": ["circle-check", "circle-check", "circle-xmark", "circle-check", "triangle-exclamation"],
-    "uptime": [99.99, 99.95, 0.0, 99.87, 95.2],
+health = pl.DataFrame({
+    "service": ["Web server", "Database", "Cache", "Queue", "Scheduler"],
+    "icon": [
+        "circle-check",
+        "circle-check",
+        "circle-xmark",
+        "circle-check",
+        "triangle-exclamation",
+    ],
+    "status": ["Up", "Up", "Down", "Up", "Degraded"],
+    "uptime": [0.9999, 0.9995, 0, 0.9987, 0.952],
 })
 
 (
