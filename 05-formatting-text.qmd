@@ -280,7 +280,13 @@ busiest = (
 )
 ```
 
-Let's build a population table for eight countries, replacing the country codes with flag icons:
+The images are 2em tall unless you set `height=` or `width=`. Local files are embedded in the HTML (`encode=True`), so the table still shows them when it's saved or moved. Images given as URLs are loaded by the browser.
+
+The `alt=` argument sets the alternative text that screen readers announce. In a string, `{x}` stands for each image's value, so the two images for Gare du Nord are announced as "Line 4" and "Line 5". To use the text of another column for every image in a row, pass `alt=from_column("name")`, with `from_column` imported from `great_tables`. Without `alt=`, the images get empty alt text, which marks them as decorative and tells screen readers to skip them. That is only right when the same information is in the table as text.
+
+### `fmt_flag()`
+
+`fmt_flag()` turns country codes into small round flags. It accepts two-letter and three-letter ISO 3166-1 codes, in upper or lower case:
 
 ```{python}
 populations = (
