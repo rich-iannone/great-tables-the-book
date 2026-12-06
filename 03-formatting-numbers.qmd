@@ -341,9 +341,10 @@ files = pl.DataFrame({
 }).with_columns(binary=pl.col("decimal"))
 
 (
-    GT(financials, rowname_col="quarter")
-    .fmt_currency(columns=["revenue", "expenses", "profit"], currency="USD", decimals=0, accounting=True)
-    .cols_label(revenue="Revenue", expenses="Expenses", profit="Net Profit")
+    GT(files, rowname_col="file")
+    .fmt_bytes(columns="decimal")
+    .fmt_bytes(columns="binary", standard="binary")
+    .cols_label(decimal="Decimal units", binary="Binary units")
 )
 ```
 
