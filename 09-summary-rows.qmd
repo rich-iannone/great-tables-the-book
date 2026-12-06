@@ -233,3 +233,15 @@ A few things are worth noting:
 - The group summary rows get a background color from `tab_options()`, and the grand summary row is bolded with `tab_style()`.
 - The average price of all classic pizzas, $14.78, is the revenue over the number sold. The mean of the five sizes' averages would be $21.19, since it gives the few XL and XXL pizzas as much weight as the many smaller ones.
 
+## Summary
+
+This chapter covered summary rows:
+
+- **Grand summary rows.** `grand_summary_rows()` adds rows that summarize the whole table. `fns=` maps each row's label to a Polars expression, or a list of them, that gives one row.
+- **Group summary rows.** `summary_rows()` adds rows to each row group. `groups=` chooses the groups, and `side=` puts the rows at the top or bottom.
+- **Formatting.** Body formatters don't reach summary rows. `fmt=` takes a `vals` function, applied to every value in the row, and `missing_text=` fills the columns the expressions don't return.
+- **Aggregates from several columns.** Expressions can use any column, so rates and weighted averages can be computed from totals, with `alias()` naming the column.
+- **Styling.** `loc.summary()`, `loc.summary_stub()`, `loc.grand_summary()`, and `loc.grand_summary_stub()` target summary rows for `tab_style()`.
+- **The DataFrame.** Summary columns, and summaries of rows that aren't in the table, are computed in Polars.
+
+@sec-source-notes covers footnotes and source notes, which explain the values in a table and say where they came from.
