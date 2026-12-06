@@ -32,7 +32,7 @@ Each value in `num` is now rounded to one decimal place, and the large values ge
 
 Formatting changes what the table displays, not the data it holds. The DataFrame passed to `GT()` keeps its original values, and so does the copy the table stores. This matters when other methods read the data. `data_color()`, for example, colors cells by their numeric values even after they have been formatted as text.
 
-Numbers are perhaps the most common type of data we encounter in tables. Raw numeric values, while precise, can be difficult for readers to quickly interpret. A value like `1234567.8912` is harder to read than `1,234,567.89`. **Great Tables** provides several methods for formatting numeric values, each tailored to specific presentation needs: `fmt_number()` for general-purpose formatting with fine control over decimals and separators, `fmt_integer()` for whole numbers, and `fmt_percent()` for percentage values.
+### Choosing columns
 
 ### `fmt_number()`
 
