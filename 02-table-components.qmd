@@ -280,9 +280,7 @@ exibble_narrow = exibble.head(3)
 
 Column names sometimes follow a pattern that already describes a hierarchy, such as `population_1996` and `population_2001`. The `tab_spanner_delim()` method splits each column name at a delimiter and uses the pieces as labels. The last piece becomes the column label, and the earlier pieces become spanners. Adjacent columns with the same piece share one spanner.
 
-It splits each column name at the delimiter and places the pieces from top to bottom, with the first pieces as the higher-level spanners and the last as the column label. Adjacent columns with the same piece at a level share a single spanner. For instance, having three side-by-side column names `rating_1`, `rating_2`, and `rating_3` will result in a spanner with the label `"rating"` above columns with the labels `"1"`, `"2"`, and `"3"`.
-
-With a subset of the `towny` dataset, we can create a GT table and then use `tab_spanner_delim()` to automatically generate column spanner labels. In this case we have some column names in the form `population_<year>`. The underscore character is the delimiter that separates a common word `"population"` and a year value.
+The `towny` dataset has population columns named in this way:
 
 ```{python}
 towny_df = (
