@@ -378,6 +378,24 @@ Machinists read "5/16" faster than "0.3125", because the fraction is the name of
 `fmt_roman()` turns integers into Roman numerals, in upper case (`case="upper"`, the default) or lower case. `fmt_index()` turns integers into letters, so 1 becomes "A", 2 becomes "B", and so on. Both suit labels for parts, sections, and items in a list. Here they number the parts and appendices of this book:
 
 ```{python}
+outline = pl.DataFrame({
+    "number": [1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5],
+    "title": [
+        "Getting Started",
+        "Formatting Data",
+        "Table Structure",
+        "Styling and Presentation",
+        "Interactive Tables",
+        "Output and the Ecosystem",
+        "Date and Time Styles",
+        "Units Notation",
+        "Color Palettes",
+        "Built-in Datasets",
+        "API Quick Reference",
+    ],
+    "kind": ["Parts"] * 6 + ["Appendices"] * 5,
+})
+
 (
     GT(file_sizes, rowname_col="file")
     .fmt_bytes(columns="size_bytes", standard="binary")
