@@ -12,12 +12,6 @@ import polars as pl
 
 The values in the body of a table carry most of its information, and how they are shown decides how easily a reader can use them. A raw value like `1463865525` makes the reader count digits. The same value shown as "1,463,865,525", or as "1.46B" when only the size matters, can be read at once. This chapter covers the methods that turn numbers into text: plain numbers, percentages, scientific notation, currencies, file sizes, fractions, Roman numerals, and true/false values. It also covers how to write your own formatter with `fmt()`.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to Chapter 3 (Formatting numeric values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
-:::
-
 ## How formatting works
 
 Every formatting method in **Great Tables** has a name that starts with `fmt_`. Each one takes the columns to format, optionally the rows, and a set of options that control the output. Here is `fmt_number()` applied to the `num` column of the `exibble` dataset:
