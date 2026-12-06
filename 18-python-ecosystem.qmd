@@ -150,6 +150,8 @@ subtitle_text = f"Total revenue: {vals.fmt_currency([total_rev], currency='USD',
 )
 ```
 
+The subtitle now contains a properly formatted currency value built from `vals.fmt_currency()`. Using the same formatter for the subtitle and the table body keeps the two consistent, which is harder to do when formatting strings by hand.
+
 ## Table factories for repeated reports
 
 When you generate the same type of table repeatedly (daily reports, weekly dashboards), create a factory function:
