@@ -264,20 +264,9 @@ exibble_narrow = exibble.head(3)
 
 (
     GT(exibble_narrow)
-    .tab_spanner(
-        label="Row Information",
-        columns=["row", "group"]
-    )
-    .tab_spanner(
-        label="Numeric Values",
-        columns=["num", "currency"],
-        id="num_spanner"
-    )
-    .tab_spanner(
-        label="Text Values",
-        columns=["char", "fctr"],
-        id="text_spanner"
-    )
+    .tab_spanner(label="Row Information", columns=["row", "group"])
+    .tab_spanner(label="Numeric Values", columns=["num", "currency"], id="num_spanner")
+    .tab_spanner(label="Text Values", columns=["char", "fctr"], id="text_spanner")
     .tab_spanner(
         label="Numbers and Text",
         spanners=["num_spanner", "text_spanner"]
