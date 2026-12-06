@@ -6,9 +6,9 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html, style, loc, google_font
-from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
+from great_tables import GT, data, col_bin, col_factor, col_numeric, loc, style
 import polars as pl
+import polars.selectors as cs
 ```
 
 ## Data-driven coloring
