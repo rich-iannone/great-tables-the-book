@@ -122,19 +122,28 @@ A footnote on a hidden column is left out, mark and note. So is a footnote on a 
 When `locations=` is left out, the footnote has no mark. It's still a footnote, listed with the others, but it refers to nothing in particular. It's an alternative to a source note for a general remark about the table:
 
 ```{python}
-(
-    GT(cars.head(3), rowname_col="model")
-    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_header(title="Performance Cars")
-    .tab_source_note(
-        source_note=md("Data from the **gtcars** dataset in the *Great Tables* package.")
-    )
-    .tab_source_note(
-        source_note=md("For methodology, see [documentation](https://posit-dev.github.io/great-tables/).")
-    )
-)
+towns_table.tab_footnote("Densities are rounded to the nearest whole number.")
+```
+
+Notes without marks come before the marked ones by default. `opt_footnote_order()` changes this. It takes one of three values:
+
+- `"marks_last"`, the default, lists the notes without marks first, then the marked notes in the order of their marks.
+- `"marks_first"` lists the marked notes first.
+- `"preserve_order"` lists every note in the order the `tab_footnote()` calls were made. The marks are still numbered from 1 in that order.
+
+## Choosing the marks
+
+`opt_footnote_marks()` sets the marks. It takes one of five names:
+
+- `"numbers"`, the default: 1, 2, 3, and so on.
+- `"letters"` and `"LETTERS"`: a, b, c, or A, B, C. After the last letter, the letters are doubled: aa, bb, cc.
+- `"standard"`: the four symbols \*, †, ‡, and §.
+- `"extended"`: the same four, followed by ‖ and ¶.
+
+The symbols are used up quickly, so after the last one they're repeated: \*\*, ††, and so on. With the standard set, the fifth note in `towns_table` gets \*\*:
+
+```{python}
+towns_table.opt_footnote_marks("standard")
 ```
 
 The `md()` helper renders Markdown syntax: bold text, italic text, and clickable hyperlinks all work within source notes. This is particularly useful for adding citations with links to original sources.
