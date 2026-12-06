@@ -61,12 +61,13 @@ A Polars expression is usually the clearest choice, because it says which rows a
 
 ```{python}
 (
-    GT(pl.from_pandas(exibble))
-    .fmt_number(columns="num", decimals=3, use_seps=False)
+    GT(exibble_num)
+    .fmt_number(columns="num", decimals=2)
+    .fmt_number(columns="num", rows=pl.col("num") > 100, decimals=0)
 )
 ```
 
-The `num` column now displays values with exactly three decimal places, and without the thousands separator that would normally appear in larger numbers. This is useful when you need consistent formatting for scientific data, or when digit separators would make values harder to read.
+### The last call wins
 
 To present large numbers in a shorter form, use the `compact` option. Let's use the `countrypops` dataset to demonstrate:
 
