@@ -82,3 +82,5 @@ top_cars = (
 )
 ```
 
+Here we filtered to cars with over 500 HP, selected the columns of interest, and sorted by horsepower (all with Polars) before passing the result to `GT()`. Keeping data wrangling separate from table presentation makes both steps easier to read.
+
