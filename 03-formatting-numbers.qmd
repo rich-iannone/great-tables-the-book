@@ -354,26 +354,7 @@ Use the standard your readers expect. macOS and most storage makers use decimal 
 
 ## Fractions, Roman numerals, and letters
 
-The `fmt_bytes()` method formats numeric values as file or memory sizes, automatically selecting the appropriate unit (B, kB, MB, GB, etc.).
-
-```python
-.fmt_bytes(
-    columns="col_name",
-    rows=None,
-    standard="decimal",    # "decimal" (kB, MB) or "binary" (KiB, MiB)
-    decimals=1,
-    n_sigfig=None,
-    drop_trailing_zeros=True,
-    drop_trailing_dec_mark=True,
-    use_seps=True,
-    pattern="{x}",
-    sep_mark=",",
-    dec_mark=".",
-    force_sign=False,
-    incl_space=True,
-    locale=None
-)
-```
+### `fmt_fraction()`
 
 Let's format a table of file sizes. The raw data is stored in bytes, and `fmt_bytes()` will automatically select the most readable unit for each value (bytes for very small files, kilobytes, megabytes, or gigabytes for larger ones):
 
