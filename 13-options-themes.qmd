@@ -352,15 +352,25 @@ Fills set on cells with `tab_style()` and `data_color()` keep their colors in bo
 
 ### Outputs with one mode
 
-Alternating row colors improve readability for wide tables by helping the reader's eye track across columns. The `opt_row_striping()` method adds subtle shading to every other row:
+Following the page needs a browser, so some outputs have one mode. Email HTML, from `as_raw_html(inline_css=True)`, is light unless the mode is `"dark"`. LaTeX output, and the outputs made through gridwell (@sec-output-formats), are light even with `mode="dark"`. When Quarto renders to a format other than HTML, the tables are written for one mode too.
+
+## Adding CSS with `opt_css()`
+
+The options cover most of what a table needs. For anything else, `opt_css()` adds CSS of your own to the table's CSS. The rules should start with the table's ID, so that they apply to this table and not to others on the page. The ID is set with `id=` in `GT()`, or with `with_id()` on a table that has been made. Without one, a table gets a random ID, which changes each time.
+
+Here the title is set in small capitals with wider spacing between the letters, which no option does:
 
 ```{python}
 (
-    GT(
-        pl.from_pandas(gtcars)
-        .select("model", "mfr", "year", "hp", "trq", "mpg_c", "mpg_h", "msrp")
-        .head(8),
-        rowname_col="model"
+    films_table
+    .with_id("cannes")
+    .opt_css(
+        """
+        #cannes .gt_title {
+          font-variant: small-caps;
+          letter-spacing: 0.08em;
+        }
+        """
     )
     .cols_label(mfr="Mfr", year="Year", hp="HP", trq="Torque", mpg_c="City MPG", mpg_h="Hwy MPG", msrp="MSRP")
     .fmt_currency(columns="msrp", currency="USD", compact=True)
