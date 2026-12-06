@@ -14,13 +14,12 @@ Before generating tables, it helps to know the parts that make up a table. Havin
 
 **Great Tables** supports all of these. The general approach is to start with the data, add the parts the table needs, and refine the presentation one step at a time.
 
-- the Table Header (optional), with a title and possibly a subtitle
-- the Stub and the Stub Head (optional), with row labels, optionally within row groups that have row group labels
-- the Column Labels, optionally under spanner column labels
-- the Table Body, with the columns and rows of cells
-- the Table Footer (optional), with source notes
+::: {.callout-note}
+## In the **gt** book
 
-Once we have the input data for the table to present, we need to decide which of these components should be used. This chapter will show you how to introduce the input data to **Great Tables** and how to add the various components together. Generally, the methods that produce or modify these table components will begin with `tab_*()` and the components will only be displayed when there is content for them (e.g., there won't be a table footer unless you use a method that adds content to a footer). Every table starts with the `GT()` class.
+This chapter corresponds to Chapter 2 (Table components) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
+:::
+
 
 ## Making a table: start with `GT()`
 
