@@ -13,3 +13,5 @@ import polars as pl
 
 Source notes tell readers where the data came from, when it was collected, and what caveats apply. Without them, readers can't tell how far to trust a table, however well it's formatted.
 
+In **Great Tables**, source notes live in the footer area at the bottom of the table. They carry no footnote marks (they apply to the entire table, not individual cells) and appear in the order they are added. This chapter covers how to add, format, and style source notes effectively.
+
