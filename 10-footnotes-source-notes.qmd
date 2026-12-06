@@ -49,11 +49,34 @@ largest = (
 )
 ```
 
-The source note appears below the table body in a smaller font, clearly set apart from the data.
+Each footnote gets a mark, and the same mark starts its note in the footer. The marks are numbers by default, starting from 1. In the body, `rows=` takes row labels, positions, or a Polars expression, as it does for the formatters.
 
-### Multiple source notes
+The text of a footnote is shown as written. To use Markdown or HTML in it, wrap it in `md()` or `html()`.
 
-You can add multiple source notes by calling `tab_source_note()` multiple times. Each call adds a new note, and they appear in the order they were added:
+Footnotes can't be used in LaTeX output yet: `as_latex()` raises an error for a table that has any. A table meant for LaTeX can put its notes in source notes instead.
+
+### Placing the mark
+
+By default, the mark goes before a value that looks like a number and after anything else. In the table above, the mark on Mississauga's population sits to the left of the value, so the column's digits stay lined up. The rule looks at the text and not at the alignment. A number with a unit, like "3.2 kg", gets its mark after it.
+
+`placement="right"` or `placement="left"` puts the mark on one side, whatever the cell holds. It's needed for numbers in the stub, like years, which are left-aligned: with the default, their marks would go in front and push the marked labels out of line with the others.
+
+## Where footnotes can go
+
+A footnote can mark most parts of a table. These are the locations it takes:
+
+- `loc.title()` and `loc.subtitle()` for the heading.
+- `loc.stubhead()` for the stubhead label.
+- `loc.spanner_labels(ids=)` for spanners, given as a list of their ids.
+- `loc.column_labels(columns=)` for column labels.
+- `loc.row_groups(rows=)` for row group labels, given by name or position.
+- `loc.stub(rows=)` for row labels.
+- `loc.body(columns=, rows=)` for cells in the body.
+- `loc.summary()`, `loc.summary_stub()`, `loc.grand_summary()`, and `loc.grand_summary_stub()` for the summary rows of @sec-summary-rows.
+
+The other locations, such as `loc.footer()`, are for styling. A footnote on one of them gets a mark in the footer, but none in the table.
+
+Here the table gets a title, a stubhead, and a spanner, and footnotes on each kind of part:
 
 ```{python}
 (
