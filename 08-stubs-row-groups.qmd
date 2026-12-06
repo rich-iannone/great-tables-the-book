@@ -2,7 +2,7 @@
 jupyter: great-tables-book
 ---
 
-# Row groups and the stub {#sec-row-groups}
+# The stub and row groups {#sec-row-groups}
 
 ```{python}
 #| echo: false
