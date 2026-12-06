@@ -22,19 +22,7 @@ This chapter corresponds to the first half of Chapter 4 (Formatting dates, text,
 
 ### `fmt_date()`
 
-The `fmt_date()` method formats date values using one of many preset styles. Input can be date objects or character strings in ISO 8601 format (`YYYY-MM-DD`).
-
-```python
-.fmt_date(
-    columns="col_name",
-    rows=None,
-    date_style="iso",     # Preset style name
-    pattern="{x}",
-    locale=None
-)
-```
-
-Let's format dates from the `exibble` dataset in several common styles:
+`fmt_date()` formats dates with a style chosen by `date_style=`. It accepts date values, datetime values (only the date part is shown), and strings in ISO 8601 form (`YYYY-MM-DD`). The `date` column of `exibble` holds strings like that:
 
 ```{python}
 (
