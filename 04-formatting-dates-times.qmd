@@ -179,7 +179,25 @@ GT(exibble_datetimes).fmt_datetime(
 )
 ```
 
-The simplest approach combines preset `date_style` and `time_style` values. Here we pair a compact date style with a 12-hour time style:
+The first value is now "Monday, 1 January 2018, 02:22". These are the fields you can use in a pattern, shown for June 5, 2025 at 9:07:03 in the morning:
+
+| Field | Meaning | Output |
+|---|---|---|
+| `y`, `yy` | Year, two-digit year | 2025, 25 |
+| `QQQ`, `QQQQ` | Quarter, short and long | Q2, 2nd quarter |
+| `M`, `MM` | Month number, zero-padded | 6, 06 |
+| `MMM`, `MMMM` | Month name, short and long | Jun, June |
+| `d`, `dd` | Day of the month, zero-padded | 5, 05 |
+| `E`, `EEEE` | Weekday, short and long | Thu, Thursday |
+| `h`, `hh` | Hour on a 12-hour clock | 9, 09 |
+| `H`, `HH` | Hour on a 24-hour clock | 9, 09 |
+| `mm`, `ss` | Minutes and seconds | 07, 03 |
+| `a` | AM or PM | AM |
+| `B` | Period of the day | in the morning |
+| `z`, `zzzz` | Time zone, short and long (New York) | EDT, Eastern Daylight Time |
+| `xxx` | Offset from UTC (New York) | -04:00 |
+
+Letters stand for fields, so a word in a pattern has to be put in single quotes to be kept as text. Write two single quotes for an apostrophe:
 
 ```{python}
 (
