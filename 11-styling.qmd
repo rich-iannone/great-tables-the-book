@@ -32,3 +32,21 @@ While `data_color()` applies colors based on data values, `tab_style()` lets you
 
 These can be combined in a list to apply multiple styles simultaneously.
 
+### Location helpers
+
+The `loc` module provides helpers to target specific table regions:
+
+| Location Helper | Targets |
+|---|---|
+| `loc.body(columns, rows)` | Body cells |
+| `loc.stub(rows)` | Stub (row label) cells |
+| `loc.column_labels(columns)` | Column label cells |
+| `loc.spanner_labels(ids)` | Spanner label cells |
+| `loc.title()` | Table title |
+| `loc.subtitle()` | Table subtitle |
+| `loc.header()` | Title and subtitle together |
+| `loc.source_notes()` | Source notes |
+| `loc.row_groups(rows)` | Row group labels |
+| `loc.stubhead()` | Stubhead label |
+| `loc.footer()` | Footer area |
+
