@@ -336,9 +336,9 @@ With a hierarchical stub, a single label spans all of the stub's columns, or you
 )
 ```
 
-The dictionary approach is convenient when labels are generated programmatically or loaded from a configuration file.
+If the table has no stub, there's no stubhead, and `tab_stubhead()` has no effect.
 
-The labels can include Markdown or HTML formatting when wrapped with the appropriate helper functions:
+Row groups appear in the order their values first appear in the data, and rows keep their order within each group. To change either, sort the data before passing it to `GT()`. @sec-row-groups covers row groups and the stub in detail, including reordering groups and indenting row labels.
 
 ```{python}
 (
