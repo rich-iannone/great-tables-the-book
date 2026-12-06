@@ -486,21 +486,20 @@ temps = pl.DataFrame({
 (
     GT(temps, rowname_col="city")
     .fmt_number(columns=["high", "low"], decimals=1, pattern="{x} °C")
-    .cols_label(high="High", low="Low")
-    .tab_header(title="Average Temperatures")
+    .cols_label(high="Record high", low="Record low")
 )
 ```
 
-The pattern adds `" °C"` after each formatted value, providing unit context directly in the cells.
+A unit in every cell is useful when columns hold different units. When a whole column shares one unit, it's usually cleaner to put the unit in the column label and leave the cells as numbers.
 
-### Locale-aware formatting
+### Scaling with `scale_by=`
 
-Setting a locale changes how numbers are formatted, including the decimal mark and the thousands separator:
+`scale_by=` multiplies each value before formatting. It's useful when the data is stored in a smaller unit than the one you want to show, such as cents instead of dollars:
 
 ```{python}
-amounts = pl.DataFrame({
-    "item": ["Product A", "Product B", "Product C"],
-    "value": [1234567.89, 9876.54, 42.10],
+sales = pl.DataFrame({
+    "product": ["Widget", "Gadget", "Gizmo"],
+    "revenue_cents": [1523450, 897210, 284753],
 })
 
 (
