@@ -12,3 +12,5 @@ import polars as pl
 import pandas as pd
 ```
 
+**Great Tables** is usually one part of a larger Python workflow. That workflow might use Polars for fast data manipulation, Pandas for broad compatibility, NumPy for numerical computation, and many domain-specific libraries. This chapter covers how **Great Tables** works with these tools and shows some patterns for producing tables in larger projects.
+
