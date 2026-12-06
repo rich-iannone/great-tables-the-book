@@ -52,23 +52,20 @@ Like the other methods, `tab_style()` returns a new table and leaves `cars_table
 
 The `style` module has four kinds of style: `style.text()`, `style.fill()`, `style.borders()`, and `style.css()`.
 
-### Location helpers
+### Text
 
-The `loc` module provides helpers to target specific table regions:
+`style.text()` changes the text in a cell. It has an argument for each property, and only the ones that are given are changed:
 
-| Location Helper | Targets |
-|---|---|
-| `loc.body(columns, rows)` | Body cells |
-| `loc.stub(rows)` | Stub (row label) cells |
-| `loc.column_labels(columns)` | Column label cells |
-| `loc.spanner_labels(ids)` | Spanner label cells |
-| `loc.title()` | Table title |
-| `loc.subtitle()` | Table subtitle |
-| `loc.header()` | Title and subtitle together |
-| `loc.source_notes()` | Source notes |
-| `loc.row_groups(rows)` | Row group labels |
-| `loc.stubhead()` | Stubhead label |
-| `loc.footer()` | Footer area |
+- `color=` is the color of the text, as any CSS color: a name like `"red"`, a hex code like `"#B2182B"`, or a function like `"rgb(178, 24, 43)"`.
+- `font=` is the font family, as a CSS list like `"Georgia, serif"`, where the names after the first are fallbacks. It can also be a Google Font, as shown later in this chapter.
+- `size=` is the size of the font, as a CSS length like `"14px"` or `"80%"`, or a keyword like `"small"` or `"large"`. `px(14)`, with `px` imported from `great_tables`, gives `"14px"`.
+- `weight=` is `"normal"`, `"bold"`, `"bolder"`, `"lighter"`, or a number from 1 to 1000. Most fonts come in only a few weights, so nearby numbers often look the same.
+- `style=` is `"normal"`, `"italic"`, or `"oblique"`.
+- `align=` is `"left"`, `"center"`, `"right"`, or `"justify"`, and `v_align=` is `"top"`, `"middle"`, or `"bottom"`.
+- `decorate=` adds a line: `"underline"`, `"overline"`, or `"line-through"`.
+- `transform=` changes the case of the text as it's shown: `"uppercase"`, `"lowercase"`, or `"capitalize"`.
+- `stretch=` makes the text narrower or wider, with a keyword like `"condensed"` or a percentage. It only works with fonts that come in several widths.
+- `whitespace=` sets how spaces and line breaks are shown. `"nowrap"` keeps the text on one line, and `"pre"` keeps every space and line break as it is in the text.
 
 ### Examples
 
