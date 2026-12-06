@@ -583,7 +583,9 @@ def uptime_badge(x):
 
 The function is used for every output format, so HTML written this way only works in HTML output. For styling based on values, `tab_style()` (@sec-styling) and `data_color()` (@sec-colorizing) work in every format and keep the styling separate from the formatting. `fmt()` is best kept for changing the text itself.
 
-For more complex custom formatting, you can combine `fmt()` with HTML content to add inline styling. Here we color-code a status column so that `"active"` appears in green and `"inactive"` in red:
+## Formatting values outside a table
+
+The `vals` module has functions that apply the same formatting to values outside a table, such as `vals.fmt_number()`, `vals.fmt_currency()`, and `vals.fmt_percent()`. Each one takes a list of values and returns a list of strings:
 
 ```{python}
 data = pl.DataFrame({
