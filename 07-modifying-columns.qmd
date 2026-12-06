@@ -99,7 +99,7 @@ materials = pl.DataFrame({
 )
 ```
 
-The double curly braces `{{...}}` activate units notation parsing, rendering exponents as superscripts, degree symbols, and proper typography (covered in greater detail in Appendix B).
+As a reminder, units are separated by spaces, `^` makes an exponent, `_` makes a subscript, `degC` gives °C, and `u` before a unit means micro (`um` gives µm). A `/` directly before a unit makes its exponent negative, so `{{/km^2}}` gives km⁻². For a label like "people per km²", write `"per {{km^2}}"`. @sec-appendix-units lists the whole notation.
 
 #### Dictionary syntax
 
