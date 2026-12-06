@@ -439,32 +439,16 @@ talks = pl.DataFrame({
 )
 ```
 
-The raw strings like `"m s^-1"` and `"umol/L"` are now rendered with proper typography: superscripts for exponents, the µ symbol replacing `"u"`, and the degree symbol for temperature. This notation is the same system used in `cols_label()` with `{{...}}` delimiters (see @sec-table-components), but applied here to cell values rather than column headers.
-
-Key syntax features:
-
-- **Exponents**: `"m s^-1"` → m s⁻¹
-- **Subscripts**: `"E_h"` → E with subscript h
-- **Division**: `"m/s"` → m/s
-- **Chemical formulas**: `"%C6H12O6%"` → C₆H₁₂O₆
-- **Greek letters**: `":beta:"`, `":sigma:"`
-- **Micro prefix**: `"ug"`, `"um"` → µg, µm
-- **Degree symbols**: `"degC"`, `"degF"` → °C, °F
-- **Special symbols**: `":angstrom:"`, `":ohm:"`
-
-For a complete reference, see Appendix B.
+Each graphic has text next to it. The speaker's name is beside the flag and the format's name is beside the icon, so every reader gets the same information.
 
 ## Summary
 
-This chapter covered the non-numeric formatting methods in **Great Tables**:
+This chapter covered how **Great Tables** handles text and the formatters for values that aren't numbers or dates:
 
-- **`fmt_date()`**: Date formatting with 35+ preset styles and locale support
-- **`fmt_time()`**: Time formatting with 12-hour and 24-hour options
-- **`fmt_datetime()`**: Combined date and time formatting with custom strftime patterns
-- **`fmt_markdown()`**: Rendering Markdown syntax in cells (bold, italic, links, code)
-- **`fmt_image()`**: Embedding images from file paths and URLs
-- **`fmt_flag()`**: Rendering country flags from ISO codes
-- **`fmt_icon()`**: Displaying Font Awesome icons with customizable colors
-- **`fmt_units()`**: Proper typesetting of physical units
+- Text in unformatted cells is escaped, so it's shown as written. `fmt_passthrough()` marks cells as formatted, adds text around them with `pattern=`, and passes trusted HTML through with `escape=False`.
+- `fmt_markdown()` renders Markdown, including lists, tables, and units notation in `{{ }}`. It keeps any HTML, so use it only on text you trust.
+- `fmt_url()` and `fmt_email()` make links, with labels from a string, a function, or Markdown link form, and an optional button style.
+- `fmt_units()` and `define_units()` typeset units of measure, and `fmt_chem()` formats chemical formulas and equations.
+- `fmt_image()`, `fmt_flag()`, and `fmt_icon()` put images, flags, and Font Awesome icons in cells. Images get alt text from `alt=`, flags carry the country name, and icons are hidden from screen readers, so pair them with text.
 
 With these and the numeric formatters from @sec-formatting-numbers, you can format most kinds of data. @sec-substitution-transformation covers special values like missing data and zeros, and custom transformations after formatting.
