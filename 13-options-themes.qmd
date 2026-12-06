@@ -482,19 +482,22 @@ constants = data.pl.constants.filter(
 
 A few things are worth noting:
 
+- The font is a font stack from `system_fonts()`, passed as a list. It's put ahead of the default fonts, as `font=` is in `opt_table_font()`.
+- `row_striping_include_table_body=True` is the option that `opt_row_striping()` sets. Any option of `tab_options()` can go in a theme this way.
+- The `dark=` theme has colors only, and the fonts, padding, and alignment are used in both modes. Neither table sets a background, so both follow the page in `"auto"` mode.
+- A table that needs something more can still have it. A `tab_options()` call on one of these tables changes that table only, and takes precedence over the theme.
+
 ## Summary
 
-This chapter covered the styling tools in **Great Tables**:
+This chapter covered the options and themes that set the look of a whole table:
 
-- **`data_color()`**: Automatic data-to-color mapping with named or custom palettes
-- **`tab_style()`**: Targeted styling using `style.*` helpers and `loc.*` location helpers
-- **`data_color()`**: Convenient value-based body styling
-- **`opt_stylize()`**: Pre-designed themes
-- **`tab_options()`**: Global table property settings
-- **`opt_table_font()`**: Font selection with Google Fonts and system stacks
-- **`opt_horizontal_padding()`** / **`opt_vertical_padding()`**: Density control
-- **`opt_row_striping()`**: Alternating row colors
-
-Use styling sparingly and give each choice a reason. Colors should encode meaning, borders should separate parts of the table, and fonts should be easy to read.
+- **`tab_options()`.** Its options are named by the part of the table they apply to and what they set. A part's own option takes precedence over the `table_*` one.
+- **The `opt_*()` methods.** They set groups of options: `opt_align_table_header()`, `opt_all_caps()`, `opt_vertical_padding()` and `opt_horizontal_padding()`, `opt_table_outline()`, `opt_row_striping()`, and `opt_table_font()`, which takes font names, `google_font()`, or one of fifteen font stacks.
+- **`opt_stylize()`.** It gives a table one of 36 premade looks, by setting options.
+- **Themes.** A `Theme` holds color and font tokens and any options of `tab_options()`. `opt_theme()` applies it, and `Theme.from_brand()` makes one from a brand.yml file.
+- **Dark mode.** A table follows the page by default, and `mode=` pins it. A theme's `dark=` sets the colors of dark mode. A background set with `tab_options()` or `opt_stylize()` keeps the table light.
+- **`opt_css()`.** It adds CSS of your own, with rules that start with the table's ID.
+- **Shared CSS.** On a page with many tables, `shared_css()` gives the common CSS once, and `opt_shared_css()` leaves it out of each table.
+- **Which setting wins.** Options set on the table, then the theme's options, then its tokens, then the defaults. `tab_style()` is applied on top.
 
 @sec-source-notes covers source notes, which give attribution and context in the table footer.
