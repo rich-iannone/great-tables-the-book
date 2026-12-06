@@ -613,3 +613,4 @@ These parts organize the data before any formatting or styling is applied. The h
 
 The methods introduced here, including `GT()`, `tab_header()`, `tab_source_note()`, `tab_spanner()`, `tab_stub()`, and `cols_label()`, appear in almost every table in this book.
 
+The following chapters build on this structure. @sec-formatting-numbers and @sec-formatting-dates-text cover formatting numeric and non-numeric data. @sec-substitution-transformation covers substitution functions, and @sec-modifying-columns covers changes to columns. @sec-styling shows how to style specific parts of the table, @sec-source-notes covers source notes in more detail, and @sec-nanoplots shows how to put small plots in cells.
