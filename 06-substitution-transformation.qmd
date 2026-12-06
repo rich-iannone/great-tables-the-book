@@ -40,3 +40,5 @@ Let's see the default behavior by applying `sub_missing()` to the `exibble` data
 
 Every `None`/`NaN` value across all columns is replaced with an em dash (—), a typographic convention that clearly signals "no data". Without this substitution, those cells would appear blank, leaving the reader uncertain whether the value is zero, unmeasured, or simply absent.
 
+You can customize the replacement text for different columns, using different messages to convey different meanings. In this lab results table, we use `"Pending"` for missing test results (they haven't been processed yet) and `"N/A"` for missing reference ranges (they don't apply):
+
