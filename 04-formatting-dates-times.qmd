@@ -34,7 +34,11 @@ The dates now read "January 15, 2015" and so on. The missing date in the seventh
 
 The default style is `"iso"`, which gives `2015-01-15`. That form is unambiguous and sorts correctly as text, so it's a good choice for technical readers. Other readers usually find a written month easier.
 
-| Style Name | Example Output |
+### Named styles
+
+`fmt_date()` has two kinds of styles. The first kind has descriptive names. Here are some of them, applied to February 29, 2000:
+
+| Style | Output |
 |---|---|
 | `"iso"` | 2000-02-29 |
 | `"wday_month_day_year"` | Tuesday, February 29, 2000 |
