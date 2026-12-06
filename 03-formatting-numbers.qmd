@@ -157,7 +157,7 @@ By scaling the values by `1 / 1e6`, we convert the raw population figures to mil
 
 ### `fmt_percent()`
 
-Percentage values are ubiquitous in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
+Percentages are common in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
 
 ```python
 .fmt_percent(
