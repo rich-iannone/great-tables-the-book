@@ -58,3 +58,5 @@ cars_grouped = (
 )
 ```
 
+Each manufacturer becomes a group header, with their models listed underneath. The `mfr` column is hidden since its data is now represented by the group labels.
+
