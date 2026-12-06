@@ -308,22 +308,27 @@ populations = (
 )
 ```
 
-The country codes are replaced with circular flag icons. Hovering over a flag shows the country name as a tooltip (when `use_title=True`).
+Each flag carries the country's name. With the default `use_title=True`, the name appears when you hover over the flag, and screen readers announce it. With `use_title=False`, the flag is hidden from screen readers, so keep the country's name in the table as text, as this one does. `height=` sets the size of the flags, which is `"1em"` by default.
 
-You can also display multiple flags per cell by separating codes with commas. This is handy for showing routes, partnerships, or any relationship involving multiple countries:
+A cell can have several flags, with commas between the codes:
 
 ```{python}
-routes = pl.DataFrame({
-    "route": ["Transatlantic", "Transpacific", "European"],
-    "countries": ["US,GB", "US,JP", "FR,DE,IT"],
-    "distance_km": [5570, 10850, 1050],
+rivers = pl.DataFrame({
+    "river": ["Amazon", "Mekong", "Danube", "Rhine"],
+    "countries": [
+        "PE,CO,BR",
+        "CN,MM,LA,TH,KH,VN",
+        "DE,AT,SK,HU,HR,RS,RO,BG,MD,UA",
+        "CH,LI,AT,DE,FR,NL",
+    ],
+    "length_km": [6400, 4900, 2850, 1230],
 })
 
 (
-    GT(routes, rowname_col="route")
+    GT(rivers, rowname_col="river")
     .fmt_flag(columns="countries")
-    .fmt_integer(columns="distance_km")
-    .cols_label(countries="Countries", distance_km="Distance (km)")
+    .fmt_integer(columns="length_km")
+    .cols_label(countries="Countries", length_km="Length (km)")
 )
 ```
 
