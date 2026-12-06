@@ -223,18 +223,14 @@ These are the most common codes:
 
 | Code | Meaning | Example |
 |---|---|---|
-| `%Y` | 4-digit year | 2025 |
-| `%m` | Zero-padded month | 03 |
-| `%d` | Zero-padded day | 15 |
-| `%B` | Full month name | March |
-| `%b` | Abbreviated month | Mar |
-| `%A` | Full weekday | Monday |
-| `%a` | Abbreviated weekday | Mon |
-| `%H` | 24-hour hour | 14 |
-| `%I` | 12-hour hour | 02 |
-| `%M` | Minute | 35 |
-| `%S` | Second | 00 |
-| `%p` | AM/PM | PM |
-
-Choose presets for standard combinations and `format_str` when you need precise control or want to embed literal text (like "at", "on", or separator characters) between date and time components.
+| `%Y` | Four-digit year | 2025 |
+| `%m` | Zero-padded month | 06 |
+| `%d` | Zero-padded day | 05 |
+| `%B`, `%b` | Month name, full and abbreviated | June, Jun |
+| `%A`, `%a` | Weekday, full and abbreviated | Thursday, Thu |
+| `%H` | Hour on a 24-hour clock | 09 |
+| `%I` | Hour on a 12-hour clock | 09 |
+| `%M` | Minute | 07 |
+| `%S` | Second | 03 |
+| `%p` | AM or PM | AM |
 
