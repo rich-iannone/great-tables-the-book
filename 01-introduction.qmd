@@ -140,7 +140,7 @@ The code follows the way people think about a table: "I need a title", "these co
 
 **Reproducibility.** A table defined in code can be regenerated exactly. When data changes, the table updates automatically. When a colleague reviews your work, they see the full specification of the table (not a screenshot of a manually formatted spreadsheet). This is especially valuable in regulated or audited environments where provenance matters.
 
-## Python-native design
+## Working with Python data
 
 **Great Tables** works with both Polars and Pandas DataFrames as input. Throughout this book, we use Polars as the primary data manipulation library, reflecting its growing adoption for performance-sensitive work. The following example demonstrates the full workflow: filtering the built-in `countrypops` dataset to five countries, sorting by population, then building a table with country flags, formatted numbers, and a header:
 
