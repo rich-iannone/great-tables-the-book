@@ -277,9 +277,12 @@ A few things are worth noting:
 
 This chapter covered footnotes and source notes:
 
-- **`tab_source_note()`**: Adds source notes to the table footer
-- **Multiple notes**: Added by calling `tab_source_note()` multiple times
-- **Rich formatting**: `md()` and `html()` helpers for bold, italic, and links
-- **Styling**: Via `tab_style()` with `loc.source_notes()` or `tab_options()`
+- **Footnotes.** `tab_footnote()` adds a note to the footer and a mark to each location it targets. Notes with the same text share a mark.
+- **Locations.** Footnotes can mark the heading, the stubhead, spanners, column labels, row group labels, the stub, the body, and summary rows. Marks are numbered in reading order.
+- **Placement.** Marks go before numbers and after everything else, unless `placement=` says otherwise.
+- **Notes without marks.** A footnote with no `locations=` has no mark. `opt_footnote_order()` sets where these notes go.
+- **Marks.** `opt_footnote_marks()` chooses numbers, letters, symbols, or a list of your own, and `opt_footnote_spec()` sets how they look.
+- **Source notes.** `tab_source_note()` adds notes about the whole table, after the footnotes. `md()` and `html()` work in both kinds of notes.
+- **Styling.** `loc.footnotes()`, `loc.source_notes()`, and `loc.footer()` target the footer for `tab_style()`, and the `source_notes_*` options of `tab_options()` set the look of the source notes.
 
-Source notes are simple to add, and they tell readers whether and how far to trust the table. @sec-nanoplots covers nanoplots, which are small charts in table cells.
+@sec-styling covers `tab_style()` in full: the styles it can apply and the locations it can target.
