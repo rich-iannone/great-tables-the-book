@@ -34,13 +34,12 @@ Substitution checks the original values, not the formatted text. That's why `sub
 
 ### `sub_missing()`
 
-Let's see the default behavior by applying `sub_missing()` to the `exibble` dataset, which contains several `None` values scattered across different columns:
+`sub_missing()` replaces missing values. These are `None` and `NaN` in Polars, `None`, `NaN`, `NaT`, and `pd.NA` in pandas, and nulls in PyArrow. By default each missing value becomes an em dash:
 
 ```{python}
-(
-    GT(pl.from_pandas(exibble).head(6), rowname_col="row")
-    .sub_missing()
-)
+exibble_mini = data.pl.exibble.select("num", "char", "date", "currency")
+
+GT(exibble_mini).sub_missing()
 ```
 
 Every `None`/`NaN` value across all columns is replaced with an em dash (—), a typographic convention that clearly signals "no data". Without this substitution, those cells would appear blank, leaving the reader uncertain whether the value is zero, unmeasured, or simply absent.
