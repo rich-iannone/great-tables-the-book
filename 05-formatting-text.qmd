@@ -135,9 +135,16 @@ docs = pl.DataFrame({
         "[Formatters](https://posit-dev.github.io/great-tables/reference)",
         "https://posit-dev.github.io/great-tables/examples",
     ],
-    "price": [99.99, 49.99, 19.99, 79.99],
 })
 
+GT(docs, rowname_col="topic").fmt_url(columns="link")
+```
+
+The last row has no label, so its address is shown.
+
+With `as_button=True`, the links look like buttons, with white text on a steel blue fill. `button_fill=` changes the fill, and when you change it the text color is chosen to contrast with it. `button_width=` gives all the buttons the same width:
+
+```{python}
 (
     GT(products)
     .fmt_markdown(columns=["product", "description"])
