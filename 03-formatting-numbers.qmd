@@ -18,7 +18,9 @@ The values in the body of a table carry most of its information, and how they ar
 This chapter corresponds to Chapter 3 (Formatting numeric values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
 :::
 
-Here's an example where we format columns and substitute missing values:
+## How formatting works
+
+Every formatting method in **Great Tables** has a name that starts with `fmt_`. Each one takes the columns to format, optionally the rows, and a set of options that control the output. Here is `fmt_number()` applied to the `num` column of the `exibble` dataset:
 
 ```{python}
 (
