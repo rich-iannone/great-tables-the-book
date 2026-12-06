@@ -205,16 +205,13 @@ Quarto processes the HTML tables in a document, and that processing can change o
 
 ## Column alignment
 
-### `cols_align()`
+### Default alignment
 
-**Great Tables** automatically aligns numeric columns to the right and text columns to the left. This default works well in most cases, but you can override it:
+**Great Tables** aligns each column based on its data type:
 
-```python
-.cols_align(
-    align="left",          # "left", "center", or "right"
-    columns=None           # Columns to align (None = all)
-)
-```
+- Numbers, dates, and datetimes are right-aligned.
+- Text is left-aligned. A text column whose values all look like numbers or dates, such as `"14:05"` or `"2024-01-15"`, is right-aligned.
+- Everything else is centered. This includes booleans, times, durations, and categorical columns.
 
 Let's center-align the year and performance columns while keeping the price right-aligned. This gives the table a cleaner look for the middle columns while preserving the natural alignment for monetary values:
 
