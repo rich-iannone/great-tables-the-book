@@ -228,23 +228,23 @@ The label of a column is aligned the same way as its values. Formatting doesn't 
 )
 ```
 
-The year and performance columns are now centered, which works well for short numeric values that don't need decimal alignment. The MSRP column stays right-aligned so that currency values line up by their dollar amounts.
+The default for `align=` is `"left"`, so always give it. Without `columns=`, every column is changed.
 
-### Decimal alignment through formatting
+### `cols_align_decimal()`
 
-For tables with decimal numbers that vary in precision, using consistent formatting combined with right-alignment ensures that decimal points align visually:
+When the values in a column all have the same number of decimal places, right alignment lines up their decimal marks. When they don't, the marks are scattered, and the values are hard to compare. `cols_align_decimal()` pads the values with spaces that are as wide as a digit, so the marks line up. The two columns below hold the same values:
 
 ```{python}
-measurements = pl.DataFrame({
-    "sample": ["A", "B", "C", "D", "E"],
-    "measurement": [1.5, 12.345, 0.0042, 100.1, 8.67],
-})
+water = pl.DataFrame({
+    "analyte": ["Calcium", "Magnesium", "Sodium", "Potassium", "Iron"],
+    "result": [41.2, 9.85, 103.0, 2.375, 0.06],
+}).with_columns(aligned=pl.col("result"))
 
 (
-    GT(measurements, rowname_col="sample")
-    .fmt_number(columns="measurement", decimals=4)
-    .cols_align(align="right", columns="measurement")
-    .cols_label(measurement="Measurement")
+    GT(water, rowname_col="analyte")
+    .fmt_number(columns=["result", "aligned"], decimals=3, drop_trailing_zeros=True)
+    .cols_align_decimal(columns="aligned")
+    .cols_label(result="Right-aligned", aligned="Decimal-aligned")
 )
 ```
 
