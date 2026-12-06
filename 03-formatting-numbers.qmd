@@ -262,27 +262,12 @@ components = pl.DataFrame({
     "value": [4700.0, 4.7e-9, 2.2e-4, 2.4e9],
 }).with_columns(engineering=pl.col("value"), si=pl.col("value"))
 
-Financial data requires precise, locale-aware formatting with proper currency symbols. The `fmt_currency()` method supports over 100 currencies with correct symbol placement, decimal conventions, and grouping separators.
+units = {"Resistor": "Ω", "Capacitor": "F", "Inductor": "H", "Clock": "Hz"}
 
-```python
-.fmt_currency(
-    columns="col_name",
-    rows=None,
-    currency=None,         # "USD", "EUR", "GBP", etc.
-    use_subunits=True,
-    decimals=None,
-    drop_trailing_dec_mark=True,
-    use_seps=True,
-    accounting=False,
-    scale_by=1,
-    compact=False,
-    pattern="{x}",
-    sep_mark=",",
-    dec_mark=".",
-    force_sign=False,
-    placement="left",      # "left" ($450) or "right" (450$)
-    incl_space=False,
-    locale=None
+component_table = (
+    GT(components, rowname_col="component")
+    .fmt_scientific(columns="value", n_sigfig=2)
+    .fmt_engineering(columns="engineering", n_sigfig=2)
 )
 ```
 
