@@ -233,15 +233,11 @@ By default, each group label sits on its own row across the table. With `tab_opt
 )
 ```
 
-- **Natural categories exist**: Products by category, students by class, countries by region
-- **Comparison is the goal**: Group items to highlight within-group differences
-- **The table is large**: Groups help readers navigate and find relevant sections
+This takes less height, since there are no label rows, but more width. A single stubhead label spans both the group column and the stub.
 
-Conversely, skip row groups when:
+The look of the group labels is set with `tab_style()` and `loc.row_groups()` (@sec-styling) and with the `row_group_*` options of `tab_options()` (@sec-options-themes). Their text can be changed with the `text_*()` methods, as shown in @sec-substitution-transformation.
 
-- **The table is small**: Fewer than 10 rows rarely benefit from grouping
-- **Categories are uneven**: One group of 50 items and another of 2 creates awkward visual balance
-- **Flat comparison is needed**: Sometimes readers need to compare across would-be groups
+## Choosing a structure
 
 ## Summary
 
