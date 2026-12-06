@@ -375,19 +375,17 @@ Icons are always hidden from screen readers, and there is no option to give them
 
 Other arguments set the icon size (`height=`), outline (`stroke_color=`, `stroke_width=`, and `stroke_alpha=`), fill opacity (`fill_alpha=`), and the space around each icon (`margin_left=` and `margin_right=`).
 
-## Units notation
+### Alt text and output formats
 
-### `fmt_units()`
+The three graphical formatters treat screen readers differently:
 
-The `fmt_units()` method formats text in **Great Tables**' units notation syntax into properly typeset physical units with superscripts, subscripts, and special symbols.
+- `fmt_image()` uses the text from `alt=`. By default the images are decorative and skipped.
+- `fmt_flag()` uses the country name, unless `use_title=False`.
+- `fmt_icon()` always hides the icons.
 
-```python
-.fmt_units(
-    columns="col_name",
-    rows=None,
-    pattern="{x}"
-)
-```
+In each case, the safest table is one where the same information is also there as text. @sec-output-formats has more on making tables accessible.
+
+All three formatters make HTML. `fmt_image()`, `fmt_flag()`, and `fmt_icon()` aren't supported in LaTeX output. If you render such a table to LaTeX, you get a warning and the cells show their original values. The other formatters in this chapter work in both.
 
 Let's format a table of physical quantities where the `unit` column contains raw units notation strings that will be rendered with proper typography:
 
