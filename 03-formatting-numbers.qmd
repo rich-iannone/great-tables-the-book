@@ -668,10 +668,6 @@ This chapter covered the formatters for numbers:
 - `fmt_fraction()`, `fmt_roman()`, `fmt_index()`, and `fmt_tf()` for fractions, numerals, letters, and true/false values
 - `fmt()` for formatting with your own function, and `vals` for formatting values outside a table
 
-1. **Formatting doesn't change your data.** It only affects how values are displayed.
-2. **Target precisely** with `columns` and `rows` parameters
-3. **Use locale** for internationally appropriate formatting
-4. **Combine methods** freely. Each call formats its own columns without affecting the others.
-5. **Use `pattern`** to add units, labels, or other decorative text
+Every formatter targets cells with `columns=` and `rows=`, the last formatter called on a cell decides how it looks, and the underlying data never changes. Most formatters share `decimals=`, `n_sigfig=`, `pattern=`, `scale_by=`, `force_sign=`, and `locale=`.
 
 In @sec-formatting-dates-text, we'll extend these ideas to non-numeric data types: dates, times, Markdown text, images, country flags, and icons.
