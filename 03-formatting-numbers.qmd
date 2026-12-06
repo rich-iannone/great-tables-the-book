@@ -119,24 +119,7 @@ With `compact=True`, values in the millions get an "M" suffix and values in the 
 
 ### `fmt_integer()`
 
-When your data consists of whole numbers (counts, quantities, or values that shouldn't display decimals), `fmt_integer()` is the appropriate choice. This method formats numeric values as integers, rounding as necessary, with options for digit separators and accounting notation.
-
-```python
-.fmt_integer(
-    columns="col_name",
-    rows=None,
-    use_seps=True,
-    scale_by=1,
-    accounting=False,
-    compact=False,
-    pattern="{x}",
-    sep_mark=",",
-    force_sign=False,
-    locale=None
-)
-```
-
-Let's format the `num` column from the `exibble` dataset as integers:
+`fmt_integer()` formats numbers as whole numbers. Values with a decimal part are rounded. It's the right choice for counts, and its options match those of `fmt_number()` without the ones for decimals:
 
 ```{python}
 (
