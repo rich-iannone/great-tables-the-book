@@ -300,11 +300,23 @@ Columns can also be put in order in Polars, with `select()`, before the table is
 )
 ```
 
-The manufacturer column has been relocated to the far right, shifting the focus to the model name as the leading identifier.
+`tab_style()` is covered in @sec-styling. Hidden columns can also be used in the `rows=` of any formatter, and with `from_column()`, which reads style values from another column.
 
-### `cols_move()`
+A column that is never used should be left out of the DataFrame instead, with `select()` or `drop()` in Polars. `cols_hide()` is for columns the table needs but the reader doesn't.
 
-For precise placement, `cols_move()` positions columns after a specific reference column. Here we place the MSRP column directly after `model`, putting the price next to the car name:
+### `cols_unhide()`
+
+`cols_unhide()` shows hidden columns again. It's mostly useful when a `GT` object comes from somewhere else, such as a function that builds a standard table, and you want to show a column it hid.
+
+## Merging columns
+
+Some values belong together in one cell: a range, a value with its uncertainty, a count with its percentage, or a name with its abbreviation. The `cols_merge*()` methods combine two or more columns into the first one and hide the others.
+
+Merging happens after formatting and substitution, so each column is formatted on its own first, with its own `fmt_*()` call. Text transformations (@sec-substitution-transformation) come after merging, so they see the merged text. The merged column keeps the name and label of the first column, so give it a label that describes the combined value.
+
+### `cols_merge()`
+
+`cols_merge()` merges any number of columns with a pattern. In the pattern, `{0}` is the first column in `columns=`, `{1}` the second, and so on. Text between `<<` and `>>` is dropped when a value inside it is missing:
 
 ```{python}
 (
