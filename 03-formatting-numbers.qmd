@@ -86,7 +86,17 @@ pi_table
 
 ## Numbers
 
-We can combine compact formatting with significant figures for even cleaner output:
+### `fmt_number()`
+
+`fmt_number()` is the general-purpose formatter for numbers. Its most-used options are:
+
+- `decimals=`: the number of decimal places (the default is `2`)
+- `n_sigfig=`: a number of significant figures, used instead of `decimals=`
+- `drop_trailing_zeros=`: whether to remove zeros at the end of the decimal part
+- `use_seps=`: whether to group digits with separators (the default is `True`)
+- `compact=`: whether to shorten large numbers with a suffix, as in "1.46B"
+
+The `countrypops` dataset has a population for each country and year. Here it is reshaped so that each column is a year, for five populous countries:
 
 ```{python}
 (
