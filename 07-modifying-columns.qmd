@@ -72,9 +72,11 @@ A label can use Markdown with `md()` or HTML with `html()`. A line break is a co
 
 For a long single word, the soft hyphen `&shy;` inside `html()` marks a place where the word may break, as in `html("Horse&shy;power")`. The hyphen only appears if the column is too narrow for the whole word.
 
-#### Units notation in labels
+The stub has no column label. Its heading, the stubhead, is set with `tab_stubhead()` (@sec-table-components).
 
-When your columns represent physical measurements, units notation typesets the units properly. Wrap the units expression in double curly braces within `md()`:
+### Units in labels
+
+Text inside `{{ }}` in a label is read as units notation, which @sec-formatting-text introduced. It works in a plain string, with no need for `md()`:
 
 ```{python}
 physics_data = pl.DataFrame({
