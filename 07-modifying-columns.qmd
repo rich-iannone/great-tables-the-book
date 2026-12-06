@@ -462,7 +462,12 @@ large_places = (
 )
 ```
 
-This table uses labels with units notation, hides the website column, explicitly sizes the numeric columns, right-aligns the numbers, and moves the density column to follow population.
+A few things are worth noting:
+
+- The change is formatted as a percentage with a sign before the merge, so each cell reads like "2,794,356 (+2.3%)". Mississauga's population went down, and the minus sign shows it.
+- The pattern in `cols_merge()` has no `<< >>`, since no value is missing.
+- The label of the merged column uses `html()` for a line break, so it fits the column's width. The other two labels use units notation.
+- The area column was moved to the end, since it's the least important of the three.
 
 ## Summary
 
