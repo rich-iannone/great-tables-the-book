@@ -86,3 +86,5 @@ cars_ordered = (
 )
 ```
 
+Now Ferrari appears first, followed by Porsche, then Ford, regardless of alphabetical order. Within each group, cars are sorted by MSRP in descending order. The `sort_key` column is a temporary helper that gets dropped before the data reaches `GT()`. Adding a sort column, sorting, then dropping it is a simple way to put groups in any order.
+
