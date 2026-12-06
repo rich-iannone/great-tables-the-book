@@ -152,16 +152,21 @@ weather = (
         pl.col("date") <= pl.date(2023, 5, 3),
         pl.col("time").is_in(["05:50", "11:50", "17:50", "23:50"]),
     )
-    .sort("region", "population", descending=[False, True])
-    .select("region", "country_name", "population")
+    .select("date", "time", "temp", "humidity", "wind_speed", "condition")
 )
 
 (
-    GT(population_data, rowname_col="country_name", groupname_col="region")
-    .fmt_integer(columns="population")
-    .cols_label(population="Population (2023)")
-    .cols_hide(columns="region")
-    .tab_header(title="Population by Region")
+    GT(weather, rowname_col="time", groupname_col="date")
+    .tab_header(title="Weather at Gibraltar Airport")
+    .fmt_date(columns="date", date_style="wday_month_day_year")
+    .fmt_number(columns="temp", decimals=1)
+    .fmt_percent(columns="humidity", decimals=0)
+    .cols_label(
+        temp="Temperature (°C)",
+        humidity="Humidity",
+        wind_speed="Wind ({{m/s}})",
+        condition="Condition",
+    )
 )
 ```
 
