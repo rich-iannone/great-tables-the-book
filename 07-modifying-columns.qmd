@@ -62,18 +62,11 @@ A label can use Markdown with `md()` or HTML with `html()`. A line break is a co
 
 ```{python}
 (
-    GT(gtcars_mini.head(3))
+    GT(data.pl.gtcars.select("model", "mpg_c", "mpg_h").head(4), rowname_col="model")
     .cols_label(
-        mfr=md("**Manufacturer**"),
-        model=md("*Model*"),
-        year="Year",
-        hp=html("Horse&shy;power"),
-        mpg_c=md("MPG<br>(City)"),
-        msrp=md("**MSRP** (USD)")
+        mpg_c=html("MPG<br>city"),
+        mpg_h=html("MPG<br>highway"),
     )
-    .fmt_integer(columns="hp")
-    .fmt_number(columns="mpg_c", decimals=1)
-    .fmt_currency(columns="msrp", currency="USD")
 )
 ```
 
