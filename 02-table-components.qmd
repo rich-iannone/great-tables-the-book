@@ -84,7 +84,7 @@ In this example, the `fmt_number()` and `fmt_date()` methods understand that the
 
 ## The table header and footer
 
-It's possible to add a table header to the GT table, which includes a title and even a subtitle. The table header is an optional component of the table that appears above the column labels. You have the flexibility to use Markdown formatting for the header's title and subtitle, allowing for greater customization. Additionally, if you intend to use HTML output for the table, you may utilize HTML in either the title or subtitle.
+A table can have a header with a title and an optional subtitle. The header is optional and appears above the column labels. The title and subtitle can use Markdown formatting, and if the table will be output as HTML, they can also contain HTML.
 
 ### `tab_header()`
 
