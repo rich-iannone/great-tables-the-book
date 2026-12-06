@@ -315,9 +315,7 @@ The result is the same as `GT(exibble, rowname_col="row", groupname_col="group")
 
 ### `tab_stubhead()`
 
-Add a label to the stubhead of a GT table. The stubhead is the lone element that is positioned left of the column labels, and above the stub. If a stub does not exist, then there is no stubhead (so no change will be made when using this method in that case). We have the flexibility to use Markdown formatting for the stubhead label.
-
-Using a small subset of the `gtcars` dataset, let's create a GT table with row labels. Since we have row labels in the stub (via use of `rowname_col="model"` in the `GT()` call) we have a stubhead, so let's add a stubhead label (`"car"`) with the `tab_stubhead()` method to describe what's in the stub.
+The *stubhead* is the cell above the stub, to the left of the column labels. It's empty unless you give it a label with `tab_stubhead()`. The label should say what the row labels are:
 
 ```{python}
 (
