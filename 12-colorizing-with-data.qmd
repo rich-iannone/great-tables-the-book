@@ -187,13 +187,22 @@ The order of first appearance depends on how the data is sorted, so the same typ
 The levels of an ordered type are used even when some of them don't appear in the column. Here the ten best-selling pizzas, counted separately for each size, are colored by size, with the sizes in an `Enum`:
 
 ```{python}
+sizes = pl.Enum(["S", "M", "L", "XL", "XXL"])
+
+pizza_sizes = (
+    data.pl.pizzaplace
+    .with_columns(pl.col("size").cast(sizes))
+    .group_by("name", "size")
+    .agg(sold=pl.len())
+    .sort("sold", descending=True)
+    .head(10)
+)
+
 (
-    GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
-    .data_color(
-        columns="num",
-        palette=["#FFFFFF", "#3366CC"],
-        domain=[0, 10000]
-    )
+    GT(pizza_sizes, rowname_col="name")
+    .fmt_integer(columns="sold")
+    .cols_label(size="Size", sold="Pizzas sold")
+    .data_color(columns="size", palette="Purples")
 )
 ```
 
