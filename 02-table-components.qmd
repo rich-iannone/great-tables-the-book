@@ -373,7 +373,7 @@ The `tab_source_note()` method adds a source note to the footer. Each call adds 
 )
 ```
 
-This notation system makes it straightforward to include properly formatted units without needing to manually construct HTML or Unicode characters. The key syntax features include:
+The first note contains a link and the second is in italics. Because source notes sit in the footer, away from the data, it's clear that they apply to the whole table rather than to particular cells.
 
 - **Exponents**: `^` for superscripts (e.g., `"m^2"`, `"s^-1"`)
 - **Subscripts**: `_` for subscripts (e.g., `"E_h"`)
