@@ -32,7 +32,7 @@ GT(exibble_dates).fmt_date(columns="date", date_style="month_day_year")
 
 The dates now read "January 15, 2015" and so on. The missing date in the seventh row is left alone and still shows as "None". A string that isn't in ISO form, like `"06/15/2025"`, raises an error, because there is no safe way to tell which part is the month. If your data has dates like that, convert them with Polars (`pl.col("x").str.to_date("%m/%d/%Y")`) before building the table.
 
-Different date styles serve different purposes. Here are some of the most commonly used:
+The default style is `"iso"`, which gives `2015-01-15`. That form is unambiguous and sorts correctly as text, so it's a good choice for technical readers. Other readers usually find a written month easier.
 
 | Style Name | Example Output |
 |---|---|
