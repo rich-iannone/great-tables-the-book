@@ -188,11 +188,11 @@ The book is organized into six parts.
 
 **Part VI, Output and the Ecosystem,** covers getting tables out of Python and fitting them into larger projects. @sec-output-formats covers HTML, images, PDF, Word, Excel, PowerPoint, RTF, Typst, and LaTeX. @sec-python-ecosystem covers the supported DataFrame libraries, reusable table functions, and extensions.
 
-**Part V: Advanced Topics** (Chapters 11–12) covers output formats, web framework integration, and patterns for building reusable table themes and automated report factories within the Python ecosystem.
+The appendices are reference material: date and time styles (@sec-appendix-datetime), units notation (@sec-appendix-units), color palettes (@sec-appendix-palettes), the built-in datasets (@sec-appendix-datasets), and a quick reference to the API (@sec-appendix-api).
 
-The appendices provide reference material: datetime style presets, units notation syntax, color palettes, built-in datasets, and an API quick reference.
+Most chapters have a counterpart in the book on **gt**, the R package that **Great Tables** is modeled on. A note near the start of each of those chapters names the matching **gt** chapter, for readers who use both languages.
 
-Each chapter includes working code examples that you can run directly. The examples use the built-in datasets that ship with **Great Tables**, supplemented with small inline DataFrames constructed with Polars. No external data downloads are required.
+Each chapter includes code examples that you can run directly. The examples use the datasets that ship with **Great Tables**, along with small DataFrames built with Polars. No external downloads are needed.
 
 ## References
 
