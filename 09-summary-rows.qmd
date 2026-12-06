@@ -142,3 +142,31 @@ The way around this is a function of your own that chooses the format from the v
 
 Callable functions are another way to compute summaries, but only for pandas and PyArrow data. A callable in `fns=` gets the data (the group's rows, for `summary_rows()`) and returns the summary. For pandas, it returns a Series, as in `lambda df: df[["hp", "trq"]].mean()`. With Polars data, use expressions.
 
+## Styling summary rows
+
+Four locations target the parts of summary rows for `tab_style()`:
+
+- `loc.summary()` is the cells of group summary rows. It takes `groups=`, `columns=`, and `rows=`, where the rows are given by their labels or their positions.
+- `loc.summary_stub()` is the labels of group summary rows, with `groups=` and `rows=`.
+- `loc.grand_summary()` and `loc.grand_summary_stub()` are the same for grand summary rows, with `columns=` (for the cells) and `rows=`.
+
+Here the totals in the `towns` table are bolded and the grand summary row gets a light fill:
+
+```{python}
+(
+    GT(towns, rowname_col="name", groupname_col="census_div")
+    .fmt_integer(columns=pops)
+    .summary_rows(fns={"Total": pl.col(pops).sum()}, fmt=vals.fmt_integer)
+    .grand_summary_rows(fns={"All three": pl.col(pops).sum()}, fmt=vals.fmt_integer)
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=[loc.summary(), loc.summary_stub()],
+    )
+    .tab_style(
+        style=style.fill(color="#F2F2F2"),
+        locations=[loc.grand_summary(), loc.grand_summary_stub()],
+    )
+    .cols_label(population_2001="2001", population_2011="2011", population_2021="2021")
+)
+```
+
