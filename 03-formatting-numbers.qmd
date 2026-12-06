@@ -404,9 +404,9 @@ outline = pl.DataFrame({
 )
 ```
 
-Compare the two tables: the 1 GB video file is shown as `1.07 GiB` in binary, because $1,073,741,824$ bytes divided by $1024^3$ is approximately $1.07$. For disk storage displayed to end users, the decimal standard is typical (and matches what operating systems like macOS report), while the binary standard is preferred in contexts like memory allocation and systems programming where powers of two matter.
+Past 26, `fmt_index()` continues by repeating letters ("AA", "BB", and so on). Setting `index_algo="excel"` follows spreadsheet column names instead ("AA", "AB", and so on).
 
-## Boolean formatting
+## True and false values
 
 ### `fmt_tf()`
 
