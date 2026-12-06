@@ -189,3 +189,5 @@ Key syntax features:
 - **Degree symbols**: `"degC"`, `"degF"` → °C, °F
 - **Special symbols**: `":angstrom:"`, `":ohm:"`
 
+For a complete reference, see Appendix B.
+
