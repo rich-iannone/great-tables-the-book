@@ -48,23 +48,17 @@ A dash doesn't say *why* nothing is there, though. When the reason matters, give
 
 ```{python}
 lab_results = pl.DataFrame({
-    "test": ["Hemoglobin", "White Blood Cells", "Platelets", "Glucose", "Cholesterol"],
-    "result": [14.2, None, 250.0, None, 195.0],
+    "test": ["Hemoglobin", "White blood cells", "Platelets", "Glucose", "Ferritin"],
+    "result": [14.2, None, 250.0, None, 85.0],
     "reference_range": ["12.0–17.5", "4.5–11.0", "150–400", "70–100", None],
-    "unit": ["g/dL", "×10³/µL", "×10³/µL", "mg/dL", "mg/dL"],
 })
 
 (
     GT(lab_results, rowname_col="test")
-    .sub_missing(columns="result", missing_text="Pending")
-    .sub_missing(columns="reference_range", missing_text="N/A")
     .fmt_number(columns="result", decimals=1)
-    .cols_label(
-        result="Result",
-        reference_range="Reference Range",
-        unit="Unit"
-    )
-    .tab_header(title="Laboratory Results")
+    .sub_missing(columns="result", missing_text="Pending")
+    .sub_missing(columns="reference_range", missing_text="Not set")
+    .cols_label(result="Result", reference_range="Reference range")
 )
 ```
 
