@@ -105,6 +105,16 @@ Common time styles:
 | `"h_m_p"` | 2:35 PM |
 | `"h_p"` | 2 PM |
 
+Let's format time values from the `exibble` dataset into a friendly 12-hour clock format:
+
+```{python}
+(
+    GT(pl.from_pandas(exibble).select("row", "time").head(4), rowname_col="row")
+    .fmt_time(columns="time", time_style="h_m_p")
+)
+```
+
+The times now display in 12-hour format with AM/PM indicators, which is much more readable for general audiences than raw 24-hour strings like `"14:35:00"`. For technical or international contexts where 24-hour time is preferred, the `"iso"` or `"iso-short"` styles are better choices.
 ## Combined datetime formatting
 
 ### `fmt_datetime()`
