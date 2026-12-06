@@ -68,7 +68,7 @@ Computers set these conventions back for a while. Early computer-generated table
 
 Python has excellent tools for data manipulation (Pandas, Polars), statistical modeling (scikit-learn, statsmodels), and visualization (Matplotlib, Plotly, Altair). Its tools for *tabular presentation* have historically been less developed.
 
-The most common approach, letting a DataFrame render in a Jupyter notebook via its default `_repr_html_()` method, produces functional output but nothing approaching publication quality. There are no titles, no source notes, no control over number formatting, no column spanners, and minimal styling. Alternatives exist but tend to be specialized:
+The most common approach is to let a DataFrame render in a Jupyter notebook through its default `_repr_html_()` method. The output is functional but far from publication quality. There are no titles, no source notes, no column spanners, little control over number formatting, and minimal styling. The alternatives each cover part of the job:
 
 - **Pandas `Styler`** (the `.style` accessor) adds number formatting, CSS styling, and conditional highlighting, and it can set a caption and display multi-level column headers. It has no notion of a subtitle, a stubhead, footnotes, or source notes, and it applies only to Pandas DataFrames.
 - **`tabulate`** prints rows and columns as plain text, Markdown, HTML, or LaTeX. It's meant for quick output, and it has no table parts beyond a header row.
