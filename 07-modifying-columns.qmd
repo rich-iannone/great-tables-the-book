@@ -169,6 +169,20 @@ Each column now has an explicit width. The text-heavy columns (`mfr`, `model`) g
 )
 ```
 
+Let's center-align the year and performance columns while keeping the price right-aligned. This gives the table a cleaner look for the middle columns while preserving the natural alignment for monetary values:
+
+```{python}
+(
+    GT(gtcars_mini.head(5))
+    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
+    .cols_align(align="center", columns=["year", "hp", "mpg_c"])
+    .cols_align(align="right", columns="msrp")
+    .fmt_currency(columns="msrp", currency="USD")
+)
+```
+
+The year and performance columns are now centered, which works well for short numeric values that don't need decimal alignment. The MSRP column stays right-aligned so that currency values line up by their dollar amounts.
+
 ### Decimal alignment through formatting
 
 For tables with decimal numbers that vary in precision, using consistent formatting combined with right-alignment ensures that decimal points align visually:
