@@ -18,3 +18,11 @@ The book covers the whole **Great Tables** workflow:
 - preparing tables for different outputs (HTML, notebooks, Quarto documents) and how design choices affect readability
 - when to use each table feature so the table is clear and easy to read
 
+The examples use real datasets and show when and why to use a method, as well as how. Along the way, you'll learn to make deliberate decisions about formatting, layout, and emphasis.
+
+## Who this book is for
+
+This book is for Python users who want to make better tables. That includes analysts writing reports, researchers preparing manuscripts, consultants building client presentations, and students learning how to present data.
+
+Some familiarity with Python and with **Polars** or **Pandas** helps, but the book gives enough background to get started. Much of it is about the reasoning behind good table design, which applies whatever your technical background.
+
