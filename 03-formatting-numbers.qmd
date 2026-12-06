@@ -45,7 +45,19 @@ import polars.selectors as cs
 )
 ```
 
-Let's use the `exibble` dataset to create a GT table. With `fmt_number()`, we'll format the `num` column to have three decimal places (with `decimals=3`) and omit the use of digit separators (with `use_seps=False`).
+If you leave out `columns=`, the formatter targets every column in the table. A numeric formatter can't handle a text column, so it's best to always name the columns you want.
+
+### Choosing rows
+
+By default a formatter applies to every row of its columns. The `rows=` argument narrows that down. It accepts:
+
+- a row position (counting from `0`) or a list of positions, where negative numbers count from the end
+- a row name, or a list of names, when the table has a stub
+- a list of `True` and `False` values, one for each row
+- a Polars expression, such as `pl.col("num") > 100`
+- a function that takes the DataFrame and returns a list or Series of `True` and `False` values
+
+A Polars expression is usually the clearest choice, because it says which rows are meant and why. Here only the values above 100 lose their decimal places:
 
 ```{python}
 (
