@@ -243,13 +243,13 @@ Let's take a few columns from `gtcars` and put the performance figures under one
 ```{python}
 (
     GT(
-        pl.from_pandas(gtcars)
-        .select("model", "year", "bdy_style", "hp", "hp_rpm", "trq", "trq_rpm", "mpg_c", "mpg_h", "msrp")
+        data.pl.gtcars
+        .select("model", "year", "bdy_style", "hp", "hp_rpm", "trq", "trq_rpm", "mpg_c", "mpg_h")
         .head(8),
         rowname_col="model"
     )
     .tab_spanner(
-        label="performance",
+        label="Performance",
         columns=["hp", "hp_rpm", "trq", "trq_rpm", "mpg_c", "mpg_h"]
     )
 )
