@@ -42,6 +42,31 @@ basic_units_df = pl.DataFrame({
 
 ## Exponents and subscripts
 
+| Syntax | Result | Notes |
+|---|---|---|
+| `"^2"` | ² (superscript) | Positive integer exponent |
+| `"^-1"` | ⁻¹ (superscript) | Negative integer exponent |
+| `"^0.5"` | ^0.5 (superscript) | Decimal exponent |
+| `"_2"` | ₂ (subscript) | Subscript number |
+| `"_max"` | (subscript "max") | Subscript text |
+
+## Unit prefixes
+
+| Input | Output | Description |
+|---|---|---|
+| `"um"` | µm | Micrometer (u → µ) |
+| `"ug"` | µg | Microgram |
+| `"uL"` | µL | Microliter |
+| `"umol"` | µmol | Micromole |
+
+## Temperature and degree symbols
+
+| Input | Output | Description |
+|---|---|---|
+| `"degC"` | °C | Degrees Celsius |
+| `"degF"` | °F | Degrees Fahrenheit |
+| `"degK"` | K | Kelvin (no degree symbol) |
+
 Here is a rendered comparison of temperature and prefix notations:
 
 ```{python}
