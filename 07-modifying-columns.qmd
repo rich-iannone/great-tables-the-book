@@ -273,11 +273,17 @@ When several columns are moved together, they keep the order they're given in. H
 )
 ```
 
-The MSRP column, originally last, now appears as the leftmost data column, so price is the first thing readers see.
+The same order could be set in a single call, with `cols_reorder(["model", "mfr", "msrp", "year", "hp", "mpg_c"])`. `cols_reorder()` needs every column in the table, so it raises an error if one is left out.
 
-### `cols_move_to_end()`
+Stub and row group columns can't be moved. Their place is set by `rowname_col=` and `groupname_col=` in `GT()`.
 
-Moves columns to the end (rightmost position). This is handy for de-emphasizing a column or placing supplementary information at the far right:
+Columns can also be put in order in Polars, with `select()`, before the table is made. That's often the simplest way. The `cols_move*()` methods are useful when the DataFrame's order is needed for something else, or when a table is made by other code and you only get the `GT` object.
+
+## Hiding columns
+
+### `cols_hide()`
+
+`cols_hide()` removes columns from the display. The data is still there, so a hidden column can still be used by other methods. Here the country of origin decides which rows are bold, but it isn't shown:
 
 ```{python}
 (
