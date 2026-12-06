@@ -99,3 +99,17 @@ The `tab_options()` parameter names follow a `component_property` naming convent
 | `table_body_hlines_style` | Style of horizontal lines (`"solid"`, `"dashed"`, `"none"`) |
 | `source_notes_font_size` | Font size for source notes |
 
+### `opt_table_font()`
+
+Set the font for the entire table using system fonts or Google Fonts. Google Fonts are loaded automatically when the table is rendered in an HTML context. Here's how to use the `google_font()` helper:
+
+```{python}
+(
+    GT(cars_data.head(4), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .opt_table_font(font=google_font("IBM Plex Sans"))
+)
+```
+
