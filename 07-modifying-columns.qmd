@@ -37,17 +37,16 @@ gtcars_mini = data.pl.gtcars.select("mfr", "model", "year", "hp", "mpg_c", "msrp
 
 (
     GT(gtcars_mini)
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
     .cols_label(
         mfr="Manufacturer",
         model="Model",
         year="Year",
         hp="Horsepower",
-        mpg_c="MPG (City)",
-        msrp="MSRP"
+        mpg_c="MPG (city)",
+        msrp="MSRP",
     )
-    .fmt_integer(columns="hp")
-    .fmt_number(columns="mpg_c", decimals=1)
-    .fmt_currency(columns="msrp", currency="USD", compact=True)
 )
 ```
 
