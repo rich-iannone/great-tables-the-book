@@ -11,3 +11,7 @@ from great_tables.data import gtcars, exibble, towny, countrypops
 import polars as pl
 ```
 
+Columns usually represent variables, and rows represent individual observations. A long list of observations can be hard to read. Row groups add a *hierarchy* to the rows by placing related rows under labeled headers. Together with the stub (the area for row labels), row groups make a long table easier to scan.
+
+In **Great Tables**, row groups are primarily determined by your data rather than by explicit method calls. A grouping column in your DataFrame naturally becomes the source of row group labels. This chapter covers how to create row groups, control their ordering, work with the stub, and create effective visual structure through row organization.
+
