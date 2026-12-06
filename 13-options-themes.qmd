@@ -333,12 +333,24 @@ paper = Theme(
     dark=Theme(background="#2B2418", border="#5C4F3A", stripe="#352D20"),
 )
 
-dense_table
+films_table.opt_row_striping().opt_theme(paper)
 ```
 
-A scale of `0.5` creates a compact table, and `2.0` would create a spacious one. The default is `1.0`. Compact tables are useful for dashboards or side-by-side comparisons where screen space is limited.
+The table is in `"auto"` mode, so on this light page it has the light colors. On a dark page it would have the dark ones. `mode="dark"` shows them here:
 
-### Row striping
+```{python}
+films_table.opt_row_striping().opt_theme(paper, mode="dark")
+```
+
+### What keeps a table light
+
+A background color set with `tab_options()` or `opt_stylize()` applies in both modes. Those colors were picked for a light table, and a dark table with pale stripes or a pale heading is hard to read. So a table in `"auto"` mode with such a background stays light on a dark page. The same goes for a background option set in a theme, unless the theme's `dark=` gives that option a color of its own. `mode="dark"` still makes the table dark.
+
+A border or line color set with `tab_options()` also applies in both modes. In dark mode it's mixed with the text color, so that a dark line still shows on a dark background. Give the option a color in the theme's `dark=` to choose the dark color yourself.
+
+Fills set on cells with `tab_style()` and `data_color()` keep their colors in both modes.
+
+### Outputs with one mode
 
 Alternating row colors improve readability for wide tables by helping the reader's eye track across columns. The `opt_row_striping()` method adds subtle shading to every other row:
 
