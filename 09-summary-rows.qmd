@@ -12,12 +12,6 @@ import polars as pl
 
 A column of numbers means more with a total under it. A total gives readers a reference point, saves them from adding the numbers in their heads, and in a financial table it's a figure they expect to check. *Summary rows* hold values like these: totals, averages, and other aggregates. **Great Tables** has two kinds. *Grand summary rows* summarize the whole table, and *group summary rows* summarize each row group (@sec-row-groups). Both are computed from the table's data, with Polars expressions, when the table is built.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to Chapter 7 (Summary rows and columns) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). **Great Tables** has no method for summary columns, so they're covered here as something to compute in Polars.
-:::
-
 ## Grand summary rows
 
 `grand_summary_rows()` adds rows at the bottom of the table that summarize all of its rows. This table shows the revenue of each type of pizza in each month of 2015, from the `pizzaplace` dataset. Two grand summary rows give the total for the year and the average for a month:
