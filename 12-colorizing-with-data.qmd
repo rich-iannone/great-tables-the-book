@@ -177,9 +177,9 @@ pizzas = (
 )
 ```
 
-The diverging palette (red-yellow-green) shows which metrics are doing well (green) and which are doing poorly (red). Setting an explicit `domain` ensures consistent color mapping across all four quarters.
+The types appear in the order classic, chicken, supreme, so classic gets the first color and supreme the last. The palette has one color for each level. With more colors than levels, the levels would still be spread from the first color to the last, so the colors in between might be skipped, or mixed from two neighboring colors. A palette with one color per level, or `col_factor()` (covered in the next section), gives each level a color from the palette.
 
-#### Custom color lists
+The order of first appearance depends on how the data is sorted, so the same type can get a different color in another table. For a fixed order, use an ordered type:
 
 For complete control over the color gradient, pass a list of colors instead of a palette name. Here we create a simple white-to-blue gradient:
 
