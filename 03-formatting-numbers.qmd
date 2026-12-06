@@ -178,9 +178,13 @@ performance = pl.DataFrame({
 )
 ```
 
-The `completion_rate` values (proportions like 0.923) are automatically multiplied by 100 and displayed with a percent sign. The `growth` column uses `force_sign=True` to explicitly show positive changes with a `+` sign, making it immediately clear whether growth is positive or negative.
+If the data already holds percentages (`92.3` rather than `0.923`), set `scale_values=False`. Otherwise the values are multiplied by 100 a second time and `92.3` comes out as "9,230.00%". Check which kind of value your data holds before choosing.
 
-If your data already contains percentage values (e.g., 92.3 instead of 0.923), set `scale_values=False` to prevent the additional multiplication by 100. This is a common situation when working with pre-computed metrics or data exports that already express values as percentages:
+The `placement=` and `incl_space=` arguments control where the percent sign goes and whether a space comes before it. A locale doesn't change these. French typography puts a space before the sign, so a French table needs `incl_space=True` along with `locale="fr"` to show "12,34 %".
+
+### `fmt_partsper()`
+
+Very small proportions are easier to read in units smaller than a percent. `fmt_partsper()` expresses a proportion as per mille (‰), per myriad (‱), per cent mille, or parts per million, billion, trillion, or quadrillion. The `to_units=` argument picks the unit:
 
 ```{python}
 already_pct = pl.DataFrame({
