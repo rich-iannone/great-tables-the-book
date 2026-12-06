@@ -704,7 +704,7 @@ The HTML `<span>` tag with an inline `style` attribute lets us apply color direc
 
 ## Summary
 
-In this chapter, we've covered the essential numeric formatting methods in **Great Tables**:
+This chapter covered the numeric formatting methods in **Great Tables**:
 
 - **`fmt_number()`**: General-purpose number formatting with decimals, separators, compact notation, and significant figures
 - **`fmt_integer()`**: Whole number formatting with rounding and separators
