@@ -176,3 +176,5 @@ measurements = pl.DataFrame({
 )
 ```
 
+The raw strings like `"m s^-1"` and `"umol/L"` are now rendered with proper typography: superscripts for exponents, the µ symbol replacing `"u"`, and the degree symbol for temperature. This notation is the same system used in `cols_label()` with `{{...}}` delimiters (see @sec-table-components), but applied here to cell values rather than column headers.
+
