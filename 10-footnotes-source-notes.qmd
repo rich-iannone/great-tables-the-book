@@ -275,7 +275,7 @@ A few things are worth noting:
 
 ## Summary
 
-This chapter covered source notes in **Great Tables**:
+This chapter covered footnotes and source notes:
 
 - **`tab_source_note()`**: Adds source notes to the table footer
 - **Multiple notes**: Added by calling `tab_source_note()` multiple times
