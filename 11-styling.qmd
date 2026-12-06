@@ -171,7 +171,78 @@ These are the locations and the arguments that choose within them:
 - `loc.summary(groups=, columns=, rows=)` and `loc.summary_stub(groups=, rows=)` are the cells and labels of group summary rows. `loc.grand_summary(columns=, rows=)` and `loc.grand_summary_stub(rows=)` are the same for grand summary rows (@sec-summary-rows).
 - `loc.footnotes()` and `loc.source_notes()` are the notes in the footer. `loc.footer()` is both (@sec-source-notes).
 
-Borders can separate rows or sections. Here we add a bottom border to the first data row to separate the top-ranked car from the rest:
+An argument that's left out means everything: `loc.body()` is every cell in the body, and `loc.column_labels()` is every column label. The exception is `loc.spanner_labels()`, which raises an error without `ids=`.
+
+Some other things to know about locations:
+
+- **The body and the stub are separate.** `loc.body()` doesn't include the row labels. To style a whole row, give the same `rows=` to `loc.stub()` and `loc.body()`, as the border example did. Naming a stub column in `loc.body(columns=)` raises an error that points to `loc.stub()`.
+- **Hidden columns aren't styled.** A style on a column hidden with `cols_hide()` isn't shown, and neither is a style on a part the table doesn't have, like a subtitle in a table without one.
+- **Containers.** `loc.header()`, `loc.column_header()`, and `loc.footer()` style each part inside them. A fill on `loc.header()` fills the title and the subtitle, which together fill the whole heading.
+
+## Choosing the rows
+
+The `rows=` argument of `loc.body()` and `loc.stub()` takes the same values as it does in the formatters: row labels, positions counted from 0, or a Polars expression. The expression can use any column in the data, including hidden ones. Here the rows of the cars under $150,000 get a light fill:
+
+```{python}
+under_150k = pl.col("msrp") < 150_000
+
+cars_table.tab_style(
+    style=style.fill(color="#E8F1FA"),
+    locations=[loc.stub(rows=under_150k), loc.body(rows=under_150k)],
+)
+```
+
+Saving the expression as `under_150k` keeps the two locations in step.
+
+`rows=` also takes a function. It gets the table's DataFrame and returns a boolean Series, as in `rows=lambda df: df["msrp"] < 150_000`. With pandas data, this is the way to choose rows by their values, since Polars expressions only work on Polars data.
+
+### Styles that come from the data
+
+The value of any style argument can also be a Polars expression, computed for each cell. This puts several outcomes in one call, where `rows=` would need one call for each. Here the horsepower is red above 600, blue below 400, and gray in between:
+
+```{python}
+hp_color = (
+    pl.when(pl.col("hp") > 600).then(pl.lit("#B2182B"))
+    .when(pl.col("hp") < 400).then(pl.lit("#2166AC"))
+    .otherwise(pl.lit("#666666"))
+)
+
+cars_table.tab_style(
+    style=style.text(color=hp_color, weight="bold"),
+    locations=loc.body(columns="hp"),
+)
+```
+
+When the values are already in a column of the data, `from_column()` uses them. It's imported from `great_tables` and takes the name of the column, so `style.fill(color=from_column("color"))` fills each cell with the color in its row's `color` column. The column can be hidden with `cols_hide()`. `from_column()` also takes `fn=`, a function to apply to each value before it's used.
+
+### Masks
+
+`loc.body()` has one more argument, `mask=`, which takes a Polars expression over one or more columns. It targets each cell where the expression is true for that cell's own value. Here every horsepower and torque value over 500 is filled:
+
+```{python}
+cars_table.tab_style(
+    style=style.fill(color="#FFF3B0"),
+    locations=loc.body(mask=pl.col("hp", "trq") > 500),
+)
+```
+
+`mask=` is experimental. It only works with Polars data, and it can't be used with `columns=` or `rows=`, since the expression chooses both.
+
+## When styles overlap
+
+A cell can get styles from several `tab_style()` calls. They're all applied, in the order of the calls. When two of them set the same property, like two fills or two weights, the later call wins. A style that covers a whole row can come first, and a style for a few of its cells can follow and replace it there. The text color of a fill follows the fill that's shown.
+
+Styles from `tab_style()` are set on the cells themselves, so they also take the place of the table's options for the same property. A fill on the column labels shows over `tab_options(column_labels_background_color=)`, for one.
+
+## Styling by value with `tab_style_body()`
+
+`tab_style()` chooses cells by where they are. `tab_style_body()` chooses cells in the body by what they hold. It takes a style and one of three ways to match values:
+
+- `values=` is a list of values. A cell matches if its value is one of them. The values are compared with the data, before formatting, so `values=[647]` matches the 647.0 in the `hp` column.
+- `pattern=` is a regular expression. A cell matches if the pattern is found in its value, as text.
+- `fn=` is a function that takes a value and returns `True` or `False`.
+
+When more than one is given, `fn=` is used over `pattern=`, and `pattern=` over `values=`. `columns=` and `rows=` limit the cells that are checked. Here the horsepower and torque values over 500 are bolded:
 
 ```{python}
 (
