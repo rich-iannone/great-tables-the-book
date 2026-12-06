@@ -228,13 +228,13 @@ The `tab_spanner()` method adds a spanner label above a set of columns:
 
 ```python
 .tab_spanner(
-    label,            # Spanner label text (can use md() or html())
-    columns=None,     # List of column names to span
-    spanners=None,    # List of spanner IDs to span over
-    level=None,       # Explicit level (0 is first level above columns)
-    id=None,          # Unique ID for this spanner (defaults to label)
-    gather=True,      # Move columns to be contiguous under spanner
-    replace=False     # Allow replacing existing spanners at same level
+    label,          # Spanner label text (can use md() or html())
+    columns=None,   # Columns to span
+    spanners=None,  # Existing spanners to span (by ID)
+    level=None,     # Force a level (0 is just above the column labels)
+    id=None,        # ID for this spanner (defaults to the label)
+    gather=True,    # Move the columns next to each other
+    replace=False   # Replace existing spanners that are in the way
 )
 ```
 
