@@ -451,14 +451,14 @@ pizza_summary = (
 )
 ```
 
-This table demonstrates:
+The table uses:
 
-- a header with title and subtitle
-- row groups (pizza types) with a stub (sizes)
-- a stubhead label
-- column spanners grouping related metrics
-- custom column labels
-- formatted values (integers and currency)
+- a header with a title and subtitle, aligned left
+- row groups (pizza types) and a stub (sizes) with a stubhead label
+- a spanner over the two sales columns
+- column labels written for readers
+- formatted integers and currency values
+- a footnote on the average price column
 - a source note in the footer
 
 ## Conclusion
