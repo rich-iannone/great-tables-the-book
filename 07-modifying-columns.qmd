@@ -94,6 +94,26 @@ physics_data = pl.DataFrame({
 
 The double curly braces `{{...}}` activate units notation parsing, rendering exponents as superscripts, degree symbols, and proper typography (covered in greater detail in Appendix B).
 
+#### Dictionary syntax
+
+For programmatic label creation, you can also pass a dictionary to `cols_label()`:
+
+```{python}
+labels = {
+    "mfr": "Manufacturer",
+    "model": "Model",
+    "year": "Year",
+    "hp": "Horsepower",
+}
+
+(
+    GT(gtcars_mini.select("mfr", "model", "year", "hp").head(3))
+    .cols_label(**labels)
+)
+```
+
+This is especially useful when labels are generated dynamically or come from a configuration file.
+
 ## Column alignment
 
 ### `cols_align()`
