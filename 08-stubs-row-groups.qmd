@@ -110,16 +110,30 @@ To style one level, `loc.stub()` takes a `columns=` argument, as in `loc.stub(co
 A hierarchical stub puts each level in its own column. Another way to show a hierarchy is to keep a single column and indent the lower levels. This works best when the parent rows have values of their own, like totals. `tab_stub_indent()` indents the row labels in `rows=`:
 
 ```{python}
-population_data = (
-    pl.from_pandas(countrypops)
-    .filter(
-        (pl.col("year") == 2023)
-        & pl.col("country_code_2").is_in(["US", "CA", "MX", "GB", "FR", "DE"])
+budget = pl.DataFrame({
+    "item": [
+        "Revenue", "Property tax", "User fees", "Grants", "Provincial", "Federal",
+        "Expenses", "Police", "Fire", "Transit", "Roads",
+    ],
+    "level": [0, 1, 1, 1, 2, 2, 0, 1, 1, 1, 1],
+    "amount": [512.4, 318.0, 96.2, 98.2, 71.5, 26.7, 498.9, 142.3, 88.6, 171.4, 96.6],
+})
+
+(
+    GT(budget, rowname_col="item")
+    .tab_header(title="Operating budget", subtitle="Millions of dollars")
+    .tab_stub_indent(rows=pl.col("level") == 1, indent=1)
+    .tab_stub_indent(rows=pl.col("level") == 2, indent=2)
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=[loc.stub(rows=pl.col("level") == 0), loc.body(rows=pl.col("level") == 0)],
     )
-    .with_columns(
-        region=pl.when(pl.col("country_code_2").is_in(["US", "CA", "MX"]))
-        .then(pl.lit("North America"))
-        .otherwise(pl.lit("Europe"))
+    .fmt_number(columns="amount", decimals=1)
+    .cols_hide(columns="level")
+    .cols_label(amount="Amount")
+)
+```
+
     )
     .sort("region", "population", descending=[False, True])
     .select("region", "country_name", "population")
