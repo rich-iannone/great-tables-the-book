@@ -203,34 +203,11 @@ concentrations = pl.DataFrame({
 
 All three values are stored the same way, as a fraction of the whole. Each row is formatted in the unit that people in its field use, so readers see "35‰", "425 ppm", and "15 ppb" instead of three percentages with many leading zeros.
 
-## Scientific notation
-
-When dealing with very large or very small numbers, scientific notation provides a compact, standardized representation. **Great Tables** offers `fmt_scientific()` for this purpose.
+## Scientific, engineering, and SI notation
 
 ### `fmt_scientific()`
 
-The `fmt_scientific()` method formats numeric values in scientific notation (e.g., 2.5 × 10⁹). It's suited to scientific data, engineering measurements, and any values that span many orders of magnitude.
-
-```python
-.fmt_scientific(
-    columns="col_name",
-    rows=None,
-    decimals=2,
-    n_sigfig=None,
-    drop_trailing_zeros=False,
-    drop_trailing_dec_mark=True,
-    scale_by=1,
-    exp_style="x10n",    # "x10n", "e", "E", "low-ten"
-    pattern="{x}",
-    sep_mark=",",
-    dec_mark=".",
-    force_sign_m=False,  # Sign for mantissa
-    force_sign_n=False,  # Sign for exponent
-    locale=None
-)
-```
-
-Let's format a range of values spanning many orders of magnitude:
+Values that span many orders of magnitude are hard to compare as plain numbers. Scientific notation writes each one as a number between 1 and 10 (the mantissa) times a power of ten. `fmt_scientific()` produces it:
 
 ```{python}
 measurements = pl.DataFrame({
