@@ -69,3 +69,18 @@ The `fmt_image()` method embeds images directly into table cells, either from lo
 )
 ```
 
+Using URLs for images in cells:
+
+```{python}
+flags_data = pl.DataFrame({
+    "country": ["United States", "United Kingdom", "France"],
+    "code": ["US", "GB", "FR"],
+    "capital": ["Washington, D.C.", "London", "Paris"],
+})
+
+(
+    GT(flags_data, rowname_col="country")
+    .cols_label(code="Code", capital="Capital")
+)
+```
+
