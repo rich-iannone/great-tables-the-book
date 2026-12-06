@@ -295,24 +295,42 @@ brand = Theme(
 films_table.opt_theme(brand)
 ```
 
-Font stacks like `"rounded-sans"`, `"humanist-sans"`, `"geometric-humanist"`, and `"monospace-code"` each map to a list of widely available system fonts, so the table looks much the same on any operating system.
+The border and stripe colors don't come from the brand, so they keep their defaults. Font files aren't loaded, and only the name of the font is used. `dark=` takes a second brand.yml file with the colors for dark mode, and only its `background` and `foreground` are used.
 
-### Padding and spacing
+## Dark mode
 
-Control the density of your table with the `opt_horizontal_padding()` and `opt_vertical_padding()` methods. These accept a `scale` factor where `1.0` is the default, values less than `1.0` create a more compact table, and values greater than `1.0` create a more spacious one. Here we halve both paddings for a dense display:
+A table in HTML can be shown on a light page or a dark one. By default a table is in `"auto"` mode: it's light, and it turns dark when the page around it is dark. It knows this from the page's theme in JupyterLab, Jupyter Notebook 7, VS Code, Quarto, marimo, and pages that use Bootstrap 5.3's `data-bs-theme`, and from the CSS `color-scheme` property in other pages. A page that says neither keeps the table light. This book has a light page, so its tables are light.
+
+`opt_theme(mode=)` pins a table to one mode. `"light"` keeps it light and `"dark"` keeps it dark, whatever the page:
 
 ```{python}
-dense_table = (
-    GT(
-        pl.from_pandas(gtcars)
-        .select("model", "mfr", "year", "hp", "msrp")
-        .head(8),
-        rowname_col="model"
-    )
-    .cols_label(mfr="Mfr", year="Year", hp="HP", msrp="MSRP")
-    .fmt_currency(columns="msrp", currency="USD", compact=True)
-    .opt_horizontal_padding(scale=0.5)
-    .opt_vertical_padding(scale=0.5)
+films_table.opt_theme(mode="dark")
+```
+
+`mode="dark"` suits a page that is always dark but doesn't say so, and `mode="light"` a table that should stay light on a dark page.
+
+### The colors of dark mode
+
+In dark mode a table uses a built-in set of dark colors. These are the colors that the five color tokens of a theme take in each mode:
+
+| Token | Light | Dark |
+|---|---|---|
+| `background` | `#FFFFFF` | `#1E1E1E` |
+| `foreground` | `#333333` | `#E0E0E0` |
+| `border` | `#D3D3D3` | `#4A4A4A` |
+| `border_strong` | `#A8A8A8` | `#6E6E6E` |
+| `stripe` | `#F4F4F4` | `#2A2A2A` |
+
+A theme's color tokens are used in light mode only. A theme without dark colors still turns dark, with the built-in dark colors. `dark=` takes a second `Theme` with the colors for dark mode. It can hold the five color tokens, and options that set a color, such as `table_body_hlines_color`. Anything else, like a padding or a font, raises an error, since it would apply in both modes. The fonts, the padding, and the other options of the main theme are used in both modes.
+
+This theme has a warm background for light mode and a dark brown one for dark mode:
+
+```{python}
+paper = Theme(
+    background="#FFFBF0",
+    border="#D9CBB0",
+    stripe="#F6EFDF",
+    dark=Theme(background="#2B2418", border="#5C4F3A", stripe="#352D20"),
 )
 
 dense_table
