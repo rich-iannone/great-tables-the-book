@@ -549,3 +549,7 @@ Sometimes you need columns for calculations or row grouping but don't want them 
 
 The `mfr` column is used for grouping (creating the Ferrari, Lamborghini, etc. row group headers) but is then hidden from the display since that information is already conveyed by the group labels. The `tab_style()` call demonstrates that hidden columns can still be referenced in other operations. Here, it highlights the `hp` column for rows where horsepower exceeds 500, even though the grouping column isn't visible.
 
+## Putting it all together
+
+Let's combine the components covered in this chapter to build a single table that uses nearly every structural element we've discussed. We'll aggregate the `pizzaplace` dataset to summarize sales by pizza type and size, then construct a table with a header, row groups, a stub with a stubhead label, column spanners, formatted values, and a source note:
+
