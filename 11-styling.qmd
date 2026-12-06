@@ -44,15 +44,13 @@ cars_table.tab_style(
 )
 ```
 
-### Style specifications
+The two cars with more than 600 horsepower have their `hp` cells filled in yellow, with bold text. The style is a list here, since it has two parts. A single style can be given without a list. `locations=` also takes a list, to put the same style in several places with one call.
 
-**Great Tables** provides three style helpers in the `style` module:
+Like the other methods, `tab_style()` returns a new table and leaves `cars_table` as it was. Each call adds to the styles already in the table.
 
-- **`style.text()`**: Controls text appearance (color, size, weight, style, font)
-- **`style.fill()`**: Controls background color
-- **`style.borders()`**: Controls cell borders (sides, color, style, weight)
+## Styles
 
-These can be combined in a list to apply multiple styles simultaneously.
+The `style` module has four kinds of style: `style.text()`, `style.fill()`, `style.borders()`, and `style.css()`.
 
 ### Location helpers
 
