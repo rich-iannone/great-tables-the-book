@@ -15,9 +15,10 @@ A table's defaults give it a plain, even look, and the options in @sec-options-t
 ::: {.callout-note}
 ## In the **gt** book
 
-## Targeted styling with `tab_style()`
+This chapter corresponds to Chapter 8 (Table styling and options) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). That chapter also covers coloring cells by their values and the options for the whole table, which are in @sec-colorizing and @sec-options-themes here.
+:::
 
-While `data_color()` applies colors based on data values, `tab_style()` lets you apply *any* style to *any* part of the table. It pairs a style specification (what the style looks like) with a location (where to apply it).
+## Adding a style
 
 ```python
 .tab_style(
