@@ -452,55 +452,7 @@ Color is used here alongside the symbols, not in place of them. A reader who can
 
 ## Options shared by the formatters
 
-### `fmt_roman()`
-
-The `fmt_roman()` method converts numeric values to Roman numerals, useful for chapter numbers, ordinal labels, or traditional numbering schemes. It supports both uppercase (`case="upper"`: I, II, III) and lowercase (`case="lower"`: i, ii, iii) numerals.
-
-To demonstrate, let's create a table of contents with chapter numbers rendered as Roman numerals. The numeric chapter numbers in the data will be converted to their Roman equivalents for a more classical presentation:
-
-```{python}
-chapters = pl.DataFrame({
-    "chapter_num": [1, 2, 3, 4, 5],
-    "title": [
-        "Introduction",
-        "Table Components",
-        "Formatting Numbers",
-        "Formatting Dates and Text",
-        "Substitution and Custom Formatting",
-    ],
-    "pages": [25, 40, 35, 30, 20],
-})
-
-(
-    GT(chapters)
-    .fmt_roman(columns="chapter_num", case="upper")
-    .cols_label(chapter_num="Chapter", title="Title", pages="Pages")
-)
-```
-
-The integer values `1` through `5` are now displayed as `I` through `V`. This only changes how the values are displayed. The underlying data is still numeric, so any sorting or filtering uses the original integers. Roman numerals work well for front matter, volume numbers, and any context where a traditional or formal appearance is desired.
-
-## Common formatting options
-
-Many `fmt_*()` methods share the same options. Once you know them, they work the same way in any formatting method.
-
-### Accounting notation
-
-In financial contexts, negative values are typically displayed in parentheses rather than with a minus sign. The `accounting=True` option enables this convention:
-
-```{python}
-pl_data = pl.DataFrame({
-    "account": ["Revenue", "Cost of Goods", "Operating Expenses", "Net Income"],
-    "amount": [500000, -320000, -95000, 85000],
-})
-
-(
-    GT(pl_data, rowname_col="account")
-    .fmt_currency(columns="amount", currency="USD", decimals=0, accounting=True)
-)
-```
-
-Accountants and financial analysts expect this notation.
+Many of the `fmt_*()` methods share the same arguments, and they work the same way wherever they appear.
 
 ### Significant figures
 
