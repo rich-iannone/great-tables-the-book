@@ -581,7 +581,7 @@ def uptime_badge(x):
 )
 ```
 
-The first lambda uppercases each string value in the `item` column, while the second converts numeric counts into a visual check or cross symbol based on a threshold of 10. This demonstrates how `fmt()` can apply entirely different logic to different columns, each with its own lambda.
+The function is used for every output format, so HTML written this way only works in HTML output. For styling based on values, `tab_style()` (@sec-styling) and `data_color()` (@sec-colorizing) work in every format and keep the styling separate from the formatting. `fmt()` is best kept for changing the text itself.
 
 For more complex custom formatting, you can combine `fmt()` with HTML content to add inline styling. Here we color-code a status column so that `"active"` appears in green and `"inactive"` in red:
 
