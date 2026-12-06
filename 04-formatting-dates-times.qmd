@@ -157,16 +157,17 @@ Each column shows the local time in its city, and the weekday shows that the Rev
 
 ### `fmt_datetime()`
 
-Let's format time values from the `exibble` dataset into a friendly 12-hour clock format:
+`fmt_datetime()` formats values that have both a date and a time. The simplest way to use it is to give a `date_style=` and a `time_style=`. These take the same styles as `fmt_date()` and `fmt_time()`, and the two parts are joined with `sep=`, which is a space by default:
 
 ```{python}
-(
-    GT(pl.from_pandas(exibble).select("row", "time").head(4), rowname_col="row")
-    .fmt_time(columns="time", time_style="h_m_p")
+exibble_datetimes = data.pl.exibble.select("char", "datetime")
+
+GT(exibble_datetimes).fmt_datetime(
+    columns="datetime", date_style="yMMMd", time_style="hm", sep=", "
 )
 ```
 
-The times now display in 12-hour format with AM/PM indicators, which is much more readable for general audiences than raw 24-hour strings like `"14:35:00"`. For technical or international contexts where 24-hour time is preferred, the `"iso"` or `"iso-short"` styles are better choices.
+The first value, `2018-01-01 02:22`, becomes "Jan 1, 2018, 2:22 AM". Other separators are useful too. `sep=" at "` gives "Jan 1, 2018 at 2:22 AM", and `date_style="iso"` with `time_style="iso-short"` and `sep="T"` gives the ISO 8601 form "2018-01-01T02:22".
 
 ## Combined datetime formatting
 
