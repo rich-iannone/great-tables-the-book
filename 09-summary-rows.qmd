@@ -170,3 +170,5 @@ Here the totals in the `towns` table are bolded and the grand summary row gets a
 )
 ```
 
+`tab_options()` has options for all the summary rows at once, such as `summary_row_background_color=`, `grand_summary_row_background_color=`, and `summary_row_text_transform=`. @sec-styling covers `tab_style()`, and @sec-options-themes covers the options.
+
