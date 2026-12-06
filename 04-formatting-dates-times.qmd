@@ -101,3 +101,18 @@ For complete control over the datetime format, use the `format_str` argument wit
 
 The strftime format string gives you complete flexibility: `"%B %d, %Y at %I:%M %p"` produces output like "January 15, 2015 at 2:35 PM", with the literal word "at" embedded between the date and time. Here are the most commonly used strftime codes:
 
+| Code | Meaning | Example |
+|---|---|---|
+| `%Y` | 4-digit year | 2025 |
+| `%m` | Zero-padded month | 03 |
+| `%d` | Zero-padded day | 15 |
+| `%B` | Full month name | March |
+| `%b` | Abbreviated month | Mar |
+| `%A` | Full weekday | Monday |
+| `%a` | Abbreviated weekday | Mon |
+| `%H` | 24-hour hour | 14 |
+| `%I` | 12-hour hour | 02 |
+| `%M` | Minute | 35 |
+| `%S` | Second | 00 |
+| `%p` | AM/PM | PM |
+
