@@ -63,9 +63,9 @@ Python has excellent tools for data manipulation (Pandas, Polars), statistical m
 
 The most common approach, letting a DataFrame render in a Jupyter notebook via its default `_repr_html_()` method, produces functional output but nothing approaching publication quality. There are no titles, no source notes, no control over number formatting, no column spanners, and minimal styling. Alternatives exist but tend to be specialized:
 
-- **`Pandas.style`** provides conditional formatting and CSS-based styling, but its API is oriented toward highlighting rather than comprehensive table construction. It has no concept of headers, footers, spanners, or source notes.
+- **`Pandas.style`** provides conditional formatting and CSS-based styling, but its API is oriented toward highlighting cells rather than building complete tables. It has no concept of headers, footers, spanners, or source notes.
 - **`tabulate`** generates plain-text or lightweight HTML/Markdown tables, optimized for terminal output rather than publication.
-- **`Rich`** renders beautiful tables in the terminal but does not target HTML, notebooks, or document workflows.
+- **`Rich`** renders well-formatted tables in the terminal but does not target HTML, notebooks, or document workflows.
 - **`itables`** adds interactive DataTables.js widgets to notebooks but focuses on interactivity rather than static presentation quality.
 - **`Plotly`** can produce figure-based tables through `go.Table`, but these are images rendered through a plotting engine and they lack the semantic structure (selectable text, accessibility, proper HTML) of real tables.
 
