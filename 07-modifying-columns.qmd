@@ -417,11 +417,15 @@ responses = pl.DataFrame({
 )
 ```
 
-The `year` and `mpg_c` columns are hidden from the display, keeping the table focused on the power-to-price comparison. The hidden columns can still be used in styling or formatting methods. Readers don't see them, but the rest of the code can still use them.
+A count of zero is shown as "0" without a percentage, since "0 (0.0%)" says nothing more. The method doesn't compute anything, so the percentages here come from Polars.
+
+## Adding columns
+
+**gt** has a `cols_add()` function for adding columns to a table. **Great Tables** leaves this to the DataFrame. Add the column with Polars before making the table, as the percentages were computed in the last example with `with_columns()`. Then format, label, and place it like any other column.
 
 ## Putting it all together
 
-This example uses labels, widths, alignment, moving, and hiding together. It takes Ontario municipality data and prepares it for presentation by renaming columns with units notation, hiding the website column, explicitly sizing the numeric columns, and moving the density column next to population:
+This table shows Ontario's largest municipalities. The population change is merged into the population column, the density is moved next to it, the labels have units, and the widths are set:
 
 ```{python}
 towny_subset = (
