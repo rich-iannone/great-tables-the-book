@@ -53,3 +53,15 @@ table = (
 html_string = table.as_raw_html()
 ```
 
+The returned string is a self-contained HTML fragment with inline CSS styles. It doesn't depend on external stylesheets, so it can be used in any HTML context.
+
+### `save()` to HTML files
+
+Use `save()` with an `.html` extension to write a complete HTML file:
+
+```python
+table.save("my_table.html")
+```
+
+The resulting HTML file is self-contained and can be opened in any browser. This is useful for sharing tables via email, uploading to web servers, or archiving.
+
