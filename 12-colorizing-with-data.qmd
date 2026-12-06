@@ -342,3 +342,8 @@ sza_40 = (
 
 A few things are worth noting:
 
+- The data has a row for each latitude, month, and time. `pivot()` puts the times in columns, so the table is a grid that `data_color()` can fill.
+- A low angle means a high sun, so the palette is reversed to give the low angles the darkest red. The darkest cells are the summer noons, when the sun is highest.
+- `domain=[0, 90]` is the full range of the angle, rather than the range of these values. The same code with another latitude gives colors that can be compared with these.
+- The missing values are the times before sunrise. A dark `na_color=` makes them look like night, and `sub_missing()` leaves them empty. The source note says what the dark cells mean.
+
