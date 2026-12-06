@@ -11,3 +11,22 @@ from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
 import polars as pl
 ```
 
+## Data-driven coloring
+
+### `data_color()`
+
+The `data_color()` method maps data values to background colors. The result works like a heatmap, which makes high values, low values, and trends easier to spot.
+
+```python
+.data_color(
+    columns=None,          # Columns to color
+    rows=None,             # Rows to target
+    palette=None,          # Color palette name or list of colors
+    domain=None,           # Value range for mapping [min, max]
+    na_color=None,         # Color for missing values
+    alpha=None,            # Transparency (0–1)
+    reverse=False,         # Reverse the palette direction
+    autocolor_text=True    # Auto-adjust text color for contrast
+)
+```
+
