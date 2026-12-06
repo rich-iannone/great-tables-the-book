@@ -12,12 +12,6 @@ import polars as pl
 
 Not every value in a table is a number or a date. Cells can hold names, notes written in Markdown, web addresses, email addresses, units of measure, chemical formulas, and references to pictures. Each of these needs its own treatment to look right. A URL is more useful as a link, a country code is easier to read as a flag, and `m s^-1` should be typeset as m s⁻¹. This chapter starts with how **Great Tables** handles plain text, including what it escapes and how to include HTML when you need it. It then covers the formatters for Markdown, links, units, chemistry, images, flags, and icons.
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to the second half of Chapter 4 (Formatting dates, text, and special values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). The first half is covered in @sec-formatting-dates-text. The sections on escaping and `fmt_passthrough()` are new here. The **gt** chapter also covers `fmt_country()` and localized flag names, which **Great Tables** doesn't have.
-:::
-
 ## How text is escaped
 
 ### The default
