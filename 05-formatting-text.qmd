@@ -211,15 +211,72 @@ The main parts of the notation are these:
 ```{python}
 from great_tables import define_units
 
-The `fmt_flag()` method converts ISO 3166-1 country codes into circular flag icons. Most readers recognize a flag faster than a two- or three-letter code.
+density = define_units("kg m^-3")
 
-```python
-.fmt_flag(
-    columns="col_name",
-    rows=None,
-    height="1em",          # Height of flag icons
-    sep=" ",               # Separator between multiple flags
-    use_title=True         # Show country name on hover
+(
+    GT(measurements.slice(2, 1), rowname_col="quantity")
+    .fmt_number(columns="value", drop_trailing_zeros=True)
+    .fmt_units(columns="units")
+    .tab_header(title=html(f"Water density in {density.to_html()}"))
+)
+```
+
+### `fmt_chem()`
+
+`fmt_chem()` formats chemical formulas and equations. Numbers after an element become subscripts, charges after `^` become superscripts, and arrows are drawn as arrows:
+
+```{python}
+chemistry = pl.DataFrame({
+    "name": [
+        "Glucose",
+        "Ammonium sulfide",
+        "Chromate ion",
+        "Chrome alum",
+        "Thorium-227",
+        "Water formation",
+        "Haber process",
+    ],
+    "formula": [
+        "C6H12O6",
+        "(NH4)2S",
+        "CrO4^2-",
+        "KCr(SO4)2 . 12 H2O",
+        "^227_90Th",
+        "2 H2 + O2 -> 2 H2O",
+        "N2 + 3 H2 <=> 2 NH3",
+    ],
+})
+
+GT(chemistry, rowname_col="name").fmt_chem(columns="formula")
+```
+
+A ` . ` between parts gives a centered dot, as in the chrome alum. A mass number and an atomic number before an element, written `^227_90Th`, are stacked to its left. Besides `->` and `<=>`, the arrows `<-`, `<->`, `<-->`, `<=>>`, and `<<=>` are also supported.
+
+## Images, flags, and icons
+
+### `fmt_image()`
+
+`fmt_image()` shows images in cells. Each cell holds a file name, a path, or a URL, and several images can be given in one cell with commas between them. The `path=` argument is put before every value, and `file_pattern=` builds the file name from the value, with `{}` standing for it.
+
+The `metro` dataset lists the stations of the Paris Métro, with the number of passengers at each one in a year. Its `lines` column holds the line numbers at each station, like `"1, 5, 8"`. **Great Tables** includes an image for each line, named `metro_1.svg`, `metro_2.svg`, and so on:
+
+```{python}
+from importlib.resources import files
+
+metro_images = str(files("great_tables") / "data/metro_images")
+
+busiest = (
+    data.pl.metro
+    .sort("passengers", descending=True, nulls_last=True)
+    .head(6)
+    .select("name", "lines", "passengers")
+)
+
+(
+    GT(busiest, rowname_col="name")
+    .fmt_image(columns="lines", path=metro_images, file_pattern="metro_{}.svg", alt="Line {x}")
+    .fmt_integer(columns="passengers")
+    .cols_label(lines="Lines", passengers="Passengers")
 )
 ```
 
