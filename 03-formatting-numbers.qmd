@@ -555,14 +555,14 @@ def letter_grade(x):
 
 (
     GT(scores, rowname_col="student")
-    .fmt(fns=letter_grade, columns="grade")
-    .cols_label(grade="Grade")
+    .fmt(letter_grade, columns="score")
+    .cols_label(score="Grade")
 )
 ```
 
-The custom function converts numeric grades to letter grades with the original score in parentheses. This kind of formatting is impossible with the built-in formatters alone.
+Unlike the built-in formatters, `fmt()` passes missing values to your function, as `None`. The function has to handle them, or it may fail. Here a missing score becomes "absent".
 
-You can also use `fmt()` for simpler transformations with lambda functions. This is handy when you need quick, one-off formatting that doesn't warrant defining a named function. In this example, we uppercase the item names and convert counts to a pass/fail indicator:
+A function given to `fmt()` can return HTML, and the HTML is inserted into the table as it is. This lets the display depend on the value in ways the built-in formatters can't:
 
 ```{python}
 items = pl.DataFrame({
