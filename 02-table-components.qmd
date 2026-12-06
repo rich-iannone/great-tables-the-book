@@ -350,17 +350,11 @@ The `tab_footnote()` method adds a footnote and places a mark at the locations i
 
 ```{python}
 (
-    GT(
-        pl.from_pandas(towny)
-        .select("name", "land_area_km2", "density_2021")
-        .head(5),
-        rowname_col="name"
-    )
-    .fmt_number(columns="land_area_km2", decimals=1)
-    .fmt_integer(columns="density_2021")
-    .cols_label(
-        land_area_km2="Land Area {{km^2}}",
-        density_2021="Density {{people/km^2}}"
+    GT(gtcars_mini)
+    .cols_label(mfr="Manufacturer", model="Model", msrp="MSRP")
+    .tab_footnote(
+        footnote="Manufacturer's suggested retail price, in US dollars.",
+        locations=loc.column_labels(columns="msrp")
     )
 )
 ```
