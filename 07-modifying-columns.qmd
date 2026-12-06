@@ -394,19 +394,26 @@ growth = pl.DataFrame({
     .cols_merge_uncert(col_val="height", col_uncert="sd")
     .cols_label(height="Plant height (cm), mean ± SD")
 )
+```
+
+The default separator, `" +/- "`, is written as a `±` sign. `sep=` changes it. When the uncertainty is different above and below the value, pass two columns to `col_uncert=`, the lower one first. The cell then reads like "12.3 (+0.5/−0.1)". The two columns must hold distances from the value, not the ends of an interval, so compute them in Polars first if your data has the ends. A missing uncertainty leaves the value on its own.
+
+### `cols_merge_n_pct()`
+
+`cols_merge_n_pct()` merges a count with a percentage, as in "12 (23.2%)". The percentage column should be formatted with `fmt_percent()`:
+
+```{python}
+responses = pl.DataFrame({
+    "answer": ["Search engine", "Friend or colleague", "Social media", "Newsletter", "Podcast"],
+    "n": [148, 96, 61, 23, 0],
+}).with_columns(pct=pl.col("n") / pl.col("n").sum())
 
 (
-    GT(cars_with_ratio.head(5))
-    .cols_label(
-        mfr="Manufacturer",
-        model="Model",
-        hp="HP",
-        msrp="MSRP",
-        power_to_price="HP per $1K"
-    )
-    .cols_hide(columns=["year", "mpg_c"])
-    .fmt_currency(columns="msrp", currency="USD")
-    .fmt_number(columns="power_to_price", decimals=2)
+    GT(responses, rowname_col="answer")
+    .tab_header(title="How did you hear about us?")
+    .fmt_percent(columns="pct", decimals=1)
+    .cols_merge_n_pct(col_n="n", col_pct="pct")
+    .cols_label(n="Responses")
 )
 ```
 
