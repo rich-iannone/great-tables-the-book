@@ -12,12 +12,6 @@ import polars as pl
 
 Dates and times are hard to show well because there are so many correct ways to write them. The date `2025-06-15` can be "June 15, 2025", "15 June 2025", "6/15/2025", "15.6.2025", or "Sun, Jun 15", and each is right for some reader. A table that uses the wrong one can be misread: "6/5/2025" is June 5 in the United States and 6 May in most of Europe. This chapter covers the methods that format dates, times, and datetimes, the styles and patterns they accept, and how locales change the result. It also covers `fmt_duration()`, which shows lengths of time such as "2h 45m".
 
-::: {.callout-note}
-## In the **gt** book
-
-This chapter corresponds to the first half of Chapter 4 (Formatting dates, text, and special values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). The second half is covered in @sec-formatting-text.
-:::
-
 ## Dates
 
 ### `fmt_date()`
