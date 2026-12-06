@@ -117,3 +117,5 @@ cars_data = (
 )
 ```
 
+Polars expressions let you target rows by a condition instead of by integer index or string matching.
+
