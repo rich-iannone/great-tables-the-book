@@ -200,9 +200,8 @@ The first value is now "Monday, 1 January 2018, 02:22". These are the fields you
 Letters stand for fields, so a word in a pattern has to be put in single quotes to be kept as text. Write two single quotes for an apostrophe:
 
 ```{python}
-(
-    GT(pl.from_pandas(exibble).select("row", "datetime").head(4), rowname_col="row")
-    .fmt_datetime(columns="datetime", date_style="m_day_year", time_style="h_m_p")
+GT(exibble_datetimes.head(3)).fmt_datetime(
+    columns="datetime", format_str="MMM d 'at' h 'o''clock' a"
 )
 ```
 
