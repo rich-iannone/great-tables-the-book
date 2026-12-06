@@ -162,6 +162,64 @@ When a table has codes like these, it's often better to fix the data before buil
 
 ## Transforming text
 
+The `text_*()` methods change the text of cells, after formatting and substitution. They can work on the body (the default), the stub, the row group labels, and the column labels, chosen with `locations=` and the `loc` module. They are also applied in LaTeX output, so a transformation that adds HTML only works for HTML.
+
+### `text_replace()`
+
+`text_replace()` finds text with a regular expression and replaces it. The replacement can use groups from the pattern, written `\1`, `\2`, and so on. The row labels in `exibble` look like `row_1`. This changes them to "Row 1":
+
+```{python}
+(
+    GT(data.pl.exibble.select("row", "group", "num", "char"), rowname_col="row", groupname_col="group")
+    .fmt_number(columns="num", decimals=2)
+    .sub_missing()
+    .text_replace(r"row_(\d+)", r"Row \1", locations=loc.stub())
+    .text_transform(loc.row_groups(), lambda x: "Group " + x[-1].upper())
+)
+```
+
+The group labels, like `grp_a`, need a capital letter, which a regular expression can't make. The last line uses `text_transform()`, covered below, to build them with a function.
+
+### `text_case_match()`
+
+`text_case_match()` replaces text that matches exactly. Each case is a tuple: the text to look for and its replacement. The first part can also be a list of strings that all get the same replacement. `default=` gives the text for cells that match no case, and without it they are left unchanged. Here the municipality types in `towny` are shortened for a narrow column, using the two largest places of each type:
+
+```{python}
+towny_types = (
+    data.pl.towny
+    .sort("population_2021", descending=True)
+    .group_by("csd_type", maintain_order=True)
+    .head(2)
+    .select("name", "csd_type", "population_2021")
+)
+
+(
+    GT(towny_types, rowname_col="name")
+    .fmt_integer(columns="population_2021")
+    .text_case_match(
+        ("city", "City"),
+        ("town", "Town"),
+        ("township", "Twp."),
+        ("municipality", "Mun."),
+        ("village", "Vil."),
+        locations=loc.body(columns="csd_type"),
+    )
+    .cols_label(csd_type="Type", population_2021="Population")
+)
+```
+
+With `replace="partial"`, the text is matched anywhere in the cell, and only the matching part is replaced. `("Mon", "Monday")` would then turn `"Mon-Fri"` into `"Monday-Fri"`.
+
+### `text_case_when()`
+
+`text_case_when()` picks the replacement with functions. Each case is a tuple of a function, which gets the cell's text and returns `True` or `False`, and the replacement. The first case that returns `True` is used, like a chain of `if` and `elif`. Here the air quality index is turned into its category:
+
+```{python}
+air_quality = pl.DataFrame({
+    "city": ["Seattle", "Denver", "Phoenix", "Fresno"],
+    "aqi": [42, 87, 156, 312],
+}).with_columns(category=pl.col("aqi"))
+
 (
     GT(genes, rowname_col="gene")
     .fmt(columns="expression_fc", fns=format_fold_change)
