@@ -170,7 +170,7 @@ The flag column (`country_code_2`) is formatted with `fmt_flag()`, which turns I
 
 Polars expressions work in **Great Tables**' row targeting. Where you might specify `rows=[0, 1, 2]` with integer indices, you can instead write `rows=pl.col("population") > 100_000_000` to select rows by their values. `fmt_*()`, `tab_style()`, and `data_color()` all accept Polars expressions for row selection.
 
-The library renders HTML by default, making it immediately usable in Jupyter, JupyterLab, VS Code notebooks, Google Colab, Quarto documents, and web frameworks like Shiny for Python, Streamlit, and FastAPI. Export to PNG is available for contexts that require images. The `as_raw_html()` method returns the HTML string for programmatic embedding (in email bodies, API responses, or custom templates).
+Tables render as HTML by default, so they display in Jupyter, VS Code notebooks, Quarto documents, and web apps without extra steps. `gtsave()` writes a table to a file. It produces PNG, JPEG, WebP, and PDF files through a headless Chrome browser, and Word, Excel, PowerPoint, RTF, Typst, and SVG files through the optional gridwell extra. `as_latex()` produces LaTeX, and `as_raw_html()` and `write_raw_html()` give you the HTML itself. A table can also be made interactive, with sorting, searching, and filtering, by calling `opt_interactive()` or by building it with `GTI`.
 
 ## What this book covers
 
