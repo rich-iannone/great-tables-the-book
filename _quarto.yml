@@ -1,0 +1,63 @@
+project:
+  type: book
+  output-dir: docs
+
+jupyter: great-tables-book
+
+book:
+  twitter-card: true
+  title: "Creating Effective Display Tables with **Great Tables**"
+  author: "Richard Iannone"
+  search: true
+  repo-url: https://github.com/posit-dev/great-tables-the-book
+  chapters:
+    - index.qmd
+    - part: "Getting Started"
+      chapters:
+        - 01-introduction.qmd
+        - 02-table-components.qmd
+    - part: "Formatting Data"
+      chapters:
+        - 03-formatting-numbers.qmd
+        - 04-formatting-dates-times.qmd
+        - 05-formatting-text.qmd
+        - 06-substitution-transformation.qmd
+    - part: "Table Structure"
+      chapters:
+        - 07-modifying-columns.qmd
+        - 08-stubs-row-groups.qmd
+        - 09-summary-rows.qmd
+        - 10-footnotes-source-notes.qmd
+    - part: "Styling and Presentation"
+      chapters:
+        - 11-styling.qmd
+        - 12-colorizing-with-data.qmd
+        - 13-options-themes.qmd
+        - 14-nanoplots.qmd
+    - part: "Interactive Tables"
+      chapters:
+        - 15-interactive-tables.qmd
+        - 16-interactive-apps.qmd
+    - part: "Output and the Ecosystem"
+      chapters:
+        - 17-output-formats.qmd
+        - 18-python-ecosystem.qmd
+  appendices:
+    - appendix-a-datetime-styles.qmd
+    - appendix-b-units-notation.qmd
+    - appendix-c-color-palettes.qmd
+    - appendix-d-datasets.qmd
+    - appendix-e-api-reference.qmd
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-link: true
+    code-line-numbers: false
+    code-annotations: below
+
+execute:
+  collapse: true
+
+html-table-processing: none
