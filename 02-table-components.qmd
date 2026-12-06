@@ -299,7 +299,7 @@ pop_cols = [col for col in towny_pop.columns if col.startswith("population")]
 )
 ```
 
-The result is a clean table where the `"population"` prefix has been extracted into a single spanner that stretches across all six year columns, while the year values (`1996`, `2001`, etc.) become the column labels. This saves you from manually calling `tab_spanner()` and `cols_label()` for each column. The spanner is automatically given an ID value by **Great Tables**, and the columns remain accessible by their original names (e.g., `"population_1996"`) even though their display labels have changed.
+A single "population" spanner now covers the six columns, and the column labels are the years. That would otherwise take a `tab_spanner()` call and a `cols_label()` call with six labels. The columns keep their original names, so `fmt_integer()` still refers to them as `population_1996` and so on.
 
 ## The stub and row groups
 
