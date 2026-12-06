@@ -445,13 +445,30 @@ The padding and font shortcuts compute their values from the table's options, no
 A theme can be written once and used for every table in a report. This one sets a font stack, the border and stripe colors, tighter rows, a left-aligned heading, and bold column labels, with colors for dark mode:
 
 ```{python}
-sales_data = pl.DataFrame({
-    "region": ["North", "South", "East", "West"],
-    "q1_revenue": [125000, 98000, 145000, 112000],
-    "q2_revenue": [132000, 105000, 138000, 128000],
-    "q3_revenue": [118000, 115000, 152000, 135000],
-    "q4_revenue": [145000, 95000, 160000, 140000],
-})
+house = Theme(
+    font=system_fonts("neo-grotesque"),
+    border="#C9D3DD",
+    border_strong="#1F3A5F",
+    stripe="#F3F6F9",
+    data_row_padding="5px",
+    heading_align="left",
+    column_labels_font_weight="bold",
+    row_striping_include_table_body=True,
+    dark=Theme(border="#3A4654", border_strong="#8FA9C7", stripe="#232A33"),
+)
+
+films_table.opt_theme(house)
+```
+
+The same theme gives a second table, of five physical constants from the `constants` dataset, the same look:
+
+```{python}
+constants = data.pl.constants.filter(
+    pl.col("name").is_in([
+        "speed of light in vacuum", "Planck constant", "elementary charge",
+        "Avogadro constant", "Boltzmann constant",
+    ])
+).select("name", "value", "units")
 
 (
     GT(sales_data, rowname_col="region")
