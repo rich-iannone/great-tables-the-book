@@ -480,7 +480,7 @@ constants = data.pl.constants.filter(
 )
 ```
 
-This table uses green data coloring to show revenue magnitude, dark headers for contrast, a Google Font, and slightly increased padding for readability.
+A few things are worth noting:
 
 ## Summary
 
