@@ -30,14 +30,10 @@ This chapter corresponds to Chapter 6 (Modifying columns) of [*Creating Effectiv
 
 ### `cols_label()`
 
-We covered `cols_label()` briefly in @sec-table-components, and this section covers it in more detail. As a reminder, column labels replace the raw column names from your DataFrame with human-readable text:
+@sec-table-components introduced `cols_label()`, which replaces column names written for code with labels written for readers:
 
 ```{python}
-gtcars_mini = (
-    pl.from_pandas(gtcars)
-    .select("mfr", "model", "year", "hp", "mpg_c", "msrp")
-    .head(5)
-)
+gtcars_mini = data.pl.gtcars.select("mfr", "model", "year", "hp", "mpg_c", "msrp").head(5)
 
 (
     GT(gtcars_mini)
