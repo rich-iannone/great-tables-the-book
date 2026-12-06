@@ -10,6 +10,14 @@ from great_tables import GT, data
 import polars as pl
 ```
 
+This chapter makes the case for treating tables as something written for a reader. It gives a short history of tables, introduces **Great Tables** and the ideas behind its design, and describes how the rest of the book is organized.
+
+::: {.callout-note}
+## In the **gt** book
+
+This chapter corresponds to Chapter 1 (Introduction) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/), which covers the same ground for R.
+:::
+
 ## Why tables still matter
 
 Data professionals spend enormous effort learning to wrangle, model, and visualize data. Far less attention goes to *presenting* it. This is odd, given how often the final output of an analysis is a table rather than a chart or a model: a grid of values that someone else will read, compare, and act on. Regression coefficients, financial summaries, experimental results, inventory reports, and API usage metrics all take tabular form, and all of them benefit from careful presentation.
