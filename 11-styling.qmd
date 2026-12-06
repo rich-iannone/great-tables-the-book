@@ -11,6 +11,10 @@ from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
 import polars as pl
 ```
 
+The previous chapters covered what goes *into* table cells: the data, its format, and its organization. This chapter covers how the table *looks*. Good styling shows readers where to look first, makes patterns easier to see, and uses visual cues to carry meaning.
+
+**Great Tables** offers styling at multiple levels. At the finest level, `tab_style()` applies targeted styles (colors, fonts, borders) to specific cells, rows, columns, or regions. At the broadest level, `tab_options()` controls global table properties (padding, fonts, borders). In between, `data_color()` maps data values to colors automatically, and `opt_stylize()` applies pre-designed themes. This chapter covers all of these tools.
+
 ## Targeted styling with `tab_style()`
 
 While `data_color()` applies colors based on data values, `tab_style()` lets you apply *any* style to *any* part of the table. It pairs a style specification (what the style looks like) with a location (where to apply it).
