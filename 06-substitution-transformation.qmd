@@ -13,3 +13,5 @@ import polars as pl
 
 Real data has gaps and oddities. Values are missing, zeros appear where a blank would be clearer, and some raw values need explaining before a reader can use them. This chapter covers how to handle these cases: substitution methods that replace specific values with something clearer, and the `fmt()` method, which gives you full control over cell content.
 
+**Great Tables** processes table content in stages. When you use a formatter like `fmt_number()`, it converts the underlying numeric value to a formatted string. Substitution functions like `sub_missing()` and `sub_zero()` operate on the formatted cell content, replacing it entirely. The rule to remember is *format first, then substitute*.
+
