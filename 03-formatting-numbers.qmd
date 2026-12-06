@@ -99,6 +99,16 @@ pi_table
 The `countrypops` dataset has a population for each country and year. Here it is reshaped so that each column is a year, for five populous countries:
 
 ```{python}
+pop_wide = (
+    data.pl.countrypops
+    .filter(
+        pl.col("country_code_3").is_in(["CHN", "IND", "USA", "PAK", "IDN"])
+        & pl.col("year").is_in([1985, 1995, 2005, 2015, 2025])
+    )
+    .pivot(on="year", index="country_name", values="population")
+    .sort("2025", descending=True)
+)
+
 (
     GT(pop_wide, rowname_col="country_code_3")
     .fmt_number(compact=True, n_sigfig=3)
