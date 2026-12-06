@@ -311,11 +311,14 @@ water = pl.DataFrame({
     )
     .text_transform(loc.row_groups(), lambda x: x.replace("_", " ").title())
     .cols_label(
-        temperature="Temperature",
-        humidity="Humidity",
-        pressure="Pressure"
+        nitrate="Nitrate (mg/L)",
+        ecoli="E. coli (per 100 mL)",
+        turbidity="Turbidity (NTU)",
+        result="Result",
     )
-    .tab_header(title="Environmental Sensor Readings")
+    .tab_source_note(
+        "Nitrate detection limit is 0.05 mg/L. E. coli results above 2419.6 are past the upper limit of the test."
+    )
 )
 ```
 
