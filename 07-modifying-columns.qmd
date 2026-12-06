@@ -319,11 +319,36 @@ Merging happens after formatting and substitution, so each column is formatted o
 `cols_merge()` merges any number of columns with a pattern. In the pattern, `{0}` is the first column in `columns=`, `{1}` the second, and so on. Text between `<<` and `>>` is dropped when a value inside it is missing:
 
 ```{python}
+books = pl.DataFrame({
+    "title": [
+        "The Visual Display of Quantitative Information",
+        "The Grammar of Graphics",
+        "Show Me the Numbers",
+        "Storytelling with Data",
+        "Fundamentals of Data Visualization",
+    ],
+    "subtitle": [
+        None,
+        None,
+        "Designing Tables and Graphs to Enlighten",
+        "A Data Visualization Guide for Business Professionals",
+        "A Primer on Making Informative and Compelling Figures",
+    ],
+    "author": [
+        "Edward R. Tufte",
+        "Leland Wilkinson",
+        "Stephen Few",
+        "Cole Nussbaumer Knaflic",
+        "Claus O. Wilke",
+    ],
+    "year": [1983, 1999, 2004, 2015, 2019],
+})
+
 (
-    GT(gtcars_mini.head(3))
-    .cols_move(columns="msrp", after="model")
-    .cols_label(mfr="Manufacturer", model="Model", year="Year", hp="HP", mpg_c="MPG", msrp="MSRP")
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(books)
+    .cols_merge(columns=["title", "subtitle"], pattern="{0}<<: {1}>>")
+    .cols_merge(columns=["author", "year"], pattern="{0} ({1})")
+    .cols_label(title="Title", author="Author")
 )
 ```
 
