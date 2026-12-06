@@ -178,9 +178,7 @@ The `md()` helper turns `**gtcars**` into bold text and the backticks into code 
 
 ```{python}
 (
-    GT(
-        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
-    )
+    GT(gtcars_mini)
     .tab_header(
         title=html("Data listing from <strong>gtcars</strong>"),
         subtitle=html("From <span style='color:red;'>gtcars</span>")
