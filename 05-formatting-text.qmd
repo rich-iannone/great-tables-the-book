@@ -10,7 +10,63 @@ from great_tables import GT, data, html
 import polars as pl
 ```
 
-## Markdown in cells
+Not every value in a table is a number or a date. Cells can hold names, notes written in Markdown, web addresses, email addresses, units of measure, chemical formulas, and references to pictures. Each of these needs its own treatment to look right. A URL is more useful as a link, a country code is easier to read as a flag, and `m s^-1` should be typeset as m s⁻¹. This chapter starts with how **Great Tables** handles plain text, including what it escapes and how to include HTML when you need it. It then covers the formatters for Markdown, links, units, chemistry, images, flags, and icons.
+
+::: {.callout-note}
+## In the **gt** book
+
+This chapter corresponds to the second half of Chapter 4 (Formatting dates, text, and special values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). The first half is covered in @sec-formatting-dates-text. The sections on escaping and `fmt_passthrough()` are new here. The **gt** chapter also covers `fmt_country()` and localized flag names, which **Great Tables** doesn't have.
+:::
+
+## How text is escaped
+
+### The default
+
+Text in a cell that no formatter has touched is shown exactly as it is written. Characters that have a special meaning in HTML, such as `<`, `>`, and `&`, are escaped, so they appear as themselves and aren't read as markup:
+
+```{python}
+snippets = pl.DataFrame({
+    "text": ["<b>bold</b>", "AT&T", "x < y", "**not Markdown**"],
+})
+
+GT(snippets)
+```
+
+The first row shows the tags rather than bold text, and the Markdown asterisks in the last row stay as asterisks. This is a safe default. A table built from data you didn't write, such as names typed into a web form, can't inject HTML into the page. The same is true for LaTeX output, where characters like `%`, `&`, and `$` are escaped so that they print as written.
+
+When some cells really do contain markup, you have to say so by formatting them. `fmt_markdown()` reads Markdown, and `fmt_passthrough()` with `escape=False` passes HTML through. The `md()` and `html()` helpers from @sec-table-components are for titles, labels, and notes. They don't work as cell values, so use plain strings with one of these two formatters instead.
+
+### `fmt_passthrough()`
+
+`fmt_passthrough()` marks cells as formatted without changing their values. With the default `escape=True`, the values are escaped just as they would be anyway, and `pattern=` can add text around them:
+
+```{python}
+codes = pl.DataFrame({
+    "item": ["Mains cable", "Fuse", "Adapter"],
+    "code": ["UK-3P", "F13", "EU<>UK"],
+})
+
+GT(codes).fmt_passthrough(columns="code", pattern="[{x}]")
+```
+
+With `escape=False`, the values go into the table as they are. This is how to include HTML that you wrote yourself:
+
+```{python}
+service_status = pl.DataFrame({
+    "service": ["Website", "Database", "Email"],
+    "status": [
+        "<span style='color:seagreen;'>&#9679;</span> Up",
+        "<span style='color:firebrick;'>&#9679;</span> Down",
+        "<span style='color:seagreen;'>&#9679;</span> Up",
+    ],
+})
+
+GT(service_status, rowname_col="service").fmt_passthrough(columns="status", escape=False)
+```
+
+Only use `escape=False` on text you control. The output of a function given to `fmt()` (@sec-formatting-numbers) isn't escaped either, so if such a function puts values from the data into HTML, escape them first with Python's `html.escape()`.
+
+## Markdown
 
 ### `fmt_markdown()`
 
