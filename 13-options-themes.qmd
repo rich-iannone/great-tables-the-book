@@ -168,3 +168,5 @@ Alternating row colors improve readability for wide tables by helping the reader
 )
 ```
 
+The subtle alternating background makes it easier to visually follow each row from left to right across the many columns. Row striping is most useful for tables with five or more columns, where the horizontal distance between the first and last column makes it easy to lose track of which row you're reading.
+
