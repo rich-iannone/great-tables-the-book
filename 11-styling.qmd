@@ -159,9 +159,17 @@ grand_cells = [pl.lit("loc.grand_summary()").alias("a"), pl.lit("loc.grand_summa
 )
 ```
 
-All column labels receive a dark background with white bold text. Notice that the `style` argument accepts a list of style helpers. Here `style.fill()` and `style.text()` are combined to set both the background and text properties in one `tab_style()` call.
+These are the locations and the arguments that choose within them:
 
-#### Adding borders
+- `loc.title()` and `loc.subtitle()` are the heading. `loc.header()` is both.
+- `loc.stubhead()` is the stubhead label.
+- `loc.spanner_labels(ids=)` is the spanners with the given ids. The ids are a list, even for one spanner.
+- `loc.column_labels(columns=)` is the column labels. `loc.column_header()` is the spanners and the column labels together, without the stubhead.
+- `loc.row_groups(rows=)` is the row group labels, chosen by name or position.
+- `loc.stub(rows=, columns=)` is the row labels. In a hierarchical stub (@sec-row-groups), `columns=` picks one level.
+- `loc.body(columns=, rows=)` is the cells of the body.
+- `loc.summary(groups=, columns=, rows=)` and `loc.summary_stub(groups=, rows=)` are the cells and labels of group summary rows. `loc.grand_summary(columns=, rows=)` and `loc.grand_summary_stub(rows=)` are the same for grand summary rows (@sec-summary-rows).
+- `loc.footnotes()` and `loc.source_notes()` are the notes in the footer. `loc.footer()` is both (@sec-source-notes).
 
 Borders can separate rows or sections. Here we add a bottom border to the first data row to separate the top-ranked car from the rest:
 
