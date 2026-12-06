@@ -151,24 +151,21 @@ With `as_button=True`, the links look like buttons, with white text on a steel b
 )
 ```
 
-The Markdown syntax in the `product` and `description` columns is rendered as formatted HTML: bold text, italic text, strikethrough, code formatting, and hyperlinks all display correctly. Without `fmt_markdown()`, you would see the raw Markdown asterisks and brackets.
+The `color=` and `show_underline=` arguments change the link text, and `target=None` makes the links open in the same tab. In LaTeX output, the links are written with `\href`, which needs the **hyperref** package. The styling options only affect HTML.
 
-## Images in cells
+### `fmt_email()`
 
-### `fmt_image()`
+`fmt_email()` does the same for email addresses, making `mailto:` links that open the reader's email program. `display_name=` works like `label=`:
 
-The `fmt_image()` method embeds images directly into table cells, either from local file paths or URLs.
+```{python}
+contacts = pl.DataFrame({
+    "role": ["Editor", "Reviewer", "Designer"],
+    "email": ["ana.ruiz@example.org", "kofi.mensah@example.org", "mei.lin@example.org"],
+})
 
-```python
-.fmt_image(
-    columns="col_name",
-    rows=None,
-    height=None,           # Image height (str like "50px" or int)
-    width=None,            # Image width
-    sep=" ",               # Separator between multiple images
-    path=None,             # Base path to prepend
-    file_pattern="{}",     # Pattern to map values to filenames
-    encode=True            # Base64 encode local images
+(
+    GT(contacts, rowname_col="role")
+    .fmt_email(columns="email", display_name=lambda e: e.split("@")[0].replace(".", " ").title())
 )
 ```
 
