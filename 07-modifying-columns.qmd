@@ -101,9 +101,9 @@ materials = pl.DataFrame({
 
 As a reminder, units are separated by spaces, `^` makes an exponent, `_` makes a subscript, `degC` gives °C, and `u` before a unit means micro (`um` gives µm). A `/` directly before a unit makes its exponent negative, so `{{/km^2}}` gives km⁻². For a label like "people per km²", write `"per {{km^2}}"`. @sec-appendix-units lists the whole notation.
 
-#### Dictionary syntax
+### `cols_label_with()`
 
-For programmatic label creation, you can also pass a dictionary to `cols_label()`:
+`cols_label_with()` makes labels with a function. The function gets each column's name and returns its label. This turns every snake_case name in a table into a readable label at once:
 
 ```{python}
 labels = {
