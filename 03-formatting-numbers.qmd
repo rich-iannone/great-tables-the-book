@@ -155,9 +155,9 @@ grouping = pl.DataFrame({"value": [1234, 12345, 1234567, 1463865525]}).with_colu
 )
 ```
 
-By scaling the values by `1 / 1e6`, we convert the raw population figures to millions, then display them as integers. The spanner label clarifies the unit of measurement for readers.
+India's 2025 population appears in the last row. In the Indian system it reads "1,46,38,65,525", or 146 crore and 38 lakh, which is how many readers in South Asia expect to see it.
 
-### `fmt_percent()`
+## Percentages and parts per
 
 Percentages are common in data analysis. The `fmt_percent()` method handles the common case where your data contains proportions (values between 0 and 1) that need to be expressed as percentages.
 
