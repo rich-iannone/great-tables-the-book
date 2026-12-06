@@ -22,13 +22,17 @@ This chapter corresponds to Chapter 5 (Substitution and text transformation) of 
 
 **Great Tables** decides what each cell shows in three stages:
 
-```python
-.sub_missing(
-    columns=None,          # Columns to target (None = all)
-    rows=None,             # Rows to target
-    missing_text="—"       # Replacement text (default: em dash)
-)
-```
+1. **Formatting.** The `fmt_*()` methods turn values into text. Cells without a formatter show their values as they are.
+2. **Substitution.** The `sub_*()` methods check each value and, if it matches, replace the cell's text.
+3. **Text transformation.** The `text_*()` methods take the text from the first two stages and change it.
+
+The stages always run in this order, no matter what order the methods are called in. A `sub_missing()` call before a `fmt_number()` call gives the same table as one after it. This means you can write a chain in whatever order reads best. Within one stage, the usual rule from @sec-formatting-numbers applies: if two formatters, or two substitutions, apply to the same cell, the last one called wins.
+
+Substitution checks the original values, not the formatted text. That's why `sub_zero()` still finds a zero after `fmt_currency()` has turned it into "$0.00". Text transformation is the opposite: it only sees the text.
+
+## Substituting values
+
+### `sub_missing()`
 
 Let's see the default behavior by applying `sub_missing()` to the `exibble` dataset, which contains several `None` values scattered across different columns:
 
