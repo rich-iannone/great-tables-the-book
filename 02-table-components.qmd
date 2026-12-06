@@ -327,17 +327,7 @@ The *stubhead* is the cell above the stub, to the left of the column labels. It'
 )
 ```
 
-The stubhead label `"car"` now appears above the stub column, clarifying that the row labels represent car models. Without a stubhead, readers might need to infer this from context.
-
-## Column labels
-
-Column labels appear at the top of each column and identify the data within. While **Great Tables** uses column names from your data as default labels, you'll often want to provide cleaner, more descriptive labels for presentation. The `cols_label()` method helps you set labels directly, while `cols_hide()` manages column visibility.
-
-### `cols_label()`
-
-The `cols_label()` method assigns display labels to columns. These labels appear in the table while the underlying column names remain unchanged (useful for referencing columns in subsequent **Great Tables** method calls).
-
-There are two syntaxes for setting column labels. You can use keyword arguments:
+With a hierarchical stub, a single label spans all of the stub's columns, or you can pass a list with one label for each column (outermost first):
 
 ```{python}
 (
