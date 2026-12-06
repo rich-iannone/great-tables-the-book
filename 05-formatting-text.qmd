@@ -167,6 +167,31 @@ The `fmt_icon()` method renders Font Awesome icons in table cells. Icons are a c
 )
 ```
 
+Let's create a service health dashboard where each service's status is shown by a colored icon:
+
+```{python}
+status_data = pl.DataFrame({
+    "service": ["Web Server", "Database", "Cache", "Queue", "Scheduler"],
+    "status_icon": ["circle-check", "circle-check", "circle-xmark", "circle-check", "triangle-exclamation"],
+    "uptime": [99.99, 99.95, 0.0, 99.87, 95.2],
+})
+
+(
+    GT(status_data, rowname_col="service")
+    .fmt_icon(
+        columns="status_icon",
+        fill_color={
+            "circle-check": "green",
+            "circle-xmark": "red",
+            "triangle-exclamation": "orange",
+        }
+    )
+    .fmt_percent(columns="uptime", decimals=2, scale_values=False)
+    .cols_label(status_icon="Status", uptime="Uptime")
+    .tab_header(title="Service Health Dashboard")
+)
+```
+
 ## Units notation
 
 ### `fmt_units()`
