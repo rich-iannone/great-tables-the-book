@@ -387,13 +387,35 @@ In each case, the safest table is one where the same information is also there a
 
 All three formatters make HTML. `fmt_image()`, `fmt_flag()`, and `fmt_icon()` aren't supported in LaTeX output. If you render such a table to LaTeX, you get a warning and the cells show their original values. The other formatters in this chapter work in both.
 
-Let's format a table of physical quantities where the `unit` column contains raw units notation strings that will be rendered with proper typography:
+## Putting it all together
+
+This table lists the talks in one session of a conference. It uses flags for each speaker's country, Markdown for the talk titles, an icon for the talk format, buttons for the slides, and email links:
 
 ```{python}
-measurements = pl.DataFrame({
-    "quantity": ["Velocity", "Acceleration", "Energy", "Concentration", "Temperature"],
-    "unit": ["m s^-1", "m s^-2", "E_h", "umol/L", "degC"],
-    "value": [343.0, 9.81, 4.36, 2.5, 25.0],
+talks = pl.DataFrame({
+    "time": ["09:00", "09:30", "10:00", "10:30"],
+    "speaker": ["Ana Ruiz", "Kofi Mensah", "Mei Lin", "Lukas Berg"],
+    "country": ["ES", "GH", "TW", "AT"],
+    "title": [
+        "Tables that *explain* themselves",
+        "Cleaning survey data with **Polars**",
+        "Formatting units: `m s^-1` and beyond",
+        "From notebook to report",
+    ],
+    "format": ["chalkboard-user", "laptop-code", "chalkboard-user", "users"],
+    "format_name": ["Talk", "Live demo", "Talk", "Panel"],
+    "slides": [
+        "https://example.org/slides/ruiz",
+        "https://example.org/slides/mensah",
+        "https://example.org/slides/lin",
+        "https://example.org/slides/berg",
+    ],
+    "email": [
+        "ana.ruiz@example.org",
+        "kofi.mensah@example.org",
+        "mei.lin@example.org",
+        "lukas.berg@example.org",
+    ],
 })
 
 (
