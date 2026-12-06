@@ -136,12 +136,10 @@ The `scale_by=` argument multiplies each value before it's formatted. Here it co
 By default, digits are grouped in threes with commas. Two arguments change this. `system="ind"` uses the Indian numbering system, where the last three digits form a group and the rest are grouped in twos. `min_sep_threshold=` sets how large a number must be before it gets separators at all. The default, `1`, groups numbers of four digits or more. With `min_sep_threshold=2`, grouping starts at five digits, so "1234" is left as it is, which some style guides prefer.
 
 ```{python}
-pop_recent = (
-    pl.from_pandas(countrypops)
-    .filter(pl.col("country_code_3").is_in(["CHN", "IND", "USA", "PAK", "IDN"]))
-    .filter((pl.col("year") > 1999) & (pl.col("year") % 5 == 0))
-    .pivot(on="year", index="country_code_3", values="population")
-    .sort("country_code_3")
+grouping = pl.DataFrame({"value": [1234, 12345, 1234567, 1463865525]}).with_columns(
+    intl=pl.col("value"),
+    ind=pl.col("value"),
+    threshold=pl.col("value"),
 )
 
 (
