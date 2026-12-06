@@ -382,11 +382,17 @@ week = pl.DataFrame({
 `cols_merge_uncert()` merges a value with its uncertainty, such as a mean with its standard deviation:
 
 ```{python}
-cars_with_ratio = (
-    gtcars_mini
-    .with_columns(
-        power_to_price=(pl.col("hp") / pl.col("msrp") * 1000)
-    )
+growth = pl.DataFrame({
+    "treatment": ["Control", "Low nitrogen", "High nitrogen", "High nitrogen + water"],
+    "height": [24.31, 27.85, 33.12, 38.6],
+    "sd": [2.14, 3.02, 2.87, 4.11],
+})
+
+(
+    GT(growth, rowname_col="treatment")
+    .fmt_number(columns=["height", "sd"], decimals=1)
+    .cols_merge_uncert(col_val="height", col_uncert="sd")
+    .cols_label(height="Plant height (cm), mean ± SD")
 )
 
 (
