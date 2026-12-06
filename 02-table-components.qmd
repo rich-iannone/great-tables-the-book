@@ -283,8 +283,8 @@ Column names sometimes follow a pattern that already describes a hierarchy, such
 The `towny` dataset has population columns named in this way:
 
 ```{python}
-towny_df = (
-    pl.from_pandas(towny)
+towny_pop = (
+    data.pl.towny
     .select("name", "population_1996", "population_2001", "population_2006",
             "population_2011", "population_2016", "population_2021")
     .head(10)
