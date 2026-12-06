@@ -128,13 +128,151 @@ Some looks need several options at once. The `opt_*()` methods set those options
 The title and subtitle are centered by default. `opt_align_table_header()` takes `"left"`, `"center"`, or `"right"`:
 
 ```{python}
-(
-    GT(cars_data.head(4), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-    .opt_table_font(font=google_font("IBM Plex Sans"))
+films_table.opt_align_table_header(align="left")
+```
+
+A left-aligned heading lines up with the text around a table, which suits a report.
+
+### All caps
+
+`opt_all_caps()` puts the column labels, the stub, and the row group labels in uppercase, in a smaller and bolder font. `locations=` limits it to some of them. It takes `loc.column_labels`, `loc.stub`, and `loc.row_groups`, written without parentheses, unlike the locations of `tab_style()`:
+
+```{python}
+films_table.opt_all_caps(locations=[loc.column_labels, loc.row_groups])
+```
+
+`opt_all_caps(all_caps=False)` sets these options back to their defaults.
+
+### Padding
+
+`opt_vertical_padding()` scales the space above and below the text of the heading, the column labels, the row group labels, the body rows, and the source notes. `opt_horizontal_padding()` scales the space at the sides. Their `scale=` goes from 0 to 3, and 1 leaves the padding as it is:
+
+```{python}
+films_table.opt_vertical_padding(scale=0.5)
+```
+
+They scale the current value of each option, which is the default unless `tab_options()` has set it. The values must be in pixels. If one of these options was set in another unit, such as `"0.5em"`, the two methods raise an error.
+
+### A table outline
+
+A table has borders at the top and bottom, and none at the sides. `opt_table_outline()` draws a border on all four sides. Its `style=`, `width=`, and `color=` default to a solid, 3-pixel, light gray line:
+
+```{python}
+films_table.opt_table_outline(style="solid", width="2px", color="#1F3A5F")
+```
+
+`style="none"` removes all four borders.
+
+### Row striping
+
+`opt_row_striping()` gives every other body row a background color. The color is set with the `row_striping_background_color` option:
+
+```{python}
+films_table.opt_row_striping().tab_options(row_striping_background_color="#EEF3F8")
+```
+
+`opt_row_striping(row_striping=False)` turns the stripes off. By default the stub isn't striped, and the option `row_striping_include_stub=True` stripes it too.
+
+### Fonts
+
+`opt_table_font()` sets the font of the whole table. `font=` takes a font name or a list of names, and the browser uses the first of them that the reader's device has:
+
+```{python}
+films_table.opt_table_font(font=["Georgia", "Times New Roman", "serif"])
+```
+
+The fonts given are put ahead of the default ones, so a reader without any of them still sees a sans-serif font. `add=False` replaces the default fonts with the ones given. `weight=` and `style=` set the weight and the style of the text, as in `weight="bold"` or `style="italic"`.
+
+A font from [Google Fonts](https://fonts.google.com) can be loaded with `google_font()`. The table's CSS then imports the font, so every reader sees it if their browser can reach Google Fonts:
+
+```{python}
+films_table.opt_table_font(font=google_font("Merriweather"))
+```
+
+A *font stack* is a list of fonts of the same style, chosen so that most systems have one of them. `stack=` takes the name of one of fifteen stacks from the [Modern Font Stacks](https://github.com/system-fonts/modern-font-stacks) project, and replaces the current fonts with it:
+
+```{python}
+films_table.opt_table_font(stack="humanist")
+```
+
+The stacks are `"system-ui"`, `"transitional"`, `"old-style"`, `"humanist"`, `"geometric-humanist"`, `"classical-humanist"`, `"neo-grotesque"`, `"monospace-slab-serif"`, `"monospace-code"`, `"industrial"`, `"rounded-sans"`, `"slab-serif"`, `"antique"`, `"didone"`, and `"handwritten"`. `system_fonts()` returns the fonts of a stack as a list:
+
+```{python}
+system_fonts("transitional")
+```
+
+With both `font=` and `stack=`, the font is put ahead of the stack.
+
+## Premade looks with `opt_stylize()`
+
+`opt_stylize()` gives a table one of 36 premade looks with one call. `style=` is a number from 1 to 6, and `color=` is `"blue"` (the default), `"gray"`, `"cyan"`, `"pink"`, `"green"`, or `"red"`:
+
+```{python}
+films_table.opt_stylize(style=1, color="blue")
+```
+
+```{python}
+films_table.opt_stylize(style=5, color="green")
+```
+
+The styles differ in which parts they fill with color and which lines they draw. Styles 2, 4, and 5 draw vertical lines between the columns and an outline around the table, and the others leave them out. Each style stripes the body rows, unless `add_row_striping=False` is given.
+
+`opt_stylize()` works by setting options, as `tab_options()` does. A later `tab_options()` call can change any of them, and they take precedence over a theme. Its colors are made for a light page, so a stylized table stays light on a dark one, as described in the section on dark mode below.
+
+## Themes
+
+`opt_stylize()` gives a fixed set of looks. A `Theme` holds a look of your own: a few colors and fonts, and any options of `tab_options()`. It's applied with `opt_theme()`, and the same theme can be applied to every table that should share the look.
+
+### Writing a theme
+
+A theme has eight *tokens*, each of which sets a group of options:
+
+| Token | What it sets |
+|---|---|
+| `background` | The background of the table, and of every part without a background of its own |
+| `foreground` | The color of the text on that background |
+| `border` | The lines and borders that are light gray by default |
+| `border_strong` | The borders at the top and bottom of the table |
+| `stripe` | The background of the striped rows |
+| `accent` | Nothing in a static table. Interactive tables use it for their controls |
+| `font` | The font, one name or a list, put ahead of the default fonts |
+| `font_size` | The base font size |
+
+Any other argument is the name of an option of `tab_options()`. Only the values given are stored, and everything else keeps its default. This theme sets a border color, a font, the padding of the rows, and bold column labels:
+
+```{python}
+plain = Theme(
+    border="#9AA5B1",
+    font="Georgia",
+    data_row_padding="4px",
+    column_labels_font_weight="bold",
 )
+
+films_table.opt_theme(plain)
+```
+
+A theme with an unknown option name raises an error. The options of interactive tables, the `ihtml_*` ones, can't be set in a theme, since `opt_interactive()` sets them.
+
+A table has one theme at a time. Calling `opt_theme()` with another theme replaces the first, and `opt_theme(False)` removes it. `opt_theme()` with no theme keeps the current one, which is useful for setting only the mode, covered in the next section.
+
+### Themes from brand.yml
+
+[brand.yml](https://posit-dev.github.io/brand-yml/) is a file format for an organization's colors and fonts, which Quarto and Shiny also read. `Theme.from_brand()` makes a theme from such a file. It needs the `brand_yml` package, which is installed with `pip install great_tables[brand]`. Take this `_brand.yml` file:
+
+```yaml
+color:
+  palette:
+    navy: "#001F3F"
+  background: "#FDF6E3"
+  foreground: "#073642"
+  primary: navy
+typography:
+  fonts:
+    - family: Inter
+      source: system
+  base:
+    family: Inter
+    size: 14px
 ```
 
 The table now renders in IBM Plex Sans, a typeface designed for data-heavy interfaces. Google Fonts are fetched over the network, so the table viewer needs internet access.
