@@ -426,7 +426,7 @@ file_sizes = pl.DataFrame({
 )
 ```
 
-Notice how the raw byte values are automatically converted to human-readable units: the tiny 1,024-byte log file is shown in kB, the images and documents in MB, and the large video file in GB. This automatic unit selection means you don't need to pre-compute the appropriate scale; `fmt_bytes()` handles it based on the magnitude of each value.
+Notice how the raw byte values are automatically converted to human-readable units: the tiny 1,024-byte log file is shown in kB, the images and documents in MB, and the large video file in GB. You don't need to compute the scale yourself, because `fmt_bytes()` picks it from the size of each value.
 
 The `standard` argument controls whether to use decimal (powers of 1000: kB, MB, GB) or binary (powers of 1024: KiB, MiB, GiB) units. Decimal is more common in consumer-facing contexts, while binary is technically more precise for measuring computer memory. Let's see the same file sizes formatted using the binary standard:
 
