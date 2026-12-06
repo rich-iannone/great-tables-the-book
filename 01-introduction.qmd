@@ -86,7 +86,7 @@ The library's core abstraction is the *table as a composition of structural comp
 - **Body**: the data cells
 - **Footer**: source notes
 
-Each component has dedicated methods. `tab_header()` sets the title. `cols_label()` names the columns. `tab_spanner()` groups them. `fmt_number()` formats values. `tab_style()` applies visual styling to targeted locations. This decomposition means that table construction reads as a sequence of declarative statements about what the table should contain and how it should look (not as low-level cell-by-cell manipulation).
+Each component has dedicated methods. `tab_header()` sets the title. `cols_label()` names the columns. `tab_spanner()` groups them. `fmt_number()` formats values. `tab_style()` applies visual styling to targeted locations. As a result, the code for a table reads as a series of statements about what the table should contain and how it should look, rather than as cell-by-cell changes.
 
 To see this in practice, here is a table built from Ontario municipal census data. The pipeline begins with a Polars DataFrame, then adds a header, formats numbers, applies color, and attaches a source note, each step addressing a different structural component:
 
