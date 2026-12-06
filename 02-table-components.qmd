@@ -375,13 +375,7 @@ The `tab_source_note()` method adds a source note to the footer. Each call adds 
 
 The first note contains a link and the second is in italics. Because source notes sit in the footer, away from the data, it's clear that they apply to the whole table rather than to particular cells.
 
-- **Exponents**: `^` for superscripts (e.g., `"m^2"`, `"s^-1"`)
-- **Subscripts**: `_` for subscripts (e.g., `"E_h"`)
-- **Division**: `/` for unit division
-- **Greek letters**: `:beta:`, `:sigma:`, `:Alpha:`, etc.
-- **Special conversions**: `u` → µ (in `"ug"`, `"um"`, `"uL"`), `deg` → ° (in `"degC"`, `"degF"`)
-- **Symbols**: `:angstrom:`, `:ohm:`, etc.
-- **Text formatting**: `*text*` for italics, `**text**` for bold
+## Removing parts
 
 For a complete reference, see Appendix B.
 
