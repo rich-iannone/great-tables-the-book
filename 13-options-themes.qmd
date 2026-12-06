@@ -11,3 +11,13 @@ from great_tables.data import gtcars, exibble, towny, countrypops, sp500, sza
 import polars as pl
 ```
 
+```{python}
+#| echo: false
+cars_data = (
+    pl.from_pandas(gtcars)
+    .select("model", "mfr", "hp", "msrp")
+    .sort("hp", descending=True)
+    .head(6)
+)
+```
+
