@@ -287,10 +287,12 @@ The three columns hold the same values. The scientific column is the hardest to 
 `fmt_currency()` formats values as money. The `currency=` argument takes a three-letter ISO 4217 code such as `"USD"`, `"EUR"`, or `"JPY"`, and more than 170 codes are supported. Each code brings its own symbol and its own number of decimal places (the subunits): two for the dollar and the euro, none for the yen.
 
 ```{python}
-revenue = pl.DataFrame({
-    "product": ["Widget A", "Widget B", "Widget C", "Widget D"],
-    "price": [29.99, 149.50, 4.99, 899.00],
-    "revenue": [15234.50, 89721.00, 2847.53, 44950.00],
+prices = pl.DataFrame({
+    "item": ["Coffee", "Bread", "Milk", "Eggs (dozen)"],
+    "usd": [4.50, 3.99, 5.29, 6.49],
+    "gbp": [3.80, 1.20, 1.45, 2.50],
+    "eur": [3.50, 2.10, 1.89, 3.20],
+    "jpy": [520, 280, 260, 330],
 })
 
 (
