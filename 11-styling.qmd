@@ -305,14 +305,32 @@ stations = (
 mainline = pl.col("connect_other").is_not_null()
 
 (
-    GT(cars_data.head(4), rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(stations, rowname_col="name")
+    .tab_header(title="The busiest stations of the Paris Métro", subtitle="Entries in 2021")
+    .fmt_integer(columns="passengers")
+    .sub_missing(columns="connect_rer", missing_text="")
+    .cols_hide(columns="connect_other")
+    .cols_align(align="left", columns="lines")
+    .cols_label(lines="Métro lines", connect_rer="RER lines", passengers="Entries")
     .tab_style(
-        style=style.borders(sides="bottom", color="#2C3E50", weight="2px"),
-        locations=loc.body(rows=[0])
+        style=style.fill(color="#EEF3F8"),
+        locations=[loc.stub(rows=mainline), loc.body(rows=mainline)],
     )
+    .tab_style_body(
+        style=style.text(weight="bold"),
+        columns="lines",
+        pattern=r"\b14\b",
+        extents=["body", "stub"],
+    )
+    .tab_style(
+        style=[
+            style.text(weight="bold", size="small", transform="uppercase"),
+            style.borders(sides="bottom", color="#1F3A5F", weight=2),
+        ],
+        locations=[loc.stubhead(), loc.column_labels()],
+    )
+    .tab_source_note("Filled rows are mainline railway stations. Stations on line 14 are in bold.")
+    .tab_style(style=style.text(color="#666666"), locations=loc.source_notes())
 )
 ```
 
