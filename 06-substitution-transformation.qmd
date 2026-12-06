@@ -111,10 +111,9 @@ The South well's reading becomes "<0.05". The threshold itself isn't counted as 
 `sub_large_vals()` is the opposite. It replaces values at or above `threshold=` (1e12 by default). The default pattern, `">={x}"`, is shown with a `≥` sign, and `large_pattern=` changes it. Some tests have an upper limit too. A common test for *E. coli* in water can't count past 2419.6 per 100 mL, so a result at that limit means "more than 2419.6":
 
 ```{python}
-scores = pl.DataFrame({
-    "student": ["Alice", "Bob", "Carol", "David", "Eve"],
-    "score": [95, 72, 88, 45, 91],
-    "improvement": [12, -3, 5, -8, 0],
+ecoli = pl.DataFrame({
+    "site": ["North beach", "Boat ramp", "Creek mouth"],
+    "ecoli": [86.0, 2419.6, 133.4],
 })
 
 (
