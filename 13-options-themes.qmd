@@ -60,3 +60,5 @@ Here's the same table with a different style and color to show the variety:
 )
 ```
 
+Style 3 with green produces a distinctly different look. Experiment with the 36 combinations (6 styles x 6 colors) to find one that fits your context.
+
