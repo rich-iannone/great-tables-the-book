@@ -179,26 +179,18 @@ Groups appear in the order their first rows have in the data, and rows keep thei
 To put the groups in another order, give `row_group_order()` a list of group names. Here `gtcars` is cut down to the first two cars from each country, and the countries are put in alphabetical order:
 
 ```{python}
-car_comparison = (
-    pl.from_pandas(gtcars)
-    .select("mfr", "model", "year", "hp", "trq", "mpg_c", "mpg_h", "msrp")
-    .filter(pl.col("mfr").is_in(["BMW", "Audi"]))
-    .sort("mfr", "msrp")
+cars_by_country = (
+    data.pl.gtcars
+    .group_by("ctry_origin", maintain_order=True)
+    .head(2)
+    .select("ctry_origin", "model", "mfr", "msrp")
 )
 
 (
-    GT(car_comparison, rowname_col="model", groupname_col="mfr")
-    .tab_spanner(label="Performance", columns=["hp", "trq"])
-    .tab_spanner(label="Fuel Economy", columns=["mpg_c", "mpg_h"])
-    .cols_label(
-        year="Year", hp="HP", trq="Torque",
-        mpg_c="City", mpg_h="Highway", msrp="MSRP"
-    )
-    .cols_hide(columns="mfr")
-    .fmt_integer(columns=["hp", "trq"])
-    .fmt_number(columns=["mpg_c", "mpg_h"], decimals=1)
-    .fmt_currency(columns="msrp", currency="USD")
-    .tab_header(title="German Luxury Cars: BMW vs. Audi")
+    GT(cars_by_country, rowname_col="model", groupname_col="ctry_origin")
+    .row_group_order(["Germany", "Italy", "Japan", "United Kingdom", "United States"])
+    .fmt_currency(columns="msrp", decimals=0)
+    .cols_label(mfr="Manufacturer", msrp="MSRP")
 )
 ```
 
