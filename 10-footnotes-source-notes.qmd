@@ -203,3 +203,5 @@ kpi_data = pl.DataFrame({
 )
 ```
 
+The first source note documents the extraction timestamp (bold for emphasis), so anyone viewing the dashboard knows exactly how current the data is. The second note defines the time periods. This matters most for automated reports that are generated on a schedule. Readers need to know whether they're looking at last week's numbers or last month's.
+
