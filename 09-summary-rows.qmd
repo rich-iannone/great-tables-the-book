@@ -180,3 +180,49 @@ Summary rows aren't the only way to show aggregates. Some are better computed in
 - **Totals of rows that aren't shown.** Summary rows are computed from the table's data. A table of the ten largest towns would show the total of those ten. If the total should cover every town, compute it from the full data and put it in a source note or the subtitle.
 - **Columns with different formats.** A total row can be added to the data with `pl.concat()`. It's then a body row, so each column's formatters apply to it, and `fmt_count_or_pct()` isn't needed. It's also treated as data, though, so it's styled like the other rows, it's marked as a data row in HTML, and any method that uses the column's values, like `data_color()` (@sec-colorizing), counts it as one more value.
 
+## Putting it all together
+
+This table extends the pizza table from @sec-table-components to all four types of pizza. Each type has a summary row with its total, and a grand summary row gives the total for the year. The average price in the summary rows is computed from the totals, so it's weighted by the number of pizzas of each size.
+
+```{python}
+sizes = ["S", "M", "L", "XL", "XXL"]
+
+pizzas = (
+    data.pl.pizzaplace
+    .with_columns(
+        pl.col("type").str.to_titlecase(),
+        pl.col("size").cast(pl.Enum(sizes)),
+    )
+    .group_by("type", "size")
+    .agg(sold=pl.len(), revenue=pl.col("price").sum())
+    .with_columns(avg_price=pl.col("revenue") / pl.col("sold"))
+    .sort("type", "size")
+)
+
+totals = [
+    pl.col("sold", "revenue").sum(),
+    (pl.col("revenue").sum() / pl.col("sold").sum()).alias("avg_price"),
+]
+
+def fmt_count_or_money(x):
+    if isinstance(x[0], int):
+        return vals.fmt_integer(x)
+    return vals.fmt_currency(x)
+
+(
+    GT(pizzas, rowname_col="size", groupname_col="type")
+    .tab_header(title="Pizza sales by type and size", subtitle="All orders in 2015")
+    .tab_stubhead(label="Size")
+    .fmt_integer(columns="sold")
+    .fmt_currency(columns=["revenue", "avg_price"])
+    .summary_rows(fns={"All sizes": totals}, fmt=fmt_count_or_money)
+    .grand_summary_rows(fns={"All pizzas": totals}, fmt=fmt_count_or_money)
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=[loc.grand_summary(), loc.grand_summary_stub()],
+    )
+    .tab_options(summary_row_background_color="#F7F7F7")
+    .cols_label(sold="Pizzas sold", revenue="Revenue", avg_price="Average price")
+)
+```
+
