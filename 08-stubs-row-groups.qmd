@@ -174,7 +174,9 @@ The group labels are the dates, formatted by `fmt_date()`. A formatter applied t
 
 ### The order of groups
 
-While **Great Tables** supports a single level of row groups through `groupname_col`, you can add structure in other ways. Combining column spanners with row groups groups the rows by category and the columns by topic. Here we compare BMW and Audi models, with row groups separating the manufacturers and column spanners organizing performance and fuel economy metrics:
+Groups appear in the order their first rows have in the data, and rows keep their order within each group. A group's rows don't have to be next to each other in the data: they're gathered under their group's label.
+
+To put the groups in another order, give `row_group_order()` a list of group names. Here `gtcars` is cut down to the first two cars from each country, and the countries are put in alphabetical order:
 
 ```{python}
 car_comparison = (
