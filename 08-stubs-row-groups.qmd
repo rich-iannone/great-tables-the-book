@@ -298,11 +298,7 @@ A few things are worth noting:
 
 ## Summary
 
-- **`rowname_col`**: The `GT()` parameter that creates the stub
-- **`groupname_col`**: The `GT()` parameter that creates row groups from a data column
-- **Group ordering**: Controlled by the order of rows in your DataFrame
-- **`tab_stubhead()`**: Labels the stub area
-- **Data-driven grouping**: Using Polars expressions to create grouping columns
+This chapter covered the stub and row groups:
 
 **Great Tables** takes its row structure from your DataFrame. By preparing your data before passing it to `GT()`, you control both the grouping and the order of rows, using the Polars or Pandas code you already write.
 
