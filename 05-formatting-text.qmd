@@ -103,12 +103,13 @@ Any HTML inside the Markdown is kept. A cell with `<span style='color:red;'>sale
 `fmt_url()` turns web addresses into links. By default the address itself is shown. The links take the color of the text around them and are underlined, and they open in a new tab:
 
 ```{python}
-products = pl.DataFrame({
-    "product": [
-        "**Premium** Widget",
-        "*Standard* Widget",
-        "~~Discontinued~~ Legacy Widget",
-        "[Online Store](https://example.com) Widget",
+libraries = pl.DataFrame({
+    "library": ["Polars", "pandas", "PyArrow", "Great Tables"],
+    "site": [
+        "https://pola.rs",
+        "https://pandas.pydata.org",
+        "https://arrow.apache.org/docs/python",
+        "https://posit-dev.github.io/great-tables",
     ],
     "description": [
         "Our **flagship** product with *premium* features",
