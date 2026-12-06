@@ -205,17 +205,17 @@ Sorting the data in Polars works too, and it's the way to set the order of rows 
 Rows with a missing value in the group column are put in a group of their own, after the others. Its label is empty. `sub_missing()` on the group column gives it a label, and `None` in `row_group_order()` sets its place:
 
 ```{python}
+tasks = pl.DataFrame({
+    "team": ["Design", "Design", None, "Engineering", "Engineering", None],
+    "task": ["Wireframes", "Style guide", "Budget review", "API", "Test suite", "Vendor contract"],
+    "due": ["Mar 3", "Mar 10", "Mar 12", "Mar 17", "Mar 24", "Mar 28"],
+})
+
 (
-    GT(
-        cars_grouped.head(6),
-        rowname_col="model",
-        groupname_col="mfr"
-    )
-    .tab_stubhead(label="Model")
-    .cols_label(year="Year", hp="HP", msrp="MSRP")
-    .cols_hide(columns="mfr")
-    .fmt_currency(columns="msrp", currency="USD")
-    .fmt_integer(columns="hp")
+    GT(tasks, rowname_col="task", groupname_col="team")
+    .sub_missing(columns="team", missing_text="Not assigned")
+    .row_group_order([None, "Design", "Engineering"])
+    .cols_label(due="Due")
 )
 ```
 
