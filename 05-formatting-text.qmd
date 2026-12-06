@@ -169,18 +169,25 @@ contacts = pl.DataFrame({
 )
 ```
 
-Using URLs for images in cells:
+The names come from the part of each address before the `@`. The full address is still in the link. `fmt_email()` takes the same button and color options as `fmt_url()`.
+
+## Units and chemistry
+
+### `fmt_units()`
+
+Units of measure are full of exponents, subscripts, and symbols that are hard to type. **Great Tables** has a short notation for them, and `fmt_units()` formats cells written in it:
 
 ```{python}
-flags_data = pl.DataFrame({
-    "country": ["United States", "United Kingdom", "France"],
-    "code": ["US", "GB", "FR"],
-    "capital": ["Washington, D.C.", "London", "Paris"],
+measurements = pl.DataFrame({
+    "quantity": ["Speed of sound", "Gravity", "Water density", "Lead limit", "Boiling point"],
+    "value": [343.0, 9.81, 1000.0, 10.0, 100.0],
+    "units": ["m s^-1", "m s^-2", "kg /m^3", "ug / L", "degC"],
 })
 
 (
-    GT(flags_data, rowname_col="country")
-    .cols_label(code="Code", capital="Capital")
+    GT(measurements, rowname_col="quantity")
+    .fmt_number(columns="value", drop_trailing_zeros=True)
+    .fmt_units(columns="units")
 )
 ```
 
