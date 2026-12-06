@@ -154,7 +154,13 @@ The `id=` argument, and the equivalent `with_id()` method, set the ID of the tab
 GT(exibble).with_id("exibble-table")
 ```
 
-Use the `gtcars` dataset to create a GT table. Add a header to the table with the `tab_header()` method. We'll add a title and the optional subtitle as well. With the `md()` helper function, we can make sure the Markdown formatting is interpreted and transformed.
+## The table header
+
+A table can have a header with a title and an optional subtitle. The header sits above the column labels and tells readers what the table is about before they reach the data.
+
+### `tab_header()`
+
+The `tab_header()` method adds a title and, optionally, a subtitle. Both accept plain text, Markdown (with the `md()` helper), or HTML (with the `html()` helper):
 
 ```{python}
 (
