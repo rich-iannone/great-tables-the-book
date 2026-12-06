@@ -2,3 +2,237 @@
 jupyter: great-tables-book
 ---
 
+# Color palettes {#sec-appendix-palettes}
+
+```{python}
+#| echo: false
+from great_tables import GT, style, loc
+import polars as pl
+```
+
+This appendix provides a reference for the color palettes available in `data_color()`.
+
+## Using palettes
+
+Pass a palette name as a string to the `palette` parameter:
+
+```python
+.data_color(columns="value", palette="Blues")
+```
+
+Or pass a list of color strings for custom palettes:
+
+```python
+.data_color(columns="value", palette=["#FF0000", "#FFFF00", "#00FF00"])
+```
+
+## Sequential palettes
+
+Sequential palettes map a range of values from low to high. Best for data that progresses in one direction.
+
+| Palette Name | Description | Best For |
+|---|---|---|
+| `"Blues"` | White to blue | General numeric |
+| `"Greens"` | White to green | Positive metrics |
+| `"Reds"` | White to red | Attention/warning |
+| `"Purples"` | White to purple | General numeric |
+| `"Oranges"` | White to orange | Moderate emphasis |
+| `"Greys"` / `"Grays"` | White to gray | Neutral, subtle |
+| `"YlOrRd"` | Yellow → orange → red | Heat, intensity |
+| `"YlOrBr"` | Yellow → orange → brown | Earth tones |
+| `"YlGn"` | Yellow → green | Natural, environmental |
+| `"YlGnBu"` | Yellow → green → blue | Multi-range |
+| `"BuGn"` | Blue → green | Cool tones |
+| `"BuPu"` | Blue → purple | Cool tones |
+| `"GnBu"` | Green → blue | Cool tones |
+| `"OrRd"` | Orange → red | Warm progression |
+| `"PuBu"` | Purple → blue | Cool tones |
+| `"PuBuGn"` | Purple → blue → green | Cool multi |
+| `"PuRd"` | Purple → red | Warm progression |
+| `"RdPu"` | Red → purple | Warm progression |
+
+The following table applies four sequential palettes to the same data so you can compare them side by side:
+
+```{python}
+import random
+
+random.seed(42)
+seq_df = pl.DataFrame({
+    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
+    "Blues": random.sample(range(10, 100), 8),
+    "Greens": random.sample(range(10, 100), 8),
+    "YlOrRd": random.sample(range(10, 100), 8),
+    "PuBu": random.sample(range(10, 100), 8),
+})
+
+(
+    GT(seq_df, rowname_col="label")
+    .data_color(columns="Blues", palette="Blues")
+    .data_color(columns="Greens", palette="Greens")
+    .data_color(columns="YlOrRd", palette="YlOrRd")
+    .data_color(columns="PuBu", palette="PuBu")
+    .tab_header(title="Sequential Palette Comparison")
+    .tab_stubhead(label="")
+)
+```
+
+## Diverging palettes
+
+Diverging palettes emphasize deviation from a central value. Best for data with a meaningful midpoint (zero, average, threshold).
+
+| Palette Name | Description | Best For |
+|---|---|---|
+| `"RdYlGn"` | Red → yellow → green | Performance (bad→good) |
+| `"RdYlBu"` | Red → yellow → blue | Temperature anomalies |
+| `"RdBu"` | Red → blue | Two-way comparison |
+| `"PiYG"` | Pink → yellow-green | Biological data |
+| `"PRGn"` | Purple → green | Two-category contrast |
+| `"BrBG"` | Brown → blue-green | Environmental data |
+| `"RdGy"` | Red → gray | Emphasis vs. neutral |
+| `"Spectral"` | Red → yellow → blue | Rainbow-like |
+
+Here are three diverging palettes applied to data centered around zero:
+
+```{python}
+random.seed(99)
+values = [random.randint(-50, 50) for _ in range(8)]
+
+div_df = pl.DataFrame({
+    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
+    "RdYlGn": values,
+    "RdBu": values,
+    "Spectral": values,
+})
+
+(
+    GT(div_df, rowname_col="label")
+    .data_color(columns="RdYlGn", palette="RdYlGn", domain=[-50, 50])
+    .data_color(columns="RdBu", palette="RdBu", domain=[-50, 50])
+    .data_color(columns="Spectral", palette="Spectral", domain=[-50, 50])
+    .tab_header(
+        title="Diverging Palette Comparison",
+        subtitle="Same values across three palettes, domain fixed at [-50, 50]",
+    )
+    .tab_stubhead(label="")
+)
+```
+
+## Perceptually uniform palettes
+
+These palettes are designed to be equally readable across their full range, even when printed in grayscale.
+
+| Palette Name | Description | Best For |
+|---|---|---|
+| `"viridis"` | Purple → green → yellow | General purpose (default in many tools) |
+| `"plasma"` | Purple → orange → yellow | High contrast |
+| `"inferno"` | Black → red → yellow | Dark backgrounds |
+| `"magma"` | Black → purple → yellow | Dark backgrounds |
+| `"cividis"` | Blue → yellow | Color-blind friendly |
+
+All five perceptually uniform palettes, applied to the same data:
+
+```{python}
+random.seed(7)
+pu_values = random.sample(range(1, 100), 8)
+
+pu_df = pl.DataFrame({
+    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
+    "viridis": pu_values,
+    "plasma": pu_values,
+    "inferno": pu_values,
+    "magma": pu_values,
+    "cividis": pu_values,
+})
+
+(
+    GT(pu_df, rowname_col="label")
+    .data_color(columns="viridis", palette="viridis")
+    .data_color(columns="plasma", palette="plasma")
+    .data_color(columns="inferno", palette="inferno")
+    .data_color(columns="magma", palette="magma")
+    .data_color(columns="cividis", palette="cividis")
+    .tab_header(title="Perceptually Uniform Palette Comparison")
+    .tab_stubhead(label="")
+)
+```
+
+## Using the `reverse` parameter
+
+Flip any palette direction with `reverse=True`:
+
+```python
+.data_color(columns="value", palette="Blues", reverse=True)
+```
+
+This is useful when lower values should appear darker (e.g., depth, deficit).
+
+Here is an example showing the effect of reversing a palette:
+
+```{python}
+random.seed(21)
+rev_values = random.sample(range(10, 100), 6)
+
+rev_df = pl.DataFrame({
+    "label": ["A", "B", "C", "D", "E", "F"],
+    "Blues": rev_values,
+    "Blues (reversed)": rev_values,
+})
+
+(
+    GT(rev_df, rowname_col="label")
+    .data_color(columns="Blues", palette="Blues")
+    .data_color(columns="Blues (reversed)", palette="Blues", reverse=True)
+    .tab_header(title="Effect of reverse=True", subtitle="Same data, same palette, opposite direction")
+    .tab_stubhead(label="")
+)
+```
+
+## Custom palette examples
+
+You can create your own palettes by passing a list of hex color strings. Here are a few common patterns:
+
+```python
+# Traffic light: green → yellow → red
+.data_color(palette=["#27AE60", "#F1C40F", "#E74C3C"])
+
+# Corporate branding
+.data_color(palette=["#FFFFFF", "#003366"])
+
+# Grayscale
+.data_color(palette=["#F0F0F0", "#333333"])
+
+# Rainbow (use sparingly)
+.data_color(palette=["#FF0000", "#FF7F00", "#FFFF00", "#00FF00", "#0000FF", "#8B00FF"])
+```
+
+Here is a rendered comparison of custom palettes:
+
+```{python}
+random.seed(55)
+custom_values = random.sample(range(1, 100), 8)
+
+custom_df = pl.DataFrame({
+    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
+    "Traffic light": custom_values,
+    "Corporate": custom_values,
+    "Grayscale": custom_values,
+})
+
+(
+    GT(custom_df, rowname_col="label")
+    .data_color(columns="Traffic light", palette=["#27AE60", "#F1C40F", "#E74C3C"])
+    .data_color(columns="Corporate", palette=["#FFFFFF", "#003366"])
+    .data_color(columns="Grayscale", palette=["#F0F0F0", "#333333"])
+    .tab_header(title="Custom Palette Examples")
+    .tab_stubhead(label="")
+)
+```
+
+## Best practices
+
+1. **Sequential** palettes for data with a natural order (counts, amounts, scores)
+2. **Diverging** palettes for data with a meaningful center (change from baseline, deviations)
+3. **Perceptually uniform** palettes for the most accurate visual representation
+4. Use **`domain`** to set explicit bounds for consistent coloring across tables
+5. Consider **color blindness**: `"viridis"` and `"cividis"` are safe choices
+6. Limit to **2–3 colors** for custom palettes unless you have clear justification
