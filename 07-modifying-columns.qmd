@@ -428,37 +428,37 @@ A count of zero is shown as "0" without a percentage, since "0 (0.0%)" says noth
 This table shows Ontario's largest municipalities. The population change is merged into the population column, the density is moved next to it, the labels have units, and the widths are set:
 
 ```{python}
-towny_subset = (
-    pl.from_pandas(towny)
-    .select("name", "website", "land_area_km2", "population_2021", "density_2021")
-    .filter(pl.col("population_2021") > 100000)
+large_places = (
+    data.pl.towny
+    .filter(pl.col("population_2021") > 200_000)
     .sort("population_2021", descending=True)
-    .head(8)
+    .select(
+        "name",
+        "land_area_km2",
+        "population_2021",
+        "pop_change_2016_2021_pct",
+        "density_2021",
+    )
 )
 
 (
-    GT(towny_subset, rowname_col="name")
-    .cols_label(
-        website="Website",
-        land_area_km2=md("Area {{km^2}}"),
-        population_2021="Population",
-        density_2021=md("Density {{/km^2}}")
-    )
-    .cols_move(columns="density_2021", after="population_2021")
-    .cols_hide(columns="website")
-    .cols_align(align="right", columns=["population_2021", "density_2021"])
-    .cols_width(cases={
-        "land_area_km2": "120px",
-        "population_2021": "120px",
-        "density_2021": "120px",
-    })
-    .fmt_number(columns="land_area_km2", decimals=1)
-    .fmt_integer(columns="population_2021")
-    .fmt_number(columns="density_2021", decimals=1)
+    GT(large_places, rowname_col="name")
     .tab_header(
-        title="Large Ontario Municipalities",
-        subtitle="Municipalities with more than 100,000 residents (2021)"
+        title="Ontario's largest municipalities",
+        subtitle="Places with more than 200,000 people in 2021",
     )
+    .fmt_integer(columns=["population_2021", "density_2021"])
+    .fmt_percent(columns="pop_change_2016_2021_pct", decimals=1, force_sign=True)
+    .fmt_number(columns="land_area_km2", decimals=1)
+    .cols_merge(columns=["population_2021", "pop_change_2016_2021_pct"], pattern="{0} ({1})")
+    .cols_move_to_end(columns="land_area_km2")
+    .cols_label(
+        population_2021=html("Population<br>(change since 2016)"),
+        density_2021="People per {{km^2}}",
+        land_area_km2="Area ({{km^2}})",
+    )
+    .cols_width({stub: px(130), "population_2021": px(170), "density_2021": px(110), "land_area_km2": px(100)})
+    .tab_source_note("Source: 2021 Census of Population, Statistics Canada.")
 )
 ```
 
