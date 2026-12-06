@@ -326,7 +326,7 @@ income = pl.DataFrame({
 )
 ```
 
-Each column is formatted independently with the appropriate currency code: `"USD"` produces a `$` symbol, `"GBP"` produces `£`, and `"EUR"` produces `€`. Note that each `fmt_currency()` call targets a single column, so you can mix currencies freely within the same table. **Great Tables** supports over 100 currency codes, following the ISO 4217 standard.
+The two costs appear as "($320,000)" and "($95,000)". A parenthesis is harder to miss than a minus sign, and it's what readers of financial reports expect. The same argument is available in `fmt_number()`, `fmt_integer()`, and `fmt_percent()`.
 
 For accounting notation (parentheses for negative values), use `accounting=True`:
 
