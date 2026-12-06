@@ -194,9 +194,9 @@ cars_by_country = (
 )
 ```
 
-Row groups separate the two manufacturers, and column spanners group related metrics (`"Performance"` for HP and torque, `"Fuel Economy"` for city and highway MPG). Readers can compare cars within and across brands and see which columns belong together.
+In the data, the United States came first, since the first car in `gtcars` is the Ford GT. The list doesn't have to name every group. Groups that are left out follow the ones in the list, in the order they had before, so `row_group_order(["Japan"])` would move Japan to the top and leave the others as they were. A name that isn't a group raises an error.
 
-## Stubhead label
+The names in the list are the group values as they are in the data, before any formatting. For a column of numbers, they're numbers, and for a date column, they're dates.
 
 When your table has both a stub and column labels, the stub area has no label by default. The `tab_stubhead()` method adds one, clarifying what the row names represent. Let's add a `"Model"` label to the stub area of the car table:
 
