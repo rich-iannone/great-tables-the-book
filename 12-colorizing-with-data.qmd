@@ -42,3 +42,5 @@ A simple example using the built-in `exibble` dataset:
 )
 ```
 
+The cell backgrounds now form a gradient from light to dark blue, corresponding to the magnitude of each value. Text color is automatically adjusted for contrast (light text on dark backgrounds).
+
