@@ -204,7 +204,7 @@ Here the source notes are made gray and the footnotes a little smaller:
 )
 ```
 
-This example demonstrates a common pattern in research and policy tables: a primary source citation (bold), a methodological note (italic), and a data quality caveat (plain text).
+`tab_options()` also has options for the source notes: `source_notes_font_size=`, `source_notes_padding=`, `source_notes_background_color=`, and the `source_notes_border_*` options for the borders. There are no options of this kind for the footnotes, so `tab_style()` is the way to change them. @sec-styling covers `tab_style()`, and @sec-options-themes covers the options.
 
 ### Dashboard summary with data provenance
 
