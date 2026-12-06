@@ -84,17 +84,25 @@ inventory = pl.DataFrame({
 )
 ```
 
-The zeros are replaced with em dashes, so it's clear which products have no activity in each category. The nonzero values (Widget B's 200 units on order, Widget D's 15 backordered) are now easy to find.
+The 200 sleeping bags on order and the 15 backordered lanterns are now easy to find. A centered dot is a quiet choice. An em dash would also work, but if the table uses `sub_missing()` too, the two kinds of empty cell should look different, since zero and missing aren't the same thing.
 
-## Custom formatting with `fmt()`
+Only numbers are replaced. A `False` in a boolean column is left alone, even though Python treats `False == 0` as true.
 
-When the built-in formatters don't quite fit, the `fmt()` method gives you full control over cell content. It takes a Python function that receives each cell value and returns the formatted string.
+### `sub_small_vals()` and `sub_large_vals()`
 
-```python
-.fmt(
-    columns="col_name",
-    rows=None,
-    fns=lambda x: "your formatting logic"
+Some numbers are too small or too large to show as they are. A measurement below an instrument's detection limit isn't really known, and printing it as `0.003` suggests a precision that isn't there. `sub_small_vals()` replaces values between zero and `threshold=` (0.01 by default) with a pattern. The default pattern is `"<{x}"`, where `{x}` is the threshold:
+
+```{python}
+nitrate = pl.DataFrame({
+    "site": ["North well", "South well", "River intake", "Reservoir"],
+    "nitrate": [2.314, 0.003, 0.051, 0.0],
+})
+
+(
+    GT(nitrate, rowname_col="site")
+    .fmt_number(columns="nitrate", decimals=2)
+    .sub_small_vals(columns="nitrate", threshold=0.05)
+    .cols_label(nitrate="Nitrate (mg/L)")
 )
 ```
 
