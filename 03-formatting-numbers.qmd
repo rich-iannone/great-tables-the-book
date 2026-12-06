@@ -570,10 +570,14 @@ statuses = pl.DataFrame({
     "uptime": [0.9995, 0.9871, 0.9999, 0.9420],
 })
 
+def uptime_badge(x):
+    color = "seagreen" if x >= 0.999 else "darkorange" if x >= 0.98 else "firebrick"
+    return f"<span style='color: {color}; font-weight: bold;'>{x:.2%}</span>"
+
 (
-    GT(items)
-    .fmt(fns=lambda x: x.upper(), columns="item")
-    .fmt(fns=lambda x: "✓" if x > 10 else "✗", columns="count")
+    GT(statuses, rowname_col="service")
+    .fmt(uptime_badge, columns="uptime")
+    .cols_label(uptime="Uptime")
 )
 ```
 
