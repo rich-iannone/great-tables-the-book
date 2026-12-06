@@ -86,6 +86,34 @@ temp_prefix_df = pl.DataFrame({
 )
 ```
 
+## Chemical formulas
+
+Wrap chemical formulas in `%` signs to auto-subscript numbers:
+
+| Input | Output | Description |
+|---|---|---|
+| `"%H2O%"` | H₂O | Water |
+| `"%CO2%"` | CO₂ | Carbon dioxide |
+| `"%C6H12O6%"` | C₆H₁₂O₆ | Glucose |
+| `"%NaCl%"` | NaCl | Sodium chloride |
+| `"%Fe2O3%"` | Fe₂O₃ | Iron(III) oxide |
+
+Format chemical formulas using `fmt_units()` with the `%...%` syntax:
+
+```{python}
+chem_df = pl.DataFrame({
+    "formula": ["%H2O%", "%CO2%", "%C6H12O6%", "%NaCl%", "%Fe2O3%"],
+    "name": ["Water", "Carbon dioxide", "Glucose", "Sodium chloride", "Iron(III) oxide"],
+})
+
+(
+    GT(chem_df)
+    .fmt_units(columns="formula")
+    .cols_label(formula="Formula", name="Compound")
+    .tab_header(title="Chemical Formula Rendering")
+)
+```
+
 ## Greek letters
 
 Use colon-delimited names for Greek letters:
