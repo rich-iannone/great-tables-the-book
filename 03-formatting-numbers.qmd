@@ -14,7 +14,8 @@ The values in the body of a table carry most of its information, and how they ar
 
 **Great Tables** handles values in defined stages. This chapter and the next cover the formatting methods (`fmt_*()`), which turn raw data values into readable text. @sec-substitution-transformation covers the substitution methods (`sub_*()`) and custom formatting with `fmt()`. Formatting is applied first, then substitution.
 
-Formatting values may seem like a minor task, but it's where most of the decisions in a table are made, so it needs to be flexible. **Great Tables** offers many options for adjusting how values look, and you can use as few or as many of them as you need.
+This chapter corresponds to Chapter 3 (Formatting numeric values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
+:::
 
 Here's an example where we format columns and substitute missing values:
 
