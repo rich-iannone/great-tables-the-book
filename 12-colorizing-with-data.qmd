@@ -72,6 +72,8 @@ The viridis palettes are `"viridis"`, `"plasma"`, `"inferno"`, `"magma"`, and `"
 
 A list can hold any CSS colors, such as names or hex codes. With two colors, the values run from one to the other. With more, the colors are spaced evenly along the range. Here the population runs from white to a dark green:
 
+```{python}
+cities_table.data_color(columns="population_2021", palette=["white", "#1B7837"])
 ```
 
 A simple example using the built-in `exibble` dataset:
