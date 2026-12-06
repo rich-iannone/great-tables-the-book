@@ -12,6 +12,10 @@ import polars as pl
 
 `tab_style()` and `data_color()` style chosen cells. The options in this chapter style a whole part of the table at once: every column label, the heading, the lines between the rows, or the table itself. `tab_options()` sets them one by one, and the `opt_*()` methods set common groups of them with a single call. A *theme* holds a set of options, colors, and fonts that can be applied to many tables. This chapter covers the options, the `opt_*()` methods, the premade looks of `opt_stylize()`, themes, dark mode, added CSS, and pages with many tables.
 
+## The example table
+
+This table lists eight films from the competition at the Cannes Film Festival in 1994 and 1995, from the `films` dataset. It has a heading, a stub, row groups, column labels, and a source note, so the options for each of those parts can be seen. It's saved as `films_table`:
+
 ```{python}
 #| echo: false
 cars_data = (
