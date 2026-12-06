@@ -168,7 +168,7 @@ populations = (
 
 Notice how the flag column (`country_code_2`) is formatted with `fmt_flag()`, which converts ISO country codes into rendered flag icons (no image files or manual HTML needed). The population figures use `fmt_integer()` to add thousands separators, making billion-scale numbers immediately readable.
 
-Polars expressions integrate directly into **Great Tables**' row-targeting system. Where you might specify `rows=[0, 1, 2]` with integer indices, you can instead write `rows=pl.col("population") > 100_000_000` for a declarative, data-driven selection. This interoperability extends throughout the library: `tab_style()`, `fmt_*()`, and `data_color()` all accept Polars expressions for row filtering.
+Polars expressions work in **Great Tables**' row targeting. Where you might specify `rows=[0, 1, 2]` with integer indices, you can instead write `rows=pl.col("population") > 100_000_000` to select rows by their values. `fmt_*()`, `tab_style()`, and `data_color()` all accept Polars expressions for row selection.
 
 The library renders HTML by default, making it immediately usable in Jupyter, JupyterLab, VS Code notebooks, Google Colab, Quarto documents, and web frameworks like Shiny for Python, Streamlit, and FastAPI. Export to PNG is available for contexts that require images. The `as_raw_html()` method returns the HTML string for programmatic embedding (in email bodies, API responses, or custom templates).
 
