@@ -329,12 +329,14 @@ A few things are worth noting:
 - The group labels `elm_creek` and `oak_river` become "Elm Creek" and "Oak River". This changes the display only. The data, and any code that refers to the groups, still use the original values.
 - The method calls are grouped by stage to make the chain easy to read. Because the stages always run in the same order, the groups could be in any order and the table would be the same.
 
-This chapter covered the tools for handling special values and custom formatting:
+## Summary
 
-- **`sub_missing()`**: Replaces missing values with meaningful text (default: em dash)
-- **`sub_zero()`**: Replaces zero values with alternative text (default: "nil")
-- **`fmt()`**: Applies custom Python functions for arbitrary formatting logic
+This chapter covered the methods that change what a cell shows after formatting:
 
-The aim of all of these is the same: readers should be able to tell what every cell means, including cells where data is missing or unusual.
+- **Stages.** Formatting runs first, then substitution, then text transformation, whatever the order of the calls. Substitutions check the original values, and text transformations work on the text.
+- **Missing values and zeros.** `sub_missing()` replaces missing values, with an em dash by default. `sub_zero()` replaces zeros, with "nil" by default.
+- **Very small and very large values.** `sub_small_vals()` and `sub_large_vals()` replace values past a threshold with patterns like "<0.01" and "≥1e+12".
+- **Chosen values.** `sub_values()` replaces values that match a list, a regular expression, or a function.
+- **Changing the text.** `text_replace()`, `text_case_match()`, `text_case_when()`, and `text_transform()` change the text in the body, stub, row group labels, and column labels. They receive the text as it will be written, with characters like `&` escaped.
 
-@sec-modifying-columns covers the columns themselves: their labels, widths, alignment, ordering, and visibility.
+@sec-modifying-columns covers the columns themselves: their labels, widths, alignment, order, and visibility.
