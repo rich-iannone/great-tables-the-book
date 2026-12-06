@@ -266,18 +266,12 @@ years = (
 )
 ```
 
-The first source note documents the extraction timestamp (bold for emphasis), so anyone viewing the dashboard knows exactly how current the data is. The second note defines the time periods. This matters most for automated reports that are generated on a schedule. Readers need to know whether they're looking at last week's numbers or last month's.
+A few things are worth noting:
 
-## Best practices for source notes
-
-When adding source notes to your tables, consider these guidelines:
-
-1. **Always cite your sources**: Even for internal data, note the system or report it came from
-2. **Include temporal context**: When was the data collected or last updated?
-3. **Note methodological caveats**: Are values estimated, adjusted, or preliminary?
-4. **Use rich formatting strategically**: Bold for source names, italic for notes, links for references
-5. **Order by importance**: Primary source first, then methodology notes, then caveats
-6. **Keep it concise**: Source notes should give the context readers need, not long explanations
+- The change is computed from the year's open and close, so the column label's footnote says so. Without it, a reader might take it for the change from one year's close to the next.
+- The lows of 2020 and 2025 are marked with their dates. The dates came from the data, as the days of the lowest price in each year.
+- The years in which the index fell, 2018 and 2022, share one note, with marks on their row labels. The rows are chosen with an expression on the `change` column, and `placement="right"` puts the marks after the years.
+- The source notes are in gray, so the footnotes stand out more than the notes about the method.
 
 ## Summary
 
