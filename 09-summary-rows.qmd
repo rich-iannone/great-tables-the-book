@@ -48,3 +48,9 @@ monthly = (
 )
 ```
 
+`fns=` is a dictionary. Each key is the label of a summary row, shown in the stub, and each value is a Polars expression that computes the row. The rows appear in the order of the dictionary.
+
+The expression is run on the table's data with `select()`, so it can use anything that works there. It has to give one row, and the names of its columns decide where the values go. Here `pl.col(*types, "total").sum()` gives one value for each of the five columns, under each column's own name. A table column that the expression doesn't return gets `missing_text=` in the summary row. A selector like `cs.numeric()` from `polars.selectors` picks every numeric column.
+
+The "Total" column on the right is a summary *column*, computed in Polars with `pl.sum_horizontal()` before the table was made. It's an ordinary column of the data, so the grand summary rows summarize it too.
+
