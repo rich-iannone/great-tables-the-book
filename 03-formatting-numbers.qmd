@@ -335,12 +335,10 @@ The two costs appear as "($320,000)" and "($95,000)". A parenthesis is harder to
 `fmt_bytes()` formats a count of bytes as a file or memory size, choosing the unit for each value. The `standard=` argument picks between decimal units (kB, MB, GB, each 1,000 times the last) and binary units (KiB, MiB, GiB, each 1,024 times the last). This table formats the same sizes both ways:
 
 ```{python}
-financials = pl.DataFrame({
-    "quarter": ["Q1", "Q2", "Q3", "Q4"],
-    "revenue": [125000, 118000, 132000, 145000],
-    "expenses": [-98000, -115000, -105000, -110000],
-    "profit": [27000, 3000, 27000, 35000],
-})
+files = pl.DataFrame({
+    "file": ["notes.txt", "report.pdf", "photo.png", "archive.zip", "video.mp4"],
+    "decimal": [1024, 245760, 3145728, 52428800, 1073741824],
+}).with_columns(binary=pl.col("decimal"))
 
 (
     GT(financials, rowname_col="quarter")
