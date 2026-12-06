@@ -193,9 +193,23 @@ measurements = pl.DataFrame({
 
 The main parts of the notation are these:
 
-## Country flags
+- `^` makes an exponent and `_` makes a subscript: `m s^-1` gives m s⁻¹, and `E_h` gives E with a subscript h. A unit can have both, as in `t_i^2.5`.
+- Units are separated by spaces. A `/` before a unit, as in `kg /m^3`, gives the unit a negative exponent (kg m⁻³). A `/` with spaces on both sides, as in `ug / L`, is shown as a slash (µg/L).
+- `u` before a unit means micro, so `ug` gives µg and `umol` gives µmol.
+- `degC` and `degF` give °C and °F.
+- Names between colons give symbols: `:ohm:` gives Ω, `:angstrom:` gives Å, and `:permille:` gives ‰. Greek letters work the same way, as in `:mu:`.
+- Text between `%` signs is read as a chemical formula, so `g/L %C6H12O6%` gives g/L C₆H₁₂O₆.
+- `x10^3 kg` gives ×10³ kg.
+- Markdown-style `*` and `**` make text italic or bold, so `*m*^**2**` gives an italic m with a bold exponent.
 
-### `fmt_flag()`
+@sec-appendix-units lists every part of the notation. The same notation works in column labels, inside `{{ }}`, which @sec-modifying-columns covers. It also works in `fmt_markdown()` cells, as mentioned earlier.
+
+### `define_units()`
+
+`define_units()` reads a string of units notation outside a table. Its `.to_html()` method gives the HTML, which you can put in a title or a note with `html()`:
+
+```{python}
+from great_tables import define_units
 
 The `fmt_flag()` method converts ISO 3166-1 country codes into circular flag icons. Most readers recognize a flag faster than a two- or three-letter code.
 
