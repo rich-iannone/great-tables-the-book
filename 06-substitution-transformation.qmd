@@ -124,9 +124,17 @@ ecoli = pl.DataFrame({
 )
 ```
 
-Here, positive improvements get a `+` prefix, zero shows an em dash, and negative values display naturally. The lambda function handles all three cases in a single expression.
+In both methods, the threshold is written in its shortest form: `0.05`, `1000`, or `1e+12`. It isn't formatted like the column. If you want "2,419.6" with a comma, write it into the pattern yourself and leave out `{x}`.
 
-The `fmt()` method is also useful for highly domain-specific formats that no built-in function handles. Here we format gene expression fold changes with directional arrows and magnitude multipliers:
+### `sub_values()`
+
+`sub_values()` replaces any values you choose. There are three ways to pick them:
+
+- `values=` takes a value or a list of values to match exactly.
+- `pattern=` takes a regular expression, which is searched for in text values.
+- `fn=` takes a function that gets each value and returns `True` for those to replace.
+
+Every match is replaced by `replacement=`. Surveys often use codes like these for answers that aren't numbers:
 
 ```{python}
 genes = pl.DataFrame({
