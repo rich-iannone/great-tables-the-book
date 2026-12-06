@@ -402,7 +402,9 @@ The header is gone, and so is the second source note (positions count from `0`).
 
 ## Putting it all together
 
-Let's combine the components covered in this chapter to build a single table that uses nearly every structural element we've discussed. We'll aggregate the `pizzaplace` dataset to summarize sales by pizza type and size, then construct a table with a header, row groups, a stub with a stubhead label, column spanners, formatted values, and a source note:
+Let's combine the parts covered in this chapter in one table. We'll summarize the `pizzaplace` dataset by pizza type and size, then build a table with a header, row groups, a stub with a stubhead label, a spanner, formatted values, a footnote, and a source note.
+
+Pizza sizes have a natural order (S, M, L, XL, XXL) that alphabetical sorting would scramble. Casting the `size` column to a Polars `Enum` with the sizes in order makes `sort()` use that order:
 
 ```{python}
 pizza_summary = (
