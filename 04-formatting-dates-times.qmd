@@ -110,9 +110,12 @@ time_demo = pl.DataFrame({
 })
 
 (
-    GT(intl_dates, rowname_col="country")
-    .fmt_date(columns="event_date", date_style="m_day_year")
-    .cols_label(event_date="Event Date")
+    GT(time_demo)
+    .fmt_time(columns="iso", time_style="iso")
+    .fmt_time(columns="Hm", time_style="Hm")
+    .fmt_time(columns="hm", time_style="hm")
+    .fmt_time(columns="Bhm", time_style="Bhm")
+    .fmt_time(columns="h", time_style="h")
 )
 ```
 
