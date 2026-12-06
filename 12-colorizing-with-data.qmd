@@ -44,3 +44,11 @@ A simple example using the built-in `exibble` dataset:
 
 The cell backgrounds now form a gradient from light to dark blue, corresponding to the magnitude of each value. Text color is automatically adjusted for contrast (light text on dark backgrounds).
 
+#### Choosing palettes
+
+**Great Tables** supports many named color palettes. Some popular options:
+
+- **Sequential**: `"Blues"`, `"Greens"`, `"Reds"`, `"Purples"`, `"YlOrRd"`, `"viridis"`, `"plasma"`
+- **Diverging**: `"RdYlGn"`, `"RdBu"`, `"PiYG"` (good for positive/negative values)
+- **Custom**: Pass a list of color strings like `["#FF0000", "#FFFF00", "#00FF00"]`
+
