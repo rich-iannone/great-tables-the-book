@@ -72,10 +72,21 @@ Only use `escape=False` on text you control. The output of a function given to `
 
 `fmt_markdown()` reads each cell as Markdown and renders it. Emphasis, links, and code spans work, and so do lists:
 
-```python
-.fmt_markdown(
-    columns="col_name",
-    rows=None
+```{python}
+products = pl.DataFrame({
+    "product": ["**Trail** backpack", "*Day* pack", "Hip pack"],
+    "details": [
+        "Rain cover included. See the [size guide](https://example.com/sizes).",
+        "- 22 L capacity\n- Laptop sleeve\n- Two side pockets",
+        "Fits a phone, keys, and a `500 mL` bottle.",
+    ],
+    "price": [129, 79, 35],
+})
+
+(
+    GT(products, rowname_col="product")
+    .fmt_markdown(columns=["product", "details"])
+    .fmt_currency(columns="price", decimals=0)
 )
 ```
 
