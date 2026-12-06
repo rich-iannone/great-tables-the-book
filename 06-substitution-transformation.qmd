@@ -101,6 +101,20 @@ inventory = pl.DataFrame({
 )
 ```
 
+The zeros are replaced with em dashes, so it's clear which products have no activity in each category. The nonzero values (Widget B's 200 units on order, Widget D's 15 backordered) are now easy to find.
+
+## Custom formatting with `fmt()`
+
+When the built-in formatters don't quite fit, the `fmt()` method gives you full control over cell content. It takes a Python function that receives each cell value and returns the formatted string.
+
+```python
+.fmt(
+    columns="col_name",
+    rows=None,
+    fns=lambda x: "your formatting logic"
+)
+```
+
 ## Combining substitution and formatting
 
 The order in which you chain these methods matters. The general rule is: *format first, then substitute*. Formatting methods like `fmt_number()` work on the raw data values, and substitution methods like `sub_missing()` work on the display text. Since missing values (`None`) typically can't be formatted as numbers, calling `sub_missing()` before `fmt_number()` would only work if the formatting step knows to skip already-substituted cells.
