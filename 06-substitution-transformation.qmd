@@ -64,3 +64,15 @@ lab_results = pl.DataFrame({
 )
 ```
 
+### `sub_zero()`
+
+Zero values deserve special attention. In many contexts, a zero carries a specific meaning, but in others it represents the absence of a quantity and might be better displayed as a dash or empty cell. The `sub_zero()` method handles this.
+
+```python
+.sub_zero(
+    columns=None,
+    rows=None,
+    zero_text="nil"        # Replacement text (default: "nil")
+)
+```
+
