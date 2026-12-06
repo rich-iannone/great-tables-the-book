@@ -77,6 +77,8 @@ intl_dates = pl.DataFrame({
 )
 ```
 
+All four rows share the same underlying date (`2025-06-15`), but the formatted output adapts to the specified style. To use different locales per row, you can format date columns separately or use a different locale for each table.
+
 ## Combined datetime formatting
 
 ### `fmt_datetime()`
