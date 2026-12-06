@@ -397,9 +397,10 @@ outline = pl.DataFrame({
 })
 
 (
-    GT(file_sizes, rowname_col="file")
-    .fmt_bytes(columns="size_bytes", standard="binary")
-    .cols_label(size_bytes="File Size")
+    GT(outline, groupname_col="kind")
+    .fmt_roman(columns="number", rows=pl.col("kind") == "Parts")
+    .fmt_index(columns="number", rows=pl.col("kind") == "Appendices")
+    .cols_label(number="", title="Title")
 )
 ```
 
