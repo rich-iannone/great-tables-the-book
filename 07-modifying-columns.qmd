@@ -114,13 +114,13 @@ As a reminder, units are separated by spaces, `^` makes an exponent, `_` makes a
 )
 ```
 
-This is especially useful when labels are generated dynamically or come from a configuration file.
+The function only gets each column's name, not its current label. So `cols_label_with()` replaces any labels set before it. Call it first, and then use `cols_label()` for the labels the function can't make, as here.
 
-## Column widths
+`columns=` limits the function to some columns. It takes a name, a list of names, or a Polars selector, as in `cols_label_with(cs.starts_with("pop"), str.upper)`. The function can also return `md()` or `html()`.
 
-### `cols_width()`
+### `cols_label_rotate()`
 
-By default, **Great Tables** auto-sizes columns based on their content. While this often works well, you sometimes need explicit control. The `cols_width()` method lets you set widths using pixels or percentages.
+A table with many narrow columns, like a sports league table, often has labels that are much wider than the values below them. `cols_label_rotate()` turns the labels so that they read from bottom to top:
 
 ```python
 .cols_width(
