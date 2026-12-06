@@ -1,3 +1,7 @@
+---
+jupyter: great-tables-book
+---
+
 # Introduction {#sec-introduction}
 
 ```{python}
