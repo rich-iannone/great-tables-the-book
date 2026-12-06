@@ -215,15 +215,8 @@ Column names in a DataFrame are often short and written for code (`mfr`, `msrp`)
 
 ```{python}
 (
-    GT(
-        pl.from_pandas(gtcars).select("mfr", "model", "msrp").head(5)
-    )
-    .tab_source_note(
-        source_note=md("Data from [edmunds.com](https://www.edmunds.com), 2015.")
-    )
-    .tab_source_note(
-        source_note=md("*Prices shown are MSRP in USD.*")
-    )
+    GT(gtcars_mini)
+    .cols_label(mfr="Manufacturer", model="Model", msrp="MSRP")
 )
 ```
 
