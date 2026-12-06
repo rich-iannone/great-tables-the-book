@@ -553,3 +553,55 @@ The `mfr` column is used for grouping (creating the Ferrari, Lamborghini, etc. r
 
 Let's combine the components covered in this chapter to build a single table that uses nearly every structural element we've discussed. We'll aggregate the `pizzaplace` dataset to summarize sales by pizza type and size, then construct a table with a header, row groups, a stub with a stubhead label, column spanners, formatted values, and a source note:
 
+```{python}
+pizza_summary = (
+    pl.from_pandas(pizzaplace)
+    .filter(pl.col("type").is_in(["classic", "veggie"]))
+    .group_by("type", "size")
+    .agg(
+        pl.len().alias("orders"),
+        pl.col("price").sum().alias("revenue"),
+        pl.col("price").mean().alias("avg_price"),
+    )
+    .sort("type", "size")
+)
+
+(
+    GT(pizza_summary, rowname_col="size", groupname_col="type")
+    .tab_header(
+        title=md("**Pizza Sales Summary**"),
+        subtitle="Classic and Veggie varieties, 2015"
+    )
+    .tab_spanner(
+        label="Sales Metrics",
+        columns=["orders", "revenue"]
+    )
+    .tab_spanner(
+        label="Pricing",
+        columns="avg_price"
+    )
+    .cols_label(
+        orders="Orders",
+        revenue="Revenue",
+        avg_price="Avg. Price"
+    )
+    .fmt_integer(columns="orders")
+    .fmt_currency(columns=["revenue", "avg_price"])
+    .tab_stubhead(label="Size")
+    .tab_source_note(
+        source_note=md("Data from the `pizzaplace` dataset in **Great Tables**")
+    )
+    .opt_align_table_header(align="left")
+)
+```
+
+This table demonstrates:
+
+- a header with title and subtitle
+- row groups (pizza types) with a stub (sizes)
+- a stubhead label
+- column spanners grouping related metrics
+- custom column labels
+- formatted values (integers and currency)
+- a source note in the footer
+
