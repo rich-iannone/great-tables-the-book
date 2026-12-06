@@ -56,7 +56,7 @@ Charts and graphs do a different job. They are good at showing the shape of a di
 
 ## A short history of tabular presentation
 
-Tables are very old. The earliest known examples are on Babylonian clay tablets from about 2000 BCE: multiplication tables, tables of reciprocals, and astronomical ephemerides that tracked planetary motion (Neugebauer, 1957, and Robson, 2008). They had rows, columns, and headers, and readers found a value by looking up its row and its column. Every spreadsheet, DataFrame, and database table today uses the same layout, with rows for cases and columns for attributes.
+Tables are very old. Some of the oldest surviving examples are clay tablets from Mesopotamia. More than 4,000 years ago, scribes there were recording accounts in rows and columns with headings, and students learned arithmetic from tables of multiplication and reciprocals (Robson, 2008). Much later, Babylonian astronomers computed long tables of the positions of the moon and planets (Neugebauer, 1957). A reader of any of these found a value by looking up its row and its column. Every spreadsheet, DataFrame, and database table today uses the same layout, with rows for cases and columns for attributes.
 
 The format has lasted because of how people read space. Each cell gets its meaning from two positions at once: the row it's in and the column it's in. Position does the work that connecting words do in prose ("the population of France in 2020 was..."), so a table doesn't need them.
 
