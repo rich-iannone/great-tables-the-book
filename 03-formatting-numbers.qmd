@@ -660,7 +660,13 @@ Each column has a format chosen for what the reader needs from it:
 
 This chapter covered the formatters for numbers:
 
-Some general points:
+- `fmt_number()` and `fmt_integer()` for plain numbers, including compact suffixes, significant figures, and digit grouping with `system=` and `min_sep_threshold=`
+- `fmt_percent()` and `fmt_partsper()` for proportions
+- `fmt_scientific()`, `fmt_engineering()`, and `fmt_number_si()` for values that span many orders of magnitude
+- `fmt_currency()` for money, including accounting notation
+- `fmt_bytes()` for file and memory sizes
+- `fmt_fraction()`, `fmt_roman()`, `fmt_index()`, and `fmt_tf()` for fractions, numerals, letters, and true/false values
+- `fmt()` for formatting with your own function, and `vals` for formatting values outside a table
 
 1. **Formatting doesn't change your data.** It only affects how values are displayed.
 2. **Target precisely** with `columns` and `rows` parameters
