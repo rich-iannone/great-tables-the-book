@@ -56,3 +56,5 @@ pandas_data = pd.DataFrame({
 )
 ```
 
+The result is identical to the Polars version. You can use whichever DataFrame library you already use. **Great Tables** handles both.
+
