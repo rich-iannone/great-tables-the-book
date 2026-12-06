@@ -470,11 +470,11 @@ measurements = pl.DataFrame({
 )
 ```
 
-Each value displays with exactly three significant figures, regardless of its magnitude. This is particularly important in scientific contexts where precision should reflect the accuracy of the measurement, not an arbitrary number of decimal places.
+With `decimals=2`, the mass would show as "0.00" and the voltage as "3,300,000.00". With `n_sigfig=3`, each value shows only the digits that carry information.
 
-### Decorating values with `pattern`
+### Decorating values with `pattern=`
 
-The `pattern` parameter lets you wrap formatted values in additional text. Use `{x}` as a placeholder for the formatted value:
+`pattern=` puts text around the formatted value. The placeholder `{x}` stands for the value, and everything else is kept as written:
 
 ```{python}
 temps = pl.DataFrame({
