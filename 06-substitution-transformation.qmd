@@ -15,7 +15,8 @@ Formatting turns values into text, but some values shouldn't be shown as they ar
 ::: {.callout-note}
 ## In the **gt** book
 
-## Substitution functions
+This chapter corresponds to Chapter 5 (Substitution and text transformation) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
+:::
 
 ### `sub_missing()`
 
