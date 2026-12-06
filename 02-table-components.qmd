@@ -429,26 +429,23 @@ pizza_summary = (
     GT(pizza_summary, rowname_col="size", groupname_col="type")
     .tab_header(
         title=md("**Pizza Sales Summary**"),
-        subtitle="Classic and Veggie varieties, 2015"
+        subtitle="Classic and veggie pizzas sold in 2015"
     )
-    .tab_spanner(
-        label="Sales Metrics",
-        columns=["orders", "revenue"]
-    )
-    .tab_spanner(
-        label="Pricing",
-        columns="avg_price"
-    )
+    .tab_stubhead(label="Size")
+    .tab_spanner(label="Sales", columns=["pizzas", "revenue"])
     .cols_label(
-        orders="Orders",
+        pizzas="Pizzas Sold",
         revenue="Revenue",
         avg_price="Avg. Price"
     )
-    .fmt_integer(columns="orders")
+    .fmt_integer(columns="pizzas")
     .fmt_currency(columns=["revenue", "avg_price"])
-    .tab_stubhead(label="Size")
+    .tab_footnote(
+        footnote="Mean price paid per pizza.",
+        locations=loc.column_labels(columns="avg_price")
+    )
     .tab_source_note(
-        source_note=md("Data from the `pizzaplace` dataset in **Great Tables**")
+        source_note=md("Data from the `pizzaplace` dataset in **Great Tables**.")
     )
     .opt_align_table_header(align="left")
 )
