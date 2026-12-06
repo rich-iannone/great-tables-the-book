@@ -2,3 +2,11 @@
 jupyter: great-tables-book
 ---
 
+# Summary rows {#sec-summary-rows}
+
+```{python}
+#| echo: false
+from great_tables import GT, data, loc, style, vals
+import polars as pl
+```
+
