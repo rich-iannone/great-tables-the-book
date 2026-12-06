@@ -46,3 +46,17 @@ Let's apply style 1 with a blue color theme to see the effect:
 )
 ```
 
+The table receives a coordinated set of colors, borders, and background fills in the blue family. Available colors include `"blue"`, `"cyan"`, `"pink"`, `"green"`, `"red"`, and `"gray"`. Styles range from 1 (subtle) to 6 (more prominent).
+
+Here's the same table with a different style and color to show the variety:
+
+```{python}
+(
+    GT(cars_data.head(5), rowname_col="model")
+    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", currency="USD")
+    .opt_stylize(style=3, color="green")
+)
+```
+
