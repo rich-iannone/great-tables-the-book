@@ -18,7 +18,13 @@ warnings.filterwarnings("ignore", message=r"Rendering table with \.cols_width\(\
 
 The previous chapters were about the values in the cells. This chapter is about the columns that hold them: their labels, widths, alignment, order, and visibility. It also covers merging two or more columns into one, which is how a table shows a range like "10–20" or a value with its uncertainty like "12.3 ± 0.4".
 
-**Great Tables** has several methods for working with columns. You've already seen `cols_label()` and `cols_hide()` in @sec-table-components. This chapter covers them in more depth and introduces methods for setting widths, controlling alignment, and reordering columns.
+None of these methods change the data. A column keeps its name in the DataFrame, and you always use that name to refer to it in later method calls, whatever its label says and wherever it has been moved.
+
+::: {.callout-note}
+## In the **gt** book
+
+This chapter corresponds to Chapter 6 (Modifying columns) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/).
+:::
 
 ## Column labels
 
