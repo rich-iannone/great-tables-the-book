@@ -255,7 +255,7 @@ Let's take a few columns from `gtcars` and put the performance figures under one
 )
 ```
 
-The six performance-related columns are now grouped under a single `"performance"` header that spans across them. This immediately communicates to readers that these columns form a related cluster, separate from identifying information like model, year, and body style.
+The six performance columns are now grouped under "Performance", separate from the year and body style. With the default `gather=True`, columns given to a spanner are moved next to each other if they aren't already, so the spanner always covers one block of columns.
 
 With the default `gather=True` option, columns selected for a particular spanner will be moved so that there is no separation between them. This behavior ensures the spanner visually covers a contiguous block of columns.
 
