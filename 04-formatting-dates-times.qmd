@@ -18,9 +18,7 @@ Dates and times are hard to show well because there are so many correct ways to 
 This chapter corresponds to the first half of Chapter 4 (Formatting dates, text, and special values) of [*Creating Effective Display Tables with the **gt** Package*](https://rich-iannone.github.io/gt-effective-display-tables/). The second half is covered in @sec-formatting-text.
 :::
 
-We'll start with dates, times, and datetimes, where the main question is which of many valid formats to use for a value. Then we cover Markdown formatting and images, followed by the formatters for country flags and icons. Finally, we cover `fmt_units()`, which typesets physical units.
-
-## Date formatting
+## Dates
 
 ### `fmt_date()`
 
