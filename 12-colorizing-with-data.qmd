@@ -128,12 +128,25 @@ With `domain=` too, the two sides are scaled separately: the low end of the doma
 
 A symmetric domain shows the size of each change fairly, with a loss of 2% as strong as a gain of 2%. Separate sides show more detail when the changes are mostly on one side, but a small loss can then look as strong as a large gain. Say which one a table uses, in a source note.
 
+## Coloring across rows
+
+By default, the domain comes from each column. With `direction="row"`, it comes from each row instead, and each row is colored on its own scale. This is for tables where each row measures something different. Here each row of the `illness` dataset is a lab test of one patient, over seven days in the hospital, and the tests have different units:
+
+```{python}
+days = [f"day_{d}" for d in range(3, 10)]
+
+labs = (
+    data.pl.illness
+    .filter(pl.col("test").is_in(["ALT", "AST", "CREA", "BUN", "BNP", "TnI", "CRP"]))
+    .select("test", "units", *days)
+)
+
 (
-    GT(pl.from_pandas(exibble).select("row", "num").drop_nulls(), rowname_col="row")
-    .data_color(
-        columns="num",
-        palette="Blues"
-    )
+    GT(labs, rowname_col="test")
+    .fmt_number(columns=days, n_sigfig=3)
+    .sub_missing(columns=days, missing_text="")
+    .cols_label(cases={day: f"Day {day[4:]}" for day in days}, units="Units")
+    .data_color(columns=days, palette="Oranges", direction="row", na_color="#F2F2F2")
 )
 ```
 
