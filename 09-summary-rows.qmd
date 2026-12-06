@@ -134,3 +134,11 @@ def fmt_count_or_pct(x):
 )
 ```
 
+Milton grew by more than 300%, but Halton as a whole grew by 59.0%. The mean of the four rates in Halton would be over 100%.
+
+This table also needed two formats in one summary row: whole numbers for the populations and a percentage for the change. A summary row has a single `fmt=`, which is applied to every value in it. `summary_rows()` has a `columns=` argument, but it isn't supported yet and raises an error. Calling `summary_rows()` a second time with the same label doesn't help either, since the second call's values replace the first row's.
+
+The way around this is a function of your own that chooses the format from the value, like `fmt_count_or_pct()`. It works here because the populations are integers and the change is a float. It wouldn't work for a mean of populations, which is also a float.
+
+Callable functions are another way to compute summaries, but only for pandas and PyArrow data. A callable in `fns=` gets the data (the group's rows, for `summary_rows()`) and returns the summary. For pandas, it returns a Series, as in `lambda df: df[["hp", "trq"]].mean()`. With Polars data, use expressions.
+
