@@ -412,22 +412,20 @@ Past 26, `fmt_index()` continues by repeating letters ("AA", "BB", and so on). S
 
 Boolean columns display as "True" and "False" by default. `fmt_tf()` replaces them with words or symbols. The `tf_style=` argument selects a pair:
 
-Available `tf_style` options include:
-
-| Style | True | False |
+| `tf_style` | True | False |
 |---|---|---|
 | `"true-false"` | true | false |
 | `"yes-no"` | yes | no |
 | `"up-down"` | up | down |
-| `"check-mark"` | ✓ | ✗ |
-| `"circles"` | ● | ○ |
+| `"check-mark"` | ✔ | ✘ |
+| `"circles"` | ● | ⭘ |
 | `"squares"` | ■ | □ |
 | `"diamonds"` | ◆ | ◇ |
 | `"arrows"` | ↑ | ↓ |
 | `"triangles"` | ▲ | ▼ |
 | `"triangles-lr"` | ▶ | ◀ |
 
-Let's put this to use with a feature comparison table. We'll format boolean columns using the check-mark style and apply color to make the distinction between supported and unsupported features immediately visible:
+Symbols are well suited to feature comparisons, where readers scan for gaps. The `colors=` argument takes up to three colors, for true, false, and missing values, and `na_val=` sets the text for missing values:
 
 ```{python}
 features = pl.DataFrame({
