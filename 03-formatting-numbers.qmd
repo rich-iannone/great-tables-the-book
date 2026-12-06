@@ -649,7 +649,7 @@ total_text = vals.fmt_number([total_2025], compact=True, n_sigfig=3)[0]
 )
 ```
 
-The HTML `<span>` tag with an inline `style` attribute lets us apply color directly to cell text. This works, but use it sparingly. For more systematic styling, the `tab_style()` method (covered in @sec-styling) provides a cleaner, more maintainable approach. Reserve `fmt()` with HTML for cases where the formatting logic depends on the cell value itself.
+Each column has a format chosen for what the reader needs from it:
 
 ## Summary
 
