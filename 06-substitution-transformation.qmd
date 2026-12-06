@@ -2,3 +2,12 @@
 jupyter: great-tables-book
 ---
 
+# Substitution and transformation {#sec-substitution-transformation}
+
+```{python}
+#| echo: false
+from great_tables import GT, md, html, style, loc
+from great_tables.data import exibble
+import polars as pl
+```
+
