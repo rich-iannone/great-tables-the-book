@@ -10,7 +10,7 @@ from great_tables import GT, data, loc, md, style
 import polars as pl
 ```
 
-Source notes tell readers where the data came from, when it was collected, and what caveats apply. Without them, readers can't tell how far to trust a table, however well it's formatted.
+Some things a reader needs to know don't fit in a table's cells or labels. A column label might need a definition, a value might need an explanation, and the whole table needs to say where its data came from. The *footer* at the bottom of the table holds two kinds of notes for this. *Footnotes* are tied to particular parts of the table by marks, like the small numbers in a printed book. *Source notes* apply to the whole table and have no marks. When a table has both, the footnotes come first.
 
 In **Great Tables**, source notes live in the footer area at the bottom of the table. They carry no footnote marks (they apply to the entire table, not individual cells) and appear in the order they are added. This chapter covers how to add, format, and style source notes effectively.
 
