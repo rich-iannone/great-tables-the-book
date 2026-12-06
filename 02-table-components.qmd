@@ -1,3 +1,7 @@
+---
+jupyter: great-tables-book
+---
+
 # Table components {#sec-table-components}
 
 ```{python}
