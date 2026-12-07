@@ -84,17 +84,17 @@ The `show()` method shows a table from anywhere, including a script run from the
 cars_tbl.show()
 ```
 
-The returned string is a self-contained HTML fragment with inline CSS styles. It doesn't depend on external stylesheets, so it can be used in any HTML context.
+With the default, `target="auto"`, a table in a notebook is shown in the notebook, and a table shown from a script opens in the web browser. `target="notebook"` and `target="browser"` choose one of them. In a notebook, `show()` places the table in an iframe, so the notebook's CSS can't change how it looks. In the browser, the table is written to a page of its own and served once, so the page can be opened without a web server of your own.
 
-### `save()` to HTML files
+### In Quarto
 
-Use `save()` with an `.html` extension to write a complete HTML file:
+A Quarto document shows a table in the same way as a notebook. The last expression of a cell is shown, and the table's look is kept. Quarto's own processing of HTML tables would restyle a table, so **Great Tables** tells Quarto not to process them. A document can also turn the processing off for all of its tables with this option in its front matter:
 
-```python
-table.save("my_table.html")
+```yaml
+html-table-processing: none
 ```
 
-The resulting HTML file is self-contained and can be opened in any browser. This is useful for sharing tables via email, uploading to web servers, or archiving.
+This book uses that option. For one table, `tab_options(quarto_disable_processing=True)` does the same.
 
 ## PNG image output
 
