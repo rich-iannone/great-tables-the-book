@@ -150,9 +150,35 @@ The x values only affect line plots. Bar plots and box plots ignore them.
 
 ### One value per cell
 
-### Reference lines
+A plain numeric column also works. Each cell then gets a plot of its single value, and all the cells share one scale with a zero line, so the plots can be compared down the column. Here are the 1996 to 2021 population changes for six municipalities, three that shrank and three that grew:
 
-A reference line adds a horizontal marker at a meaningful value, such as the mean, a target, or a threshold. Let's add a mean reference line to the revenue trend nanoplots so readers can see which data points are above or below average:
+```{python}
+towns = ["Timmins", "Sault Ste. Marie", "Thunder Bay", "Milton", "Brampton", "Vaughan"]
+
+growth = (
+    data.pl.towny
+    .filter(pl.col("name").is_in(towns))
+    .sort("population_2021")
+    .select(
+        "name",
+        pl.concat_list(pop_cols).alias("trend"),
+        ((pl.col("population_2021") / pl.col("population_1996") - 1) * 100).alias("change"),
+    )
+)
+
+(
+    GT(growth, rowname_col="name")
+    .fmt_nanoplot(columns="change", plot_type="bar")
+    .cols_label(trend="1996 to 2021", change="Change (%)")
+    .cols_hide(columns="trend")
+)
+```
+
+Timmins, Sault Ste. Marie, and Thunder Bay lost between 4% and 13% of their people. Milton grew by more than 300%. With `plot_type="line"`, each value is drawn as a line ending in a point.
+
+## Line plots
+
+The line plot is the default plot type. It suits values that follow each other in order, like a time series. Its three layers can each be turned off, and the line can be curved or straight. Here's the `towny` table with straight lines and no shaded area:
 
 ```{python}
 (
