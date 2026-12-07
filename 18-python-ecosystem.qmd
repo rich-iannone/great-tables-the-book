@@ -42,9 +42,10 @@ towns = (
     )
 )
 
-**Great Tables** accepts both Polars DataFrames and Pandas DataFrames as input. Throughout this book, we've primarily used Polars, but Pandas works equally well:
+GT(towns)
+```
 
-### Polars workflow
+`to_pandas()` and `to_arrow()` give the same data as a Pandas DataFrame and a PyArrow table. `GT()` makes the same table from either one:
 
 ```{python}
 # Direct Polars DataFrame
