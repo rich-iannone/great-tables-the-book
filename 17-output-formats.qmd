@@ -68,17 +68,20 @@ Each method returns a new table, so adding the colors leaves `cars_plain` as it 
 
 A table that is the last expression in a notebook cell is shown as HTML. This works in Jupyter, VS Code notebooks, Colab, marimo, and other notebooks that show HTML output. Nothing else needs to be called.
 
-The `as_raw_html()` method returns the complete HTML markup as a string. This is useful for embedding tables in web applications, HTML email bodies, or any context where you need the raw HTML:
+To show a table from the middle of a cell, or from a loop, pass it to `display()`:
 
 ```python
-table = (
-    GT(cars, rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-)
+for maker in ["BMW", "Porsche"]:
+    rows = cars.filter(pl.col("mfr") == maker).drop("mfr")
+    display(GT(rows, rowname_col="model").tab_header(maker))
+```
 
-html_string = table.as_raw_html()
+### With `show()`
+
+The `show()` method shows a table from anywhere, including a script run from the command line:
+
+```python
+cars_tbl.show()
 ```
 
 The returned string is a self-contained HTML fragment with inline CSS styles. It doesn't depend on external stylesheets, so it can be used in any HTML context.
