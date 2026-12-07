@@ -135,19 +135,20 @@ fall_2008 = (
 )
 
 (
-    GT(distributions, rowname_col="test")
-    .fmt_nanoplot(columns="scores", plot_type="bar")
-    .fmt_integer(columns="n")
-    .cols_label(scores="Score Distribution", n="Count")
-    .tab_header(title="Assessment Score Distributions")
+    GT(fall_2008, rowname_col="month")
+    .fmt_nanoplot(
+        columns="daily",
+        options=nanoplot_options(data_line_type="straight"),
+    )
+    .cols_label(daily="Daily close")
 )
 ```
 
-The bar plots reveal that Test A has consistently high scores, Test B has a tight cluster of moderate scores, and Test C has a wide spread of values.
+The gaps between points are wider over weekends and holidays, when the market was closed. Note how the struct is built. The `agg()` call collects the dates and the closing values into two separate lists, and `pl.struct()` combines them afterward. Building the struct inside `agg()` gives a list of structs instead, which `fmt_nanoplot()` doesn't accept.
 
-## Reference lines and areas
+The x values only affect line plots. Bar plots and box plots ignore them.
 
-Reference lines and shaded areas add analytical context to nanoplots. A reference line might mark the mean, a threshold, or a target value. A reference area might highlight the interquartile range or a "normal" band.
+### One value per cell
 
 ### Reference lines
 
