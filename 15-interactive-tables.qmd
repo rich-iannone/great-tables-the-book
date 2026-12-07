@@ -4,3 +4,472 @@ jupyter: great-tables-book
 
 # Interactive tables {#sec-interactive-tables}
 
+```{python}
+#| echo: false
+from great_tables import GT, GTI, data, vals
+import polars as pl
+```
+
+Every table in the book so far has been static. The reader sees its rows in the order they were written, all at once. An interactive table lets the reader change what they see: they can sort the rows by a column, search for a value, filter the rows, and page through them. Great Tables can make a table interactive in HTML output. The work happens in the reader's browser, with a script that comes with the table, so no server or other library is needed. The table is in the page as an ordinary HTML table, so it can still be read if the script doesn't run.
+
+There are two ways to make an interactive table. The `opt_interactive()` method turns on interactive features for a `GT` table. The `GTI` class is a `GT` table built for interactivity. It has more features, and each one is set with a method whose name starts with `i_`. The two use the same code to render the table.
+
+This chapter starts with `opt_interactive()`. It then covers `GTI`: the parts of its table, its two presets, and a set of its `i_` methods for sorting, searching, paging, filtering, the table's first view, its columns, selection, narrow screens, and exports. It ends with advice on when a table should be interactive and a table that brings several of the features together.
+
+The `GTI` class is marked as experimental in the API reference. Its methods and what they do may change in later releases.
+
+## Making a table interactive
+
+`opt_interactive()` is a `GT` method like the `opt_*()` methods in @sec-options-themes. Called with no arguments, it turns on paging and sorting. Here it's used on a table of Ontario's municipalities from the `towny` dataset:
+
+```{python}
+towns = data.pl.towny.select(
+    "name", "csd_type", "census_div",
+    "population_2021", "density_2021",
+)
+
+towny_tbl = (
+    GT(towns, rowname_col="name")
+    .tab_header(
+        title="Municipalities of Ontario",
+        subtitle="Population and density at the 2021 census",
+    )
+    .fmt_integer(columns="population_2021")
+    .fmt_number(columns="density_2021", decimals=1)
+    .cols_label(
+        csd_type="Type",
+        census_div="Census division",
+        population_2021="Population",
+        density_2021="People per km²",
+    )
+)
+
+towny_tbl.opt_interactive()
+```
+
+The table shows ten of its 414 rows at a time. Below the rows, a line says which rows are shown, and buttons move between the pages. Each column but the stub has a pair of arrows under its label. Clicking them sorts the rows by that column in ascending order. A second click sorts them in descending order, and a third puts them back in the table's own order. Holding Shift while clicking another column's arrows adds that column to the sort, so it orders the rows that tie in the first column.
+
+The rows are sorted by their values, not by the formatted text. The `Population` column sorts as numbers, even though its cells show text such as `126,666`.
+
+Everything else about the table is as it was. The header, the column labels, and the formats are those of the static table, and the same is true of a stub, row groups, spanners, footnotes, and summary rows.
+
+### Search, filters, and page sizes
+
+The arguments of `opt_interactive()` turn features on and off. Search and filters are off by default. This call turns them on, sets the page size to five rows, and adds a menu for changing it:
+
+```{python}
+towny_tbl.opt_interactive(
+    use_search=True,
+    use_filters=True,
+    use_page_size_select=True,
+    page_size_default=5,
+)
+```
+
+The search box above the table matches the text shown in the cells, so a search for `1,900` finds Ajax by its density. With `use_filters=True`, each column but the stub has a filter button next to its arrows. The filter suits the column's data. A column of numbers or dates gets a range, a column with only a few distinct values gets a list of them to choose from, a column of booleans gets a choice of true or false, and any other column gets a box for text to match.
+
+The other arguments are:
+
+- `use_pagination=False` shows every row on one page, and `use_pagination_info=False` removes the line that says which rows are shown.
+- `page_size_values=` sets the choices in the page size menu. The default is `[10, 25, 50, 100]`.
+- `pagination_type=` sets the page buttons: `"numbers"` (the default), `"simple"` (previous and next only), `"full"` (first, previous, next, and last), or `"jump"` (a box to type a page number in).
+- `height=` limits the table's height. The body then scrolls, and the column labels stay in view.
+- `use_sorting=False` turns sorting off.
+- `use_resizers=True` lets readers drag the edges of columns to resize them.
+- `use_highlight=True` highlights the row under the mouse pointer.
+- `use_compact_mode=True` uses less padding in the rows.
+- `use_text_wrapping=False` keeps each cell's text on one line and ends it with an ellipsis where it doesn't fit.
+- `selection_mode=` lets readers select rows: `"single"` or `"multiple"`.
+- `active=False` turns interactivity off but keeps the other settings, so a table can be switched between static and interactive with one argument.
+
+### Row groups and summary rows
+
+Here is a table of cars from the `gtcars` dataset, grouped by country of origin, with a spanner and a summary row for each group. It's paged in 15 rows and scrolls within 450 pixels:
+
+```{python}
+cars = data.pl.gtcars.select(
+    "model", "mfr", "ctry_origin", "hp", "trq", "msrp"
+)
+
+(
+    GT(cars, rowname_col="model", groupname_col="ctry_origin")
+    .tab_spanner(label="Performance", columns=["hp", "trq"])
+    .fmt_integer(columns=["hp", "trq"])
+    .fmt_currency(columns="msrp", decimals=0)
+    .summary_rows(
+        fns={"Average": pl.col("hp", "trq").mean()},
+        fmt=vals.fmt_integer,
+    )
+    .cols_label(mfr="Make", hp="HP", trq="Torque", msrp="Price")
+    .opt_interactive(page_size_default=15, height=450)
+)
+```
+
+Sorting the table by horsepower sorts the cars within each country. The groups keep their order, and each summary row stays at the end of its group. The page size counts the cars, not the group labels or the summary rows.
+
+## The GTI class
+
+`GTI` is a subclass of `GT`. A `GTI` table is made the same way as a `GT` table, and every `GT` method works on it. It adds the `i_` methods, which set what readers can do with the table.
+
+`GTI.from_gt()` turns a finished `GT` table into a `GTI` table. This is the municipalities table from above, without `opt_interactive()`:
+
+```{python}
+GTI.from_gt(towny_tbl)
+```
+
+The table is the same, but its controls are different. They're in a bar below the rows. On the left, a search button opens a search field (pressing `/` in the table does the same). Next to it, a button lists the keyboard shortcuts. On the right are buttons for the first, previous, next, and last pages, with a page counter between them that reads `1 / 42`. Clicking the counter lets the reader type a page number. The last button, marked (i), opens the info panel. It says which rows are shown, has a menu for the page size, says how the table is sorted, and has a button that names each part of the table. The sort arrows under the labels work as they do with `opt_interactive()`.
+
+A `GTI` table made from a `GT` table that used `opt_interactive()` keeps the features `opt_interactive()` turned on, such as search, filters, or a page size, and shows them with `GTI`'s controls.
+
+A `GTI` table can also be made directly. This one has five rows to a page:
+
+```{python}
+(
+    GTI(towns, rowname_col="name")
+    .fmt_integer(columns="population_2021")
+    .fmt_number(columns="density_2021", decimals=1)
+    .cols_label(
+        csd_type="Type",
+        census_div="Census division",
+        population_2021="Population",
+        density_2021="People per km²",
+    )
+    .i_pagination(page_size=5)
+)
+```
+
+Most of the examples that follow start from `towny_tbl` with `GTI.from_gt()`, so they keep its header, labels, and formats.
+
+A `GTI` table is always rendered as interactive HTML. It can't be saved as an image or a PDF, or rendered as LaTeX. `gtsave()` and `as_latex()` raise an error, and so does `opt_interactive()`, since a `GTI` table has its own methods. A table that's needed both ways can be built as a `GT` table and made into a `GTI` table for its HTML version with `GTI.from_gt()`.
+
+### How the i_ methods work
+
+Each `i_` method sets all the settings of one feature, and any argument left out goes back to its default. In this chain, the second call to `i_pagination()` turns off the line that says which rows are shown, and it also sets the page size back to 10:
+
+```python
+GTI(towns).i_pagination(page_size=25).i_pagination(info=False)
+```
+
+The methods whose names start with `i_cols_` take a `columns=` argument and set the settings of those columns only. A later call for a column replaces what an earlier call set for it, and the other columns keep their settings.
+
+By default, a `GTI` table can be sorted, searched, and paged ten rows at a time, and its columns can be resized by dragging the edges of their labels. Selection, filters, and exports are off.
+
+### Two presets
+
+Those defaults belong to the `"report"` preset, which is for a table that people will read. The other preset, `"explorer"`, is for looking through data. It's set with `preset=` in `GTI()` or `GTI.from_gt()`:
+
+```{python}
+GTI(
+    data.pl.towny.select(
+        "name", "status", "csd_type", "land_area_km2",
+        "population_1996", "population_2021",
+    ),
+    preset="explorer",
+)
+```
+
+An explorer table has a line above it that says what the data is and how much of it there is. Each row is numbered from 0, as in the DataFrame, and each column's data type is under its label, with a profile of its values. Number columns get a histogram, and text columns get a strip that shows their most common values. A red mark in a profile shows missing values, and missing cells are tinted. The rows are compact, one line each, in a monospaced font. Every column can be filtered, hidden, and moved, and the bar below the table has buttons for the columns, for the filters as text, and for downloading the rows as a CSV file.
+
+The preset is the same as calling `i_cols_filter()`, `i_cols_profile()`, `i_cols_controls(hideable=True, reorderable=True)`, `i_display(compact=True, wrap=False, monospace=True)`, `i_export("csv")`, and `i_inspect()` on a `"report"` table. Any `i_` method called afterward changes the preset's settings in the usual way.
+
+## Sorting, searching, and paging
+
+Sorting, search, and paging are each set by one method:
+
+- `i_sorting()` turns sorting on or off. Sorting works as it does with `opt_interactive()`, and the info panel says how the table is sorted and can put it back in its own order.
+- `i_search()` turns the search on or off. The search matches the text shown in the cells, ignores case and accents, and highlights what it matches. Pressing Esc clears it.
+- `i_pagination()` turns paging on or off and sets `page_size=` (10 by default), `page_sizes=` (the choices in the info panel's menu), and `info=` (the line that says which rows are shown).
+- `i_resizing()` turns column resizing on or off. Double-clicking a column's edge resets its width.
+
+Every page is as tall as a full one, so the controls below the table don't move as the reader pages through it. The reader can also drag the foot of the rows to show more or fewer rows on a page.
+
+A table without pages can scroll instead. `i_scroll()` takes a height in pixels or as a CSS length. The body scrolls within it, and the column labels stay at the top:
+
+```{python}
+GTI.from_gt(towny_tbl).i_pagination(False).i_scroll(height=350)
+```
+
+## Filtering by columns
+
+`i_cols_filter()` gives columns a filter button in their labels. Its `type=` argument sets the kind of filter:
+
+- `"facet"`: a checklist of the column's values, each with the number of rows that have it.
+- `"range"`: a smallest and a largest number.
+- `"date"`: a first and a last date, for columns of dates or of datetimes without a time zone.
+- `"bool"`: true, false, or missing.
+- `"text"`: rows whose cell contains the typed text, matched the way the search matches it.
+- `"auto"` (the default): a range for numbers, a date range for dates, a boolean filter for booleans, a facet for categories and for text columns with only a few repeated values, and text for anything else.
+
+With no `columns=`, every column but the stub gets a filter. This table filters by type, census division, and population:
+
+```{python}
+(
+    GTI.from_gt(towny_tbl)
+    .i_cols_filter(
+        columns=["csd_type", "census_div", "population_2021"]
+    )
+)
+```
+
+The type column has five values, so it gets a facet. The census division column has 49, so it gets a text filter, and the population column gets a range. Like sorting, the facets, ranges, and date ranges work on the values, not on the formatted text.
+
+A row is shown if it passes every filter and the search. The filters that are on appear in the bar below the table. Its `{ }` button shows them as a query in text, which the reader can edit. The next section describes that query.
+
+## The first view
+
+`i_view()` sets what the reader sees when the table first appears: its filters, its sort, its hidden columns, and the column its rows are grouped by. The reader can change all of these afterward. This table first shows the cities with at least 100,000 people, largest first:
+
+```{python}
+query = 'csd_type in ("city") and population_2021 >= 100000'
+
+(
+    GTI.from_gt(towny_tbl)
+    .i_cols_filter(columns=["csd_type", "population_2021"])
+    .i_view(filter=query, sort="-population_2021")
+)
+```
+
+The `sort=` argument takes a column name, or a list of them, with a `-` before a name for descending order. The `filter=` argument is a query, written with the columns' names rather than their labels. Each part of the query is a column name, an operator, and a value:
+
+- `name contains "ton"` keeps rows whose text contains the string, ignoring case.
+- `name matches /^st\./i` keeps rows whose text matches a regular expression.
+- `csd_type in ("city", "town")` keeps rows whose value is in the list.
+- `population_2021 >= 10000` compares numbers, with `>=`, `<=`, `>`, or `<`. Dates are written in double quotes.
+- `population_2021 top 10` and `population_2021 bottom 10` keep the rows with the largest or smallest values.
+- `population_1996 is null` keeps rows with a missing value.
+
+Parts are joined with `and` and `or`, and `not` reverses one. Parentheses group them. A column name with spaces or other characters goes in backticks. The same query can be written as a dictionary, with a list of clauses under `"and"` or `"or"`:
+
+```python
+{
+    "and": [
+        {"col": "csd_type", "op": "in", "value": ["city"]},
+        {"col": "population_2021", "op": "gte", "value": 100000},
+    ]
+}
+```
+
+A query can only use a filter that the column has. The query above needs filters on `csd_type` and `population_2021`, which is why `i_cols_filter()` comes before `i_view()`.
+
+`i_view_state()` keeps the reader's view of the table. By default, the view is written into the page's URL as it changes, so reloading the page or sharing its link opens the table as the reader left it. With `storage=True`, the view is also kept in the browser, for the next visit. The control bar gets undo and redo buttons, and the info panel gets a button that resets the view to the one `i_view()` set. The view is stored under the table's ID, so the table needs one, set with `id=` in `GTI()`.
+
+## Working with columns
+
+`i_cols_controls()` sets what readers can do with each column. Its `sortable=`, `searchable=`, and `resizable=` arguments can turn those features off for some columns. Its `hideable=` and `reorderable=` arguments add a "Columns" button to the control bar, where readers can show, hide, and move columns. With `i_view(hidden=)`, some columns can start hidden. This table shows the latest census, and the reader can add the earlier ones:
+
+```{python}
+years = [1996, 2001, 2006, 2011, 2016, 2021]
+pop_cols = [f"population_{year}" for year in years]
+towny_pop = data.pl.towny.select("name", *pop_cols)
+
+(
+    GTI(towny_pop, rowname_col="name")
+    .fmt_integer(columns=pop_cols)
+    .tab_spanner(label="Population", columns=pop_cols)
+    .cols_label({col: col[-4:] for col in pop_cols})
+    .i_cols_controls(columns=pop_cols, hideable=True)
+    .i_view(hidden=pop_cols[:-1])
+)
+```
+
+With `groupable=True`, a "Group rows" button lets the reader group the rows by that column. It can't be used in a table that already has row groups or summary rows.
+
+A table wider than its container scrolls sideways, and its stub stays in view. `i_cols_pin()` keeps other columns in view too, on the left after the stub or on the right. A pinned column has to be next to its side of the table, so `cols_move_to_start()` or `cols_move_to_end()` may be needed first. This table has twelve columns of populations and densities, with each municipality's status pinned next to its name:
+
+```{python}
+dens_cols = [f"density_{year}" for year in years]
+towny_wide = data.pl.towny.select(
+    "name", "status", *pop_cols, *dens_cols
+)
+
+(
+    GTI(towny_wide, rowname_col="name")
+    .fmt_integer(columns=pop_cols)
+    .fmt_number(columns=dens_cols, decimals=1)
+    .tab_spanner(label="Population", columns=pop_cols)
+    .tab_spanner(label="Density", columns=dens_cols)
+    .cols_label(
+        {col: col[-4:] for col in pop_cols + dens_cols},
+        status="Status",
+    )
+    .i_cols_pin(columns="status")
+)
+```
+
+Pinned columns can take up at most half of the container. In a narrower one, only the stub stays pinned.
+
+## Selecting rows
+
+`i_selection()` lets readers select rows. It adds a column of checkboxes. With `"multiple"` (the default), Shift-click selects a range of rows, and the checkbox in the column labels selects every row that matches the search. With `"single"`, selecting a row clears the one selected before.
+
+On a page by itself, a selection marks rows for the reader. It does more with other features. An export can be limited to the selected rows, and in a notebook or an app, Python can read the selection (@sec-interactive-apps covers this). `i_link()` connects tables on the same page, so that rows selected in one table filter the others. The tables share a group name and a column to link on. Here, selecting makes in the first table shows only their cars in the second:
+
+```{python}
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+makes = cars.group_by("mfr").agg(models=pl.len()).sort("mfr")
+
+(
+    GTI(makes, rowname_col="mfr")
+    .tab_header(title="Makes")
+    .cols_label(models="Models")
+    .i_selection("multiple")
+    .i_link("cars", on="mfr")
+)
+```
+
+```{python}
+(
+    GTI(cars, rowname_col="model")
+    .tab_header(title="Cars")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .cols_label(mfr="Make", year="Year", hp="HP", msrp="Price")
+    .i_link("cars", on="mfr")
+)
+```
+
+The second table says in its control bar which selection is filtering it. The link works in the browser, so it needs no server.
+
+## Narrow screens
+
+`i_responsive()` sets what happens when the table is wider than its container, as on a phone. It has four modes:
+
+- `"scroll"`: the table scrolls sideways, with its stub and pinned columns in view.
+- `"stack"`: below `stack_below=` pixels (420 by default), each row becomes a card titled by its stub, with each column's label next to its value.
+- `"collapse"`: the table drops columns until it fits. Each row then has a button that shows its dropped columns under it.
+- `"auto"` (the default): collapse if any column has a priority, and scroll otherwise.
+
+`i_cols_priority()` sets which columns are dropped first. A column with priority 1 is never dropped, and higher numbers are dropped sooner. Columns without a priority go first, starting from the last. In this table, the census division and the area are dropped before the population:
+
+```{python}
+towny_area = data.pl.towny.select(
+    "name", "status", "census_div",
+    "land_area_km2", "population_2021",
+)
+
+(
+    GTI(towny_area, rowname_col="name")
+    .fmt_number(columns="land_area_km2", decimals=1)
+    .fmt_integer(columns="population_2021")
+    .cols_label(
+        status="Status",
+        census_div="Census division",
+        land_area_km2="Area (km²)",
+        population_2021="Population",
+    )
+    .i_cols_priority(columns="population_2021", priority=1)
+    .i_cols_priority(columns="status", priority=2)
+    .i_cols_priority(columns="census_div", priority=3)
+)
+```
+
+In a wide window, every column is shown. As the window narrows, the area goes first, then the census division, then the status. Dropped columns are still searched, filtered, and exported.
+
+Whatever the mode, in a container narrower than 30em, the control bar folds its search and filters into one "Filter & sort" button.
+
+## Exporting rows
+
+`i_export()` adds an export button to the control bar. Its formats are `"csv"`, `"tsv"`, and `"json"` (downloads), `"clipboard"` (a copy), and `"code"`. The default is `["csv", "clipboard"]`:
+
+```{python}
+(
+    GTI.from_gt(towny_tbl)
+    .i_cols_filter(columns=["csd_type", "population_2021"])
+    .i_export(["csv", "clipboard", "code"], filename="towny")
+)
+```
+
+An export has the rows the reader sees, in the order shown, with every page and not only the current one. The cells are exported as the table shows them, formatted. The `"code"` format copies Polars, Pandas, or Narwhals code that filters and sorts the original DataFrame (called `df`) the way the reader's view does. A reader who has found the rows they want can paste the code into their own analysis.
+
+## Other features
+
+A few more `i_` methods are worth knowing about:
+
+- `i_row_details()` adds a button to each row that shows more about it underneath: text, or a whole `GT` table, made by a function from the row's values.
+- `i_display()` sets how the rows look: `highlight=` (the row under the pointer), `compact=`, `wrap=` (how many lines a cell can take), and `monospace=`.
+- `i_inspect()` adds row numbers, data types, a line describing the data, and tinted missing values, as in the `"explorer"` preset.
+- `i_cols_profile()` adds a small histogram or a strip of top values under each label.
+
+## When to make a table interactive
+
+Interactivity helps when readers come to a table with their own questions. A table of 414 municipalities is a good example. One reader wants their own town, another wants the largest cities, and another wants every township in one census division. No single order serves all of them, and search, filters, and sorting let each reader find their rows. Reference tables, lookup tables, and long tables of data are good candidates.
+
+A table that makes one point is usually better static. If a table ranks ten countries, the order is the point, and letting the reader re-sort it adds nothing. A short table doesn't need pages, and putting its rows on two pages hides half of them. A table that will be printed, saved as a PDF, or sent by email has to be static anyway.
+
+When a table is interactive, a few practices help:
+
+- Set a first view with `i_view()` that shows the table's main point, since many readers won't touch the controls.
+- Turn off the features that don't help. A table in a meaningful order can have sorting turned off for some columns with `i_cols_controls(sortable=False)`, or for all of them with `i_sorting(False)`.
+- Give filters only to the columns readers will filter by.
+- Keep the work that makes a static table readable: the title, the column labels, the formats, and the source notes. An interactive table is still read.
+- Choose a page size that fits a screen with the controls in view.
+
+Each interactive table carries the script that runs it, so a page with many interactive tables is larger than a page of static ones.
+
+## Putting it all together
+
+This table brings several of the features together. It shows all of Ontario's municipalities, starting with the largest cities. Readers can filter by type, status, census division, and population, hide the land area, and download what they find:
+
+```{python}
+municipalities = data.pl.towny.select(
+    "name", "csd_type", "status", "census_div",
+    "land_area_km2", "population_2016", "population_2021",
+    "pop_change_2016_2021_pct",
+)
+filters = ["csd_type", "status", "census_div", "population_2021"]
+
+(
+    GTI(municipalities, rowname_col="name", id="ontario")
+    .tab_header(
+        title="Municipalities of Ontario",
+        subtitle="Population at the 2016 and 2021 censuses",
+    )
+    .tab_spanner(
+        label="Population",
+        columns=["population_2016", "population_2021"],
+    )
+    .fmt_number(columns="land_area_km2", decimals=1)
+    .fmt_integer(columns=["population_2016", "population_2021"])
+    .fmt_percent(columns="pop_change_2016_2021_pct", decimals=1)
+    .cols_label(
+        csd_type="Type",
+        status="Status",
+        census_div="Census division",
+        land_area_km2="Area (km²)",
+        population_2016="2016",
+        population_2021="2021",
+        pop_change_2016_2021_pct="Change",
+    )
+    .tab_source_note(
+        "Source: Statistics Canada, 2021 Census of Population."
+    )
+    .i_cols_filter(columns=filters)
+    .i_cols_controls(columns="land_area_km2", hideable=True)
+    .i_cols_priority(
+        columns=["population_2021", "pop_change_2016_2021_pct"],
+        priority=1,
+    )
+    .i_view(
+        filter='csd_type in ("city")',
+        sort="-population_2021",
+    )
+    .i_view_state()
+    .i_export(["csv", "clipboard"], filename="ontario")
+)
+```
+
+The table opens on the 52 cities, largest first. In a container as narrow as this page, the census division, the area, and the 2016 population are dropped, and each row's button shows them. A reader looking for the fastest-growing towns can change the type filter to towns and sort by change. Because of `i_view_state()`, the link to the page then opens the table with that view, and the undo button steps back through the changes.
+
+## Summary
+
+- `opt_interactive()` makes a `GT` table interactive in HTML output, with paging and sorting by default, and search, filters, page sizes, scrolling, and selection as options. Everything else about the table is kept.
+- `GTI` is a `GT` table with interactive features set by `i_` methods. `GTI.from_gt()` turns a finished `GT` table into one. A `GTI` table is only rendered as HTML.
+- Each `i_` method sets all of one feature's settings. The `i_cols_` methods set the settings of the columns they're given.
+- The `"report"` preset is for tables to read, and the `"explorer"` preset is for looking through data.
+- `i_cols_filter()` adds facet, range, date, boolean, and text filters. `i_view()` sets the first view with a query, a sort, hidden columns, and grouping. `i_view_state()` keeps the reader's view in the URL.
+- `i_cols_controls()`, `i_cols_pin()`, `i_selection()`, `i_link()`, `i_responsive()`, `i_cols_priority()`, and `i_export()` cover columns, selection, narrow screens, and exports.
+- A table is worth making interactive when readers bring their own questions to it. A table that makes one point is usually better static.
+
+@sec-interactive-apps covers interactive tables in notebooks and web apps, and tables with more rows than a browser can hold.
