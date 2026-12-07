@@ -328,23 +328,21 @@ def server(input, output, session):
 app = App(app_ui, server)
 ```
 
-The `render.table` decorator knows how to handle **Great Tables** objects, rendering them as interactive HTML within the Shiny application.
+With Shiny 1.9, the app gives a `ShinyDeprecationWarning` about `output_transformer()`, which `render_gt` uses. The app works as it should.
 
 ### Streamlit
 
-For Streamlit applications, use `as_raw_html()` with `st.html()`:
+In a Streamlit app, `st.html()` shows the table's HTML:
 
 ```python
 import streamlit as st
-from great_tables import GT
 
-table = GT(data).fmt_number(columns="value", decimals=2)
-st.html(table.as_raw_html())
+st.html(cars_tbl.as_raw_html())
 ```
 
-Because `as_raw_html()` returns self-contained HTML with inline styles, the table renders directly in the Streamlit app without needing any additional configuration.
+`st.write(cars_tbl)` shows Streamlit's help for the object instead of the table, so use `st.html()`.
 
-### FastAPI / Flask
+### Flask and Jinja templates
 
 For API responses or server-rendered pages:
 
