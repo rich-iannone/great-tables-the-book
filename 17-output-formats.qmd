@@ -344,19 +344,27 @@ st.html(cars_tbl.as_raw_html())
 
 ### Flask and Jinja templates
 
-For API responses or server-rendered pages:
+Jinja, the template language of Flask, puts a table in a page with `{{ table }}`. A table has an `__html__()` method, which Jinja calls, so the table's HTML isn't escaped:
 
 ```python
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
-from great_tables import GT
+from flask import Flask, render_template_string
 
-app = FastAPI()
+app = Flask(__name__)
 
-@app.get("/table", response_class=HTMLResponse)
-def get_table():
-    table = GT(data).fmt_number(columns="value", decimals=2)
-    return table.as_raw_html()
+PAGE = """
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Cars</h1>
+{{ table }}
+</body>
+</html>
+"""
+
+
+@app.route("/")
+def index():
+    return render_template_string(PAGE, table=cars_tbl)
 ```
 
 This pattern works equally well with Flask's `make_response()`. Since the HTML output is a self-contained fragment, it can be returned directly as an HTML response or embedded within a larger page template.
