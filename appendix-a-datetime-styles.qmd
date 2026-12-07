@@ -45,28 +45,75 @@ This appendix lists every style of `fmt_date()` and `fmt_time()`, and every fiel
 
 ## Date styles
 
-The following presets are available for the `date_style` parameter. All examples show the date February 29, 2000.
+There are 41 date styles. The 17 *named* styles have descriptive names and a fixed order of parts. With a locale, only the names of months and weekdays change. The 24 *flexible* styles are named with letters for the parts to show, and the locale sets their order, their punctuation, and which parts are abbreviated. In the names of the flexible styles, `G` is the era, `y` the year, `Q` the quarter, `M` the month, `d` the day of the month, and `E` the day of the week. `M` is the month's number, `MMM` its abbreviated name, and `MMMM` its full name.
 
-| Style Name | Example Output | Description |
-|---|---|---|
-| `"iso"` | 2000-02-29 | ISO 8601 standard |
-| `"wday_month_day_year"` | Tuesday, February 29, 2000 | Full weekday, full month, day, year |
-| `"wd_m_day_year"` | Tue, Feb 29, 2000 | Abbreviated weekday, abbreviated month |
-| `"month_day_year"` | February 29, 2000 | Full month, day, year |
-| `"m_day_year"` | Feb 29, 2000 | Abbreviated month, day, year |
-| `"day_m_year"` | 29 Feb 2000 | Day, abbreviated month, year |
-| `"day_month_year"` | 29 February 2000 | Day, full month, year |
-| `"day_month"` | 29 February | Day, full month |
-| `"day_m"` | 29 Feb | Day, abbreviated month |
-| `"year"` | 2000 | Year only |
-| `"month"` | February | Full month only |
-| `"day"` | 29 | Day only |
-| `"year.mn.day"` | 2000/02/29 | Slash-separated, year first |
-| `"y.mn.day"` | 00/02/29 | Two-digit year, slash-separated |
-| `"year_week"` | 2000-W09 | ISO year and week number |
-| `"year_quarter"` | 2000-Q1 | Year and quarter |
+This table shows each style for February 29, 2000, in English (the default locale) and German:
 
-Here's a table that demonstrates a selection of these date styles applied to the same date:
+```{python}
+#| echo: false
+named_dates = [
+    "iso", "wday_month_day_year", "wd_m_day_year",
+    "wday_day_month_year", "month_day_year", "m_day_year",
+    "day_m_year", "day_month_year", "day_month", "day_m",
+    "year", "month", "day", "year.mn.day", "y.mn.day",
+    "year_week", "year_quarter",
+]
+flexible_dates = [
+    "yMd", "yMEd", "yMMM", "yMMMM", "yMMMd", "yMMMEd",
+    "GyMd", "GyMMMd", "GyMMMEd", "yM", "Md", "MEd", "MMMd",
+    "MMMEd", "MMMMd", "GyMMM", "yQQQ", "yQQQQ", "Gy", "y",
+    "M", "MMM", "d", "Ed",
+]
+date_styles = [(s, "Named styles") for s in named_dates] + [
+    (s, "Flexible styles") for s in flexible_dates
+]
+
+style_table(
+    date_styles, "2000-02-29", "fmt_date", "date_style"
+)
+```
+
+A few of the styles need a note:
+
+- `"day"` always gives two digits, so the 5th of a month is "05". The flexible `"d"` gives "5".
+- `"year_week"` gives the ISO 8601 week in every locale. Weeks start on Monday, and week 1 is the week with the year's first Thursday. The year shown is the one the week belongs to, so December 30, 2024 is "2025-W01".
+- The named styles keep their order in every locale, which is why `"month_day_year"` gives "Februar 29, 2000" in German. When a table may be shown in more than one locale, use a flexible style.
+
+## Time styles
+
+There are 25 time styles: 5 named styles and 20 flexible ones. In the names of the flexible styles, `H` is the hour on a 24-hour clock and `h` the hour on a 12-hour clock, `m` is minutes and `s` seconds, `B` is the period of the day (such as "in the afternoon"), `E` is the day of the week, and `v` is the time zone.
+
+This table shows each style for 14:35 on February 29, 2000, in English and German:
+
+```{python}
+#| echo: false
+named_times = ["iso", "iso-short", "h_m_s_p", "h_m_p", "h_p"]
+flexible_times = [
+    "Hms", "Hm", "H", "EHm", "EHms", "Hmsv", "Hmv", "hms",
+    "hm", "h", "Ehm", "Ehms", "EBhms", "Bhms", "EBhm", "Bhm",
+    "Bh", "hmsv", "hmv", "ms",
+]
+time_styles = [(s, "Named styles") for s in named_times] + [
+    (s, "Flexible styles") for s in flexible_times
+]
+
+style_table(
+    time_styles, datetime(2000, 2, 29, 14, 35), "fmt_time",
+    "time_style",
+)
+```
+
+The styles that start with `E` show the weekday, so they need a datetime value. A time on its own has no weekday, and `fmt_time()` raises an error for it.
+
+The styles that end with `v` show the time zone. A value without a time zone is taken to be in UTC, as in the table. A value with a time zone gets the zone's generic name, which doesn't change with daylight saving time. The same moment in Vancouver is "`{python} vals.fmt_time(vancouver_time, time_style="hmv")[0]`" with `"hmv"`. A zone without a short generic name gets a longer one, such as "Japan Time" for Tokyo.
+
+## Fields of a pattern
+
+A pattern given to `format_str=` is made of fields and literal text. A field is a run of one letter, such as `y`, `MMMM`, or `HH`, and it's replaced by a part of the datetime. The number of letters sets the form of the field. Every ASCII letter is reserved for fields, so literal text with letters has to be put in single quotes, as in `"h 'o''clock' a"`, where `''` is a single quote. Spaces, digits, and punctuation can be written as they are. A letter that isn't a field, or a field with too many letters, raises an error.
+
+The pattern sets which fields appear and in what order. The locale gives the names of months, weekdays, and periods of the day, and literal text stays as written.
+
+This table lists the fields by the part of the datetime they show. The output is for 14:35:07.1234 on February 29, 2000, in Vancouver, in English:
 
 ```{python}
 date_styles_df = pl.DataFrame({
