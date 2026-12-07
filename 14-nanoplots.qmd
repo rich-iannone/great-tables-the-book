@@ -56,6 +56,30 @@ The `columns=` argument of `fmt_nanoplot()` takes a single column name. To make 
 
 ## The data for a nanoplot
 
+`fmt_nanoplot()` doesn't compute anything from other columns. It reads the values from the cells of the column it's given, and those cells can hold the values in several forms.
+
+### Lists of values
+
+A list column is the most direct form when working with Polars. There are two common ways to build one. The first is `pl.concat_list()`, which combines several columns of a row into a list, as in the `towny` example. The second is a `group_by()` followed by `agg()`, which collects the values of a column for each group into a list. The bar plot and box plot examples later in the chapter use this second way.
+
+### Strings of numbers
+
+A cell can also hold its values as text, with the numbers separated by spaces, commas, or semicolons. The text `"NA"` marks a missing value. This form is useful when data arrives as text, and the `photolysis` dataset is an example. Each row describes how a compound absorbs ultraviolet light, and the `sigma_298_cm2` column holds a string of absorption cross sections, one for each wavelength:
+
+```{python}
+nitrates = (
+    data.pl.photolysis
+    .filter(pl.col("cmpd_name").is_in(["methyl nitrate", "ethyl nitrate", "propanone nitrate"]))
+    .unique(subset="cmpd_name", keep="first", maintain_order=True)
+    .select("cmpd_name", "cmpd_formula", "sigma_298_cm2")
+)
+
+nitrates["sigma_298_cm2"][0][:60]
+```
+
+The string column can be passed to `fmt_nanoplot()` as it is:
+
+```{python}
 (
     GT(revenue_data, rowname_col="product")
     .fmt_nanoplot(columns="trend", plot_type="line")
