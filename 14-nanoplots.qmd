@@ -401,14 +401,28 @@ The labels use the same compact format as the hover values, which for the popula
             y_val_fmt_fn=lambda x: f"{x:+.0f}%",
         ),
     )
-    .cols_label(trend="Trend")
-    .cols_hide(columns="current")
+    .tab_style(style=style.css("overflow-x: visible;"), locations=loc.body(columns="change"))
+    .cols_hide(columns="trend")
+    .cols_label(change="Change, 1996 to 2021")
 )
 ```
 
-With the connecting line hidden, the plot shows individual data points above a shaded area. This puts the emphasis on the spread of values rather than the trend between them. Try different layer combinations to see which suits your data.
+The `tab_style()` call is needed here because of where the labels go. The label of a negative bar is written to the left of the zero line, and in this column the negative part of the scale is short. Table cells in Great Tables hide anything that reaches past their edges, so without the `overflow-x: visible` rule the labels of the three negative bars are cut off.
 
-## Data formats for nanoplots
+Two more options take formatting functions. `y_axis_fmt_fn=` formats the highest and lowest values shown at the left edge of a plot, and `y_ref_line_fmt_fn=` formats the value of a reference line. For money, the `currency=` option is simpler than a function. With `currency="USD"`, a value of 1200.5 is shown as `$1.20K`.
+
+## Styling with `nanoplot_options()`
+
+The `options=` argument of `fmt_nanoplot()` takes the result of `nanoplot_options()`, which collects every setting for the look of a plot. Any option that isn't set keeps its default. The options fall into a few groups:
+
+- data points: `data_point_radius=`, `data_point_stroke_color=`, `data_point_stroke_width=`, and `data_point_fill_color=`
+- the data line: `data_line_type=` (`"curved"` or `"straight"`), `data_line_stroke_color=`, and `data_line_stroke_width=`
+- the data area: `data_area_fill_color=`
+- bars: `data_bar_stroke_color=`, `data_bar_stroke_width=`, `data_bar_fill_color=`, and the matching `data_bar_negative_` options for bars below zero
+- reference lines and areas: `reference_line_color=` and `reference_area_fill_color=`
+- guides: `vertical_guide_stroke_color=` and `vertical_guide_stroke_width=`
+- layers: `show_data_points=`, `show_data_line=`, `show_data_area=`, `show_reference_line=`, `show_reference_area=`, `show_vertical_guides=`, and `show_y_axis_guide=`
+- values: `interactive_data_values=`, `y_val_fmt_fn=`, `y_axis_fmt_fn=`, `y_ref_line_fmt_fn=`, and `currency=`
 
 Nanoplot data can be supplied in several formats:
 
