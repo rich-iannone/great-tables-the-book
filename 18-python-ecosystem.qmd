@@ -54,25 +54,13 @@ towns_pa = towns.to_arrow()
 GT(towns_pa)
 ```
 
-The Polars DataFrame is handed directly to `GT()`, and its column types are used to inform default formatting behavior. This is the pattern used throughout most of this book.
+The datasets in `great_tables.data` come in both Polars and Pandas versions. `data.pl.towny` is a Polars DataFrame, and `data.pd.towny` is the same data in Pandas. `data.towny` is also the Pandas version.
 
-### Pandas workflow
+Polars DataFrames also have a `style` property, which returns a `GT` table of the DataFrame. `towns.style` is the same as `GT(towns)`. Polars marks the property as unstable, so it may change in a later version of Polars.
 
-```{python}
-# Pandas DataFrame (also accepted directly)
-pandas_data = pd.DataFrame({
-    "product": ["Widget A", "Widget B", "Widget C"],
-    "revenue": [125000, 89000, 156000],
-    "growth": [12.5, -3.2, 8.7],
-})
+### Data that `GT()` doesn't take
 
-(
-    GT(pandas_data, rowname_col="product")
-    .fmt_currency(columns="revenue", currency="USD", compact=True)
-    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
-    .cols_label(revenue="Revenue", growth="Growth")
-)
-```
+The data has to be one of the three kinds above. A Polars LazyFrame, a Polars Series, a PyArrow RecordBatch, a DuckDB relation, a dictionary, and a Narwhals DataFrame each raise `NotImplementedError: Unsupported type`. Call `collect()` on a LazyFrame first, or make an interactive `GTI` table from it, which reads only the rows it shows (@sec-interactive-apps). For a Narwhals DataFrame, pass the DataFrame it wraps, which `to_native()` returns.
 
 The result is identical to the Polars version. You can use whichever DataFrame library you already use. **Great Tables** handles both.
 
