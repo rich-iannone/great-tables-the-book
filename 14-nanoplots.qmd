@@ -231,13 +231,28 @@ returns = (
 )
 ```
 
-Widget A's trend mostly stays above the 150 target line, while Widget B's trend falls well below it.
+Every year has twelve values, so every plot has the same width. Each plot still has its own scale, though, which makes the calm months of 2006 look as large as the losses of 2008. The section on scales comes back to this table.
 
-### Reference areas
+## Box plots
 
-A reference area shades a band between two values, providing visual context for the "normal" range. Here we shade the interquartile range (Q1 to Q3) so that values outside the middle 50% stand out:
+A box plot summarizes the distribution of a set of values instead of their order. The `films` dataset lists the films shown in competition at the Cannes Film Festival, with running times written like `"1h 30m"`. The next table converts the running times to minutes and collects them by decade:
 
 ```{python}
+films = data.pl.films.with_columns(
+    minutes=(
+        pl.col("run_time").str.extract(r"(\d+)h", 1).cast(pl.Int64).fill_null(0) * 60
+        + pl.col("run_time").str.extract(r"(\d+)m", 1).cast(pl.Int64).fill_null(0)
+    ),
+    decade=pl.col("year") // 10 * 10,
+)
+
+by_decade = (
+    films
+    .group_by("decade")
+    .agg(n=pl.len(), minutes=pl.col("minutes"))
+    .sort("decade")
+)
+
 (
     GT(revenue_data.head(2), rowname_col="product")
     .fmt_nanoplot(
