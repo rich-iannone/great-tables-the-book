@@ -482,13 +482,19 @@ gt_alt = (
     GT(largest.head(2), rowname_col="name")
     .fmt_nanoplot(columns="trend", alt="Population at each census, 1996 to 2021. {x}")
 )
+
+gt_alt
 ```
 
-The sparklines show that Premium Plan and Enterprise are growing, while Standard and Basic are slowly declining. Without the nanoplots, a reader would see only the current MRR and growth numbers, not the *trajectory* that led to them.
+The description of the Toronto plot is now "Population at each census, 1996 to 2021. Line plot of 6 values from 2.39M to 2.79M, ending at 2.79M". To give each row its own text, put the text in a column and pass `alt=from_column("column_name")`. The column can then be hidden with `cols_hide()`.
 
-### Temperature comparison with bar plots
+## Where nanoplots work
 
-Bar nanoplots work well for cyclical data like monthly temperatures, where each bar represents a consistent time period. Here we visualize monthly high temperatures for four U.S. cities to show their seasonal patterns:
+Nanoplots are SVG graphics written into the table's HTML, so they work wherever the HTML table is shown: in notebooks, in Quarto and other HTML documents, and in images saved with `gtsave()`. They don't work in LaTeX output, and `as_latex()` raises an error for a table that uses `fmt_nanoplot()`. @sec-output-formats covers the output formats in detail.
+
+## Putting it all together
+
+This last table shows seven years of the S&P 500 with three nanoplots, one of each kind of value. The daily closes of each year are plotted against the day of the year, with a reference line at the year's first close. The monthly returns are bars on a shared scale. The change over the whole year is a single bar with its value written on it.
 
 ```{python}
 weather = pl.DataFrame({
