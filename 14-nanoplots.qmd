@@ -497,16 +497,28 @@ Nanoplots are SVG graphics written into the table's HTML, so they work wherever 
 This last table shows seven years of the S&P 500 with three nanoplots, one of each kind of value. The daily closes of each year are plotted against the day of the year, with a reference line at the year's first close. The monthly returns are bars on a shared scale. The change over the whole year is a single bar with its value written on it.
 
 ```{python}
-weather = pl.DataFrame({
-    "city": ["Phoenix", "Seattle", "Miami", "Denver"],
-    "monthly_highs": [
-        "67,71,78,87,97,104,106,104,100,89,76,66",
-        "47,50,54,59,65,70,76,76,71,60,51,46",
-        "76,78,80,83,87,90,92,92,90,86,82,78",
-        "45,48,55,62,71,82,90,88,79,66,52,44",
-    ],
-    "avg_annual": [87, 60, 84, 65],
-})
+daily = daily.with_columns(
+    year=pl.col("date").dt.year(),
+    day=pl.col("date").dt.ordinal_day(),
+)
+
+year_end = (
+    daily
+    .group_by("year", maintain_order=True)
+    .agg(close=pl.col("close").last())
+    .with_columns(change=(pl.col("close") / pl.col("close").shift(1) - 1) * 100)
+)
+
+sp500_years = (
+    daily
+    .filter(pl.col("year").is_between(2006, 2012))
+    .group_by("year", maintain_order=True)
+    .agg(day=pl.col("day"), price=pl.col("close"))
+    .with_columns(daily=pl.struct(x="day", y="price"))
+    .join(returns, on="year")
+    .join(year_end, on="year")
+    .select("year", "daily", "returns", "close", "change")
+)
 
 (
     GT(weather, rowname_col="city")
