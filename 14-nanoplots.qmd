@@ -557,17 +557,19 @@ sp500_years = (
     .tab_source_note(
         source_note="The reference line in each daily plot marks the year's first close."
     )
-    .fmt_integer(columns="avg_annual", pattern="{x}°F")
-    .cols_label(monthly_highs="Monthly High Temps (°F)", avg_annual="Annual Avg")
-    .tab_header(title="Monthly High Temperatures by City")
 )
 ```
 
-The bar plots show the seasonal patterns: Phoenix and Denver have large summer peaks, Miami stays relatively flat year-round, and Seattle's temperatures are moderate with a gentler summer bump. Each bar represents one month (January through December, left to right), so readers can quickly compare the same month across cities.
+The table tells the story of the financial crisis in a few rows. The index climbed through 2006 and 2007, fell through almost all of 2008, and lost 38.5% that year. Its lowest close came in March 2009, and it recovered for the rest of that year. In 2011 a sharp fall in August left the year almost exactly where it started, which is why its label reads `-0.0%`.
+
+The table uses the techniques from this chapter in a few places:
+
+- the daily closes use day-of-year x values with `expand_x=[1, 366]`, so every year is drawn on the same January to December axis
+- `reference_line="first"` shows when the index was above or below where it started the year
+- the monthly returns use `autoscale=True` so that the bars of different years can be compared
+- the yearly change uses single values with `interactive_data_values=False`, so the numbers show in any output format, along with the `overflow-x: visible` rule for the negative labels
 
 ## Summary
-
-This chapter covered nanoplots in **Great Tables**:
 
 - **`fmt_nanoplot()`**: Creates inline charts from numeric data in cells
 - **Plot types**: Line plots (`"line"`), bar plots (`"bar"`), box plots (`"boxplot"`)
