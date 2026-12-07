@@ -145,22 +145,27 @@ There's a `vals` function for most of the formatting methods: `fmt_number()`, `f
 They give HTML, as the table methods do:
 
 ```{python}
-formatted_pcts = vals.fmt_percent([0.125, -0.032, 0.087], decimals=1)
-formatted_pcts
+vals.fmt_currency(1234.5, currency="EUR")
 ```
 
-This is useful when you need formatted values in programmatically constructed strings:
+The euro sign is an HTML entity. That's right for a table's title or a web page, but not for plain text such as a file name or a log message.
+
+## Calling your own functions with `pipe()`
+
+`pipe()` calls a function with the table and returns the result. `tbl.pipe(f, a, b=1)` is the same as `f(tbl, a, b=1)`. This lets a function of your own take its place in a method chain, between the table's methods:
 
 ```{python}
-total_rev = 370000
-subtitle_text = f"Total revenue: {vals.fmt_currency([total_rev], currency='USD', compact=True)[0]}"
+def add_census_note(gt):
+    return gt.tab_source_note(
+        "Data: 2016 and 2021 Census of Population."
+    )
+
 
 (
-    GT(polars_data, rowname_col="product")
-    .fmt_currency(columns="revenue", currency="USD", compact=True)
-    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
-    .cols_label(revenue="Revenue", growth="Growth")
-    .tab_header(title="Product Revenue", subtitle=subtitle_text)
+    GT(towns)
+    .fmt_integer(columns=["pop_2016", "pop_2021"])
+    .pipe(add_census_note)
+    .fmt_percent(columns="change", decimals=1)
 )
 ```
 
