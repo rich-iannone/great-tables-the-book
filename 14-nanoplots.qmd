@@ -477,31 +477,10 @@ Each nanoplot carries a text description for screen readers. By default it's a s
 
 The `alt=` argument replaces the summary. A string applies to every plot in the column, and a `{x}` in the string is replaced by the default summary:
 
-(
-    GT(dashboard, rowname_col="product")
-    .fmt_nanoplot(
-        columns="revenue_trend",
-        plot_type="line",
-        options=nanoplot_options(
-            show_data_area=True,
-            data_area_fill_color="#E8F6FF",
-            data_line_stroke_color="#2196F3",
-            data_point_fill_color="#2196F3",
-            show_data_points=True,
-        )
-    )
-    .fmt_currency(columns="mrr", currency="USD", compact=True)
-    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
-    .cols_label(
-        revenue_trend="10-Month Trend",
-        mrr="MRR",
-        growth="Growth"
-    )
-    .tab_header(
-        title="Subscription Revenue Dashboard",
-        subtitle="Monthly recurring revenue by product tier"
-    )
-    .tab_source_note(source_note="MRR values in thousands. Growth is year-over-year.")
+```{python}
+gt_alt = (
+    GT(largest.head(2), rowname_col="name")
+    .fmt_nanoplot(columns="trend", alt="Population at each census, 1996 to 2021. {x}")
 )
 ```
 
