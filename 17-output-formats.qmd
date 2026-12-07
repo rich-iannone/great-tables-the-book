@@ -26,17 +26,38 @@ The examples in this chapter use the BMW and Porsche cars from `gtcars`. The tab
 
 ```{python}
 cars = (
-    pl.from_pandas(gtcars)
-    .select("model", "mfr", "hp", "msrp")
-    .head(3)
+    data.pl.gtcars
+    .filter(pl.col("mfr").is_in(["BMW", "Porsche"]))
+    .select(
+        "mfr", "model", "year", "hp", "mpg_c", "mpg_h", "msrp"
+    )
+    .sort("mfr", "msrp")
 )
 
-(
-    GT(cars, rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
+cars_plain = (
+    GT(cars, rowname_col="model", groupname_col="mfr")
+    .tab_header(
+        title="BMW and Porsche cars",
+        subtitle="Power, fuel economy, and price",
+    )
+    .tab_spanner(
+        label="Miles per gallon", columns=["mpg_c", "mpg_h"]
+    )
+    .cols_label(
+        year="Year", hp="HP", mpg_c="City", mpg_h="Highway",
+        msrp="Price",
+    )
+    .fmt_integer(columns=["hp", "mpg_c", "mpg_h"])
+    .fmt_integer(columns="year", use_seps=False)
+    .fmt_currency(columns="msrp", decimals=0)
+    .tab_source_note("Source: the gtcars dataset.")
 )
+
+cars_tbl = cars_plain.data_color(
+    columns="hp", palette="Oranges"
+)
+
+cars_tbl
 ```
 
 This automatic rendering works in Jupyter notebooks, JupyterLab, VS Code notebooks, Google Colab, and Quarto documents.
