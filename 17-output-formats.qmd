@@ -216,13 +216,53 @@ The `save()` method from earlier versions of **Great Tables** still works, with 
 `gtsave()` also writes Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), RTF (`.rtf`), Typst (`.typ`), and SVG (`.svg`) files. These are made by the gridwell package, which doesn't use a browser. Install it with **Great Tables**' `gridwell` extra:
 
 ```bash
-pip install selenium
+pip install "great_tables[gridwell]"
 ```
 
-You can control the image quality and scaling:
+The calls look the same as for an image:
 
-```python
-table.save("my_table.png", scale=2)  # 2x resolution for retina displays
+```{python}
+for ext in ["docx", "xlsx", "pptx", "rtf", "typ", "svg"]:
+    cars_tbl.gtsave(f"cars.{ext}")
+```
+
+Each file holds a native table of its format, not a picture of one:
+
+- **Word** and **RTF** files have a table with the title, subtitle, and notes as paragraphs around it. In Word, the column labels repeat at the top of each page when the table spans pages.
+- **Excel** files have the values in cells, with their formats. A price is a number with a currency format, so it can still be added up. The sheet's gridlines are turned off.
+- **PowerPoint** files have the table on a slide.
+- **Typst** files have Typst markup, which another Typst document can include with `#include "cars.typ"`. A Quarto document rendered to Typst can include it in a raw Typst block.
+- **SVG** files have a drawing of the table. SVG output is experimental.
+
+Fills and text colors, from `data_color()` or `tab_style()`, are kept. This is the start of the Typst file:
+
+```{python}
+print(open("cars.typ").read()[:600])
+```
+
+And this is the SVG file:
+
+```{python}
+#| echo: false
+SVG("cars.svg")
+```
+
+The arguments for images, such as `zoom=` and `vwidth=`, don't apply to these formats. The files are always light, even with `opt_theme(mode="dark")`.
+
+### Column widths
+
+Widths set with `cols_width()` (@sec-modifying-columns) are kept. A width in percent is a share of the text width, which is 6 inches for Word and RTF and 9 inches for a PowerPoint slide. In Word and RTF, a column without a width is 1.5 inches wide. Give every column a width when the table should fill the page.
+
+### `as_gridwell()`
+
+`as_gridwell()` returns the description of the table that gridwell works from. It's a dictionary in gridwell's own format, which can be saved as JSON or given to gridwell to make one of its formats. It's experimental, and most tables only need `gtsave()`.
+
+## LaTeX
+
+`as_latex()` returns the table as LaTeX. This is the table without colors:
+
+```{python}
+print(cars_plain.as_latex())
 ```
 
 A `scale` of `2` produces a high-DPI image that looks crisp on modern displays and in print.
