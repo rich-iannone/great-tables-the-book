@@ -408,4 +408,14 @@ The scale of the bars comes from each table's own data, so the longest bar is th
 
 ## Summary
 
-**Great Tables** is designed to fit into the data work you already do. It takes the DataFrames you've created with Polars or Pandas and turns them into publication-quality tables, without switching to another tool.
+- **Great Tables** makes tables from Polars DataFrames, Pandas DataFrames, and PyArrow tables. It installs Narwhals but not the DataFrame libraries. Lazy frames, Series, and Narwhals DataFrames aren't accepted. Collect a lazy frame first, and pass the native DataFrame of a Narwhals one.
+- The datasets in `great_tables.data` come as Polars (`data.pl`) and Pandas (`data.pd`) DataFrames.
+- With Pandas, the index isn't shown, column names have to be unique, and `MultiIndex` columns aren't supported.
+- Polars selectors and Polars expressions only work with Polars data. With Pandas, select rows with a function that returns a boolean Series. With PyArrow, use the functions of `pyarrow.compute`. Functions of column names work with every library.
+- The `vals` functions format values without a table and return lists of HTML strings.
+- `pipe()` calls a function with the table, so functions of your own can sit in a method chain.
+- Functions that add to a table can wrap a method, compose several, or extend the table with output such as SVG bars made with `fmt()`.
+- gt-extras has plots, themes, icons, and other functions of these kinds, called with `pipe()`.
+- A function that makes a whole table, with a `Theme` for its look, keeps the tables of a report alike. Using only column names keeps it working with every library.
+
+The appendices follow. @sec-appendix-datetime lists the styles that `fmt_date()`, `fmt_time()`, and `fmt_datetime()` accept.
