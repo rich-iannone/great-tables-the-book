@@ -317,9 +317,13 @@ def server(input, output, session):
     def table():
         rows = cars.filter(pl.col("mfr") == input.mfr())
         return (
-            GT(data)
-            .fmt_number(columns="value", decimals=2)
+            GT(rows.drop("mfr"), rowname_col="model")
+            .tab_header(title=input.mfr())
+            .cols_label(year="Year", hp="HP", msrp="Price")
+            .fmt_integer(columns="hp")
+            .fmt_currency(columns="msrp", decimals=0)
         )
+
 
 app = App(app_ui, server)
 ```
