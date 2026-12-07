@@ -518,7 +518,12 @@ sizes = pl.DataFrame({
 
 This is the PNG file:
 
-This chapter covered how to export and display **Great Tables** in various contexts:
+```{python}
+#| echo: false
+Image("out/towns.png", width=500)
+```
+
+The colors in the density column are in every file, with text that contrasts with them. The Excel file keeps the population and the areas as numbers, so a reader can sort them or add them up. The email HTML has one look, and the HTML page follows the reader's dark mode setting.
 
 - **Notebook display**: Automatic rendering as the last cell expression
 - **`as_raw_html()`**: Get the HTML string for custom embedding
