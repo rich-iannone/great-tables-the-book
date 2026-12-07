@@ -6,8 +6,12 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 import polars as pl
+from great_tables import GT, loc, style, vals
+
 ```
 
 This appendix provides a complete reference for the date and time style presets available in `fmt_date()`, `fmt_time()`, and `fmt_datetime()`.
