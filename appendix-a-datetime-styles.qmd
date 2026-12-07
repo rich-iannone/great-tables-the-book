@@ -41,7 +41,7 @@ def style_table(styles, value, method, arg):
     )
 ```
 
-This appendix provides a complete reference for the date and time style presets available in `fmt_date()`, `fmt_time()`, and `fmt_datetime()`.
+This appendix lists every style of `fmt_date()` and `fmt_time()`, and every field of a pattern for the `format_str=` argument of `fmt_datetime()`. @sec-formatting-dates-text explains how they're used. The outputs in the tables were made by **Great Tables** when this book was built, so they're what the installed version gives.
 
 ## Date styles
 
