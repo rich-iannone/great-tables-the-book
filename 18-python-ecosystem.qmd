@@ -62,33 +62,25 @@ Polars DataFrames also have a `style` property, which returns a `GT` table of th
 
 The data has to be one of the three kinds above. A Polars LazyFrame, a Polars Series, a PyArrow RecordBatch, a DuckDB relation, a dictionary, and a Narwhals DataFrame each raise `NotImplementedError: Unsupported type`. Call `collect()` on a LazyFrame first, or make an interactive `GTI` table from it, which reads only the rows it shows (@sec-interactive-apps). For a Narwhals DataFrame, pass the DataFrame it wraps, which `to_native()` returns.
 
-The result is identical to the Polars version. You can use whichever DataFrame library you already use. **Great Tables** handles both.
+### Pandas DataFrames
 
-### Built-in datasets
+A few things only apply to Pandas:
 
-The built-in datasets in **Great Tables** are Pandas DataFrames. To use them with Polars operations, convert them:
+- The index isn't shown. To show it, make it a column with `reset_index()`, and give that column to `rowname_col=` to put it in the stub.
+- Column names have to be unique. Columns with more than one level (a `MultiIndex`) raise an error. `columns.droplevel()`, or joining the levels into one name, makes them usable.
+- Column names that aren't strings, such as the numbers of a DataFrame made without names, are changed to strings, with a warning.
+- Missing values can be `None`, `NaN`, `NaT`, or `pd.NA`, and all of them are treated as missing (@sec-substitution-transformation).
 
-```{python}
-# Convert built-in dataset to Polars
-gtcars_pl = pl.from_pandas(gtcars)
+### What depends on the library
 
-# Now use Polars operations for data wrangling
-top_cars = (
-    gtcars_pl
-    .filter(pl.col("hp") > 500)
-    .select("model", "mfr", "hp", "msrp")
-    .sort("hp", descending=True)
-)
+Most arguments work the same way with each library. Column names, column positions, lists of either, row numbers, and lists of booleans all work with every library. The differences are in the arguments that take expressions or functions of the data:
 
-(
-    GT(top_cars, rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
-    .fmt_integer(columns="hp")
-    .fmt_currency(columns="msrp", currency="USD")
-)
-```
-
-Here we filtered to cars with over 500 HP, selected the columns of interest, and sorted by horsepower (all with Polars) before passing the result to `GT()`. Keeping data wrangling separate from table presentation makes both steps easier to read.
+| Argument | Polars | Pandas | PyArrow |
+|---|---|---|---|
+| A Polars selector in `columns=` | Yes | No | No |
+| A Polars expression in `rows=` | Yes | No | No |
+| A function in `rows=` returns | A Series or an expression | A boolean Series | A boolean array |
+| A function in `fns=` of summary rows | No, use an expression | Yes | Yes |
 
 ## Row selection with Polars expressions
 
