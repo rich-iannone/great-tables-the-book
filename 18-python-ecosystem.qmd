@@ -169,34 +169,24 @@ def add_census_note(gt):
 )
 ```
 
-The subtitle now contains a properly formatted currency value built from `vals.fmt_currency()`. Using the same formatter for the subtitle and the table body keeps the two consistent, which is harder to do when formatting strings by hand.
+Without `pipe()`, the call would have to go around the chain, as in `add_census_note(GT(towns).fmt_integer(...))`.
 
-## Building reusable table themes
+## Writing functions that add to a table
 
-As you create more tables, you'll settle on styles you prefer. You can put these in reusable functions:
+A function that takes a table and returns a table can add anything the methods can. There are three common kinds. A *wrapping* function calls one method with settings of its own. A *composing* function calls several methods. An *extending* function adds output that no method makes.
+
+### Wrapping a method
+
+This function fills chosen columns with a color, in the body and in the column labels:
 
 ```{python}
-def corporate_table(data, rowname_col=None, title=None, subtitle=None):
-    """Create a table with corporate styling."""
-    tbl = GT(data, rowname_col=rowname_col)
-    
-    if title:
-        tbl = tbl.tab_header(title=title, subtitle=subtitle)
-    
-    tbl = (
-        tbl
-        .opt_table_font(font=google_font("Inter"))
-        .opt_horizontal_padding(scale=1.2)
-        .opt_vertical_padding(scale=0.8)
-        .tab_options(
-            heading_background_color="#1a1a2e",
-            column_labels_background_color="#16213e",
-            column_labels_font_weight="bold",
-        )
-        .tab_style(
-            style=style.text(color="white"),
-            locations=loc.column_labels()
-        )
+def highlight_cols(gt, columns, color="#DCEBF7"):
+    return gt.tab_style(
+        style=style.fill(color=color),
+        locations=[
+            loc.body(columns=columns),
+            loc.column_labels(columns=columns),
+        ],
     )
     
     return tbl
