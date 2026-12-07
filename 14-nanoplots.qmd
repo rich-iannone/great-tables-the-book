@@ -521,13 +521,41 @@ sp500_years = (
 )
 
 (
-    GT(weather, rowname_col="city")
+    GT(sp500_years, rowname_col="year")
+    .tab_header(
+        title="The S&P 500 from 2006 to 2012",
+        subtitle="Daily closes, monthly returns, and the change over each year",
+    )
     .fmt_nanoplot(
-        columns="monthly_highs",
+        columns="daily",
+        reference_line="first",
+        expand_x=[1, 366],
+        options=nanoplot_options(
+            data_line_type="straight",
+            data_line_stroke_width=4,
+            show_data_points=False,
+            show_data_area=False,
+        ),
+    )
+    .fmt_nanoplot(columns="returns", plot_type="bar", autoscale=True)
+    .fmt_nanoplot(
+        columns="change",
         plot_type="bar",
         options=nanoplot_options(
-            data_bar_fill_color="#FF6B35",
-        )
+            interactive_data_values=False,
+            y_val_fmt_fn=lambda x: f"{x:+.1f}%",
+        ),
+    )
+    .fmt_number(columns="close", decimals=2)
+    .tab_style(style=style.css("overflow-x: visible;"), locations=loc.body(columns="change"))
+    .cols_label(
+        daily="Daily close",
+        returns="Monthly returns",
+        close="Year-end close",
+        change="Change",
+    )
+    .tab_source_note(
+        source_note="The reference line in each daily plot marks the year's first close."
     )
     .fmt_integer(columns="avg_annual", pattern="{x}°F")
     .cols_label(monthly_highs="Monthly High Temps (°F)", avg_annual="Annual Avg")
