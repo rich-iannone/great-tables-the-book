@@ -350,20 +350,18 @@ gt_missing.cols_label(line="Line plot", bar="Bar plot")
 
 `"gap"` is the most honest choice for most data, since it shows that a value is missing without inventing one. `"remove"` hides the fact that anything is missing, and `"zero"` is only right when a missing value really means zero. Box plots leave missing values out of their statistics unless `missing_vals="zero"` is set.
 
-### Reusable options
+## Reference lines and areas
 
-Since `nanoplot_options()` returns an object, you can define it once and reuse across multiple tables or columns:
+A reference line is a dashed horizontal line drawn across a plot at a value of interest. The `reference_line=` argument takes a number or one of these keywords, which are computed from each row's values: `"mean"`, `"median"`, `"min"`, `"max"`, `"q1"`, `"q3"`, `"first"`, and `"last"`. The `"first"` keyword is useful for a time series, because it shows whether each later value is above or below the starting point:
 
 ```{python}
-corporate_style = nanoplot_options(
-    data_line_stroke_color="#2C3E50",
-    data_point_fill_color="#2C3E50",
-    data_area_fill_color="#D6EAF8",
-    data_bar_fill_color="#2C3E50",
-    data_bar_negative_fill_color="#E74C3C",
-    show_data_points=True,
-    show_data_area=True,
+(
+    GT(growth, rowname_col="name")
+    .fmt_nanoplot(columns="trend", reference_line="first")
+    .fmt_number(columns="change", decimals=0, pattern="{x}%", force_sign=True)
+    .cols_label(trend="1996 to 2021", change="Change")
 )
+```
 
 (
     GT(quarterly, rowname_col="department")
