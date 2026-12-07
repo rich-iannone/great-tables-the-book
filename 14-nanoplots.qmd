@@ -297,20 +297,58 @@ Now the lines are drawn against one population scale. The three shrinking towns,
     .fmt_nanoplot(columns="returns", plot_type="bar", autoscale=True)
     .cols_label(returns="Monthly returns (%)")
 )
+```
 
+The losses of late 2008 and early 2009 now stand out, and 2006 looks as calm as it was.
+
+The `expand_y=` argument is another way to control the vertical scale. It takes a list of values that each plot's range must include. A common use is `expand_y=[0]`, which makes each plot start at zero so that the heights of the line are in proportion to the values:
+
+```{python}
 (
-    GT(revenue_data.head(2), rowname_col="product")
-    .fmt_nanoplot(
-        columns="trend",
-        plot_type="line",
-        options=custom_opts
-    )
-    .fmt_integer(columns="current")
-    .cols_label(trend="Trend", current="Current")
+    GT(largest.head(3), rowname_col="name")
+    .fmt_nanoplot(columns="trend", expand_y=[0])
+    .fmt_integer(columns="population_2021")
+    .cols_label(trend="1996 to 2021", population_2021="2021")
 )
 ```
 
-The red color scheme looks quite different from the default gray and blue. Each nanoplot now shows data points as red circles, connected by a red line, with a soft pink area beneath.
+The heights of the lines are now in proportion to the populations. Toronto's line rises only a little, from 2.39 million to 2.79 million people, and Ottawa's rises more, matching its growth of 41%. When `autoscale=True` is set, the shared range replaces any `expand_y=` values, so use one or the other.
+
+`autoscale=True` only shares the vertical scale. For plots with x values, the horizontal range of each plot still comes from its own x values. To give them all the same horizontal range, pass `expand_x=` a list that covers the full range, as in the cross section table.
+
+## Missing values
+
+The `missing_vals=` argument decides what happens to missing values (a `None` in a list, or `"NA"` in a string of numbers). There are four choices:
+
+- `"gap"`, the default, leaves a gap in the line or a blank space where the bar would be
+- `"marker"` draws an open circle at the position of the missing value
+- `"zero"` treats the missing value as zero
+- `"remove"` drops the missing value and joins its neighbors
+
+The next table shows the same series with each choice. It uses `rows=` to apply a different `fmt_nanoplot()` call to each row:
+
+```{python}
+modes = ["gap", "marker", "zero", "remove"]
+
+readings = pl.DataFrame({
+    "missing_vals": modes,
+    "line": [[12, 15, None, 18, 16, 20]] * 4,
+    "bar": [[12, 15, None, 18, 16, 20]] * 4,
+})
+
+gt_missing = GT(readings, rowname_col="missing_vals")
+
+for i, mode in enumerate(modes):
+    gt_missing = (
+        gt_missing
+        .fmt_nanoplot(columns="line", rows=[i], missing_vals=mode)
+        .fmt_nanoplot(columns="bar", rows=[i], plot_type="bar", missing_vals=mode)
+    )
+
+gt_missing.cols_label(line="Line plot", bar="Bar plot")
+```
+
+`"gap"` is the most honest choice for most data, since it shows that a value is missing without inventing one. `"remove"` hides the fact that anything is missing, and `"zero"` is only right when a missing value really means zero. Box plots leave missing values out of their statistics unless `missing_vals="zero"` is set.
 
 ### Reusable options
 
