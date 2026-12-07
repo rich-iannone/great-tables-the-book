@@ -525,13 +525,15 @@ Image("out/towns.png", width=500)
 
 The colors in the density column are in every file, with text that contrasts with them. The Excel file keeps the population and the areas as numbers, so a reader can sort them or add them up. The email HTML has one look, and the HTML page follows the reader's dark mode setting.
 
-- **Notebook display**: Automatic rendering as the last cell expression
-- **`as_raw_html()`**: Get the HTML string for custom embedding
-- **`save()`**: Export to `.html` files or `.png` images
-- **Web frameworks**: Integration with Shiny, Streamlit, FastAPI, and Flask
-- **Quarto**: Native support with cross-references and captions
-- **Email**: Self-contained HTML for email bodies
+## Summary
 
-Because **Great Tables** produces HTML first, your tables can be used anywhere HTML can be displayed. Where HTML isn't an option, you can export a PNG image.
+- A table is shown as HTML in notebooks and Quarto documents. `show()` shows it from anywhere, in a notebook or in the browser.
+- In Quarto, a cell with a `tbl-` label and a `tbl-cap` caption makes a table that can be cross-referenced. For formats other than HTML, the CSS is written as literal values. Typst keeps the look, and Word gets a plain table. For a PDF made with LaTeX, `Latex(tbl.as_latex())` gives Quarto the table as LaTeX.
+- `as_raw_html()` returns the HTML and `write_raw_html()` writes it to a file. `make_page=True` makes a full page, and `inline_css=True` makes HTML for email.
+- `gtsave()` saves PNG, JPEG, WebP, and PDF files through headless Chrome, with `zoom=`, `expand=`, `selector=`, `vwidth=`, `vheight=`, and `delay=` to change the capture. It replaces `save()`.
+- With the gridwell extra, `gtsave()` also writes Word, Excel, PowerPoint, RTF, Typst, and SVG files, which hold native tables with their fills and text colors.
+- `as_latex()` writes LaTeX that uses booktabs. It leaves out styles and doesn't support footnotes, nanoplots, images, flags, or icons.
+- Shiny apps show tables with `render_gt` and `output_gt()`. Streamlit uses `st.html()`, Jinja templates take the table as it is, Django needs `mark_safe()`, and FastHTML routes can return the table.
+- The HTML has markup for screen readers, and its colors come with contrasting text. Images, PDF, and LaTeX don't have the markup, so give their information in text as well.
 
-@sec-python-ecosystem covers how **Great Tables** works with Polars, Pandas, and other Python libraries.
+@sec-python-ecosystem covers how **Great Tables** works with the DataFrame libraries it supports, how to write functions that make tables, and the extensions built on it.
