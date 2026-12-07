@@ -188,7 +188,32 @@ The PNG file looks like this:
 Image("cars.png", width=404)
 ```
 
-PNG export requires a browser engine under the hood (typically handled by the `selenium` package). Make sure it's installed:
+PNG (`.png`), JPEG (`.jpg` or `.jpeg`), WebP (`.webp`), and PDF (`.pdf`) files are made by headless Chrome. The page with the table is opened in a browser that has no window, and the table is captured. The nokap package, which is installed with **Great Tables**, does this. It uses Chrome or Chromium if one is installed. Otherwise, `nokap install-chrome` downloads a headless version of Chrome, or the `CHROME_PATH` environment variable can point to one. A file name without an extension is saved as PNG, and an extension that isn't supported raises an error that lists the supported ones.
+
+Since the image is made from the HTML, everything in the HTML is kept: styles, colors, fonts, images, and nanoplots. The PDF is a single page that is the size of the table, and its text can be selected.
+
+These arguments change the capture:
+
+- `zoom=` is the scale of the image. The default of `2.0` gives an image with twice as many pixels in each direction as the table has on screen, which stays sharp on high-resolution displays.
+- `expand=` is the space around the table, in pixels. The default is `5`.
+- `selector=` is the CSS selector of the part of the page to capture. The default, `"table"`, captures the table.
+- `vwidth=` and `vheight=` are the width and height of the browser window, which are 992 and 744 pixels by default. A wide table may need a larger `vwidth=`.
+- `delay=` is the time to wait before capturing, in seconds. The default of `0.2` gives web fonts time to load.
+
+This saves a smaller image with more space around the table:
+
+```{python}
+#| output: false
+cars_tbl.gtsave("cars-small.png", zoom=1, expand=20)
+```
+
+An interactive table is saved as it appears in a browser, so the image shows only the first page of rows, with the sort arrows. For an image of the whole table, save the static version with `opt_interactive(active=False)` or without the `opt_interactive()` call. A `GTI` table can't be saved as an image, and `gtsave()` raises an error that suggests `write_raw_html()` instead.
+
+The `save()` method from earlier versions of **Great Tables** still works, with a `FutureWarning`. It needed Selenium and a separate browser driver. It will be removed in a future release, so use `gtsave()` in new code.
+
+## Word, Excel, PowerPoint, RTF, Typst, and SVG
+
+`gtsave()` also writes Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), RTF (`.rtf`), Typst (`.typ`), and SVG (`.svg`) files. These are made by the gridwell package, which doesn't use a browser. Install it with **Great Tables**' `gridwell` extra:
 
 ```bash
 pip install selenium
