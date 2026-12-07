@@ -4,6 +4,21 @@ jupyter: great-tables-book
 
 # Great Tables in the Python ecosystem {#sec-python-ecosystem}
 
+**Great Tables** makes tables from the DataFrames of three libraries, and its methods can be called from functions of your own. This chapter covers the libraries it supports and how the choice affects what its methods accept. It then covers the `vals` module for formatting values outside a table, `pipe()` for putting your own functions in a method chain, writing functions that add to a table, the gt-extras package, and functions that make whole tables in a shared style.
+
+## DataFrame libraries
+
+**Great Tables** makes tables from Polars DataFrames, Pandas DataFrames, and PyArrow tables. It installs the Narwhals library, which it uses to work with all three, but it doesn't install the DataFrame libraries themselves. These are the oldest versions it supports:
+
+| Library  | Oldest version |
+|----------|----------------|
+| Narwhals | 2.11.0         |
+| Pandas   | 2.1.0          |
+| Polars   | 0.20.31        |
+| PyArrow  | 14.0.0         |
+
+The examples in this chapter use these imports:
+
 ```{python}
 #| echo: false
 from great_tables import GT, md, html, style, loc, google_font, nanoplot_options, vals
