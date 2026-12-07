@@ -82,35 +82,50 @@ Most arguments work the same way with each library. Column names, column positio
 | A function in `rows=` returns | A Series or an expression | A boolean Series | A boolean array |
 | A function in `fns=` of summary rows | No, use an expression | Yes | Yes |
 
-## Row selection with Polars expressions
+The next section shows the ways to select columns and rows that work with Pandas and PyArrow data. @sec-summary-rows covers the functions in `fns=`.
 
-With Polars, you can use Polars expressions to select rows in formatting and styling methods:
+## Selecting columns and rows with each library
+
+@sec-formatting-numbers lists the forms that `columns=` and `rows=` take. This section covers the ones that depend on the library.
+
+### Columns
+
+Polars selectors such as `cs.numeric()` only work with Polars data. With Pandas or PyArrow data they raise an error. A function that takes a column name and returns `True` or `False` works with every library. Here it selects the two population columns of the Pandas DataFrame:
 
 ```{python}
-cars_data = (
-    pl.from_pandas(gtcars)
-    .select("model", "mfr", "hp", "trq", "msrp")
-    .head(8)
+GT(towns_pd).fmt_integer(
+    columns=lambda name: name.startswith("pop_")
 )
+```
 
+With Pandas, the column types can also give a list of names. `towns_pd.select_dtypes("number").columns.tolist()` is the list of numeric columns, and the list can be passed to `columns=`.
+
+### Rows
+
+A Polars expression in `rows=` only works with Polars data. With Pandas data, use a function that gets the DataFrame and returns a boolean Series:
+
+```{python}
 (
-    GT(cars_data, rowname_col="model")
-    .cols_label(mfr="Manufacturer", hp="HP", trq="Torque", msrp="MSRP")
-    .fmt_integer(columns=["hp", "trq"])
-    .fmt_currency(columns="msrp", currency="USD")
+    GT(towns_pd)
+    .fmt_percent(columns="change", decimals=1)
+    .tab_style(
+        style=style.fill(color="#FFF3CD"),
+        locations=loc.body(rows=lambda df: df["change"] > 0.2),
+    )
+)
+```
+
+The places that grew by more than 20 percent are highlighted. With PyArrow data, the function gets a PyArrow table. Its columns don't support operators such as `>`, so use the functions of `pyarrow.compute` instead:
+
+```{python}
+(
+    GT(towns_pa)
+    .fmt_percent(columns="change", decimals=1)
     .tab_style(
         style=style.fill(color="#FFF3CD"),
         locations=loc.body(
-            columns="hp",
-            rows=pl.col("hp") > 500
-        )
-    )
-    .tab_style(
-        style=style.text(weight="bold"),
-        locations=loc.body(
-            columns="msrp",
-            rows=pl.col("msrp") > 200000
-        )
+            rows=lambda tbl: pc.greater(tbl["change"], 0.2)
+        ),
     )
 )
 ```
