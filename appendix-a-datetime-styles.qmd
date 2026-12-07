@@ -361,3 +361,6 @@ for i, (c, _) in enumerate(codes):
 )
 ```
 
+Python passes the codes to the C library of the system, so codes outside this list, such as `%-d` for a day without a leading zero, work on some systems and not on others. A CLDR pattern gives the same result everywhere (`d` for the day without a leading zero) and works with locales as well.
+
+@sec-appendix-units lists the notation for units in column labels and in `fmt_units()`.
