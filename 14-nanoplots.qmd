@@ -254,66 +254,27 @@ by_decade = (
 )
 
 (
-    GT(revenue_data.head(2), rowname_col="product")
-    .fmt_nanoplot(
-        columns="trend",
-        plot_type="line",
-        reference_area=["q1", "q3"]
-    )
-    .fmt_integer(columns="current")
-    .cols_label(trend="Trend (IQR shaded)", current="Current")
+    GT(by_decade, rowname_col="decade")
+    .fmt_nanoplot(columns="minutes", plot_type="boxplot")
+    .fmt_number(columns="decade", pattern="{x}s", decimals=0, use_seps=False)
+    .cols_label(n="Films", minutes="Running time (minutes)")
 )
 ```
 
-The shaded area between Q1 and Q3 shows where most values fall, making outliers and trends more visible.
+The box spans the middle half of the values, from the first quartile to the third, and the line inside it marks the median. The whiskers reach to the furthest values that lie within 1.5 times the box's length from the box. Values beyond the whiskers are drawn as separate points. When a row has fewer than 20 values, every value is also drawn as a faint point behind the box.
 
-## Customizing nanoplots with `nanoplot_options()`
+Box plots always share one scale across the column, since the point of them is comparison. The median running time rises from 99 minutes in the 1940s to 120 minutes in the 2020s. Most of the outliers are long films on the right, but a few short films appear on the left, the shortest being 11 minutes long. In HTML output, hovering over a box shows the quartiles, the median, and the ends of the whiskers.
 
-The `nanoplot_options()` function gives detailed control over how nanoplots look:
+## Scales
 
-```python
-nanoplot_options(
-    # Data points
-    data_point_radius=None,
-    data_point_stroke_color=None,
-    data_point_stroke_width=None,
-    data_point_fill_color=None,
-    show_data_points=None,
-    
-    # Data line (line plots)
-    data_line_type=None,           # "curved" or "straight"
-    data_line_stroke_color=None,
-    data_line_stroke_width=None,
-    show_data_line=None,
-    
-    # Data area (line plots)
-    data_area_fill_color=None,
-    show_data_area=None,
-    
-    # Bars (bar plots)
-    data_bar_stroke_color=None,
-    data_bar_fill_color=None,
-    data_bar_negative_stroke_color=None,
-    data_bar_negative_fill_color=None,
-    
-    # Reference elements
-    reference_line_color=None,
-    reference_area_fill_color=None,
-    show_reference_line=None,
-    show_reference_area=None,
-    
-    # Y-axis
-    show_y_axis_guide=None,
-    
-    # Vertical guides
-    show_vertical_guides=None,
-    vertical_guide_stroke_color=None,
-    
-    # Interactive values
-    interactive_data_values=None,
-    
-    # Currency formatting (for hover values)
-    currency=None
+Line plots and bar plots give each row its own scale by default. This is the right choice when the shapes of the series matter more than their sizes, but it can mislead. Here are the six municipalities from earlier with their population trends:
+
+```{python}
+(
+    GT(growth, rowname_col="name")
+    .fmt_nanoplot(columns="trend")
+    .fmt_number(columns="change", decimals=0, pattern="{x}%", force_sign=True)
+    .cols_label(trend="1996 to 2021", change="Change")
 )
 ```
 
