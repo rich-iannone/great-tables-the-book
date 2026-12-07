@@ -230,10 +230,17 @@ def fmt_bar(gt, columns, max_value, color="#4C78A8"):
 
 The number is kept before the bar, and `aria-hidden="true"` keeps screen readers from reading the bar, so they read only the number. A missing value reaches the function as `None` with every library, and gives an empty cell here. The bars are HTML, so they only show in HTML output (@sec-output-formats).
 
-Let's try it with a set of European countries:
+All three functions are used with `pipe()`, and arguments after the function are passed on to it:
 
 ```{python}
-country_comparison_table(["DE", "FR", "GB", "IT", "ES"], 2023)
+(
+    GT(towns, rowname_col="name")
+    .fmt_integer(columns="pop_2016")
+    .fmt_percent(columns="change", decimals=1)
+    .pipe(fmt_bar, columns="pop_2021", max_value=150_000)
+    .pipe(highlight_cols, columns="change")
+    .pipe(finish, source="Data: Census of Population.")
+)
 ```
 
 The same factory produces consistent tables for any set of countries and years. This pattern is especially useful for automated reporting where the same table structure is populated with different data on a regular schedule.
