@@ -497,16 +497,26 @@ towns_tbl = (
     .tab_source_note("Source: the towny dataset.")
 )
 
-# Compose the email
-msg = MIMEMultipart("alternative")
-msg["Subject"] = "Weekly Report"
-html_body = f"<html><body><h1>Report</h1>{table_html}</body></html>"
-msg.attach(MIMEText(html_body, "html"))
+files = export_all(towns_tbl, "towns")
 ```
 
-Since the HTML output uses inline styles, it renders correctly in most email clients (Gmail, Outlook, Apple Mail).
+The function returns the files it wrote. A small table lists them with their sizes:
 
-## Summary
+```{python}
+sizes = pl.DataFrame({
+    "file": [f.name for f in files],
+    "size": [f.stat().st_size for f in files],
+})
+
+(
+    GT(sizes, rowname_col="file")
+    .tab_header(title="Files written by export_all()")
+    .cols_label(size="Size")
+    .fmt_bytes(columns="size")
+)
+```
+
+This is the PNG file:
 
 This chapter covered how to export and display **Great Tables** in various contexts:
 
