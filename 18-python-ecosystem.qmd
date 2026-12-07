@@ -206,38 +206,26 @@ def finish(gt, source):
     )
 ```
 
-Since `GT` methods return the table object, your theme function can apply base styling and the caller can chain additional formatting.
+A theme (@sec-options-themes) can also give tables a shared look, but it only sets options. A composing function can call any method, including the ones that add parts to a table or change its cells.
 
-## Table factories for repeated reports
+### Extending the table
 
-When you generate the same type of table repeatedly (daily reports, weekly dashboards), create a factory function:
+This function draws a bar after each number in a column. The bar is an SVG image, made by a function that `fmt()` calls for each value:
 
 ```{python}
-def country_comparison_table(countries: list[str], year: int):
-    """Generate a country population comparison table for a given year."""
-    data = (
-        pl.from_pandas(countrypops)
-        .filter(
-            pl.col("country_code_2").is_in(countries)
-            & (pl.col("year") == year)
+def fmt_bar(gt, columns, max_value, color="#4C78A8"):
+    def bar(x):
+        if x is None:
+            return ""
+        width = round(60 * x / max_value)
+        svg = (
+            '<svg width="60" height="10" aria-hidden="true">'
+            f'<rect width="{width}" height="10" '
+            f'fill="{color}"/></svg>'
         )
-        .select("country_name", "country_code_2", "population")
-        .sort("population", descending=True)
-    )
-    
-    return (
-        GT(data, rowname_col="country_name")
-        .fmt_flag(columns="country_code_2")
-        .fmt_integer(columns="population")
-        .cols_label(country_code_2="", population="Population")
-        .tab_header(
-            title=f"Population Comparison ({year})",
-        )
-        .tab_source_note(source_note="Source: World Bank Open Data")
-    )
+        return f"{x:,} {svg}"
 
-# Generate tables for different regions
-country_comparison_table(["US", "CA", "MX"], 2023)
+    return gt.fmt(bar, columns=columns)
 ```
 
 The factory function contains all the data filtering, formatting, and styling code. Calling it with different parameters gives us a consistent table for any region.
