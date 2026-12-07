@@ -94,23 +94,25 @@ Each compound absorbs most strongly at its shortest wavelength, and absorption f
 When each value has its own position along the horizontal axis, the cell can hold a dictionary (or a Polars struct) with an `"x"` key and a `"y"` key. Each key holds a list or a string of numbers, and the two must be the same length. In `photolysis`, the `wavelength_nm` column has the wavelength for each cross section, so `pl.struct()` can pair the two string columns:
 
 ```{python}
-quarterly = pl.DataFrame({
-    "department": ["Engineering", "Sales", "Marketing", "Support"],
-    "quarterly_change": [
-        "5.2,3.1,-1.5,4.8",
-        "8.1,6.5,7.2,9.0",
-        "-2.1,1.5,3.8,-0.5",
-        "1.2,1.5,1.1,1.8",
-    ],
-    "ytd_total": [11.6, 30.8, 2.7, 5.6],
-})
+nitrates_xy = (
+    data.pl.photolysis
+    .filter(pl.col("type") == "organic nitrates")
+    .unique(subset="cmpd_name", keep="first", maintain_order=True)
+    .select(
+        "cmpd_name",
+        "cmpd_formula",
+        pl.struct(x="wavelength_nm", y="sigma_298_cm2").alias("spectrum"),
+    )
+)
 
 (
-    GT(quarterly, rowname_col="department")
-    .fmt_nanoplot(columns="quarterly_change", plot_type="bar")
-    .fmt_number(columns="ytd_total", decimals=1, pattern="{x}%")
-    .cols_label(quarterly_change="Q1–Q4 Change (%)", ytd_total="YTD")
-    .tab_header(title="Department Growth by Quarter")
+    GT(nitrates_xy, rowname_col="cmpd_name")
+    .fmt_nanoplot(
+        columns="spectrum",
+        expand_x=[180, 360],
+        options=nanoplot_options(data_line_type="straight", show_data_points=False),
+    )
+    .cols_label(cmpd_formula="Formula", spectrum="Cross section, 180 to 360 nm")
 )
 ```
 
