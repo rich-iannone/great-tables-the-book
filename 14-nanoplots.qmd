@@ -6,8 +6,7 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html, style, loc, nanoplot_options
-from great_tables.data import towny, sp500
+from great_tables import GT, data, from_column, loc, nanoplot_options, style
 import polars as pl
 ```
 
