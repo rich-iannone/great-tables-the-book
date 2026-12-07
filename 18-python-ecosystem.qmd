@@ -130,18 +130,19 @@ The places that grew by more than 20 percent are highlighted. With PyArrow data,
 )
 ```
 
-Polars expressions let you target rows by a condition instead of by integer index or string matching.
+A Polars expression with Pandas or PyArrow data raises `AttributeError`, saying that the DataFrame has no attribute `with_row_index`. `with_row_index()` is a Polars method, so the error means that the expression needs Polars data.
 
-## The `vals` module
+## Formatting values outside a table
 
-**Great Tables** includes a `vals` module that applies formatting functions to standalone values (outside of a table context). This is useful for formatting values in titles, subtitles, source notes, or any text:
+The `vals` module (@sec-formatting-numbers) formats values without a table, so it doesn't need a DataFrame. Its functions take a value or a list of values and return a list of strings:
 
 ```{python}
-formatted_values = vals.fmt_currency([125000, 89000, 156000], currency="USD", compact=True)
-formatted_values
+vals.fmt_percent([0.0452, 0.2835], decimals=1)
 ```
 
-The function returns a list of formatted strings that can be used anywhere: in print statements, f-strings, or combined with other text.
+There's a `vals` function for most of the formatting methods: `fmt_number()`, `fmt_integer()`, `fmt_percent()`, `fmt_scientific()`, `fmt_engineering()`, `fmt_number_si()`, `fmt_currency()`, `fmt_partsper()`, `fmt_fraction()`, `fmt_bytes()`, `fmt_roman()`, `fmt_index()`, `fmt_date()`, `fmt_time()`, `fmt_datetime()`, `fmt_duration()`, `fmt_markdown()`, `fmt_image()`, `fmt_url()`, `fmt_email()`, and `fmt_chem()`.
+
+They give HTML, as the table methods do:
 
 ```{python}
 formatted_pcts = vals.fmt_percent([0.125, -0.032, 0.087], decimals=1)
