@@ -182,20 +182,23 @@ The line plot is the default plot type. It suits values that follow each other i
 
 ```{python}
 (
-    GT(revenue_data, rowname_col="product")
+    GT(largest, rowname_col="name")
     .fmt_nanoplot(
         columns="trend",
-        plot_type="line",
-        reference_line="mean"
+        options=nanoplot_options(data_line_type="straight", show_data_area=False),
     )
-    .fmt_integer(columns="current")
-    .cols_label(trend="Trend (with mean)", current="Current")
+    .fmt_integer(columns="population_2021")
+    .cols_label(trend="1996 to 2021", population_2021="2021")
 )
 ```
 
-The horizontal line marks the mean value for each row's data, making it easy to see how much of the trend sits above or below the average.
+The curved line passes through every point, but it can bulge above or below the values between them. A straight line is the safer choice when the values are far apart or the series is long.
 
-Available reference line keywords: `"mean"`, `"median"`, `"min"`, `"max"`, `"q1"`, `"q3"`, `"first"`, `"last"`. You can also pass a numeric value to set a fixed threshold. Here we mark a revenue target of 150:
+The width of a line plot without x values depends on how many values it has. Each value gets a fixed amount of space, which shrinks a little once a plot has more than 20 values. A plot of 20 values is more than three times as wide as a plot of 6, and a plot of 100 values is twice as wide again. Rows with different numbers of values get plots of different widths, as in the first `photolysis` table. Two habits keep the plots tidy. The first is giving every row the same number of values. The second is reducing a long series to fewer values, such as monthly values instead of daily ones. Plots with x values, like those of the cross sections and the 2008 closes, always have the same width no matter how many values they hold.
+
+## Bar plots
+
+With `plot_type="bar"`, each value is drawn as a bar that starts at zero. Positive values point up and negative values point down, in a different color. Monthly returns of a stock index are a good fit. The next table uses `group_by_dynamic()` to find the last close of each month, computes the percentage change from one month to the next, and then collects the twelve returns of each year from 2006 to 2012 into a list:
 
 ```{python}
 (
