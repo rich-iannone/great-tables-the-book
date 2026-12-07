@@ -12,6 +12,33 @@ from zoneinfo import ZoneInfo
 import polars as pl
 from great_tables import GT, loc, style, vals
 
+MONO = style.text(font="monospace")
+NOWRAP = style.css("white-space: nowrap")
+LOCALES = {"en": "English", "de": "German"}
+
+vancouver = ZoneInfo("America/Vancouver")
+vancouver_time = datetime(2000, 2, 29, 14, 35, tzinfo=vancouver)
+
+
+def style_table(styles, value, method, arg):
+    # One row per style, one column per locale, each cell
+    # formatted by its own call of the table method
+    df = pl.DataFrame({
+        "style": [name for name, _ in styles],
+        "kind": [kind for _, kind in styles],
+        **{code: [value] * len(styles) for code in LOCALES},
+    })
+    gt = GT(df, rowname_col="style", groupname_col="kind")
+    for i, (name, _) in enumerate(styles):
+        for code in LOCALES:
+            gt = getattr(gt, method)(
+                columns=code, rows=[i], locale=code,
+                **{arg: name},
+            )
+    return (
+        gt.cols_label(**LOCALES)
+        .tab_style(style=[MONO, NOWRAP], locations=loc.stub())
+    )
 ```
 
 This appendix provides a complete reference for the date and time style presets available in `fmt_date()`, `fmt_time()`, and `fmt_datetime()`.
