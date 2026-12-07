@@ -296,17 +296,26 @@ Web apps can show static tables as well as interactive ones. @sec-interactive-ap
 In a Shiny app, a function decorated with `render_gt` returns a table, and `output_gt()` places it in the UI. The table is made again when an input it reads changes. In this app, a menu chooses the maker:
 
 ```python
-from shiny import App, render, ui
-from great_tables import GT
+import polars as pl
+from shiny import App, ui
+from great_tables import GT, data
+from great_tables.shiny import output_gt, render_gt
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+makers = sorted(cars["mfr"].unique())
 
 app_ui = ui.page_fluid(
-    ui.output_table("my_table")
+    ui.input_select("mfr", "Maker", choices=makers),
+    output_gt("table"),
 )
 
+
 def server(input, output, session):
-    @output
-    @render.table
-    def my_table():
+    @render_gt
+    def table():
+        rows = cars.filter(pl.col("mfr") == input.mfr())
         return (
             GT(data)
             .fmt_number(columns="value", decimals=2)
