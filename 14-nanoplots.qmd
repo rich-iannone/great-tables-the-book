@@ -424,16 +424,26 @@ The `options=` argument of `fmt_nanoplot()` takes the result of `nanoplot_option
 - layers: `show_data_points=`, `show_data_line=`, `show_data_area=`, `show_reference_line=`, `show_reference_area=`, `show_vertical_guides=`, and `show_y_axis_guide=`
 - values: `interactive_data_values=`, `y_val_fmt_fn=`, `y_axis_fmt_fn=`, `y_ref_line_fmt_fn=`, and `currency=`
 
-Nanoplot data can be supplied in several formats:
+Colors take any CSS color. Widths and radii are measured in the units of the plot's drawing, where a plot is 130 units tall. For a sense of scale, the default line is 8 units wide and the default point has a radius of 10.
 
-### Delimited strings
+Here's a quieter style for the `towny` plots, with a thin dark line, small points, and a pale area:
 
-The most common format: values separated by commas, spaces, or semicolons in a single column:
+```{python}
+quiet = nanoplot_options(
+    data_line_stroke_color="#333333",
+    data_line_stroke_width=4,
+    data_point_radius=5,
+    data_point_fill_color="#333333",
+    data_point_stroke_width=0,
+    data_area_fill_color="#DDDDDD",
+)
 
-```python
-"120,135,142,138,155"     # Comma-separated
-"120 135 142 138 155"     # Space-separated
-"120;135;142;138;155"     # Semicolon-separated
+(
+    GT(largest, rowname_col="name")
+    .fmt_nanoplot(columns="trend", options=quiet)
+    .fmt_integer(columns="population_2021")
+    .cols_label(trend="1996 to 2021", population_2021="2021")
+)
 ```
 
 ### Lists in Polars
