@@ -6,9 +6,14 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html, style, loc
-from great_tables.data import gtcars, exibble
+import os
+import tempfile
+
+from IPython.display import SVG, Image
 import polars as pl
+from great_tables import GT, data
+
+os.chdir(tempfile.mkdtemp())
 ```
 
 The tables in this book so far have been displayed in notebooks and Quarto documents. You may also need them in HTML pages, PNG images for presentations, LaTeX documents for academic papers, or email bodies. This chapter covers the methods that export **Great Tables** objects to these formats.
