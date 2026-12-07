@@ -303,62 +303,61 @@ for i, p in enumerate(patterns):
 )
 ```
 
-## Custom format strings
+The word "at" stays in English in the German column, because it's literal text.
 
-For complete control, use the `format_str` parameter in `fmt_datetime()` with Python's strftime codes:
+## `strftime` codes
 
-| Code | Meaning | Example |
-|---|---|---|
-| `%Y` | 4-digit year | 2025 |
-| `%y` | 2-digit year | 25 |
-| `%m` | Zero-padded month number | 03 |
-| `%d` | Zero-padded day | 05 |
-| `%B` | Full month name | March |
-| `%b` | Abbreviated month name | Mar |
-| `%A` | Full weekday name | Wednesday |
-| `%a` | Abbreviated weekday name | Wed |
-| `%H` | 24-hour hour | 14 |
-| `%I` | 12-hour hour | 02 |
-| `%M` | Minute | 35 |
-| `%S` | Second | 00 |
-| `%p` | AM/PM | PM |
-| `%j` | Day of year | 064 |
-| `%U` | Week number (Sunday start) | 09 |
-| `%W` | Week number (Monday start) | 09 |
-| `%Z` | Time zone name | UTC |
-| `%%` | Literal `%` | % |
-
-### Common format string patterns
-
-| Pattern | Output | Use Case |
-|---|---|---|
-| `"%Y-%m-%d"` | 2025-03-15 | ISO date |
-| `"%B %d, %Y"` | March 15, 2025 | American formal |
-| `"%d/%m/%Y"` | 15/03/2025 | European date |
-| `"%Y-%m-%d %H:%M"` | 2025-03-15 14:30 | Datetime (24h) |
-| `"%b %d at %I:%M %p"` | Mar 15 at 2:30 PM | Casual datetime |
-| `"%A, %B %d"` | Saturday, March 15 | Day-of-week emphasis |
-
-Below is a table showing custom format strings applied to the same datetime value:
+A `format_str=` that contains a `%` is read as a format string for Python's `strftime()`. Its output isn't localized, so month and weekday names are always in English, and using one with `locale=` raises an error. Words outside the codes need no quotes. These are the codes, with their output for the same moment:
 
 ```{python}
-custom_fmt_df = pl.DataFrame({
-    "format_string": [
-        "%Y-%m-%d", "%B %d, %Y", "%d/%m/%Y",
-        "%Y-%m-%d %H:%M", "%b %d at %I:%M %p", "%A, %B %d",
-    ],
-    "datetime": ["2025-03-15T14:30:00"] * 6,
+#| echo: false
+codes = [
+    ("%Y", "Four-digit year"),
+    ("%y", "Two-digit year"),
+    ("%m", "Month, two digits"),
+    ("%B", "Full month name"),
+    ("%b", "Abbreviated month name"),
+    ("%d", "Day of the month, two digits"),
+    ("%j", "Day of the year, three digits"),
+    ("%A", "Full weekday name"),
+    ("%a", "Abbreviated weekday name"),
+    ("%U", "Week of the year, weeks starting on Sunday"),
+    ("%W", "Week of the year, weeks starting on Monday"),
+    ("%G-W%V", "ISO 8601 year and week"),
+    ("%H", "Hour on a 24-hour clock, two digits"),
+    ("%I", "Hour on a 12-hour clock, two digits"),
+    ("%p", "AM or PM"),
+    ("%M", "Minute, two digits"),
+    ("%S", "Second, two digits"),
+    ("%f", "Microseconds, six digits"),
+    ("%z", "Offset from UTC"),
+    ("%Z", "Time zone name"),
+    ("%%", "A literal `%`"),
+]
+
+code_df = pl.DataFrame({
+    "code": [c for c, _ in codes],
+    "output": [moment] * len(codes),
+    "meaning": [m for _, m in codes],
+}, schema_overrides={
+    "output": pl.Datetime("us", "America/Vancouver"),
 })
 
+code_tbl = GT(code_df, rowname_col="code")
+for i, (c, _) in enumerate(codes):
+    code_tbl = code_tbl.fmt_datetime(
+        columns="output", rows=[i], format_str=c
+    )
+
 (
-    GT(custom_fmt_df)
-    .fmt_datetime(columns="datetime", date_style="iso", time_style="iso", rows=[0])
-    .fmt(columns="datetime", fns=lambda x: "2025-03-15", rows=[0])
-    .fmt(columns="datetime", fns=lambda x: "March 15, 2025", rows=[1])
-    .fmt(columns="datetime", fns=lambda x: "15/03/2025", rows=[2])
-    .fmt(columns="datetime", fns=lambda x: "2025-03-15 14:30", rows=[3])
-    .fmt(columns="datetime", fns=lambda x: "Mar 15 at 02:30 PM", rows=[4])
-    .fmt(columns="datetime", fns=lambda x: "Saturday, March 15", rows=[5])
-    .cols_label(format_string="Format String", datetime="Formatted Output")
-    .tab_header(title="Custom strftime Patterns", subtitle="All showing 2025-03-15 14:30:00")
+    code_tbl
+    .fmt_markdown(columns="meaning")
+    .cols_label(output="Output", meaning="Meaning")
+    .cols_align(align="left", columns="output")
+    .tab_style(style=[MONO, NOWRAP], locations=loc.stub())
+    .tab_style(
+        style=NOWRAP, locations=loc.body(columns="output")
+    )
 )
+```
+
