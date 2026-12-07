@@ -243,11 +243,28 @@ All three functions are used with `pipe()`, and arguments after the function are
 )
 ```
 
-The same factory produces consistent tables for any set of countries and years. This pattern is especially useful for automated reporting where the same table structure is populated with different data on a regular schedule.
+The functions pass on column names and only call the table's methods, so they work with Pandas and PyArrow data as well.
 
-## Working with computed columns
+## The gt-extras package
 
-A common pattern is computing new columns before creating the table, using Polars or Pandas for the calculations:
+[gt-extras](https://posit-dev.github.io/gt-extras/) is a separate package of functions like these, built on **Great Tables**. It's installed with `pip install gt-extras`. This chapter uses version 0.0.8. Its version numbers start with 0.0, so its functions may still change.
+
+Each function takes a `GT` table first and returns one, so they're called with `pipe()`. These are its functions, in the groups of its documentation:
+
+| Group | Functions |
+|---|---|
+| Plots | `gt_plt_bar()`, `gt_plt_bar_pct()`, `gt_plt_bar_stack()`, `gt_plt_bullet()`, `gt_plt_conf_int()`, `gt_plt_donut()`, `gt_plt_dot()`, `gt_plt_dumbbell()`, `gt_plt_summary()`, `gt_plt_winloss()` |
+| Colors and highlighting | `gt_color_box()`, `gt_data_color_by_group()`, `gt_highlight_cols()`, `gt_highlight_rows()`, `gt_hulk_col_numeric()` |
+| Themes | `gt_theme_538()`, `gt_theme_dark()`, `gt_theme_dot_matrix()`, `gt_theme_espn()`, `gt_theme_excel()`, `gt_theme_guardian()`, `gt_theme_nytimes()`, `gt_theme_pff()` |
+| Icons | `fa_icon_repeat()`, `gt_fa_rank_change()`, `gt_fa_rating()` |
+| Formatting and layout | `fmt_pct_extra()`, `gt_add_divider()`, `gt_duplicate_column()`, `gt_fmt_img_circle()`, `gt_merge_stack()`, `gt_two_column_layout()` |
+| Text and images | `add_text_img()`, `img_header()`, `with_hyperlink()`, `with_tooltip()` |
+
+The functions are of the three kinds in the previous section. `gt_highlight_cols()` wraps `tab_style()`, the themes compose `opt_*()` methods and options, and the plots extend the table with SVG images.
+
+### Bars and a theme
+
+This table shows the Italian cars of `gtcars`. `gt_plt_bar()` draws the horsepower as bars, and `gt_theme_538()` gives the table the look of the tables of the FiveThirtyEight website:
 
 ```{python}
 enriched_data = (
