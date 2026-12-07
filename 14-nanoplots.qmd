@@ -363,20 +363,24 @@ A reference line is a dashed horizontal line drawn across a plot at a value of i
 )
 ```
 
+Every later point of the three shrinking towns falls below the line. Milton's plot shows that its population dipped slightly in 2001 before it began to grow. In HTML output, hovering over the line shows its value.
+
+A reference area is a shaded band between two values. The `reference_area=` argument takes a list of two values, each of which can be a number or one of the same keywords. Here a band from −2% to 2% marks the months in which the S&P 500 moved by less than 2% in either direction:
+
+```{python}
 (
-    GT(quarterly, rowname_col="department")
+    GT(returns, rowname_col="year")
     .fmt_nanoplot(
-        columns="quarterly_change",
+        columns="returns",
         plot_type="bar",
-        options=corporate_style,
-        reference_line="mean"
+        autoscale=True,
+        reference_area=[-2, 2],
     )
-    .fmt_number(columns="ytd_total", decimals=1, pattern="{x}%")
-    .cols_label(quarterly_change="Quarterly Growth", ytd_total="YTD Total")
+    .cols_label(returns="Monthly returns (%)")
 )
 ```
 
-The `corporate_style` object keeps the nanoplot settings in one place. Any table in your project can reuse it, so nanoplots look the same across a whole report or dashboard. Notice that the bar chart colors are part of the same options object: positive bars appear in dark blue and negative bars in red.
+Most months of 2006 stay inside the band. Few months of 2008 and 2009 do. A keyword pair such as `["q1", "q3"]` shades the middle half of each row's values instead.
 
 ### Toggling layers
 
