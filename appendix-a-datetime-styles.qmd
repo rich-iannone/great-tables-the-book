@@ -261,31 +261,45 @@ Some notes on the fields:
 
 A few fields of the CLDR standard aren't available, and a pattern with one of them raises an error. These are `U` and `r`, which are for calendars other than the Gregorian, `l`, and `j`, `J`, and `C`, which only appear in the names of flexible styles.
 
-| Style Name | Example Output | Description |
-|---|---|---|
-| `"iso"` | 14:35:00 | ISO 8601 (24-hour with seconds) |
-| `"iso-short"` | 14:35 | ISO 8601 without seconds |
-| `"h_m_s_p"` | 2:35:00 PM | 12-hour with seconds and AM/PM |
-| `"h_m_p"` | 2:35 PM | 12-hour with AM/PM |
-| `"h_p"` | 2 PM | Hour only with AM/PM |
+### Patterns in two locales
 
-Here are all five time styles applied to a single time value:
+Here are some patterns for the same moment, in English and German. The names change with the locale, but the order of the fields and the literal text stay as written:
 
 ```{python}
-time_styles_df = pl.DataFrame({
-    "style": ["iso", "iso-short", "h_m_s_p", "h_m_p", "h_p"],
-    "time": ["14:35:00"] * 5,
+#| echo: false
+patterns = [
+    "d MMM y",
+    "EEEE, d MMMM y",
+    "E d MMM",
+    "QQQQ y",
+    "MMM y",
+    "HH:mm",
+    "h:mm a",
+    "h:mm B",
+    "y-MM-dd'T'HH:mm",
+    "HH:mm zzzz",
+    "EEEE 'at' HH:mm",
+]
+
+pattern_df = pl.DataFrame({
+    "pattern": patterns,
+    **{code: [moment] * len(patterns) for code in LOCALES},
+}, schema_overrides={
+    code: pl.Datetime("us", "America/Vancouver")
+    for code in LOCALES
 })
 
+pattern_tbl = GT(pattern_df, rowname_col="pattern")
+for i, p in enumerate(patterns):
+    for code in LOCALES:
+        pattern_tbl = pattern_tbl.fmt_datetime(
+            columns=code, rows=[i], format_str=p, locale=code
+        )
+
 (
-    GT(time_styles_df)
-    .fmt_time(columns="time", time_style="iso", rows=[0])
-    .fmt_time(columns="time", time_style="iso-short", rows=[1])
-    .fmt_time(columns="time", time_style="h_m_s_p", rows=[2])
-    .fmt_time(columns="time", time_style="h_m_p", rows=[3])
-    .fmt_time(columns="time", time_style="h_p", rows=[4])
-    .cols_label(style="Style", time="Formatted Output")
-    .tab_header(title="Time Style Comparison", subtitle="All showing 14:35:00")
+    pattern_tbl
+    .cols_label(**LOCALES)
+    .tab_style(style=[MONO, NOWRAP], locations=loc.stub())
 )
 ```
 
