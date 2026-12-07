@@ -30,21 +30,31 @@ largest = (
     .head(8)
     .select("name", pl.concat_list(pop_cols).alias("trend"), "population_2021")
 )
+
+largest.head(2)
 ```
 
-### Line plots
+Each value in `trend` is a list of six populations. Passing that column to `fmt_nanoplot()` replaces each list with a line plot:
 
 ```{python}
-revenue_data = pl.DataFrame({
-    "product": ["Widget A", "Widget B", "Widget C", "Widget D"],
-    "trend": [
-        "120,135,142,138,155,168,172",
-        "95,92,88,85,82,79,75",
-        "50,55,48,62,70,65,80",
-        "200,195,210,205,220,215,230",
-    ],
-    "current": [172, 75, 80, 230],
-})
+(
+    GT(largest, rowname_col="name")
+    .fmt_nanoplot(columns="trend")
+    .fmt_integer(columns="population_2021")
+    .cols_label(trend="1996 to 2021", population_2021="2021")
+    .tab_header(title="The eight largest municipalities in Ontario")
+)
+```
+
+Each plot is made of three layers: a line through the values, a point at each value, and a shaded area under the line. Most rows rise steadily. Mississauga stands out because it grew, levelled off, and then fell slightly in 2021.
+
+In HTML output the plots respond to the mouse. Moving the pointer over a point shows its value next to a vertical guide line. Moving it to the left edge of a plot shows the highest and lowest values in that plot. These values are written in a compact form, so Toronto's 2021 population appears as 2.79M.
+
+Each plot has its own vertical scale, running from the row's lowest value to its highest. That's why Toronto's line looks much like Vaughan's even though Toronto has about nine times as many people. The plots show the shape of each series, and the `2021` column shows the size. The section on scales below shows how to put every row on the same scale.
+
+The `columns=` argument of `fmt_nanoplot()` takes a single column name. To make nanoplots in more than one column, call the method once for each column.
+
+## The data for a nanoplot
 
 (
     GT(revenue_data, rowname_col="product")
