@@ -367,11 +367,19 @@ def index():
     return render_template_string(PAGE, table=cars_tbl)
 ```
 
-This pattern works equally well with Flask's `make_response()`. Since the HTML output is a self-contained fragment, it can be returned directly as an HTML response or embedded within a larger page template.
+### Django
 
-## Quarto integration
+Django templates don't call `__html__()`. They turn the table into a string first, which gives its text form instead of its HTML. Mark the HTML as safe in the view, and use `{{ table }}` in the template:
 
-**Great Tables** works natively with Quarto documents. Tables render automatically in code cells, and Quarto handles the HTML embedding. This book itself is a Quarto project using **Great Tables** throughout.
+```python
+from django.shortcuts import render
+from django.utils.safestring import mark_safe
+
+
+def cars_view(request):
+    table = mark_safe(cars_tbl.as_raw_html())
+    return render(request, "cars.html", {"table": table})
+```
 
 For Quarto-specific features:
 
