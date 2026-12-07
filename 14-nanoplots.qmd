@@ -14,19 +14,21 @@ A nanoplot is a small chart drawn inside a table cell. It shows the shape of a s
 
 This chapter starts with a first nanoplot and the forms of data that `fmt_nanoplot()` accepts. It then covers each plot type, how the plots are scaled, how missing values are handled, reference lines and areas, how data values are shown, styling with `nanoplot_options()`, and the alternative text that describes each plot. It ends with a table that uses all three ways of showing a stock index's year.
 
-## Creating nanoplots with `fmt_nanoplot()`
+The `fmt_nanoplot()` method is marked as experimental in the API reference. Its arguments and output may change in later releases.
 
-The `fmt_nanoplot()` method converts numeric data in a column into an inline chart. The data is typically stored as a string of comma-separated or space-separated values:
+## A first nanoplot
 
-```python
-.fmt_nanoplot(
-    columns="col_name",
-    rows=None,
-    plot_type="line",       # "line", "bar", or "boxplot"
-    plot_height="2em",      # Height of the nanoplot
-    reference_line=None,    # Add a reference line
-    reference_area=None,    # Add a shaded reference band
-    options=None            # nanoplot_options() for fine control
+The `towny` dataset has the population of each municipality in Ontario at six censuses, from 1996 to 2021, in six columns. A nanoplot needs all of a row's values in one cell, so the first step is to combine those columns into a single list column with `pl.concat_list()`:
+
+```{python}
+years = [1996, 2001, 2006, 2011, 2016, 2021]
+pop_cols = [f"population_{year}" for year in years]
+
+largest = (
+    data.pl.towny
+    .sort("population_2021", descending=True)
+    .head(8)
+    .select("name", pl.concat_list(pop_cols).alias("trend"), "population_2021")
 )
 ```
 
