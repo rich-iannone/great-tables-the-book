@@ -96,12 +96,96 @@ html-table-processing: none
 
 This book uses that option. For one table, `tab_options(quarto_disable_processing=True)` does the same.
 
-## PNG image output
+A cell with a `tbl-` label and a `tbl-cap` caption makes the table one that can be cross-referenced. Quarto numbers it, puts the caption above it, and links `@tbl-cars` in the text to it:
 
-For presentations, reports, and social media, PNG images are often the most portable format. The `save()` method also supports `.png` output:
+```{{python}}
+#| label: tbl-cars
+#| tbl-cap: BMW and Porsche cars, by maker.
+cars_tbl
+```
 
-```python
-table.save("my_table.png")
+When Quarto renders to a format other than HTML, such as Word, PDF, or Typst, it reads the table's HTML and converts it. **Great Tables** finds out that it's running in Quarto and which format is being made. For a format that isn't HTML, the table's CSS is written as literal values, which Quarto's conversion can read. How much of the look survives depends on the format:
+
+- **Typst** keeps the fills and text colors.
+- **Word** gets a plain Word table, without the colors.
+- **PDF through LaTeX** doesn't work for every table. A table in a cell with `tbl-cap` is converted to a LaTeX `longtable`, and if the table has a spanner, the render stops with the error "Undefined control sequence" for `\multirow`.
+
+For a PDF made with LaTeX, a table can be given to Quarto as LaTeX instead. `as_latex()`, covered later in this chapter, writes it, and IPython's `Latex` class marks it as LaTeX output:
+
+```{{python}}
+#| label: tbl-cars-pdf
+#| tbl-cap: BMW and Porsche cars, by maker.
+from IPython.display import Latex
+
+Latex(cars_plain.as_latex())
+```
+
+Quarto's LaTeX template already loads the `booktabs` package that this output uses. For a styled table in a Word document, save it with `gtsave()` as a `.docx` file, which is covered later in this chapter.
+
+## HTML
+
+### `as_raw_html()`
+
+`as_raw_html()` returns the table's HTML as a string. The string holds the table and a `<style>` element with its CSS, so it can be placed in any page as it is:
+
+```{python}
+html = cars_tbl.as_raw_html()
+
+len(html), html.count("var(--")
+```
+
+The CSS uses CSS variables, with names like `--gt-color-border`, which let a table follow the light or dark theme of its page. @sec-options-themes covers dark mode and the variables. Text in cells that weren't formatted is escaped, so a value such as `<b>` is shown as written. @sec-formatting-text covers the escaping.
+
+`make_page=True` wraps the table in a complete HTML page, with a `<!DOCTYPE html>` line, a `<head>`, and a `color-scheme` that follows the reader's system setting:
+
+```{python}
+page = cars_tbl.as_raw_html(make_page=True)
+
+print(page[:page.index("<div")])
+```
+
+`all_important=True` adds `!important` to each CSS rule. This helps when a page's own CSS is changing the table's look.
+
+Each table has a random id, which its CSS uses. To give a table an id of your own, pass it to `GT()` with `id=`. A page that shows many tables can include their shared CSS once. @sec-options-themes covers `opt_shared_css()` and `shared_css()`.
+
+### HTML for email
+
+Most email programs ignore `<style>` elements and don't support CSS variables. `inline_css=True` moves the CSS into a `style` attribute on each element and writes every value as it is:
+
+```{python}
+email = cars_tbl.as_raw_html(inline_css=True)
+
+len(email), email.count("var(--"), "<style" in email
+```
+
+The result is larger, and it works in email. It needs the css-inline package, which `pip install css-inline` installs. The string can be passed as the HTML body of a message, for example with `EmailMessage.add_alternative(email, subtype="html")` from Python's `email` package.
+
+Email HTML has one look, so it doesn't change with the reader's dark mode setting. It's light unless the table has `opt_theme(mode="dark")`. An interactive table can't have its CSS inlined either. `as_raw_html(inline_css=True)` on such a table gives a warning and returns the interactive HTML, so use `opt_interactive(active=False)` for the email version.
+
+### `write_raw_html()`
+
+`write_raw_html()` writes the HTML to a file. It takes the same `inline_css=`, `make_page=`, and `all_important=` arguments as `as_raw_html()`:
+
+```{python}
+cars_tbl.write_raw_html("cars.html", make_page=True)
+```
+
+A file written with `make_page=True` opens in a browser on its own. Without it, the file holds only the table, ready to be included in another page. The file is written as UTF-8 unless `encoding=` says otherwise.
+
+## Images and PDF with `gtsave()`
+
+`gtsave()` saves a table as an image or a PDF. The format comes from the file's extension:
+
+```{python}
+#| output: false
+cars_tbl.gtsave("cars.png")
+```
+
+The PNG file looks like this:
+
+```{python}
+#| echo: false
+Image("cars.png", width=404)
 ```
 
 PNG export requires a browser engine under the hood (typically handled by the `selenium` package). Make sure it's installed:
