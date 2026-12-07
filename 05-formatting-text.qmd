@@ -365,7 +365,7 @@ health = pl.DataFrame({
 )
 ```
 
-Icons are always hidden from screen readers, and there is no option to give them a label. The icons above repeat what the `status` column says, so nothing is lost. Don't let an icon be the only place a piece of information appears. Color alone has the same problem for readers who can't tell the colors apart, which is another reason to keep the text.
+Screen readers announce each icon by its Font Awesome label, such as "Circle Check", and the label also shows as a tooltip. With `a11y="decorative"`, the icons are hidden from screen readers instead, and with `a11y="none"` no accessibility attributes are added. The icons above repeat what the `status` column says, so `a11y="decorative"` would suit them. Don't let an icon be the only place a piece of information appears. Color alone has the same problem for readers who can't tell the colors apart, which is another reason to keep the text.
 
 Other arguments set the icon size (`height=`), outline (`stroke_color=`, `stroke_width=`, and `stroke_alpha=`), fill opacity (`fill_alpha=`), and the space around each icon (`margin_left=` and `margin_right=`).
 
