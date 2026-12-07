@@ -399,24 +399,102 @@ def get():
 serve()
 ```
 
-With this setup, you can reference the table elsewhere in your document using `@tbl-example`, and Quarto will automatically number it and create a hyperlink.
+## Accessibility
 
-## Email and reports
+A table is accessible when every reader can get its information, including readers who use a screen reader or who can't tell some colors apart. The HTML from **Great Tables** has markup that tells a screen reader how the table is built:
 
-For email bodies or automated reports, combine `as_raw_html()` with your email library:
+- The title labels the table and the subtitle describes it, through `aria-labelledby` and `aria-describedby`.
+- Column labels are headers for their columns, and spanners for their groups of columns.
+- Row group headings and the cells of the stub are headers for their rows.
+- Each body cell lists its headers. A screen reader can then announce the group, the row, the spanner, and the column of a cell.
 
-```python
-import smtplib
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
-from great_tables import GT
+The `headers` of the first body cell show this:
 
-# Create the table
-table_html = (
-    GT(data)
-    .fmt_number(columns="value", decimals=2)
-    .tab_header(title="Weekly Report")
-    .as_raw_html()
+```{python}
+import re
+
+re.search(r'<td headers="[^"]*"', html).group()
+```
+
+The ids that the headers refer to come from the column names, the row groups, and the stub. With `GT(id="cars")`, each one starts with the table's id, as in `cars-title`, so that two tables on one page don't share ids. Interactive tables keep this markup, and they announce the changes a reader makes, such as a new sort order.
+
+The content of the cells needs care too:
+
+- Images from `fmt_image()` are skipped by screen readers unless `alt=` gives them text. Flags from `fmt_flag()` carry the country name. Icons from `fmt_icon()` carry their labels, unless `a11y="decorative"` hides them. A nanoplot is described by a summary of its values. @sec-formatting-text covers the first three.
+- Colors from `data_color()` come with text in a color that contrasts with each fill. @sec-colorizing covers how the contrast is measured.
+- Color shouldn't be the only place a piece of information appears. Keep the values as text, as the `HP` column in `cars_tbl` does.
+
+The markup is only in HTML. Images, PDF files, and LaTeX don't have it. An image of a table needs alt text that gives its main points, or the same information nearby as text. When the reader might need the values themselves, give them the HTML table, or a Word or Excel file, which keep the table as a table.
+
+## Choosing a format
+
+The best format depends on where the table will be read:
+
+| Where the table goes | Format | How |
+|---|---|---|
+| Notebook or Quarto HTML | HTML | Show the table |
+| Web page or app | HTML | `as_raw_html()`, `write_raw_html()`, or an app integration |
+| Email | HTML with inline CSS | `as_raw_html(inline_css=True)` |
+| Slide, chat message, or social post | PNG or WebP | `gtsave("table.png")` |
+| Printed report | PDF | `gtsave("table.pdf")` |
+| Word document | Word | `gtsave("table.docx")` |
+| Spreadsheet | Excel | `gtsave("table.xlsx")` |
+| PowerPoint deck | PowerPoint | `gtsave("table.pptx")` or an image |
+| Typst document | Typst | `gtsave("table.typ")` or a Quarto Typst render |
+| LaTeX paper | LaTeX | `as_latex()` |
+
+HTML keeps the most. It has every style, the accessibility markup, and dark mode, and it's the only format that can be interactive. Images keep the look, but not the text as a table. The gridwell formats keep the table as a table that can be edited, with its fills and text colors. LaTeX keeps the structure and leaves out styles and footnotes.
+
+## Putting it all together
+
+A report often needs the same table in several formats. This function writes a table as an HTML page, as email HTML, and as PNG, PDF, Word, and Excel files, all in one folder:
+
+```{python}
+from pathlib import Path
+
+
+def export_all(tbl, name, folder="out"):
+    out = Path(folder)
+    out.mkdir(exist_ok=True)
+    tbl.write_raw_html(out / f"{name}.html", make_page=True)
+    tbl.write_raw_html(
+        out / f"{name}-email.html", inline_css=True
+    )
+    for ext in ["png", "pdf", "docx", "xlsx"]:
+        tbl.gtsave(out / f"{name}.{ext}")
+    return sorted(out.iterdir())
+```
+
+The table shows the largest municipalities in Ontario, from the `towny` dataset:
+
+```{python}
+towns = (
+    data.pl.towny
+    .select(
+        "name", "population_2021", "land_area_km2",
+        "density_2021",
+    )
+    .sort("population_2021", descending=True)
+    .head(8)
+)
+
+towns_tbl = (
+    GT(towns, rowname_col="name")
+    .tab_header(
+        title="The largest municipalities in Ontario",
+        subtitle="From the 2021 census",
+    )
+    .cols_label(
+        population_2021="Population",
+        land_area_km2="Area (km²)",
+        density_2021="People per km²",
+    )
+    .fmt_integer(columns="population_2021")
+    .fmt_number(
+        columns=["land_area_km2", "density_2021"], decimals=1
+    )
+    .data_color(columns="density_2021", palette="Blues")
+    .tab_source_note("Source: the towny dataset.")
 )
 
 # Compose the email
