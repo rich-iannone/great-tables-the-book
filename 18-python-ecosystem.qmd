@@ -20,14 +20,12 @@ jupyter: great-tables-book
 The examples in this chapter use these imports:
 
 ```{python}
-#| echo: false
-from great_tables import GT, md, html, style, loc, google_font, nanoplot_options, vals
-from great_tables.data import gtcars, exibble, towny, countrypops
 import polars as pl
-import pandas as pd
+import pyarrow.compute as pc
+from great_tables import GT, Theme, data, loc, style, vals
 ```
 
-**Great Tables** is usually one part of a larger Python workflow. That workflow might use Polars for fast data manipulation, Pandas for broad compatibility, NumPy for numerical computation, and many domain-specific libraries. This chapter covers how **Great Tables** works with these tools and shows some patterns for producing tables in larger projects.
+The same data gives the same table with each library. Here are the five largest places in Simcoe County, from the `towny` dataset, as a Polars DataFrame:
 
 ## Polars and Pandas
 
