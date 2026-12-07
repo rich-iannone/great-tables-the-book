@@ -248,9 +248,18 @@ for i, (_, field, _) in enumerate(field_rows):
 )
 ```
 
-## Time styles
+Some notes on the fields:
 
-The following presets are available for the `time_style` parameter. All examples show the time 14:35:00.
+- `q`, `L`, and `c` are the *standalone* forms of `Q`, `M`, and `e`, for a name shown on its own, as in a calendar's heading. They're the same as the others in English, but they differ in languages where a word changes its ending with its role. In Russian, `"d MMMM"` gives "29 февраля" and `"LLLL"` gives "февраль".
+- The week fields (`w`, `W`, `Y`, `e`, and `c`) depend on the locale's rules for the first day of the week and for the first week of the year. In the default locale, weeks start on Sunday and week 1 is the week with January 1. With `locale="en-GB"`, weeks follow ISO 8601. Pair `w` with `Y` rather than `y`, so that a week at the turn of a year gets the right year. For ISO 8601 weeks in every locale, use the `"year_week"` date style.
+- `F` counts the weekday of the date. February 29, 2000 was the fifth Tuesday of the month.
+- `g` counts the days since November 17, 1858, padded with zeros to the number of letters.
+- An hour on a 12-hour clock (`h` or `K`) needs `a` or `B` beside it. Otherwise 2:35 in the morning can't be told from 2:35 in the afternoon.
+- The decimal point of a fraction of a second goes in the pattern, as in `"HH:mm:ss.SSS"`.
+- A specific zone name (`z`) says whether daylight saving time is in effect, "PST" in February and "PDT" in July. A generic name (`v`) doesn't, which suits a time that recurs through the year. A value without a time zone is taken to be in UTC. At UTC, `X` to `XXXXX` and `ZZZZZ` give "Z" rather than an offset.
+- `b` gives "midnight" and "noon" at exactly those times. At other times in English it gives a period of the day, such as "afternoon". In some locales it raises an error at midnight or noon, so `B` is the safer field for words about the time of day.
+
+A few fields of the CLDR standard aren't available, and a pattern with one of them raises an error. These are `U` and `r`, which are for calendars other than the Gregorian, `l`, and `j`, `J`, and `C`, which only appear in the names of flexible styles.
 
 | Style Name | Example Output | Description |
 |---|---|---|
