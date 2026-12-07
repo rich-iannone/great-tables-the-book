@@ -48,19 +48,10 @@ GT(towns)
 `to_pandas()` and `to_arrow()` give the same data as a Pandas DataFrame and a PyArrow table. `GT()` makes the same table from either one:
 
 ```{python}
-# Direct Polars DataFrame
-polars_data = pl.DataFrame({
-    "product": ["Widget A", "Widget B", "Widget C"],
-    "revenue": [125000, 89000, 156000],
-    "growth": [12.5, -3.2, 8.7],
-})
+towns_pd = towns.to_pandas()
+towns_pa = towns.to_arrow()
 
-(
-    GT(polars_data, rowname_col="product")
-    .fmt_currency(columns="revenue", currency="USD", compact=True)
-    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
-    .cols_label(revenue="Revenue", growth="Growth")
-)
+GT(towns_pa)
 ```
 
 The Polars DataFrame is handed directly to `GT()`, and its column types are used to inform default formatting behavior. This is the pattern used throughout most of this book.
