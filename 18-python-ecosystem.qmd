@@ -310,15 +310,102 @@ italian = (
 
 A bar that goes past its line shows a place that grew. The target column is hidden, and the charts replace the numbers of `pop_2021`. `keep_data_column=True` keeps the numbers and puts the charts in a new column. A table that should be read for its numbers, or read with a screen reader, needs them. The plots of gt-extras are SVG images, so like the bars above they only show in HTML output.
 
+## Functions that make tables
+
+A function that makes a whole table gives every table of a report the same structure and look. The look can come from a `Theme` (@sec-options-themes), and the function adds the parts that depend on the data:
+
+```{python}
+report_theme = Theme(
+    border="#B8C4CE",
+    border_strong="#5B6B79",
+    stripe="#F3F6F8",
+    column_labels_font_weight="bold",
+)
+
+
+def town_table(df, title, theme=report_theme):
+    return (
+        GT(df, rowname_col="name")
+        .tab_header(title=title)
+        .cols_label(
+            csd_type="Type",
+            pop_2016="2016",
+            pop_2021="2021",
+            change="Change",
+        )
+        .tab_spanner(
+            label="Population",
+            columns=["pop_2016", "pop_2021"],
+        )
+        .fmt_integer(columns=["pop_2016", "pop_2021"])
+        .fmt_percent(columns="change", decimals=1)
+        .opt_row_striping()
+        .opt_theme(theme)
+    )
+
+
+town_table(towns, title="Largest places in Simcoe County")
+```
+
+Each report calls the function with its own data and title. A report with another look passes another theme, and the tables keep the same structure.
+
+The function only uses column names, so it works with every library. The data has to have the five columns it names, and a function that's shared with others can check for them and raise a clear error when one is missing.
+
+## Putting it all together
+
+This example makes a table for any census division in `towny`. One function picks the largest places of a division with Polars, and another makes the table, using `fmt_bar()`, `finish()`, gt-extras, the report theme, and `vals` for the subtitle:
+
+```{python}
+def largest_places(division, n=6):
+    return (
+        data.pl.towny
+        .filter(pl.col("census_div") == division)
+        .sort("population_2021", descending=True)
+        .head(n)
+        .select(
+            "name",
+            "csd_type",
+            pop_2021="population_2021",
+            change="pop_change_2016_2021_pct",
+        )
+    )
+
+
+def division_report(df, division):
+    total = vals.fmt_integer(df["pop_2021"].sum())[0]
+    top = df["pop_2021"].max()
+    return (
+        GT(df)
+        .tab_header(
+            title=f"Largest places in {division}",
+            subtitle=f"{total} people in these places in 2021",
+        )
+        .pipe(gte.gt_merge_stack, col1="name", col2="csd_type")
+        .cols_label(
+            name="Place",
+            pop_2021="Population, 2021",
+            change="Change since 2016",
+        )
+        .fmt_percent(columns="change", decimals=1)
+        .pipe(fmt_bar, columns="pop_2021", max_value=top)
+        .opt_theme(report_theme)
+        .pipe(finish, source="Data: Census of Population.")
+    )
+
+
+division_report(largest_places("Waterloo"), "Waterloo")
+```
+
+`df["pop_2021"].sum()` and `df["pop_2021"].max()` work the same way in Polars and in Pandas, so the function takes data from either library. Here it's given the places of Simcoe County as a Pandas DataFrame:
+
+```{python}
+simcoe_pd = largest_places("Simcoe").to_pandas()
+
+division_report(simcoe_pd, "Simcoe")
+```
+
+The scale of the bars comes from each table's own data, so the longest bar is the largest place of that division.
+
 ## Summary
-
-This chapter covered how **Great Tables** integrates with the Python ecosystem:
-
-- **Polars and Pandas**: Both are accepted as input, and Polars expressions work for row targeting
-- **Built-in datasets**: Pandas DataFrames convertible to Polars via `pl.from_pandas()`
-- **`vals` module**: Format standalone values outside table context
-- **Reusable themes**: Wrap styling in functions for consistent branding
-- **Table factories**: Create parameterized functions for repeated report generation
-- **Computed columns**: Use DataFrame operations before table creation
 
 **Great Tables** is designed to fit into the data work you already do. It takes the DataFrames you've created with Polars or Pandas and turns them into publication-quality tables, without switching to another tool.
