@@ -201,15 +201,33 @@ The width of a line plot without x values depends on how many values it has. Eac
 With `plot_type="bar"`, each value is drawn as a bar that starts at zero. Positive values point up and negative values point down, in a different color. Monthly returns of a stock index are a good fit. The next table uses `group_by_dynamic()` to find the last close of each month, computes the percentage change from one month to the next, and then collects the twelve returns of each year from 2006 to 2012 into a list:
 
 ```{python}
-(
-    GT(revenue_data.head(2), rowname_col="product")
-    .fmt_nanoplot(
-        columns="trend",
-        plot_type="line",
-        reference_line=150
+daily = (
+    data.pl.sp500
+    .with_columns(date=pl.col("date").str.to_date())
+    .sort("date")
+)
+
+monthly = (
+    daily
+    .group_by_dynamic("date", every="1mo")
+    .agg(close=pl.col("close").last())
+    .with_columns(
+        year=pl.col("date").dt.year(),
+        ret=pl.col("close").pct_change() * 100,
     )
-    .fmt_integer(columns="current")
-    .cols_label(trend="Trend (target: 150)", current="Current")
+)
+
+returns = (
+    monthly
+    .filter(pl.col("year").is_between(2006, 2012))
+    .group_by("year", maintain_order=True)
+    .agg(returns=pl.col("ret"))
+)
+
+(
+    GT(returns, rowname_col="year")
+    .fmt_nanoplot(columns="returns", plot_type="bar")
+    .cols_label(returns="Monthly returns (%)")
 )
 ```
 
