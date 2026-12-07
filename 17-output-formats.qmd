@@ -20,9 +20,9 @@ Every table in this book so far has been shown as HTML in a notebook or a Quarto
 
 This chapter starts with how a table is shown in notebooks and in Quarto. It then covers the HTML itself, saving images and PDF files with `gtsave()`, the document formats that `gtsave()` writes through gridwell, and LaTeX. After that come static tables in web apps, the accessibility of each output, and advice on choosing a format.
 
-## Displaying in notebooks
+## The example table
 
-The simplest output is no output method at all. When a **Great Tables** object is the last expression in a notebook cell, it renders automatically:
+The examples in this chapter use the BMW and Porsche cars from `gtcars`. The table has a header, row groups, a spanner, formatted numbers, and a source note. `cars_plain` is the table without colors, and `cars_tbl` adds colors to the `HP` column with `data_color()`:
 
 ```{python}
 cars = (
