@@ -265,13 +265,35 @@ Widths set with `cols_width()` (@sec-modifying-columns) are kept. A width in per
 print(cars_plain.as_latex())
 ```
 
-A `scale` of `2` produces a high-DPI image that looks crisp on modern displays and in print.
+The table is a `table` environment with a `tabular*` inside it. The title and subtitle are in a `\caption*`, and the rules come from the booktabs package. The document that includes the table needs these packages:
 
-## Using tables in web frameworks
+- `booktabs`, always.
+- `longtable`, with `use_longtable=True`.
+- `hyperref`, for links from `fmt_url()` or `fmt_email()`.
+- `anyfontsize`, which is optional and allows any font size.
 
-### Shiny for Python
+`use_longtable=True` makes a `longtable`, which can break across pages, instead of a `table`. `tbl_pos=` sets where LaTeX places the table, with `"!t"` (top, the default), `"!b"` (bottom), `"!h"` (here), `"!p"` (on a page of floats), or `"!H"` (exactly here, which needs the float package). In a Quarto render, `tbl_pos=` is ignored, which is why the output above has no position after `\begin{table}`.
 
-**Great Tables** works with Shiny for Python:
+### What LaTeX output leaves out
+
+LaTeX output is experimental, and it has fewer features than HTML:
+
+- Footnotes raise an error (@sec-source-notes). Put the notes in source notes instead.
+- Styles, including the colors from `data_color()`, give the warning "Styles are not yet supported in LaTeX output." and are left out.
+- `fmt_nanoplot()` raises an error.
+- `fmt_image()`, `fmt_flag()`, and `fmt_icon()` give a warning, and their cells show the values that weren't formatted.
+- Most table options and `opt_stylize()` are ignored. `table_width`, `table_font_size`, `stub_indent_length`, and `row_group_as_column` are used.
+- An interactive table is written as a static one. A `GTI` table raises an error.
+
+A table meant for LaTeX should carry its meaning in its text and structure, without colors or footnotes.
+
+## Static tables in apps
+
+Web apps can show static tables as well as interactive ones. @sec-interactive-apps covers interactive tables in apps. This section covers the static ones.
+
+### Shiny
+
+In a Shiny app, a function decorated with `render_gt` returns a table, and `output_gt()` places it in the UI. The table is made again when an input it reads changes. In this app, a menu chooses the maker:
 
 ```python
 from shiny import App, render, ui
