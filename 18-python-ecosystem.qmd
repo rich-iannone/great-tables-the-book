@@ -188,21 +188,22 @@ def highlight_cols(gt, columns, color="#DCEBF7"):
             loc.column_labels(columns=columns),
         ],
     )
-    
-    return tbl
+```
 
-# Use the theme
-(
-    corporate_table(
-        polars_data,
-        rowname_col="product",
-        title="Q4 Product Summary",
-        subtitle="Revenue and growth metrics"
+It passes `columns=` on to `loc.body()` and `loc.column_labels()`, so it accepts every form that they do.
+
+### Composing methods
+
+This function finishes a table with a source note, missing values shown as dashes, a left-aligned heading, and striped rows:
+
+```{python}
+def finish(gt, source):
+    return (
+        gt.sub_missing()
+        .tab_source_note(source)
+        .opt_align_table_header(align="left")
+        .opt_row_striping()
     )
-    .fmt_currency(columns="revenue", currency="USD", compact=True)
-    .fmt_number(columns="growth", decimals=1, pattern="{x}%")
-    .cols_label(revenue="Revenue", growth="Growth")
-)
 ```
 
 Since `GT` methods return the table object, your theme function can apply base styling and the caller can chain additional formatting.
