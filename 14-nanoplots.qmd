@@ -10,7 +10,7 @@ from great_tables import GT, data, from_column, loc, nanoplot_options, style
 import polars as pl
 ```
 
-Some patterns are easier to see than to read. A column of numbers can tell you that revenue went up, but a tiny line chart in the same row shows you *how* it went up: was it a steady climb, a sudden spike, or a volatile zigzag? Nanoplots ("word-sized graphics" in Edward Tufte's terminology) are small charts placed in table cells. Readers get the exact numbers and the shape of the data in the same row.
+A nanoplot is a small chart drawn inside a table cell. It shows the shape of a series of values, such as a population that grew for twenty years or a stock index that fell for a year and then recovered, in the same row as the numbers it relates to. The method that makes them is `fmt_nanoplot()`. It draws three kinds of plot: line plots, bar plots, and box plots. Each one is an SVG graphic sized to sit in a line of text.
 
 **Great Tables** supports nanoplots through the `fmt_nanoplot()` method. You can create line plots, bar plots, and box plots, all rendered as small SVG graphics that sit next to your data. This chapter covers how to create nanoplots, customize them, and use them well.
 
