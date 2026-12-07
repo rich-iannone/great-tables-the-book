@@ -571,13 +571,16 @@ The table uses the techniques from this chapter in a few places:
 
 ## Summary
 
-- **`fmt_nanoplot()`**: Creates inline charts from numeric data in cells
-- **Plot types**: Line plots (`"line"`), bar plots (`"bar"`), box plots (`"boxplot"`)
-- **Reference lines**: Mark thresholds, means, medians, or custom values
-- **Reference areas**: Shade bands between two values (e.g., IQR)
-- **`nanoplot_options()`**: Fine-grained control over appearance, colors, and visibility
-- **Data formats**: Delimited strings or list columns
+This chapter covered nanoplots, the small plots that `fmt_nanoplot()` draws inside table cells:
 
-Nanoplots sit between summary statistics and full charts. They show trends and distributions next to the numbers they describe.
+- a nanoplot cell can hold a list of values, a string of numbers, a dictionary or struct with x and y values, or a single number
+- `plot_type=` selects a line plot (the default), a bar plot, or a box plot
+- line plots without x values grow wider with more values, so give every row the same number of values or supply x values
+- each row of a line or bar plot has its own scale unless `autoscale=True` is set, and `expand_x=` and `expand_y=` widen the ranges
+- `missing_vals=` chooses between a gap, a marker, a zero, or dropping the value
+- `reference_line=` and `reference_area=` take numbers or keywords like `"mean"`, `"q1"`, and `"first"`
+- data values appear on hover by default, and `interactive_data_values=False` writes them on the plot
+- `nanoplot_options()` sets colors, widths, layers, and value formatting, and its result can be reused
+- `alt=` sets the text description of each plot
 
-@sec-output-formats covers exporting finished tables to HTML files, images, and other formats.
+@sec-interactive-tables covers interactive tables, which add sorting, searching, and paging to a table in HTML output.
