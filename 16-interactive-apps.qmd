@@ -4,3 +4,621 @@ jupyter: great-tables-book
 
 # Interactive tables in apps and with large data {#sec-interactive-apps}
 
+```{python}
+#| echo: false
+from great_tables import GT, GTI, data
+import polars as pl
+```
+
+The interactive tables in @sec-interactive-tables work in the reader's browser on their own. The reader sorts, searches, filters, and selects rows, and nothing outside the page knows about it. In a notebook or a web app, Python can take part. It can read what the reader has done with a table and change the table in return. A reader might select a few rows and see a summary of only those rows, or click a button that sets the table's filters.
+
+This chapter covers that round trip in a Jupyter notebook, in marimo, and in Shiny, Streamlit, Panel, and Solara apps. It then covers apps that make their own pages with Flask, Django, or FastHTML, where the table works in the browser as it does in an HTML file. The last part is about large data. A paged table with tens of thousands of rows still works in the browser. A table with millions of rows can keep them in Python and send the browser one page at a time. A table can also be made from a Polars LazyFrame, a DuckDB relation, or an Ibis table, so that its rows are read from the data only as they're needed.
+
+Most of the code in this chapter needs a running notebook kernel or app server, so it's shown here without being run. The outputs that do appear come from Python reading a table before any browser has shown it.
+
+## What Python can read and set {#sec-interactive-apps-state}
+
+Each integration gives Python the same parts of a table's state:
+
+| Part | What it holds |
+|------|---------------|
+| `query` | The filters that are on, as a query in text, or `""` if there are none |
+| `search` | The text in the search box, or `""` |
+| `sort` | The sort columns, as a list such as `["-hp", "year"]`, with a `-` for descending order |
+| `rows` | The data rows that the search and filters keep, in the order shown, across all pages |
+| `selection` | The data rows the reader has selected, in data order |
+
+The query uses the language described with `i_view()` in @sec-interactive-tables. Rows are numbered by their position in the data, starting at 0. With a Polars DataFrame, `cars[rows]` gives back the rows themselves.
+
+Python can set the query, search, sort, and selection. The rows follow from the others, so they can only be read. A change made from Python is applied as if the reader had made it. A new query, search, or sort takes the table back to its first page.
+
+The notebook widget is made from a `GTI` table. The marimo element and the app integrations take either a `GTI` table or a `GT` table with `opt_interactive()`.
+
+## In a Jupyter notebook {#sec-interactive-apps-widget}
+
+The `i_as_widget()` method turns a `GTI` table into a widget for Jupyter, VS Code, or Colab notebooks. It needs the anywidget package, which `pip install great_tables[widget]` installs. The widget shows the same table as before, and the table still does its work in the browser. The widget reports to Python what the table shows.
+
+```{python}
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+widget = (
+    GTI(cars, rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_selection("multiple")
+    .i_view(
+        filter='mfr in ("Ferrari", "Lamborghini")',
+        sort="-hp",
+    )
+    .i_as_widget()
+)
+```
+
+The table appears when the widget is the last line of a cell, or when it's passed to `display()`. The state is in the widget's attributes:
+
+```{python}
+print(widget.query)
+print(widget.sort)
+print(widget.rows)
+```
+
+The `view()` method returns the data with only the rows kept, in the order shown. It's a DataFrame of the same library as the data, with all of its columns. `view(selected=True)` returns only the selected rows.
+
+```{python}
+widget.view().head(5)
+```
+
+Before the widget is shown, these values come from the table's first view, and Python finds the rows itself. Once the widget is shown, they come from the browser and change as the reader works with the table. A reader who selects three cars and then runs a cell with `widget.view(selected=True)` gets those three cars.
+
+Setting an attribute changes the table:
+
+```python
+widget.query = 'mfr in ("Porsche")'
+widget.sort = "msrp"
+widget.selection = []
+```
+
+The browser applies a change made from Python after the cell has run. So `widget.rows` and `widget.view()` have the new rows in the next cell. In the same cell, they raise an error.
+
+To run code after each change the reader makes, pass a function to `on_change()`. The function is called with the widget. Here an ipywidgets `HTML` widget below the table shows the selected cars as a table of their own:
+
+```python
+import ipywidgets as ipw
+
+chosen = ipw.HTML()
+
+def show_selected(w):
+    picked = w.view(selected=True)
+    tbl = GT(picked, rowname_col="model")
+    chosen.value = tbl.as_raw_html()
+
+widget.on_change(show_selected)
+ipw.VBox([widget, chosen])
+```
+
+`widget.on_change(show_selected, remove=True)` stops the calls.
+
+## In marimo {#sec-interactive-apps-marimo}
+
+A marimo notebook runs its cells again when a value they use changes. The `mo_gti()` function, from `great_tables.marimo`, shows an interactive table as a marimo UI element. It's installed with `pip install great_tables[marimo]`.
+
+```python
+import marimo as mo
+from great_tables import GT, GTI, data
+from great_tables.marimo import mo_gti
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+table = mo_gti(
+    GTI(cars, rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_selection("multiple")
+)
+table
+```
+
+The element's `value` is a dictionary with the keys `"query"`, `"search"`, `"sort"`, `"rows"`, and `"selection"`. A cell that reads `table.value` or calls `table.view()` runs again each time the reader changes the table. This cell shows the selected cars:
+
+```python
+chosen = table.view(selected=True)
+n_rows = len(table.value["rows"] or [])
+mo.vstack([
+    mo.md(f"{len(chosen)} of {n_rows} cars selected"),
+    GT(chosen, rowname_col="model"),
+])
+```
+
+Setting the element's `query`, `search`, `sort`, or `selection` changes the table, and the cells that read it run again. In another cell, a button can sort the cars by horsepower and clear the selection:
+
+```python
+def sort_by_hp(_):
+    table.sort = "-hp"
+    table.selection = []
+
+mo.ui.button(label="Sort by horsepower", on_click=sort_by_hp)
+```
+
+The rows in `table.value` can be `None` for a short time. This happens after Python sets the view and before the browser has applied it. It also happens with a `GT` table with `opt_interactive()`, or a table that starts with a search, until the browser has shown it. That's why the cell above uses `table.value["rows"] or []`. Running the table's own cell again makes a new table, which starts with the view it was made with.
+
+## In a Shiny app {#sec-interactive-apps-shiny}
+
+In a Shiny app, `render_gt()` from `great_tables.shiny` renders a table in an output, and `output_gt()` places the output in the UI. The same pair shows static tables, which @sec-output-formats covers. An interactive table also gives the server three inputs, named after the output's id:
+
+- `input.<id>_view()` is a dictionary with the `"query"`, `"search"`, `"sort"`, `"page"`, `"page_size"`, `"hidden"` columns, and `"group_by"` column.
+- `input.<id>_rows()` is the data rows kept, in the order shown.
+- `input.<id>_selection()` is the data rows selected.
+
+They're read like any other input, so an output that uses them is rendered again when the reader changes the table. The `update_gti()` function sets the table's query, search, sort, or selection from the server. In this app, a line of text below the table counts the selected cars, and a button sorts the table:
+
+```python
+from shiny import App, reactive, render, ui
+from great_tables import GTI, data
+from great_tables.shiny import output_gt, render_gt, update_gti
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+app_ui = ui.page_fluid(
+    ui.input_action_button("by_hp", "Sort by horsepower"),
+    output_gt("cars_tbl"),
+    ui.output_text("chosen"),
+)
+
+
+def server(input, output, session):
+    @render_gt
+    def cars_tbl():
+        return (
+            GTI(cars, rowname_col="model")
+            .fmt_integer(columns="hp")
+            .fmt_currency(columns="msrp", decimals=0)
+            .i_cols_filter(columns="mfr", type="facet")
+            .i_selection("multiple")
+        )
+
+    @render.text
+    def chosen():
+        picked = input.cars_tbl_selection()
+        shown = input.cars_tbl_rows()
+        return f"{len(picked)} of {len(shown)} cars selected"
+
+    @reactive.effect
+    @reactive.event(input.by_hp)
+    def _():
+        update_gti("cars_tbl", sort="-hp", selection=[])
+
+
+app = App(app_ui, server)
+```
+
+The output's id is `cars_tbl` rather than `cars`, because a function named `cars` inside `server()` would hide the `cars` data. The table works in the browser, so the server isn't asked for anything when the reader sorts or pages. If the function that renders the table runs again, for example because it reads another input, the table starts over with the view it's given.
+
+In Shiny Express, a function decorated with `render_gt` is shown where it's defined, so `output_gt()` isn't needed:
+
+```python
+from shiny.express import input, render
+from great_tables import GTI, data
+from great_tables.shiny import render_gt
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+
+@render_gt
+def cars_tbl():
+    return GTI(cars).i_cols_filter(columns="mfr", type="facet")
+
+
+@render.text
+def shown():
+    return f"{len(input.cars_tbl_rows())} cars shown"
+```
+
+## In a Streamlit app {#sec-interactive-apps-streamlit}
+
+A Streamlit app runs its whole script again each time the reader changes something. The `st_gti()` function, from `great_tables.streamlit`, shows an interactive table and returns its state, with the attributes `query`, `search`, `sort`, `rows`, and `selection`. Each change the reader makes runs the script again with the new state. It's installed with `pip install great_tables[streamlit]`.
+
+The `update_gti()` function from the same module sets the table's state. It's called in a widget's callback, with the table's key:
+
+```python
+import streamlit as st
+from great_tables import GT, GTI, data
+from great_tables.streamlit import st_gti, update_gti
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+table = (
+    GTI(cars, rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_selection("multiple")
+)
+
+st.button(
+    "Sort by horsepower",
+    on_click=update_gti,
+    args=("cars",),
+    kwargs={"sort": "-hp", "selection": []},
+)
+
+state = st_gti(table, key="cars")
+n_rows = len(state.rows or [])
+st.write(f"{len(state.selection)} of {n_rows} cars selected")
+
+chosen = cars[state.selection]
+st.html(GT(chosen, rowname_col="model").as_raw_html())
+```
+
+The key keeps the table's view and selection from one run to the next, as long as the table renders the same way each time. A table with its rows kept in Python (@sec-interactive-apps-kernel) asks the app for each page, which runs the script again. Make that table in a function decorated with `@st.cache_resource`, so that it's made only once.
+
+## In a Panel app {#sec-interactive-apps-panel}
+
+In Panel, `GTIPane` from `great_tables.panel` shows an interactive table as a Panel component. It's installed with `pip install great_tables[panel]`. The table's state is in the component's parameters: `query`, `search`, `sort` (a list), `rows`, and `selection`. They can be used with `pn.bind()` or watched like any other parameter, and setting them changes the table. The `data()` method returns the rows kept, and `data(selected=True)` returns the selected rows.
+
+```python
+import panel as pn
+from great_tables import GT, GTI, data
+from great_tables.panel import GTIPane
+
+pn.extension()
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+table = GTIPane(
+    GTI(cars, rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_selection("multiple")
+)
+
+
+def chosen(rows, selection):
+    picked = GT(table.data(selected=True), rowname_col="model")
+    return pn.Column(
+        f"{len(selection)} of {len(rows or [])} cars selected",
+        pn.pane.HTML(picked),
+    )
+
+
+button = pn.widgets.Button(name="Sort by horsepower")
+button.on_click(
+    lambda event: table.param.update(sort=["-hp"], selection=[])
+)
+
+pn.Column(
+    button,
+    table,
+    pn.bind(chosen, table.param.rows, table.param.selection),
+).servable()
+```
+
+The app is run with `panel serve app.py`, and the same code works in a notebook.
+
+## In a Solara app {#sec-interactive-apps-solara}
+
+In Solara, the `GTITable` component from `great_tables.solara` shows an interactive table. It's installed with `pip install great_tables[solara]`. Its `query`, `search`, `sort`, and `selection` arguments work like the values of Solara's own components. Each can be a reactive variable, which the reader's changes set and which changes the table when the app sets it. Each can also be a plain value with a callback, such as `sort=` with `on_sort=`. The rows kept are passed to the `on_rows=` callback.
+
+```python
+import solara
+from great_tables import GTI, data
+from great_tables.solara import GTITable
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+table = (
+    GTI(cars, rowname_col="model")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_selection("multiple")
+)
+
+sort = solara.reactive([])
+selection = solara.reactive([])
+rows = solara.reactive([])
+
+
+def sort_by_hp():
+    sort.set(["-hp"])
+    selection.set([])
+
+
+@solara.component
+def Page():
+    solara.Button("Sort by horsepower", on_click=sort_by_hp)
+    GTITable(
+        table, sort=sort, selection=selection, on_rows=rows.set
+    )
+    n_sel, n_rows = len(selection.value), len(rows.value)
+    solara.Text(f"{n_sel} of {n_rows} cars selected")
+```
+
+The app is run with `solara run app.py`. The component keeps the table's view when the app renders again, as long as it gets the same table or one that renders the same way. A table with its rows kept in Python (@sec-interactive-apps-kernel) should be made only once, at the top level of the module as here, or inside a component with `solara.use_memo()`.
+
+## In a page an app makes {#sec-interactive-apps-web}
+
+Flask and Django apps make their pages from templates, and FastHTML apps make them from Python components. In these pages, an interactive table works in the browser as it does in an HTML file. The app isn't asked for anything, and Python doesn't see the reader's changes.
+
+`as_raw_html()` gives the table's HTML followed by the runtime, which is the JavaScript and CSS that make it interactive. A page with several tables needs the runtime only once. The `runtime_tags()` function from `great_tables.web` gives the tags for the page's `<head>`, and each table is then rendered with `as_raw_html(runtime="none")`. With `url=`, the tags link to the runtime's files instead of including them. The `write_runtime()` function writes those files to a folder the app serves, and the browser can then cache them.
+
+This Flask app writes the runtime to its `static` folder and shows two tables:
+
+```python
+from flask import Flask, render_template_string
+from markupsafe import Markup
+from great_tables import GTI, data
+from great_tables.web import runtime_tags, write_runtime
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+
+app = Flask(__name__)
+write_runtime(f"{app.static_folder}/gti")
+
+PAGE = """
+<!DOCTYPE html>
+<html>
+<head>{{ runtime }}</head>
+<body>{% for table in tables %}{{ table }}{% endfor %}</body>
+</html>
+"""
+
+
+@app.route("/")
+def index():
+    base = (
+        GTI(cars, rowname_col="model")
+        .fmt_integer(columns="hp")
+    )
+    tables = [
+        base.i_cols_filter(columns="mfr", type="facet"),
+        base.i_selection("multiple"),
+    ]
+    html = [
+        Markup(t.as_raw_html(runtime="none")) for t in tables
+    ]
+    return render_template_string(
+        PAGE,
+        runtime=runtime_tags(url="/static/gti/"),
+        tables=html,
+    )
+```
+
+`Markup()` tells Jinja that the table's HTML is safe to put in the page as it is. The tags from `runtime_tags()` are already marked that way. In a Django template, the table's HTML is marked with `mark_safe(table.as_raw_html())` in the view, or with the `safe` filter (`{{ table_html|safe }}`) in the template.
+
+In FastHTML, the runtime's tags go in the app's headers, and the table's HTML is wrapped in `NotStr()`:
+
+```python
+from fasthtml.common import Div, NotStr, Titled, fast_app, serve
+from great_tables import GTI, data
+from great_tables.web import runtime_tags
+
+cars = data.pl.gtcars.select(
+    "mfr", "model", "year", "hp", "msrp"
+)
+table = GTI(cars).i_cols_filter(columns="mfr", type="facet")
+
+app, rt = fast_app(hdrs=(runtime_tags(),))
+
+
+@rt("/")
+def get():
+    html = table.as_raw_html(runtime="none")
+    return Titled("Cars", Div(NotStr(html)))
+
+
+serve()
+```
+
+A site with a Content Security Policy that blocks inline scripts can serve the runtime from its files and allow them with `script-src 'self'`. It can also keep the runtime inline and pass the policy's nonce to `runtime_tags(nonce=...)`. The table's CSS is inline, so the policy's `style-src` must allow `'unsafe-inline'`.
+
+## Large data {#sec-interactive-apps-large}
+
+An interactive table normally sends all of its rows to the browser. How many rows that can be depends on whether the table has pages, where the rows are kept, and where the data comes from.
+
+### Rows in the browser
+
+A paged table holds tens of thousands of rows without trouble. The `pizzaplace` dataset has a row for each of the 49,574 pizzas sold at a pizza shop in 2015:
+
+```{python}
+pizzas = data.pl.pizzaplace.select(
+    "date", "name", "size", "type", "price"
+)
+
+(
+    GTI(pizzas)
+    .tab_header(title="Pizzas sold in 2015")
+    .fmt_currency(columns="price")
+    .cols_label(
+        date="Date", name="Pizza", size="Size",
+        type="Type", price="Price",
+    )
+    .i_cols_filter(columns=["size", "type"], type="facet")
+)
+```
+
+A paged table with more than 3,000 rows, or more than 10,000 cells, keeps the rows past its first page as data in the HTML. The browser makes them into table rows only as they're shown, so the page loads quickly. A table with row details, or one that collapses its columns on narrow screens, keeps all of its rows as HTML rows instead. Where the script can't run, the reader sees only the first page.
+
+Great Tables warns when a table may be slow in the browser. That happens with more than 3,000 rows (100,000 for most paged tables), with more than 10 MB of HTML, or with more than 1,000 rows shown at once. To turn the warning off, use `warnings.filterwarnings("ignore", message="This interactive table may be slow")`.
+
+A table written as a page with `write_raw_html()` can keep its rows past the first page in a separate file. With `i_scale(rows="asset")`, writing `pizzas.html` also writes `pizzas.gti.json` beside it:
+
+```python
+(
+    GTI(pizzas)
+    .fmt_currency(columns="price")
+    .i_scale(rows="asset")
+    .write_raw_html("pizzas.html", make_page=True)
+)
+```
+
+The page is smaller, and the browser can cache the file for later visits. The page must be served by a web server along with the file, because most browsers won't let a page opened from disk fetch it. Until the file arrives, the table shows its first page.
+
+### Rows in Python {#sec-interactive-apps-kernel}
+
+A table shown as a widget, or in a marimo, Shiny, Streamlit, Panel, or Solara app, can keep its rows in Python. Python does the searching, filtering, and sorting, with the Narwhals library on the data's own DataFrame library. It sends the browser one page of rows at a time, so the table loads as quickly with a million rows as with a few. This is set with the `engine=` argument of `i_scale()`:
+
+- `"auto"`, the default, keeps the rows in Python when the table has more than 3,000 rows or more than 10 MB of HTML, and in the browser otherwise.
+- `"browser"` always keeps them in the browser.
+- `"kernel"` always keeps them in Python.
+
+Anywhere else, such as a Quarto document, an HTML file, or a page an app makes, the rows are in the browser. A table with `engine="kernel"` gives a warning there. A table with row groups, summary rows, or a stub of more than one column also keeps its rows in the browser.
+
+With the rows in Python, the widget's `rows` and `view()` reflect a change in the same cell, since Python finds the rows itself:
+
+```{python}
+big = (
+    GTI(pizzas)
+    .fmt_currency(columns="price")
+    .i_cols_filter(columns=["size", "type"], type="facet")
+    .i_scale(engine="kernel")
+    .i_as_widget()
+)
+
+big.query = 'size in ("L") and type in ("veggie")'
+big.sort = "-price"
+len(big.rows)
+```
+
+Some features need all of the rows in the browser, so they aren't available with the rows in Python. The table always has pages. Readers can't group its rows by a column, see column profiles, open row details, or export the rows, though the `"code"` export format still works. Colors from `data_color()` don't change with the rows kept, and the table doesn't filter tables linked to it with `i_link()`.
+
+### Lazy frames {#sec-interactive-apps-lazy}
+
+`GTI()` also accepts a Polars LazyFrame, a DuckDB relation, or an Ibis table. The table is made, formatted, and styled as with a DataFrame. Shown as a widget or in one of the apps above, a table with more than 3,000 rows keeps them in the frame. Each view becomes a query on the frame, and only the rows of the page shown are collected. Anywhere else, or with fewer rows, all the rows are collected and the table is shown as usual.
+
+```{python}
+lazy = (
+    GTI(pizzas.lazy())
+    .fmt_currency(columns="price")
+    .i_cols_filter(columns="type", type="facet")
+    .i_as_widget()
+)
+
+lazy.query = 'type in ("veggie")'
+print(len(lazy.rows))
+print(type(lazy.view()))
+```
+
+A Polars LazyFrame keeps its own row order. A DuckDB relation or an Ibis table has no fixed order, so its rows are sorted by the columns given to `order_by=`, and then by every other column. A column of unique values works best for `order_by=`. Here the order ID is used, and the other columns break ties between pizzas in the same order:
+
+```python
+import duckdb
+
+pizzas = duckdb.read_parquet("pizzaplace.parquet")
+
+(
+    GTI(pizzas, order_by="id")
+    .fmt_currency(columns="price")
+    .i_cols_filter(columns="type", type="facet")
+    .i_as_widget()
+)
+```
+
+An Ibis table works the same way:
+
+```python
+import ibis
+
+con = ibis.duckdb.connect()
+pizzas = con.read_parquet("pizzaplace.parquet")
+
+GTI(pizzas, order_by="id").i_as_widget()
+```
+
+The rows from `view()` are a Polars DataFrame for a LazyFrame, and a PyArrow table for DuckDB and Ibis. `order_by=` can also be given for a LazyFrame (it needs Polars 1.30 or later), but not for a DataFrame, which can be sorted before it's passed to `GTI()`.
+
+The table is made again from each page of rows, so anything that needs every row can't be used. That means `data_color()`, footnotes in the body or stub, and choosing rows by position (rows can still be chosen by an expression or by their names in the stub). A method that looks at the rows it's given sees only the page's rows. Examples are an expression of a column's mean in `tab_style()`, `cols_align_decimal()`, and the scale of a nanoplot. A table with summary rows or row groups collects all of its rows. In Python, the search and the "contains" and "matches" filters match the stored values as text (`1000.5`) rather than the formatted text (`1,000.50`), and a missing value matches nothing.
+
+## Choosing where a table runs {#sec-interactive-apps-choosing}
+
+- For a table in a report, a Quarto document, or a static web page, keep the rows in the browser. A paged table can hold tens of thousands of rows. Filtering or summarizing the data first usually makes a better table than sending every row.
+- When Python needs to react to the reader, use the widget, marimo, or an app framework. Pick the one that fits the rest of the work. The table's state is the same in each.
+- When the data has hundreds of thousands of rows or more, keep the rows in Python with `i_scale()`. Check that the features the table needs are still available.
+- When the data is too large to load into memory, or lives in a database, use a lazy frame. Avoid the methods that need every row.
+
+## Putting it all together {#sec-interactive-apps-together}
+
+This Shiny app shows all 49,574 pizza sales, with the rows kept on the server. Facet filters on size and type let the reader narrow the rows. A line of text above the table gives the number of pizzas and the total sales for the rows kept, and a button shows only the large pizzas, most expensive first.
+
+```python
+from shiny import App, reactive, render, ui
+from great_tables import GTI, data
+from great_tables.shiny import output_gt, render_gt, update_gti
+
+sales = data.pl.pizzaplace.select(
+    "date", "name", "size", "type", "price"
+)
+
+app_ui = ui.page_fluid(
+    ui.input_action_button("large", "Large pizzas by price"),
+    ui.output_text("summary"),
+    output_gt("pizzas"),
+)
+
+
+def server(input, output, session):
+    @render_gt
+    def pizzas():
+        return (
+            GTI(sales)
+            .tab_header(title="Pizzas sold in 2015")
+            .fmt_currency(columns="price")
+            .cols_label(
+                date="Date", name="Pizza", size="Size",
+                type="Type", price="Price",
+            )
+            .i_cols_filter(
+                columns=["size", "type"], type="facet"
+            )
+            .i_scale(engine="kernel")
+        )
+
+    @render.text
+    def summary():
+        kept = sales[input.pizzas_rows()]
+        total = kept["price"].sum()
+        return f"{len(kept):,} pizzas sold for ${total:,.2f}"
+
+    @reactive.effect
+    @reactive.event(input.large)
+    def _():
+        update_gti(
+            "pizzas", query='size in ("L")', sort="-price"
+        )
+
+
+app = App(app_ui, server)
+```
+
+When the app starts, the text reads "49,574 pizzas sold for \$817,860.05". The browser gets the first page of ten rows, and the facet counts come from the server. After the button is clicked, the table has a "Size: L" filter and is sorted by price, and the text reads "18,956 pizzas sold for \$375,318.70". With the rows kept on the server, `input.pizzas_rows()` is found by Python from the table's view. The summary is computed from the same rows the reader sees.
+
+## Summary
+
+- In a notebook or an app, Python can read a table's query, search, sort, rows, and selection, and set all of them but the rows. Rows are numbered by position in the data, from 0.
+- `i_as_widget()` shows a `GTI` table as a notebook widget. A change made from Python is in `rows` and `view()` in the next cell. `on_change()` runs a function after each change the reader makes.
+- `mo_gti()` makes a marimo UI element. The cells that read it run again when the table changes.
+- In Shiny, `render_gt()` gives the inputs `input.<id>_view()`, `input.<id>_rows()`, and `input.<id>_selection()`, and `update_gti()` changes the table. Streamlit has `st_gti()` and its own `update_gti()`, Panel has `GTIPane`, and Solara has `GTITable`.
+- In pages made by Flask, Django, or FastHTML, a table works in the browser. `runtime_tags()` and `as_raw_html(runtime="none")` include the runtime once per page, and `write_runtime()` writes it as files.
+- A paged table keeps large numbers of rows as data, and `i_scale(rows="asset")` moves them to a file beside the page.
+- `i_scale(engine="kernel")` keeps the rows in Python for a widget or an app, which sends the browser one page at a time. Some features need all the rows in the browser and aren't available.
+- `GTI()` accepts a Polars LazyFrame, a DuckDB relation, or an Ibis table, and collects only the page shown. Methods that need every row can't be used.
+
+@sec-output-formats covers the ways a table can be saved and shown, from HTML and images to Word, LaTeX, and static tables in apps.
