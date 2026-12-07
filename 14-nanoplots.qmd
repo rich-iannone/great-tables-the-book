@@ -12,7 +12,7 @@ import polars as pl
 
 A nanoplot is a small chart drawn inside a table cell. It shows the shape of a series of values, such as a population that grew for twenty years or a stock index that fell for a year and then recovered, in the same row as the numbers it relates to. The method that makes them is `fmt_nanoplot()`. It draws three kinds of plot: line plots, bar plots, and box plots. Each one is an SVG graphic sized to sit in a line of text.
 
-**Great Tables** supports nanoplots through the `fmt_nanoplot()` method. You can create line plots, bar plots, and box plots, all rendered as small SVG graphics that sit next to your data. This chapter covers how to create nanoplots, customize them, and use them well.
+This chapter starts with a first nanoplot and the forms of data that `fmt_nanoplot()` accepts. It then covers each plot type, how the plots are scaled, how missing values are handled, reference lines and areas, how data values are shown, styling with `nanoplot_options()`, and the alternative text that describes each plot. It ends with a table that uses all three ways of showing a stock index's year.
 
 ## Creating nanoplots with `fmt_nanoplot()`
 
