@@ -116,24 +116,135 @@ The pattern sets which fields appear and in what order. The locale gives the nam
 This table lists the fields by the part of the datetime they show. The output is for 14:35:07.1234 on February 29, 2000, in Vancouver, in English:
 
 ```{python}
-date_styles_df = pl.DataFrame({
-    "style": [
-        "iso", "wday_month_day_year", "m_day_year",
-        "day_month_year", "year.mn.day", "year_week",
+#| echo: false
+moment = datetime(
+    2000, 2, 29, 14, 35, 7, 123400, tzinfo=vancouver
+)
+
+fields = {
+    "Era": [
+        ("G", "Abbreviated (`GG` and `GGG` are the same)"),
+        ("GGGG", "Wide"),
+        ("GGGGG", "Narrow"),
     ],
-    "date": ["2000-02-29"] * 6,
+    "Year": [
+        ("y", "The calendar year"),
+        ("yy", "The last two digits of the year"),
+        ("yyyyy", "Padded with zeros to the number of letters"),
+        ("Y", "The year that the week of the year belongs to"),
+        ("u", "The extended year, the same as `y` here"),
+    ],
+    "Quarter": [
+        ("Q", "The number of the quarter"),
+        ("QQ", "Two digits"),
+        ("QQQ", "Abbreviated"),
+        ("QQQQ", "Wide"),
+        ("QQQQQ", "Narrow"),
+        ("qqqq", "Standalone (`q` to `qqqqq` as above)"),
+    ],
+    "Month": [
+        ("M", "The number of the month"),
+        ("MM", "Two digits"),
+        ("MMM", "Abbreviated"),
+        ("MMMM", "Wide"),
+        ("MMMMM", "Narrow"),
+        ("LLLL", "Standalone (`L` to `LLLLL` as above)"),
+    ],
+    "Week": [
+        ("w", "The week of the year, 1 to 53"),
+        ("ww", "Two digits"),
+        ("W", "The week of the month"),
+    ],
+    "Day": [
+        ("d", "The day of the month"),
+        ("dd", "Two digits"),
+        ("D", "The day of the year, 1 to 366"),
+        ("DDD", "Three digits"),
+        ("F", "Which of the month's Tuesdays it is"),
+        ("g", "The modified Julian day"),
+    ],
+    "Weekday": [
+        ("E", "Abbreviated (`EE` and `EEE` are the same)"),
+        ("EEEE", "Wide"),
+        ("EEEEE", "Narrow"),
+        ("EEEEEE", "Short"),
+        ("e", "The number of the day in the week"),
+        ("ee", "Two digits"),
+        ("cccc", "Standalone (`c` and `ccc` to `cccccc`)"),
+    ],
+    "Period of the day": [
+        ("a", "AM or PM (`aa` to `aaaa` are the same)"),
+        ("aaaaa", "Narrow"),
+        ("B", "The period of the day (`BB` to `BBBB`)"),
+    ],
+    "Hour": [
+        ("h", "1 to 12"),
+        ("hh", "1 to 12, two digits"),
+        ("H", "0 to 23"),
+        ("HH", "0 to 23, two digits"),
+        ("K", "0 to 11 (`KK` for two digits)"),
+        ("k", "1 to 24 (`kk` for two digits)"),
+    ],
+    "Minute and second": [
+        ("m", "The minute"),
+        ("mm", "Two digits"),
+        ("s", "The second"),
+        ("ss", "Two digits"),
+        ("S", "The fraction of the second, to one digit"),
+        ("SSS", "To three digits (milliseconds)"),
+        ("SSSSSS", "To six digits (microseconds)"),
+        ("A", "Milliseconds since midnight"),
+    ],
+    "Time zone": [
+        ("z", "Short specific name (`zz` and `zzz`)"),
+        ("zzzz", "Long specific name"),
+        ("v", "Short generic name"),
+        ("vvvv", "Long generic name"),
+        ("VV", "The zone's ID"),
+        ("VVV", "The zone's city"),
+        ("VVVV", "The generic name of the zone's place"),
+        ("O", "Short GMT offset"),
+        ("OOOO", "Long GMT offset (`ZZZZ` is the same)"),
+        ("Z", "ISO 8601 basic offset (`ZZ` and `ZZZ`)"),
+        ("ZZZZZ", "ISO 8601 extended offset, `Z` at UTC"),
+        ("x", "Hours, and minutes if there are any"),
+        ("xx", "Hours and minutes (`xxxx` is the same)"),
+        ("xxx", "With a colon (`xxxxx` is the same)"),
+        ("X", "Like `x` (`XX` to `XXXXX` as `xx` to `xxxxx`)"),
+    ],
+}
+
+field_rows = [
+    (group, field, meaning)
+    for group, items in fields.items()
+    for field, meaning in items
+]
+field_df = pl.DataFrame({
+    "group": [g for g, _, _ in field_rows],
+    "field": [f for _, f, _ in field_rows],
+    "output": [moment] * len(field_rows),
+    "meaning": [m for _, _, m in field_rows],
+}, schema_overrides={
+    "output": pl.Datetime("us", "America/Vancouver"),
 })
 
+field_tbl = GT(
+    field_df, rowname_col="field", groupname_col="group"
+)
+for i, (_, field, _) in enumerate(field_rows):
+    field_tbl = field_tbl.fmt_datetime(
+        columns="output", rows=[i], format_str=field
+    )
+
 (
-    GT(date_styles_df)
-    .fmt_date(columns="date", date_style="iso", rows=[0])
-    .fmt_date(columns="date", date_style="wday_month_day_year", rows=[1])
-    .fmt_date(columns="date", date_style="m_day_year", rows=[2])
-    .fmt_date(columns="date", date_style="day_month_year", rows=[3])
-    .fmt_date(columns="date", date_style="year.mn.day", rows=[4])
-    .fmt_date(columns="date", date_style="year_week", rows=[5])
-    .cols_label(style="Style", date="Formatted Output")
-    .tab_header(title="Date Style Comparison", subtitle="All showing February 29, 2000")
+    field_tbl
+    .fmt_markdown(columns="meaning")
+    .cols_label(output="Output", meaning="Meaning")
+    .cols_align(align="left", columns="output")
+    .tab_style(style=[MONO, NOWRAP], locations=loc.stub())
+    .tab_style(
+        style=NOWRAP, locations=loc.body(columns="output")
+    )
 )
 ```
 
