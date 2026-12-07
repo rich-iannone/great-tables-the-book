@@ -446,20 +446,24 @@ quiet = nanoplot_options(
 )
 ```
 
-### Lists in Polars
+`nanoplot_options()` returns an ordinary dictionary, so a style like `quiet` can be defined once and passed to every `fmt_nanoplot()` call in a report.
 
-When constructing DataFrames in Polars, you can use list-type columns:
+The point options and the bar fill and stroke options also accept a list with one entry for each value. This can pick out a particular value, such as the last one:
 
 ```{python}
-list_data = pl.DataFrame({
-    "group": ["A", "B"],
-    "values": ["10,20,30,25,35", "50,45,55,40,60"],
-})
+last_point = nanoplot_options(
+    data_point_fill_color=["#BBBBBB"] * 5 + ["#D62728"],
+    data_point_radius=[6] * 5 + [12],
+    data_point_stroke_width=0,
+    data_line_stroke_color="#BBBBBB",
+    show_data_area=False,
+)
 
 (
-    GT(list_data, rowname_col="group")
-    .fmt_nanoplot(columns="values", plot_type="line")
-    .cols_label(values="Trend")
+    GT(largest, rowname_col="name")
+    .fmt_nanoplot(columns="trend", options=last_point)
+    .fmt_integer(columns="population_2021")
+    .cols_label(trend="1996 to 2021", population_2021="2021")
 )
 ```
 
