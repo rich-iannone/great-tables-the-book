@@ -60,11 +60,13 @@ cars_tbl = cars_plain.data_color(
 cars_tbl
 ```
 
-This automatic rendering works in Jupyter notebooks, JupyterLab, VS Code notebooks, Google Colab, and Quarto documents.
+Each method returns a new table, so adding the colors leaves `cars_plain` as it was.
 
-## HTML output
+## Showing a table
 
-### `as_raw_html()`
+### In a notebook
+
+A table that is the last expression in a notebook cell is shown as HTML. This works in Jupyter, VS Code notebooks, Colab, marimo, and other notebooks that show HTML output. Nothing else needs to be called.
 
 The `as_raw_html()` method returns the complete HTML markup as a string. This is useful for embedding tables in web applications, HTML email bodies, or any context where you need the raw HTML:
 
