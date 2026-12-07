@@ -81,19 +81,17 @@ The string column can be passed to `fmt_nanoplot()` as it is:
 
 ```{python}
 (
-    GT(revenue_data, rowname_col="product")
-    .fmt_nanoplot(columns="trend", plot_type="line")
-    .fmt_integer(columns="current")
-    .cols_label(trend="12-Week Trend", current="Current")
-    .tab_header(title="Product Revenue Trends")
+    GT(nitrates, rowname_col="cmpd_name")
+    .fmt_nanoplot(columns="sigma_298_cm2")
+    .cols_label(cmpd_formula="Formula", sigma_298_cm2="Cross section")
 )
 ```
 
-Each cell in the `trend` column now displays a line chart showing the revenue trajectory. You can see that Widget A is growing steadily, Widget B is declining, Widget C is volatile but trending up, and Widget D shows consistent growth.
+Each compound absorbs most strongly at its shortest wavelength, and absorption falls off as the wavelength increases. These plots space the values evenly from left to right, though. That's only correct when the values were measured at even steps, and the three compounds here also start at different wavelengths. The next form fixes both problems.
 
-### Bar plots
+### Values with x positions
 
-Bar plots are effective for comparing discrete values or showing positive and negative changes:
+When each value has its own position along the horizontal axis, the cell can hold a dictionary (or a Polars struct) with an `"x"` key and a `"y"` key. Each key holds a list or a string of numbers, and the two must be the same length. In `photolysis`, the `wavelength_nm` column has the wavelength for each cross section, so `pl.struct()` can pair the two string columns:
 
 ```{python}
 quarterly = pl.DataFrame({
