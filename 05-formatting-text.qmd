@@ -375,7 +375,7 @@ The three graphical formatters treat screen readers differently:
 
 - `fmt_image()` uses the text from `alt=`. By default the images are decorative and skipped.
 - `fmt_flag()` uses the country name, unless `use_title=False`.
-- `fmt_icon()` always hides the icons.
+- `fmt_icon()` uses each icon's label, unless `a11y="decorative"`.
 
 In each case, the safest table is one where the same information is also there as text. @sec-output-formats has more on making tables accessible.
 
