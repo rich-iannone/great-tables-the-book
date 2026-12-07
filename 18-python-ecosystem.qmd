@@ -228,7 +228,7 @@ def fmt_bar(gt, columns, max_value, color="#4C78A8"):
     return gt.fmt(bar, columns=columns)
 ```
 
-The factory function contains all the data filtering, formatting, and styling code. Calling it with different parameters gives us a consistent table for any region.
+The number is kept before the bar, and `aria-hidden="true"` keeps screen readers from reading the bar, so they read only the number. A missing value reaches the function as `None` with every library, and gives an empty cell here. The bars are HTML, so they only show in HTML output (@sec-output-formats).
 
 Let's try it with a set of European countries:
 
