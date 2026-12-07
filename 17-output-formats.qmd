@@ -381,17 +381,22 @@ def cars_view(request):
     return render(request, "cars.html", {"table": table})
 ```
 
-For Quarto-specific features:
+### FastHTML
 
-- **Cross-references**: Use `#| label: tbl-my-table` and `#| tbl-cap: "My caption"` in the code cell options to enable cross-referencing with `@tbl-my-table`
-- **Figure-like captions**: Use Quarto's table caption system for consistent document styling
-- **Multiple formats**: Quarto can render to HTML, PDF (via LaTeX), and other formats, but HTML tables render best in HTML output
+A table has an `__ft__()` method, so a FastHTML route can return it, or place it in a component, like any other part of a page:
 
 ```python
-#| label: tbl-example
-#| tbl-cap: "A summary of key metrics"
+from fasthtml.common import Titled, fast_app, serve
 
-GT(data).fmt_number(columns="value", decimals=2)
+app, rt = fast_app()
+
+
+@rt("/")
+def get():
+    return Titled("Cars", cars_tbl)
+
+
+serve()
 ```
 
 With this setup, you can reference the table elsewhere in your document using `@tbl-example`, and Quarto will automatically number it and create a hyperlink.
