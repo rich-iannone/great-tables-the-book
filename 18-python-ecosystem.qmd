@@ -267,39 +267,48 @@ The functions are of the three kinds in the previous section. `gt_highlight_cols
 This table shows the Italian cars of `gtcars`. `gt_plt_bar()` draws the horsepower as bars, and `gt_theme_538()` gives the table the look of the tables of the FiveThirtyEight website:
 
 ```{python}
-enriched_data = (
-    pl.from_pandas(gtcars)
-    .select("model", "mfr", "hp", "trq", "msrp")
-    .with_columns(
-        hp_per_dollar=(pl.col("hp") / pl.col("msrp") * 10000).round(2),
-        power_ratio=(pl.col("hp") / pl.col("trq")).round(2),
-    )
-    .sort("hp_per_dollar", descending=True)
-    .head(8)
+import gt_extras as gte
+
+italian = (
+    data.pl.gtcars
+    .filter(pl.col("ctry_origin") == "Italy")
+    .sort("hp", descending=True)
+    .select("mfr", "model", "hp", "msrp")
+    .head(6)
 )
 
 (
-    GT(enriched_data, rowname_col="model")
-    .cols_label(
-        mfr="Manufacturer",
-        hp="HP",
-        trq="Torque",
-        msrp="MSRP",
-        hp_per_dollar="HP per $10K",
-        power_ratio="HP/Torque"
-    )
-    .fmt_integer(columns=["hp", "trq"])
-    .fmt_currency(columns="msrp", currency="USD")
-    .fmt_number(columns=["hp_per_dollar", "power_ratio"], decimals=2)
-    .data_color(columns="hp_per_dollar", palette="Greens")
-    .tab_header(
-        title="Best Power-to-Price Ratio",
-        subtitle="Cars ranked by horsepower per $10,000"
-    )
+    GT(italian, rowname_col="model")
+    .tab_header(title="Italian cars with the most horsepower")
+    .fmt_integer(columns="hp")
+    .fmt_currency(columns="msrp", decimals=0)
+    .pipe(gte.gt_plt_bar, columns="hp", keep_columns=True)
+    .pipe(gte.gt_theme_538)
 )
 ```
 
-The computed columns (`hp_per_dollar` and `power_ratio`) provide derived metrics that wouldn't exist in the raw data. By performing the calculations with Polars before passing the DataFrame to `GT()`, we keep the transformation logic separate from the presentation logic. The `data_color()` method then adds a color scale to the HP-per-dollar column, making it easy to spot the best value.
+`keep_columns=True` keeps the numbers of `hp` in their column, and puts the bars in a new column after it. Without it, the bars replace the numbers. The bars all use one scale, from zero to the largest value, unless `domain=` gives another.
+
+### Stacked text and bullet charts
+
+`gt_merge_stack()` puts the text of one column under the text of another, in a smaller font, and hides the second column. `gt_plt_bullet()` draws a bullet chart, a bar for one column with a line across it at the value of a target column. Here the bar is the 2021 population and the line is the 2016 population:
+
+```{python}
+(
+    GT(towns.drop("change"))
+    .tab_header(title="Largest places in Simcoe County")
+    .pipe(gte.gt_merge_stack, col1="name", col2="csd_type")
+    .pipe(
+        gte.gt_plt_bullet,
+        data_column="pop_2021",
+        target_column="pop_2016",
+        width=150,
+    )
+    .cols_label(name="Place", pop_2021="Population")
+)
+```
+
+A bar that goes past its line shows a place that grew. The target column is hidden, and the charts replace the numbers of `pop_2021`. `keep_data_column=True` keeps the numbers and puts the charts in a new column. A table that should be read for its numbers, or read with a screen reader, needs them. The plots of gt-extras are SVG images, so like the bars above they only show in HTML output.
 
 ## Summary
 
