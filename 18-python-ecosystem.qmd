@@ -27,7 +27,20 @@ from great_tables import GT, Theme, data, loc, style, vals
 
 The same data gives the same table with each library. Here are the five largest places in Simcoe County, from the `towny` dataset, as a Polars DataFrame:
 
-## Polars and Pandas
+```{python}
+towns = (
+    data.pl.towny
+    .filter(pl.col("census_div") == "Simcoe")
+    .sort("population_2021", descending=True)
+    .head(5)
+    .select(
+        "name",
+        "csd_type",
+        pop_2016="population_2016",
+        pop_2021="population_2021",
+        change="pop_change_2016_2021_pct",
+    )
+)
 
 **Great Tables** accepts both Polars DataFrames and Pandas DataFrames as input. Throughout this book, we've primarily used Polars, but Pandas works equally well:
 
