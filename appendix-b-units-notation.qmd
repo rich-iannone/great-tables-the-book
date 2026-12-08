@@ -49,13 +49,9 @@ The notation is read in these places:
 | Cells formatted with `fmt_markdown()` | Units in `{{ }}` | Yes | No |
 | Anywhere else | `define_units()` | `.to_html()` | `.to_latex()` |
 
-Here is a table that renders basic units notation using `fmt_units()`:
+A plain string is only read for units in a column or spanner label. In a title or a source note, `"Area in {{km^2}}"` is shown as written, and `md("Area in {{km^2}}")` gives the units. In LaTeX output, units in `md()` and `html()` text and in Markdown cells are shown as written, braces included, so a table meant for LaTeX should put its units in labels or in a column formatted with `fmt_units()`.
 
-```{python}
-basic_units_df = pl.DataFrame({
-    "notation": ["m", "m/s", "m s^-1", "m^2", "E_h"],
-    "description": ["Plain text", "Division", "Negative exponent", "Positive exponent", "Subscript"],
-})
+## Units and spaces
 
 (
     GT(basic_units_df)
