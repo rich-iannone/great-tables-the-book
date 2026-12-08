@@ -101,9 +101,8 @@ So `"Hm"` gives "14:35", `"hms"` gives "2:35:00 PM", and `"Bhm"` gives "2:35 in 
 
 ```{python}
 times = ["06:10", "12:00", "14:35", "21:30"]
-time_demo = pl.DataFrame({
-    "iso": times, "Hm": times, "hm": times, "Bhm": times, "h": times,
-})
+time_styles = ["iso", "Hm", "hm", "Bhm", "h"]
+time_demo = pl.DataFrame({s: times for s in time_styles})
 
 (
     GT(time_demo)
