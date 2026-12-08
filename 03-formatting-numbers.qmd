@@ -133,7 +133,7 @@ With `compact=True`, values in the millions get an "M" suffix and values in the 
 )
 ```
 
-The `scale_by=` argument multiplies each value before it's formatted. Here it converts people to millions of people. The unit then goes in the spanner label, so the cells don't need to repeat it.
+The `scale_by=` argument multiplies each value before it's formatted. Here it turns a count of people into millions. The unit then goes in the spanner label, so the cells don't need to repeat it.
 
 ### Digit grouping
 
