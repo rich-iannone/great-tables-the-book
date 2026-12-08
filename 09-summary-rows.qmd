@@ -21,15 +21,25 @@ types = ["chicken", "classic", "supreme", "veggie"]
 
 monthly = (
     data.pl.pizzaplace
-    .with_columns(month=pl.col("date").str.to_date().dt.strftime("%B"))
-    .pivot(on="type", index="month", values="price", aggregate_function="sum")
+    .with_columns(
+        month=pl.col("date").str.to_date().dt.strftime("%B")
+    )
+    .pivot(
+        on="type",
+        index="month",
+        values="price",
+        aggregate_function="sum",
+    )
     .select("month", *types)
     .with_columns(total=pl.sum_horizontal(types))
 )
 
 (
     GT(monthly, rowname_col="month")
-    .tab_header(title="Pizza revenue by month", subtitle="All orders in 2015")
+    .tab_header(
+        title="Pizza revenue by month",
+        subtitle="All orders in 2015",
+    )
     .fmt_currency(columns=[*types, "total"], decimals=0)
     .grand_summary_rows(
         fns={
