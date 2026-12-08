@@ -669,7 +669,7 @@ vals.fmt_currency(
 )
 ```
 
-These functions are useful for numbers that appear in a title, a subtitle, or a source note, or in the text around a table. Using the same formatter for both keeps the numbers consistent. Like the table formatters, the `vals` functions return HTML for symbols such as the multiplication sign in scientific notation, so their output is meant for HTML contexts.
+These functions are useful for numbers that appear in a title, a subtitle, or a source note, or in the text around a table. Using the same formatter for both keeps the numbers consistent. Like the table formatters, the `vals` functions return HTML for symbols such as the multiplication sign in scientific notation, so their output is meant for HTML.
 
 ## Putting it all together
 
