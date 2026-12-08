@@ -421,7 +421,7 @@ The three graphical formatters handle screen readers differently:
 - `fmt_flag()` uses the country name, unless `use_title=False`.
 - `fmt_icon()` uses each icon's label, unless `a11y="decorative"`.
 
-In each case, the safest table is one where the same information is also there as text. @sec-output-formats has more on making tables accessible.
+In each case, the safest table also gives the same information as text. @sec-output-formats has more on making tables accessible.
 
 All three formatters make HTML. `fmt_image()`, `fmt_flag()`, and `fmt_icon()` aren't supported in LaTeX output. If you render such a table to LaTeX, you get a warning and the cells show their original values. The other formatters in this chapter work in both.
 
