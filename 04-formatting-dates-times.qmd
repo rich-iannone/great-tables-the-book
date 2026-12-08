@@ -168,7 +168,10 @@ Each column shows the local time in its city, and the weekday shows that the Rev
 exibble_datetimes = data.pl.exibble.select("char", "datetime")
 
 GT(exibble_datetimes).fmt_datetime(
-    columns="datetime", date_style="yMMMd", time_style="hm", sep=", "
+    columns="datetime",
+    date_style="yMMMd",
+    time_style="hm",
+    sep=", ",
 )
 ```
 
