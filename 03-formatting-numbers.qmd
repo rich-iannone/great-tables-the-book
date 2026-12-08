@@ -140,7 +140,9 @@ The `scale_by=` argument multiplies each value before it's formatted. Here it tu
 By default, digits are grouped in threes with commas. Two arguments change this. `system="ind"` uses the Indian numbering system, where the last three digits form a group and the rest are grouped in twos. `min_sep_threshold=` sets how large a number must be before it gets separators at all. The default, `1`, groups numbers of four digits or more. With `min_sep_threshold=2`, grouping starts at five digits, so "1234" is left as it is, which some style guides prefer.
 
 ```{python}
-grouping = pl.DataFrame({"value": [1234, 12345, 1234567, 1463865525]}).with_columns(
+grouping = pl.DataFrame(
+    {"value": [1234, 12345, 1234567, 1463865525]}
+).with_columns(
     intl=pl.col("value"),
     ind=pl.col("value"),
     threshold=pl.col("value"),
@@ -178,7 +180,10 @@ performance = pl.DataFrame({
     GT(performance, rowname_col="team")
     .fmt_percent(columns="completion", decimals=1)
     .fmt_percent(columns="change", decimals=1, force_sign=True)
-    .cols_label(completion="Completion rate", change="Change from last year")
+    .cols_label(
+        completion="Completion rate",
+        change="Change from last year",
+    )
 )
 ```
 
