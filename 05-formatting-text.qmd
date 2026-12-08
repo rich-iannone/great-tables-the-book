@@ -285,7 +285,7 @@ A ` . ` between parts gives a centered dot, as in the chrome alum. A mass number
 
 ### `fmt_image()`
 
-`fmt_image()` shows images in cells. Each cell holds a file name, a path, or a URL, and several images can be given in one cell with commas between them. The `path=` argument is put before every value, and `file_pattern=` builds the file name from the value, with `{}` standing for it.
+`fmt_image()` shows images in cells. Each cell holds a file name, a path, or a URL, and several images can be given in one cell with commas between them. The `path=` argument is added to the start of every value, and `file_pattern=` builds the file name from the value, with `{}` standing for it.
 
 The `metro` dataset lists the stations of the Paris Métro, with the number of passengers at each one in a year. Its `lines` column holds the line numbers at each station, like `"1, 5, 8"`. **Great Tables** includes an image for each line, named `metro_1.svg`, `metro_2.svg`, and so on:
 
