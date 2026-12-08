@@ -652,12 +652,12 @@ sp500_years = (
 
 The rows follow the financial crisis. The index rose in 2006 and 2007, fell through almost all of 2008, and lost 38.5% that year. Its lowest close came in March 2009, and it recovered for the rest of that year. In 2011 a sharp fall in August left the year almost exactly where it started, which is why its label reads `-0.0%`.
 
-The table uses the techniques from this chapter in a few places:
+A few things are worth noting:
 
-- the daily closes use day-of-year x values with `expand_x=[1, 366]`, so every year is drawn on the same January to December axis
-- `reference_line="first"` shows when the index was above or below where it started the year
-- the monthly returns use `autoscale=True` so that the bars of different years can be compared
-- the yearly change uses single values with `interactive_data_values=False`, so the numbers show in any output format, along with the `overflow-x: visible` rule for the negative labels
+- The daily closes use day-of-year x values with `expand_x=[1, 366]`, so every year is drawn on the same January to December axis.
+- `reference_line="first"` shows when the index was above or below where it started the year.
+- The monthly returns use `autoscale=True`, so the bars of different years can be compared.
+- The yearly change uses single values with `interactive_data_values=False`, so the numbers show in any output format. The `overflow-x: visible` rule keeps the labels of the negative bars from being cut off.
 
 ## Summary
 
