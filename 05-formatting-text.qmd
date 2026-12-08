@@ -370,7 +370,7 @@ A code that **Great Tables** doesn't recognize is shown as text, so a mistake in
 
 `fmt_icon()` shows icons from Font Awesome (version 7). Each cell holds the name of an icon, such as `"circle-check"`, and several can be given with commas between them. The icons are included with **Great Tables**, so no web requests are made.
 
-Many icons come in a regular (outlined) style and a solid style. When both exist, the regular one is used. To pick a style, write it before the name, as in `"fas fa-star"` or `"fa-solid fa-star"` for solid and `"far fa-star"` for regular. Older Font Awesome names, like `"check-circle"` and `"exclamation-triangle"`, are also accepted. A name that isn't known raises an error.
+Many icons come in a regular (outlined) style and a solid style. When both exist, the regular one is used. To pick a style, write it before the name, as in `"fas fa-star"` for solid or `"far fa-star"` for regular. Older Font Awesome names, like `"check-circle"` and `"exclamation-triangle"`, are also accepted. A name that isn't known raises an error.
 
 `fill_color=` takes one color for all icons, or a dictionary that gives each icon name its own color:
 
