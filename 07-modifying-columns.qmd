@@ -108,7 +108,7 @@ As a reminder, units are separated by spaces, `^` makes an exponent, `_` makes a
 )
 ```
 
-The function only gets each column's name, not its current label. So `cols_label_with()` replaces any labels set before it. Call it first, and then use `cols_label()` for the labels the function can't make, as here.
+Because the function gets the current label, a label set earlier with `cols_label()` is passed to it instead of the name. Labels made with `md()` or `html()`, or with units in `{{ }}`, aren't passed to the function and stay as they are. Here the function comes first, so it gets the column names, and `cols_label()` then sets the labels the function can't make.
 
 `columns=` limits the function to some columns. It takes a name, a list of names, or a Polars selector, as in `cols_label_with(cs.starts_with("pop"), str.upper)`. The function can also return `md()` or `html()`.
 
