@@ -37,7 +37,7 @@ When some cells really do contain markup, you have to say so by formatting them.
 
 ### `fmt_passthrough()`
 
-`fmt_passthrough()` marks cells as formatted without changing their values. With the default `escape=True`, the values are escaped just as they would be anyway, and `pattern=` can add text around them:
+`fmt_passthrough()` leaves the values as they are but counts the cells as formatted. With the default `escape=True`, the values are escaped as they would be anyway. The `pattern=` argument can add text around them:
 
 ```{python}
 codes = pl.DataFrame({
