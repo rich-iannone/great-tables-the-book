@@ -75,7 +75,7 @@ These are called flexible styles because the style only says *which* parts to sh
 | `"yQQQQ"` | 1st quarter 2000 | 1. Quartal 2000 |
 | `"GyMMMd"` | Feb 29, 2000 AD | 29. Feb. 2000 n. Chr. |
 
-Notice that German puts the day first and writes "29. Feb." with periods, while English puts the month first. You get both from the same style name. If your table might be shown in more than one locale, flexible styles are the better choice. There are 24 of them in all, and @sec-appendix-datetime lists every date style with an example.
+German puts the day first and writes "29. Feb." with periods, while English puts the month first. You get both from the same style name. If your table might be shown in more than one locale, flexible styles are the better choice. There are 24 of them in all, and @sec-appendix-datetime lists every date style with an example.
 
 ## Times
 
