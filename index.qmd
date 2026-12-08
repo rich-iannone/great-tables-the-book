@@ -1,3 +1,7 @@
+---
+jupyter: great-tables-book
+---
+
 ## Welcome {.unnumbered}
 
 This is "Creating Effective Display Tables with **Great Tables**", a book about making tables for publication in Python. It starts with basic table creation and works up to detailed customization with the **Great Tables** library.
