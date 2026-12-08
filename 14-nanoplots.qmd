@@ -116,11 +116,18 @@ When each value has its own position along the horizontal axis, the cell can hol
 nitrates_xy = (
     data.pl.photolysis
     .filter(pl.col("type") == "organic nitrates")
-    .unique(subset="cmpd_name", keep="first", maintain_order=True)
+    .unique(
+        subset="cmpd_name",
+        keep="first",
+        maintain_order=True,
+    )
     .select(
         "cmpd_name",
         "cmpd_formula",
-        pl.struct(x="wavelength_nm", y="sigma_298_cm2").alias("spectrum"),
+        spectrum=pl.struct(
+            x="wavelength_nm",
+            y="sigma_298_cm2",
+        ),
     )
 )
 
@@ -129,9 +136,15 @@ nitrates_xy = (
     .fmt_nanoplot(
         columns="spectrum",
         expand_x=[180, 360],
-        options=nanoplot_options(data_line_type="straight", show_data_points=False),
+        options=nanoplot_options(
+            data_line_type="straight",
+            show_data_points=False,
+        ),
     )
-    .cols_label(cmpd_formula="Formula", spectrum="Cross section, 180 to 360 nm")
+    .cols_label(
+        cmpd_formula="Formula",
+        spectrum="Cross section, 180 to 360 nm",
+    )
 )
 ```
 
