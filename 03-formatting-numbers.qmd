@@ -399,7 +399,7 @@ files = pl.DataFrame({
 
 Each size in this example is an exact multiple of 1,024, so the binary column comes out in round numbers: the video is exactly 1 GiB. In decimal units the same file is 1.1 GB, because 1,073,741,824 bytes is a little more than a billion. Trailing zeros are dropped by default, so 1,024 bytes shows as "1 kB" rather than "1.0 kB".
 
-Use the standard your readers expect. macOS and most storage makers use decimal units. Windows divides by 1,024 but labels the results KB, MB, and GB, which is a common source of confusion. Binary units are the clearer choice for memory sizes and other quantities that are naturally powers of two.
+Use the standard your readers expect. macOS and most storage makers use decimal units. Windows divides by 1,024 but labels the results KB, MB, and GB, which is a common source of confusion. Binary units are the clearer choice for memory sizes and other quantities that come in powers of two.
 
 ## Fractions, Roman numerals, and letters
 
