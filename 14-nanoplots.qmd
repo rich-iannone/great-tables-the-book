@@ -644,7 +644,8 @@ sp500_years = (
         change="Change",
     )
     .tab_source_note(
-        source_note="The reference line in each daily plot marks the year's first close."
+        "The reference line in each daily plot marks "
+        "the year's first close."
     )
 )
 ```
