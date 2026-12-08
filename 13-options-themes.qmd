@@ -79,7 +79,7 @@ films_table.tab_options(
 )
 ```
 
-The heading's text turned white. When an option sets a dark background, the text on it is given a light color, so it stays readable. The `table_font_color` option sets the color of the text on a light background, and `table_font_color_light` sets the color used on a dark one.
+The heading's text is now white. When an option sets a dark background, the text on it switches to a light color so it stays readable. The `table_font_color` option sets the color of the text on a light background, and `table_font_color_light` sets the color used on a dark one.
 
 The `table_*` options apply to the whole table. `table_background_color` is the background of every part that has no background of its own, and `table_font_names`, `table_font_size`, and `table_font_color` set the text everywhere. A part's own option takes precedence over the `table_*` one:
 
