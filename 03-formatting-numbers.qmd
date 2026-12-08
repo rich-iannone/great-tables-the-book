@@ -267,7 +267,9 @@ exp_demo = pl.DataFrame({
 exp_table = GT(exp_demo, rowname_col="exp_style")
 
 for s in styles:
-    exp_table = exp_table.fmt_scientific(columns=["large", "small"], rows=[s], exp_style=s)
+    exp_table = exp_table.fmt_scientific(
+        columns=["large", "small"], rows=[s], exp_style=s
+    )
 
 exp_table
 ```
@@ -284,7 +286,12 @@ components = pl.DataFrame({
     "value": [4700.0, 4.7e-9, 2.2e-4, 2.4e9],
 }).with_columns(engineering=pl.col("value"), si=pl.col("value"))
 
-units = {"Resistor": "Ω", "Capacitor": "F", "Inductor": "H", "Clock": "Hz"}
+units = {
+    "Resistor": "Ω",
+    "Capacitor": "F",
+    "Inductor": "H",
+    "Clock": "Hz",
+}
 
 component_table = (
     GT(components, rowname_col="component")
