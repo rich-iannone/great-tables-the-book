@@ -307,7 +307,7 @@ A single "population" spanner now covers the six columns, and the column labels 
 
 ## The stub and row groups
 
-The stub holds a label for each row, just as the column labels identify the columns. Row groups divide the rows into named sections, each introduced by a row group label. Together they give the table its vertical structure.
+The stub holds a label for each row, just as the column labels identify the columns. Row groups divide the rows into named sections, each introduced by a row group label. Together they organize the rows.
 
 We've already set up both with `rowname_col=` and `groupname_col=` in `GT()`. The `tab_stub()` method does the same thing after the table has been created:
 
