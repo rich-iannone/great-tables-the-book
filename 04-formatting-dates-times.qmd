@@ -125,24 +125,34 @@ A Polars column holds a single time zone, so to show one moment in several citie
 ```{python}
 import datetime as dt
 
+utc = pl.col("utc")
+
 meetings = (
     pl.DataFrame({
         "meeting": ["Planning", "Review"],
-        "utc": [dt.datetime(2025, 6, 16, 14, 0), dt.datetime(2025, 6, 16, 23, 30)],
+        "utc": [
+            dt.datetime(2025, 6, 16, 14, 0),
+            dt.datetime(2025, 6, 16, 23, 30),
+        ],
     })
-    .with_columns(pl.col("utc").dt.replace_time_zone("UTC"))
+    .with_columns(utc.dt.replace_time_zone("UTC"))
     .with_columns(
-        new_york=pl.col("utc").dt.convert_time_zone("America/New_York"),
-        london=pl.col("utc").dt.convert_time_zone("Europe/London"),
-        tokyo=pl.col("utc").dt.convert_time_zone("Asia/Tokyo"),
+        new_york=utc.dt.convert_time_zone("America/New_York"),
+        london=utc.dt.convert_time_zone("Europe/London"),
+        tokyo=utc.dt.convert_time_zone("Asia/Tokyo"),
     )
     .drop("utc")
 )
 
 (
     GT(meetings, rowname_col="meeting")
-    .fmt_time(columns=["new_york", "london", "tokyo"], time_style="Ehm")
-    .cols_label(new_york="New York", london="London", tokyo="Tokyo")
+    .fmt_time(
+        columns=["new_york", "london", "tokyo"],
+        time_style="Ehm",
+    )
+    .cols_label(
+        new_york="New York", london="London", tokyo="Tokyo"
+    )
 )
 ```
 
