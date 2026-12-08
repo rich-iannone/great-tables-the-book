@@ -474,7 +474,10 @@ The labels use the same compact format as the hover values, which for the popula
             y_val_fmt_fn=lambda x: f"{x:+.0f}%",
         ),
     )
-    .tab_style(style=style.css("overflow-x: visible;"), locations=loc.body(columns="change"))
+    .tab_style(
+        style=style.css("overflow-x: visible;"),
+        locations=loc.body(columns="change"),
+    )
     .cols_hide(columns="trend")
     .cols_label(change="Change, 1996 to 2021")
 )
