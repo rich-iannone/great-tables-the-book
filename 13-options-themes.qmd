@@ -198,7 +198,9 @@ films_table.opt_table_outline(
 `opt_table_font()` sets the font of the whole table. `font=` takes a font name or a list of names, and the browser uses the first of them that the reader's device has:
 
 ```{python}
-films_table.opt_table_font(font=["Georgia", "Times New Roman", "serif"])
+films_table.opt_table_font(
+    font=["Georgia", "Times New Roman", "serif"],
+)
 ```
 
 The fonts given are put ahead of the default ones, so a reader without any of them still sees a sans-serif font. `add=False` replaces the default fonts with the ones given. `weight=` and `style=` set the weight and the style of the text, as in `weight="bold"` or `style="italic"`.
