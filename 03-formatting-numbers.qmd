@@ -447,8 +447,12 @@ outline = pl.DataFrame({
 
 (
     GT(outline, groupname_col="kind")
-    .fmt_roman(columns="number", rows=pl.col("kind") == "Parts")
-    .fmt_index(columns="number", rows=pl.col("kind") == "Appendices")
+    .fmt_roman(
+        columns="number", rows=pl.col("kind") == "Parts"
+    )
+    .fmt_index(
+        columns="number", rows=pl.col("kind") == "Appendices"
+    )
     .cols_label(number="", title="Title")
 )
 ```
