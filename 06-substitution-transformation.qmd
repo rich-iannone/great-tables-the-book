@@ -31,7 +31,9 @@ Substitution checks the original values, not the formatted text. That's why `sub
 `sub_missing()` replaces missing values. These are `None` and `NaN` in Polars, `None`, `NaN`, `NaT`, and `pd.NA` in pandas, and nulls in PyArrow. By default each missing value becomes an em dash:
 
 ```{python}
-exibble_mini = data.pl.exibble.select("num", "char", "date", "currency")
+exibble_mini = data.pl.exibble.select(
+    "num", "char", "date", "currency"
+)
 
 GT(exibble_mini).sub_missing()
 ```
