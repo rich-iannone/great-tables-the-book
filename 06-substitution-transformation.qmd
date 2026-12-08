@@ -333,11 +333,17 @@ This table reports water quality at six sampling sites on two rivers. It uses al
 ```{python}
 water = pl.DataFrame({
     "river": ["elm_creek"] * 3 + ["oak_river"] * 3,
-    "site": ["ELM-01", "ELM-02", "ELM-03", "OAK-01", "OAK-02", "OAK-03"],
+    "site": [
+        "ELM-01", "ELM-02", "ELM-03",
+        "OAK-01", "OAK-02", "OAK-03",
+    ],
     "nitrate": [2.314, 4.871, None, 0.918, 0.031, 1.482],
     "ecoli": [86.0, 2419.6, 133.4, None, 12.1, 2419.6],
     "turbidity": [1.2, 8.7, 2.4, 0.4, 0.6, 14.3],
-    "result": ["pass", "fail", "review", "incomplete", "pass", "fail"],
+    "result": [
+        "pass", "fail", "review",
+        "incomplete", "pass", "fail",
+    ],
 })
 
 (
