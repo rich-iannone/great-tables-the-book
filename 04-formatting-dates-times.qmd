@@ -21,7 +21,9 @@ Dates and times are hard to show well because there are so many correct ways to 
 ```{python}
 exibble_dates = data.pl.exibble.select("char", "date")
 
-GT(exibble_dates).fmt_date(columns="date", date_style="month_day_year")
+GT(exibble_dates).fmt_date(
+    columns="date", date_style="month_day_year"
+)
 ```
 
 The dates now read "January 15, 2015" and so on. The missing date in the seventh row is left alone and still shows as "None". A string that isn't in ISO form, like `"06/15/2025"`, raises an error, because there is no safe way to tell which part is the month. If your data has dates like that, convert them with Polars (`pl.col("x").str.to_date("%m/%d/%Y")`) before building the table.
