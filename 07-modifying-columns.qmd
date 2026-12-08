@@ -441,7 +441,13 @@ By default, every column but the first is hidden. `hide_columns=` names the colu
 
 ```{python}
 week = pl.DataFrame({
-    "day": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "day": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+    ],
     "low": [-8.5, -6.0, -2.5, 0.5, 1.0],
     "high": [-1.0, 2.5, 4.0, 7.5, 9.0],
 })
@@ -449,7 +455,11 @@ week = pl.DataFrame({
 (
     GT(week, rowname_col="day")
     .fmt_number(columns=["low", "high"], decimals=1)
-    .cols_merge_range(col_begin="low", col_end="high", sep=" to ")
+    .cols_merge_range(
+        col_begin="low",
+        col_end="high",
+        sep=" to ",
+    )
     .cols_label(low="Temperature range (°C)")
 )
 ```
