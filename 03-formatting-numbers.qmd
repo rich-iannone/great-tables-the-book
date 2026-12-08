@@ -238,7 +238,9 @@ constants = pl.DataFrame({
         "Electron mass",
         "Mass of the Earth",
     ],
-    "value": [2.998e8, 6.626e-34, 6.022e23, 9.109e-31, 5.972e24],
+    "value": [
+        2.998e8, 6.626e-34, 6.022e23, 9.109e-31, 5.972e24
+    ],
     "unit": ["m/s", "J·s", "mol⁻¹", "kg", "kg"],
 })
 
