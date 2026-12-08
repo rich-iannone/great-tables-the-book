@@ -128,27 +128,21 @@ palette_table(kinds["Diverging"])
 The 8 qualitative palettes of ColorBrewer have colors that don't follow an order. They suit categories:
 
 ```{python}
-random.seed(99)
-values = [random.randint(-50, 50) for _ in range(8)]
+#| echo: false
+palette_table(kinds["Qualitative"])
+```
 
-div_df = pl.DataFrame({
-    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
-    "RdYlGn": values,
-    "RdBu": values,
-    "Spectral": values,
-})
+ColorBrewer rates `"Dark2"` and `"Set2"` as safe for readers with color blindness with their first three colors only, and `"Paired"` with its first four. For a text column, `data_color()` spreads the levels along the whole palette, so three levels don't get the first three colors. To use the first colors of a palette, give them as a list, or use `col_factor()`, which gives the levels the colors in order.
 
-(
-    GT(div_df, rowname_col="label")
-    .data_color(columns="RdYlGn", palette="RdYlGn", domain=[-50, 50])
-    .data_color(columns="RdBu", palette="RdBu", domain=[-50, 50])
-    .data_color(columns="Spectral", palette="Spectral", domain=[-50, 50])
-    .tab_header(
-        title="Diverging Palette Comparison",
-        subtitle="Same values across three palettes, domain fixed at [-50, 50]",
-    )
-    .tab_stubhead(label="")
-)
+A qualitative palette can be used for numbers, but the colors between its colors are mixes of unrelated colors, so they don't read as an order.
+
+## Viridis palettes
+
+The 5 viridis palettes run from a dark color to a light one, with the lightness rising evenly. They stay readable for readers with color blindness and in grayscale:
+
+```{python}
+#| echo: false
+palette_table(list(VIRIDIS_NAME_TO_PALETTE))
 ```
 
 ## Perceptually uniform palettes
