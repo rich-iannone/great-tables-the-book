@@ -233,41 +233,61 @@ notation_table([
 ])
 ```
 
-## Using units notation in column labels
+Only numbers are changed, so charges, isotopes, and coefficients aren't read. `fmt_chem()` (@sec-formatting-text) formats ions, such as SO₄²⁻, and whole chemical equations.
 
-In `cols_label()`, wrap units expressions in double curly braces inside `md()`:
+## Emphasis
 
-```python
-.cols_label(
-    velocity=md("Velocity {{m/s}}"),
-    temperature=md("Temp {{degC}}"),
-    concentration=md("Conc {{umol/L}}"),
-    energy=md("Energy {{kJ/mol}}"),
-)
-```
-
-Here is a table that uses units notation inside column labels:
+`*` and `**` make a part of a unit italic or bold, as in Markdown:
 
 ```{python}
-measurements_df = pl.DataFrame({
-    "substance": ["Ethanol", "Mercury", "Oxygen"],
-    "density": [789.0, 13546.0, 1.429],
-    "boiling_point": [78.37, 356.73, -182.96],
-    "molar_mass": [46.07, 200.59, 32.00],
+#| echo: false
+notation_table([
+    ("*m*", "Italic"),
+    ("**m**", "Bold"),
+    ("m_*e*", "An italic subscript"),
+    ("*m*^**2**", "An italic unit with a bold exponent"),
+])
+```
+
+`_` always starts a subscript in the notation, so it can't be used for emphasis as it can in Markdown.
+
+## Common units
+
+These are some common units, written in the notation:
+
+```{python}
+#| echo: false
+common = [
+    ("Speed", "m s^-1"),
+    ("Speed", "km/h"),
+    ("Acceleration", "m s^-2"),
+    ("Force", "kg m s^-2"),
+    ("Pressure", "N m^-2"),
+    ("Density", "kg m^-3"),
+    ("Specific heat", "J kg^-1 K^-1"),
+    ("Thermal conductivity", "W m^-1 K^-1"),
+    ("Irradiance", "W m^-2"),
+    ("Flow rate", "L min^-1"),
+    ("Molar concentration", "mol L^-1"),
+    ("Mass concentration", "ug / L"),
+    ("Cell count", "x10^9 / L"),
+    ("Heating rate", "degC/min"),
+    ("Resistance", "k:ohm:"),
+]
+
+common_df = pl.DataFrame({
+    "quantity": [q for q, _ in common],
+    "notation": [n for _, n in common],
+    "output": [n for _, n in common],
 })
 
 (
-    GT(measurements_df)
-    .fmt_number(columns="density", decimals=1)
-    .fmt_number(columns="boiling_point", decimals=1)
-    .fmt_number(columns="molar_mass", decimals=2)
-    .cols_label(
-        substance="Substance",
-        density=md("Density {{kg/m^3}}"),
-        boiling_point=md("Boiling Point {{degC}}"),
-        molar_mass=md("Molar Mass {{g/mol}}"),
+    GT(common_df, rowname_col="quantity")
+    .fmt_units(columns="output")
+    .cols_label(notation="Notation", output="Output")
+    .tab_style(
+        style=MONO, locations=loc.body(columns="notation")
     )
-    .tab_header(title="Physical Properties of Common Substances")
 )
 ```
 
