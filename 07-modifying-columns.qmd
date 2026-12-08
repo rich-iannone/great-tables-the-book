@@ -184,7 +184,11 @@ The labels take up much less width, and the table is narrower as a result. Rotat
 (
     GT(
         data.pl.towny.select(
-            "name", "population_2016", "population_2021", "density_2016", "density_2021"
+            "name",
+            "population_2016",
+            "population_2021",
+            "density_2016",
+            "density_2021",
         ).head(4),
         rowname_col="name",
     )
@@ -192,7 +196,10 @@ The labels take up much less width, and the table is narrower as a result. Rotat
     .fmt_number(columns=cs.starts_with("density"), decimals=1)
     .tab_spanner_delim(delim="_")
     .tab_spanner_label_with(fn=str.capitalize)
-    .tab_spanner_label_with(fn=lambda label: label + " (per {{km^2}})", spanners="density")
+    .tab_spanner_label_with(
+        fn=lambda label: label + " (per {{km^2}})",
+        spanners="density",
+    )
 )
 ```
 
