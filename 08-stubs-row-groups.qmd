@@ -356,7 +356,7 @@ A few things are worth noting:
 
 - The latitudes are numbers in the data. `fmt_integer()` on the group column writes them as "50°N", and `row_group_order()` is given the numbers.
 - The months were turned into full names in Polars, and they keep the data's order within each group.
-- At 50°N on the first of December, the sun is still low at noon, 71.8° from vertical. At 20°N on the first of June it's almost straight up.
+- At 50°N on the first of December, the sun is still low at noon, 71.8° from vertical. At 20°N on the first of June, it's almost straight up, at 2.0°.
 - `sub_missing(missing_text="")` leaves the cells before sunrise blank, and the source note says what that means.
 
 ## Summary
