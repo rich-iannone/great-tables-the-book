@@ -102,8 +102,10 @@ The `countrypops` dataset has a population for each country and year. Here it is
 pop_wide = (
     data.pl.countrypops
     .filter(
-        pl.col("country_code_3").is_in(["CHN", "IND", "USA", "PAK", "IDN"])
-        & pl.col("year").is_in([1985, 1995, 2005, 2015, 2025])
+        pl.col("country_code_3").is_in(
+            ["CHN", "IND", "USA", "PAK", "IDN"]
+        ),
+        pl.col("year").is_in([1985, 1995, 2005, 2015, 2025]),
     )
     .pivot(on="year", index="country_name", values="population")
     .sort("2025", descending=True)
@@ -125,7 +127,9 @@ With `compact=True`, values in the millions get an "M" suffix and values in the 
 (
     GT(pop_wide, rowname_col="country_name")
     .fmt_integer(columns=cs.numeric(), scale_by=1 / 1e6)
-    .tab_spanner(label="Population (millions)", columns=cs.numeric())
+    .tab_spanner(
+        label="Population (millions)", columns=cs.numeric()
+    )
 )
 ```
 
