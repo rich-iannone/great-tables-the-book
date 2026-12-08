@@ -125,7 +125,7 @@ A cell can also give its own label in Markdown link form, `[label](url)`. This i
 docs = pl.DataFrame({
     "topic": ["Getting started", "Reference", "Examples"],
     "link": [
-        "[Quick start](https://posit-dev.github.io/great-tables/get-started)",
+        "[Quick start](https://posit-dev.github.io/great-tables/user-guide/introduction.html)",
         "[Formatters](https://posit-dev.github.io/great-tables/reference)",
         "https://posit-dev.github.io/great-tables/examples",
     ],
