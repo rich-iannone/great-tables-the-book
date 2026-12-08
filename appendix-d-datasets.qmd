@@ -600,24 +600,30 @@ updated = pl.DataFrame({
 )
 ```
 
-**Columns**: `test`, `units`, `day_3` through `day_9`
-**Rows**: ~40+
-**Use cases**: Medical/scientific tables, data coloring, column spanners for time periods
+In version 1.2.0, `countrypops` ended in 2022, `sp500` at the end of 2015, and `films` with the 2024 festival. `metro` also has corrected lines and connections for a few stations. The columns are the same as before, so code that uses these datasets still runs, but a table that takes the last year or the newest rows shows different values.
 
-## Other datasets
+## Deprecated datasets
 
-Additional datasets include:
+```{python}
+#| echo: false
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    islands = data.pl.islands
+    airquality = data.pl.airquality
 
-- **`peeps`**: Fictional person data with names, addresses, and other personal attributes  
-- **`films`**: Movie data with titles, years, ratings
-- **`reactions`**: Chemical reaction data
-- **`photolysis`**: Photolysis reaction rate data
-- **`nuclides`**: Nuclear data for isotopes
-- **`constants`**: Physical and mathematical constants
-- **`gibraltar`**: Weather observations from Gibraltar
-
-All follow the same import pattern:
-
-```python
-from great_tables.data import peeps, films, constants
+message = str(caught[0].message)
+null_text = airquality.filter(pl.col("Ozone") == "NA").height
 ```
+
+Two more datasets, `islands` and `airquality`, are deprecated and will be removed in a later version. `islands` has the areas of the `{python} islands.height` landmasses of the world larger than 10,000 square miles, in thousands of square miles. `airquality` has `{python} airquality.height` days of air quality readings in New York from May to September 1973.
+
+They can still be used as `data.islands`, `data.pl.islands`, and `data.pd.islands`, or imported by name, and each use gives a `FutureWarning`:
+
+```{python}
+#| echo: false
+print("FutureWarning:", textwrap.fill(message, 56))
+```
+
+`load_dataset()` doesn't take their names, and `from great_tables.data import *` leaves them out. In `data.pl.airquality`, the missing values of `Ozone` and `Solar_R` are the text `"NA"` (`{python} null_text` of them in `Ozone`), so those two columns are strings. In the Pandas version, they're missing values in float columns. For a table of countries, `countrypops` can take the place of `islands`, and for weather readings, `gibraltar` can take the place of `airquality`.
+
+@sec-appendix-api lists the functions and methods of **Great Tables**.
