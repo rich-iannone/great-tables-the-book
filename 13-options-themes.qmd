@@ -239,7 +239,7 @@ films_table.opt_stylize(style=5, color="green")
 
 The styles differ in which parts they fill with color and which lines they draw. Styles 2, 4, and 5 draw vertical lines between the columns and an outline around the table, and the others leave them out. Each style stripes the body rows, unless `add_row_striping=False` is given.
 
-`opt_stylize()` works by setting options, as `tab_options()` does. A later `tab_options()` call can change any of them, and they take precedence over a theme. Its colors are made for a light page, so a stylized table stays light on a dark one, as described in the section on dark mode below.
+`opt_stylize()` sets options, as `tab_options()` does. A later `tab_options()` call can change any of them, and they take precedence over a theme. Its colors are made for a light page, so a stylized table stays light on a dark one, as described in the section on dark mode below.
 
 ## Themes
 
