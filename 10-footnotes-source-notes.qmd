@@ -52,7 +52,7 @@ Each footnote gets a mark, and the same mark starts its note in the footer. The 
 
 The text of a footnote is shown as written. To use Markdown or HTML in it, wrap it in `md()` or `html()`.
 
-Footnotes can't be used in LaTeX output yet: `as_latex()` raises an error for a table that has any. A table meant for LaTeX can put its notes in source notes instead.
+LaTeX output doesn't support footnotes. `as_latex()` raises an error for a table that has any, so a table meant for LaTeX can put its notes in source notes instead.
 
 ### Placing the mark
 
