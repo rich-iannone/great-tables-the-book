@@ -304,7 +304,11 @@ for name, unit in units.items():
         columns="si", rows=[name], unit=unit, n_sigfig=2
     )
 
-component_table.cols_label(value="Scientific", engineering="Engineering", si="SI prefix")
+component_table.cols_label(
+    value="Scientific",
+    engineering="Engineering",
+    si="SI prefix",
+)
 ```
 
 The three columns hold the same values. The scientific column is the hardest to read here, because its exponents (3, −9, −4, 9) don't match the way these parts are described. The SI column shows the values as they are printed on parts and in data sheets: "4.7 kΩ", "4.7 nF", "220 µH", and "2.4 GHz".
