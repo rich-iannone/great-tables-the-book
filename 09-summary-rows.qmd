@@ -200,9 +200,16 @@ Here the totals in the `towns` table are bolded and the grand summary row gets a
     )
     .tab_style(
         style=style.fill(color="#F2F2F2"),
-        locations=[loc.grand_summary(), loc.grand_summary_stub()],
+        locations=[
+            loc.grand_summary(),
+            loc.grand_summary_stub(),
+        ],
     )
-    .cols_label(population_2001="2001", population_2011="2011", population_2021="2021")
+    .cols_label(
+        population_2001="2001",
+        population_2011="2011",
+        population_2021="2021",
+    )
 )
 ```
 
