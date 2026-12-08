@@ -416,7 +416,7 @@ The header is gone, and so is the second source note (positions count from `0`).
 
 Let's combine the parts covered in this chapter in one table. We'll summarize the `pizzaplace` dataset by pizza type and size, then build a table with a header, row groups, a stub with a stubhead label, a spanner, formatted values, a footnote, and a source note.
 
-Pizza sizes have a natural order (S, M, L, XL, XXL) that alphabetical sorting would scramble. Casting the `size` column to a Polars `Enum` with the sizes in order makes `sort()` use that order:
+Pizza sizes have a natural order (S, M, L, XL, XXL) that alphabetical sorting doesn't keep. Casting the `size` column to a Polars `Enum` with the sizes in order makes `sort()` use that order:
 
 ```{python}
 sizes = ["S", "M", "L", "XL", "XXL"]
