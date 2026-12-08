@@ -150,7 +150,7 @@ nitrates_xy = (
 
 Each value is now placed at its wavelength. The `expand_x=` argument widens every plot's horizontal range to cover 180 nm to 360 nm, so all the rows share one wavelength axis. This shows that 1-propyl nitrate and isopropyl nitrate were measured from 185 nm, at shorter wavelengths than the others, and that tert-butyl nitrate covers the narrowest range.
 
-Two options are set with `nanoplot_options()`, which is covered in more detail later. The default line is curved, and a curved line isn't supported when x values are given. Without `data_line_type="straight"`, Great Tables switches to a straight line and prints a warning. Hiding the data points with `show_data_points=False` keeps the dense series readable.
+The table also sets two options with `nanoplot_options()`, which is covered later in the chapter. The default line is curved, and a curved line isn't supported when x values are given. Without `data_line_type="straight"`, Great Tables switches to a straight line and prints a warning. Hiding the data points with `show_data_points=False` keeps the dense series readable.
 
 The x values can also be dates written as ISO 8601 strings, such as `"2008-10-01"`. A Polars `Date` column has to be converted to strings first, with `.dt.to_string()`. Here, each row is one month of daily closing values of the S&P 500 index in late 2008:
 
