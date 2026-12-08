@@ -273,11 +273,6 @@ mix_df = pl.DataFrame({
 )
 ```
 
-## Best practices
+The CIELAB mixes go from blue through purple and pink to yellow, and the middle one is as light as the two ends are on average. The channel mixes reach a flat gray in the middle. `col_numeric(stops=)` places the colors at chosen values instead of spreading them evenly, as @sec-colorizing shows.
 
-1. **Sequential** palettes for data with a natural order (counts, amounts, scores)
-2. **Diverging** palettes for data with a meaningful center (change from baseline, deviations)
-3. **Perceptually uniform** palettes for the most accurate visual representation
-4. Use **`domain`** to set explicit bounds for consistent coloring across tables
-5. Consider **color blindness**: `"viridis"` and `"cividis"` are safe choices
-6. Limit to **2–3 colors** for custom palettes unless you have clear justification
+@sec-appendix-datasets describes the datasets that come with **Great Tables**.
