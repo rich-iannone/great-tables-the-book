@@ -71,6 +71,8 @@ notation_table([
 ])
 ```
 
+Extra spaces don't matter, so `"m  s"` is the same as `"m s"`. Parentheses and brackets are best written with spaces around them, as in `"( m s^-1 )"`. They're then joined to the units beside them. A `)` written against a unit with an exponent is read as part of the exponent, as in the last row.
+
 ## Exponents and subscripts
 
 | Syntax | Result | Notes |
