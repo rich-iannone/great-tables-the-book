@@ -461,16 +461,53 @@ columns_table("photolysis", [
 ])
 ```
 
-**Columns**: `name`, `caption`, `latitude`, `longitude`, and various demographic fields
-**Rows**: ~50+
-**Use cases**: Geographic tables, coordinate formatting
+## `pizzaplace` {#sec-data-pizzaplace}
 
-## `sza`
-
-Solar zenith angle data by month and time of day.
+`pizzaplace` has the `{python} F["pz_pizzas"]` pizzas sold in `{python} F["pz_orders"]` orders by a made-up pizza place in `{python} F["pz_year"]`, with one row for each pizza. There are `{python} F["pz_kinds"]` kinds of pizza in four types. It's mostly a dataset to sum up: sales by pizza, size, or type, by month, or by hour. The sums and counts suit `fmt_currency()` and `fmt_integer()`, and the shares `fmt_percent()`.
 
 ```{python}
-GT(pl.from_pandas(sza).head(5)).tab_header(title="sza")
+#| echo: false
+columns_table("pizzaplace", [
+    ("id", "The order. An order has one or more pizzas"),
+    ("date time", "The date and time of the order"),
+    ("name", "The short name of the pizza"),
+    ("size", "`S`, `M`, `L`, `XL`, or `XXL`"),
+    ("type", "`classic`, `chicken`, `supreme`, or `veggie`"),
+    ("price", "The price, in US dollars"),
+])
+```
+
+## `reactions` {#sec-data-reactions}
+
+`reactions` has the rate constants of gas-phase reactions of `{python} F["reactions"]` organic compounds with four oxidants of the air: OH, ozone (O₃), the nitrate radical (NO₃), and chlorine atoms (Cl). Each oxidant has the same set of columns, which suit spanners. In the table below, `OX` stands for `OH`, `O3`, `NO3`, or `Cl`, so `OX_k298` is the four columns `OH_k298`, `O3_k298`, `NO3_k298`, and `Cl_k298`. The rate constants are very small numbers, for `fmt_scientific()`, and most compounds have values for only some of the oxidants, so many values are missing.
+
+```{python}
+#| echo: false
+def each_oxidant(suffix):
+    return " ".join(
+        f"{ox}_{suffix}" for ox in ["OH", "O3", "NO3", "Cl"]
+    )
+
+
+columns_table("reactions", [
+    ("cmpd_name", "The name of the compound"),
+    ("cmpd_mwt", "The molecular weight, in g/mol"),
+    ("cmpd_formula", "The chemical formula"),
+    ("cmpd_type", "The kind of compound"),
+    ("cmpd_smiles cmpd_inchi cmpd_inchikey", "The compound as "
+     "SMILES, InChI, and InChIKey identifiers"),
+    (each_oxidant("k298"), "The rate constant at 298 K, in "
+     "cm³ molecule⁻¹ s⁻¹", "OX_k298"),
+    (each_oxidant("uncert") + " " + each_oxidant("u_fac"),
+     "Two measures of the uncertainty of the rate constant, "
+     "where they're known", "OX_uncert OX_u_fac"),
+    (" ".join(each_oxidant(p) for p in ["A", "B", "n"]),
+     "The parameters of the rate constant at temperature *T*: "
+     "`k(T) = A exp(-B/T) (T/300)^n`", "OX_A OX_B OX_n"),
+    (each_oxidant("t_low") + " " + each_oxidant("t_high"),
+     "The lowest and highest temperatures, in kelvins, at "
+     "which *A*, *B*, and *n* hold", "OX_t_low OX_t_high"),
+])
 ```
 
 **Columns**: `latitude`, `month`, `tst` (true solar time), `sza` (solar zenith angle)
