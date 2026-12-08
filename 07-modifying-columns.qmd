@@ -431,7 +431,7 @@ books = pl.DataFrame({
 )
 ```
 
-The two books without a subtitle show only their title, with no stray colon. Use `<< >>` around any column that might be missing. Outside of it, a missing value is written into the text.
+The two books without a subtitle show only their title, with no stray colon. Use `<< >>` around any column that might be missing. Outside of it, a missing value is written into the text as "NA".
 
 By default, every column but the first is hidden. `hide_columns=` names the columns to hide instead, and `hide_columns=False` hides none. `rows=` limits the merge to some rows, and the other rows keep the value of the first column.
 
