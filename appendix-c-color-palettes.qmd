@@ -233,13 +233,11 @@ clashes = pl.DataFrame({
 )
 ```
 
-## Custom palette examples
+`data_color()` turns a name into its hex value itself, but `style.fill()` and `style.text(color=)` pass the name on to the browser, which uses the CSS color. So `na_color="gray"` and `style.fill(color="gray")` give different grays. A hex value gives the same color everywhere.
 
-You can create your own palettes by passing a list of hex color strings. Here are a few common patterns:
+## Transparency
 
-```python
-# Traffic light: green → yellow → red
-.data_color(palette=["#27AE60", "#F1C40F", "#E74C3C"])
+`alpha=` gives every color of the palette the same transparency, from `0` (transparent) to `1` (opaque). An alpha in the colors of a palette, as in `"#4682B480"`, isn't kept: the cells are filled with the opaque color. Use `alpha=` for transparent fills.
 
 # Corporate branding
 .data_color(palette=["#FFFFFF", "#003366"])
