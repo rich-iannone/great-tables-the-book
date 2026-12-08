@@ -508,7 +508,7 @@ constants = (
 
 (
     GT(constants, rowname_col="name")
-    .tab_header(title="Five of the defining constants of the SI")
+    .tab_header("Five of the defining constants of the SI")
     .fmt_scientific(columns="value", decimals=4)
     .fmt_units(columns="units")
     .cols_label(value="Value", units="Units")
