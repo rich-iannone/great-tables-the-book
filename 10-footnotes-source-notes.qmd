@@ -78,15 +78,27 @@ The other locations, such as `loc.footer()`, are for styling. A footnote on one 
 Here the table gets a title, a stubhead, and a spanner, and footnotes on each kind of part:
 
 ```{python}
+single_tier = pl.col("status") == "single-tier"
+
 towns_table = (
     GT(largest, rowname_col="name")
     .tab_header(title="The largest municipalities in Ontario")
     .tab_stubhead(label="Municipality")
-    .tab_spanner(label="Population", columns=["population_2016", "population_2021"])
+    .tab_spanner(
+        label="Population",
+        columns=["population_2016", "population_2021"],
+    )
     .cols_hide(columns="status")
-    .fmt_integer(columns=["population_2016", "population_2021", "density_2021"])
-    .cols_label(population_2016="2016", population_2021="2021", density_2021="Density")
-    .tab_footnote("Ranked by population in 2021.", locations=loc.title())
+    .fmt_integer(columns=numbers)
+    .cols_label(
+        population_2016="2016",
+        population_2021="2021",
+        density_2021="Density",
+    )
+    .tab_footnote(
+        "Ranked by population in 2021.",
+        locations=loc.title(),
+    )
     .tab_footnote(
         "From the 2016 and 2021 censuses.",
         locations=loc.spanner_labels(ids=["Population"]),
@@ -96,12 +108,16 @@ towns_table = (
         locations=loc.column_labels(columns="density_2021"),
     )
     .tab_footnote(
-        "A single-tier municipality, which isn't part of a county or region.",
-        locations=loc.stub(rows=pl.col("status") == "single-tier"),
+        "A single-tier municipality, which isn't part of a "
+        "county or region.",
+        locations=loc.stub(rows=single_tier),
     )
     .tab_footnote(
-        "The only one of these municipalities to lose residents.",
-        locations=loc.body(columns="population_2021", rows=["Mississauga"]),
+        "The only one of these six to lose residents.",
+        locations=loc.body(
+            columns="population_2021",
+            rows=["Mississauga"],
+        ),
     )
 )
 
