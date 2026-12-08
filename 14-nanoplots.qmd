@@ -331,12 +331,18 @@ Box plots always share one scale across the column, since the point of them is c
 Line plots and bar plots give each row its own scale by default. This is the right choice when the shapes of the series matter more than their sizes, but it can mislead. Here are the six municipalities from earlier with their population trends. The table without its nanoplots is saved as `growth_table`, so the examples below can reuse it:
 
 ```{python}
-(
+growth_table = (
     GT(growth, rowname_col="name")
-    .fmt_nanoplot(columns="trend")
-    .fmt_number(columns="change", decimals=0, pattern="{x}%", force_sign=True)
+    .fmt_number(
+        columns="change",
+        decimals=0,
+        pattern="{x}%",
+        force_sign=True,
+    )
     .cols_label(trend="1996 to 2021", change="Change")
 )
+
+growth_table.fmt_nanoplot(columns="trend")
 ```
 
 The decline of Timmins looks as steep as the growth of Milton, even though one fell by 13% and the other more than quadrupled. Setting `autoscale=True` puts every row on the same vertical scale, from the lowest value in the whole column to the highest:
