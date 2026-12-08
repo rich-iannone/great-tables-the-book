@@ -173,15 +173,15 @@ This table also needed two formats in one summary row: whole numbers for the pop
 
 The way around this is a function of your own that chooses the format from the value, like `fmt_count_or_pct()`. It works here because the populations are integers and the change is a float. It wouldn't work for a mean of populations, which is also a float.
 
-Callable functions are another way to compute summaries, but only for pandas and PyArrow data. A callable in `fns=` gets the data (the group's rows, for `summary_rows()`) and returns the summary. For pandas, it returns a Series, as in `lambda df: df[["hp", "trq"]].mean()`. With Polars data, use expressions.
+Functions (callables) are another way to compute summaries, but they only work with pandas and PyArrow data. A callable in `fns=` gets the data (the group's rows, for `summary_rows()`) and returns the summary. For pandas, it returns a Series, as in `lambda df: df[["hp", "trq"]].mean()`. With Polars data, use expressions.
 
 ## Styling summary rows
 
 Four locations target the parts of summary rows for `tab_style()`:
 
-- `loc.summary()` is the cells of group summary rows. It takes `groups=`, `columns=`, and `rows=`, where the rows are given by their labels or their positions.
-- `loc.summary_stub()` is the labels of group summary rows, with `groups=` and `rows=`.
-- `loc.grand_summary()` and `loc.grand_summary_stub()` are the same for grand summary rows, with `columns=` (for the cells) and `rows=`.
+- `loc.summary()` targets the cells of group summary rows. It takes `groups=`, `columns=`, and `rows=`, where the rows are given by their labels or their positions.
+- `loc.summary_stub()` targets the labels of group summary rows, with `groups=` and `rows=`.
+- `loc.grand_summary()` and `loc.grand_summary_stub()` do the same for grand summary rows, with `columns=` (for the cells) and `rows=`.
 
 Here the totals in the `towns` table are bolded and the grand summary row gets a light fill:
 
