@@ -494,12 +494,17 @@ films_table.opt_theme(house)
 The same theme gives the same look to a second table, of five physical constants from the `constants` dataset:
 
 ```{python}
-constants = data.pl.constants.filter(
-    pl.col("name").is_in([
-        "speed of light in vacuum", "Planck constant", "elementary charge",
-        "Avogadro constant", "Boltzmann constant",
-    ])
-).select("name", "value", "units")
+names = [
+    "speed of light in vacuum", "Planck constant",
+    "elementary charge", "Avogadro constant",
+    "Boltzmann constant",
+]
+
+constants = (
+    data.pl.constants
+    .filter(pl.col("name").is_in(names))
+    .select("name", "value", "units")
+)
 
 (
     GT(constants, rowname_col="name")
