@@ -491,14 +491,14 @@ Two more options take formatting functions. `y_axis_fmt_fn=` formats the highest
 
 The `options=` argument of `fmt_nanoplot()` takes the result of `nanoplot_options()`, which collects every setting for the look of a plot. Any option that isn't set keeps its default. The options fall into a few groups:
 
-- data points: `data_point_radius=`, `data_point_stroke_color=`, `data_point_stroke_width=`, and `data_point_fill_color=`
-- the data line: `data_line_type=` (`"curved"` or `"straight"`), `data_line_stroke_color=`, and `data_line_stroke_width=`
-- the data area: `data_area_fill_color=`
-- bars: `data_bar_stroke_color=`, `data_bar_stroke_width=`, `data_bar_fill_color=`, and the matching `data_bar_negative_` options for bars below zero
-- reference lines and areas: `reference_line_color=` and `reference_area_fill_color=`
-- guides: `vertical_guide_stroke_color=` and `vertical_guide_stroke_width=`
-- layers: `show_data_points=`, `show_data_line=`, `show_data_area=`, `show_reference_line=`, `show_reference_area=`, `show_vertical_guides=`, and `show_y_axis_guide=`
-- values: `interactive_data_values=`, `y_val_fmt_fn=`, `y_axis_fmt_fn=`, `y_ref_line_fmt_fn=`, and `currency=`
+- **Data points.** `data_point_radius=`, `data_point_stroke_color=`, `data_point_stroke_width=`, and `data_point_fill_color=`.
+- **The data line.** `data_line_type=` (`"curved"` or `"straight"`), `data_line_stroke_color=`, and `data_line_stroke_width=`.
+- **The data area.** `data_area_fill_color=`.
+- **Bars.** `data_bar_stroke_color=`, `data_bar_stroke_width=`, `data_bar_fill_color=`, and the matching `data_bar_negative_` options for bars below zero.
+- **Reference lines and areas.** `reference_line_color=` and `reference_area_fill_color=`.
+- **Guides.** `vertical_guide_stroke_color=` and `vertical_guide_stroke_width=`.
+- **Layers.** `show_data_points=`, `show_data_line=`, `show_data_area=`, `show_reference_line=`, `show_reference_area=`, `show_vertical_guides=`, and `show_y_axis_guide=`.
+- **Values.** `interactive_data_values=`, `y_val_fmt_fn=`, `y_axis_fmt_fn=`, `y_ref_line_fmt_fn=`, and `currency=`.
 
 Colors take any CSS color. Widths and radii are measured in the units of the plot's drawing, where a plot is 130 units tall. For a sense of scale, the default line is 8 units wide and the default point has a radius of 10.
 
