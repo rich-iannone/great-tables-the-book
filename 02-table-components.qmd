@@ -52,9 +52,9 @@ Once you have the data, you decide which of these parts the table needs. Most of
 
 ## Making a table: start with `GT()`
 
-Passing table data to the `GT()` constructor creates a GT table object. You then call methods on the GT object to format and style it before it's rendered as a display table.
+Passing data to `GT()` creates a GT object. You then call methods on it to add parts, format values, and style the table. The table is rendered when it's displayed or saved.
 
-Here is the constructor's signature:
+Here is the signature of `GT()`:
 
 ```python
 GT(
