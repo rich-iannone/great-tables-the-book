@@ -20,7 +20,12 @@ Text in a cell that no formatter has touched is shown exactly as it is written. 
 
 ```{python}
 snippets = pl.DataFrame({
-    "text": ["<b>bold</b>", "AT&T", "x < y", "**not Markdown**"],
+    "text": [
+        "<b>bold</b>",
+        "AT&T",
+        "x < y",
+        "**not Markdown**",
+    ],
 })
 
 GT(snippets)
