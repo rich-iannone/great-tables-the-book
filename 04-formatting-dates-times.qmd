@@ -397,7 +397,7 @@ week_start, week_end = vals.fmt_date(
     GT(tickets, rowname_col="ticket")
     .tab_header(
         title="Resolved support tickets",
-        subtitle=f"Week of {week_start} to {week_end}, 2025",
+        subtitle=f"{week_start} to {week_end}, 2025",
     )
     .fmt_datetime(
         columns=["opened", "resolved"],
@@ -406,7 +406,9 @@ week_start, week_end = vals.fmt_date(
         sep=", ",
     )
     .fmt_duration(
-        columns="time_taken", duration_style="wide", max_output_units=2
+        columns="time_taken",
+        duration_style="wide",
+        max_output_units=2,
     )
     .cols_label(
         priority="Priority",
