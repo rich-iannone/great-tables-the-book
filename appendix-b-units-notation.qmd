@@ -122,7 +122,7 @@ notation_table([
 
 ## Named symbols
 
-Here is a rendered comparison of temperature and prefix notations:
+Symbols are named between colons. A name is converted anywhere in a unit, so `":micro:s"` gives µs and `"m:cdot:s"` gives m⋅s. The LaTeX column shows what each one is written as in LaTeX output:
 
 ```{python}
 temp_prefix_df = pl.DataFrame({
