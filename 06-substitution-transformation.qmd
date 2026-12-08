@@ -279,7 +279,7 @@ air_quality = pl.DataFrame({
 )
 ```
 
-The `category` column started as numbers, so it would be right-aligned like one. `cols_align()`, covered in @sec-modifying-columns, sets it to the left like other text. The functions get text, so they have to turn it back into a number with `int()`. This works here because the column isn't formatted. After `fmt_integer()`, a value of 1500 would arrive as `"1,500"`, and `int()` would fail on the comma. Negative numbers would arrive with a minus sign (`−`) that Python doesn't read as one. When the choice depends on a number, it's usually easier to compute the category in Polars, with `pl.when()`, and keep `text_case_when()` for decisions about text.
+The `category` column started as numbers, so it would be right-aligned like one. `cols_align()`, covered in @sec-modifying-columns, sets it to the left like other text. The functions get text, so they have to turn it back into a number with `int()`. This works here because the column isn't formatted. After `fmt_integer()`, a value of 1500 would arrive as `"1,500"`, and `int()` would raise an error on the comma, so the table wouldn't render. Negative numbers would arrive with a minus sign (`−`) that Python doesn't read as one. When the choice depends on a number, it's usually easier to compute the category in Polars, with `pl.when()`, and keep `text_case_when()` for decisions about text.
 
 ### `text_transform()`
 
