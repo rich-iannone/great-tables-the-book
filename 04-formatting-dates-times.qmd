@@ -332,10 +332,10 @@ one_date = pl.DataFrame({"locale": locales}).with_columns(
 
 locale_table = GT(one_date, rowname_col="locale")
 
-for i, locale in enumerate(locales):
+for i, loc in enumerate(locales):
     for style in styles:
         locale_table = locale_table.fmt_date(
-            columns=style, rows=i, date_style=style, locale=locale
+            columns=style, rows=i, date_style=style, locale=loc
         )
 
 locale_table
@@ -364,7 +364,7 @@ The table below lists support tickets resolved in one week. The time each ticket
 ```{python}
 tickets = (
     pl.DataFrame({
-        "ticket": ["SUP-1042", "SUP-1043", "SUP-1044", "SUP-1045", "SUP-1046"],
+        "ticket": [f"SUP-{n}" for n in range(1042, 1047)],
         "priority": ["High", "Low", "Medium", "High", "Low"],
         "opened": [
             dt.datetime(2025, 6, 9, 8, 12),
