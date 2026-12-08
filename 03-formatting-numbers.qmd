@@ -348,7 +348,12 @@ Financial statements usually show negative amounts in parentheses rather than wi
 
 ```{python}
 income = pl.DataFrame({
-    "line": ["Revenue", "Cost of goods sold", "Operating expenses", "Net income"],
+    "line": [
+        "Revenue",
+        "Cost of goods sold",
+        "Operating expenses",
+        "Net income",
+    ],
     "amount": [500000, -320000, -95000, 85000],
 })
 
