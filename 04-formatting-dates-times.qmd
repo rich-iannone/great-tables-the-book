@@ -293,7 +293,9 @@ Polars has a `Duration` type, and `fmt_duration()` reads it directly. You don't 
 
 ```{python}
 finishers = pl.DataFrame({
-    "runner": ["Bib 112", "Bib 7", "Bib 3051", "Bib 208", "Bib 1460"],
+    "runner": [
+        "Bib 112", "Bib 7", "Bib 3051", "Bib 208", "Bib 1460"
+    ],
     "finish": [
         dt.timedelta(hours=2, minutes=9, seconds=44),
         dt.timedelta(hours=2, minutes=14, seconds=2),
@@ -307,7 +309,10 @@ finishers = pl.DataFrame({
     GT(finishers, rowname_col="runner")
     .fmt_duration(columns="finish", duration_style="colon-sep")
     .cols_label(finish="Finish time")
-    .tab_header(title="Marathon finish times", subtitle="Illustrative data")
+    .tab_header(
+        title="Marathon finish times",
+        subtitle="Illustrative data",
+    )
 )
 ```
 
