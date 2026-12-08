@@ -73,10 +73,20 @@ A list column is the most direct form when working with Polars. There are two co
 A cell can also hold its values as text, with the numbers separated by spaces, commas, or semicolons. The text `"NA"` marks a missing value. This form is useful when data arrives as text, and the `photolysis` dataset is an example. Each row describes how a compound absorbs ultraviolet light, and the `sigma_298_cm2` column holds a string of absorption cross sections, one for each wavelength:
 
 ```{python}
+compounds = [
+    "methyl nitrate",
+    "ethyl nitrate",
+    "propanone nitrate",
+]
+
 nitrates = (
     data.pl.photolysis
-    .filter(pl.col("cmpd_name").is_in(["methyl nitrate", "ethyl nitrate", "propanone nitrate"]))
-    .unique(subset="cmpd_name", keep="first", maintain_order=True)
+    .filter(pl.col("cmpd_name").is_in(compounds))
+    .unique(
+        subset="cmpd_name",
+        keep="first",
+        maintain_order=True,
+    )
     .select("cmpd_name", "cmpd_formula", "sigma_298_cm2")
 )
 
@@ -89,7 +99,10 @@ The string column can be passed to `fmt_nanoplot()` as it is:
 (
     GT(nitrates, rowname_col="cmpd_name")
     .fmt_nanoplot(columns="sigma_298_cm2")
-    .cols_label(cmpd_formula="Formula", sigma_298_cm2="Cross section")
+    .cols_label(
+        cmpd_formula="Formula",
+        sigma_298_cm2="Cross section",
+    )
 )
 ```
 
