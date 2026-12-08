@@ -273,7 +273,11 @@ By default, each group label sits on its own row across the table. With `tab_opt
 
 ```{python}
 (
-    GT(cars_by_country, rowname_col="model", groupname_col="ctry_origin")
+    GT(
+        cars_by_country,
+        rowname_col="model",
+        groupname_col="ctry_origin",
+    )
     .tab_options(row_group_as_column=True)
     .tab_stubhead(label="Country and model")
     .fmt_currency(columns="msrp", decimals=0)
