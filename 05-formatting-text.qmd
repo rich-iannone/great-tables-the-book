@@ -134,12 +134,14 @@ def domain(url):
 A cell can also give its own label in Markdown link form, `[label](url)`. This is useful when each link needs different text:
 
 ```{python}
+site = "https://posit-dev.github.io/great-tables"
+
 docs = pl.DataFrame({
     "topic": ["Getting started", "Reference", "Examples"],
     "link": [
-        "[Quick start](https://posit-dev.github.io/great-tables/user-guide/introduction.html)",
-        "[Formatters](https://posit-dev.github.io/great-tables/reference)",
-        "https://posit-dev.github.io/great-tables/examples",
+        f"[Quick start]({site}/user-guide/introduction.html)",
+        f"[Formatters]({site}/reference)",
+        f"{site}/examples",
     ],
 })
 
