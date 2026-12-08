@@ -6,8 +6,85 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, style, loc
 import polars as pl
+from great_tables import GT, col_numeric, loc, style
+from great_tables._data_color.constants import (
+    COLOR_NAME_TO_HEX,
+    COLORBREWER_NAME_TO_PALETTE,
+    COLORBREWER_PALETTE_KINDS,
+    DEFAULT_PALETTE,
+    VIRIDIS_NAME_TO_PALETTE,
+)
+from great_tables._data_color.utils import _html_color
+
+MONO = style.text(font="monospace")
+NOWRAP = style.css("white-space: nowrap")
+
+PALETTES = {
+    **COLORBREWER_NAME_TO_PALETTE,
+    **VIRIDIS_NAME_TO_PALETTE,
+    None: DEFAULT_PALETTE,
+}
+
+# ColorBrewer rates these as safe for their first colors only
+FIRST_ONLY = {"Dark2": 3, "Set2": 3, "Paired": 4}
+
+
+def colorblind_rating(name):
+    if name in FIRST_ONLY:
+        return f"First {FIRST_ONLY[name]} colors"
+    if name in VIRIDIS_NAME_TO_PALETTE:
+        return "Yes"
+    if name in COLORBREWER_PALETTE_KINDS:
+        safe = COLORBREWER_PALETTE_KINDS[name][1]
+        return "Yes" if safe else "No"
+    return "No"
+
+
+def palette_table(names):
+    # One row per palette and one cell per color, each cell
+    # filled with its own color by an identity function
+    width = max(len(PALETTES[n]) for n in names)
+    positions = [str(i) for i in range(1, width + 1)]
+    padded = [
+        PALETTES[n] + [None] * (width - len(PALETTES[n]))
+        for n in names
+    ]
+    df = pl.DataFrame({
+        "name": [
+            "None" if n is None else f'"{n}"' for n in names
+        ],
+        **{p: [row[i] for row in padded]
+           for i, p in enumerate(positions)},
+        "n": [len(PALETTES[n]) for n in names],
+        "safe": [colorblind_rating(n) for n in names],
+    })
+    return (
+        GT(df, rowname_col="name")
+        .data_color(
+            columns=positions, fn=lambda x: x,
+            na_color="transparent", autocolor_text=False,
+        )
+        .fmt(columns=positions, fns=lambda x: "")
+        .sub_missing(columns=positions, missing_text="")
+        .tab_spanner(label="Colors", columns=positions)
+        .cols_label(n="Number", safe="Colorblind safe")
+        .cols_align(align="center", columns=positions)
+        .tab_style(
+            style=style.css("width: 26px; min-width: 26px;"),
+            locations=loc.body(columns=positions),
+        )
+        .tab_style(style=[MONO, NOWRAP], locations=loc.stub())
+        .tab_style(
+            style=NOWRAP, locations=loc.body(columns="safe")
+        )
+    )
+
+
+def color_cells(gt, columns):
+    # Fill each cell with the color it names, with black or
+    # white text
+    return gt.data_color(columns=columns, fn=lambda x: x)
 ```
 
 This appendix provides a reference for the color palettes available in `data_color()`.
