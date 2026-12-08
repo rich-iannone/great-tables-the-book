@@ -270,7 +270,7 @@ cars_table.tab_style_body(
 )
 ```
 
-Without `columns=`, the function would be called on every cell, and the years and prices would also be over 500. If the function raises an error, as `x > 500` does for a string, the cell doesn't match. Missing values never match.
+Without `columns=`, the function would be called on every cell, and the years and prices would also be over 500. If the function raises an error, as `x > 500` does for a string or a missing value, the cell doesn't match. A missing value is passed to the function as `None`, so `fn=lambda x: x is None` finds missing cells, and so does `values=[None]`. A pattern never matches them.
 
 Because matching uses the values in the data, a pattern can't find text that a formatter adds. `pattern=r"\$"` matches none of the prices here, since their values are numbers like 447000.0.
 
