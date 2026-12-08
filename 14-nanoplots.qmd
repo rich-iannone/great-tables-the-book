@@ -650,7 +650,7 @@ sp500_years = (
 )
 ```
 
-The table tells the story of the financial crisis in a few rows. The index climbed through 2006 and 2007, fell through almost all of 2008, and lost 38.5% that year. Its lowest close came in March 2009, and it recovered for the rest of that year. In 2011 a sharp fall in August left the year almost exactly where it started, which is why its label reads `-0.0%`.
+The rows follow the financial crisis. The index rose in 2006 and 2007, fell through almost all of 2008, and lost 38.5% that year. Its lowest close came in March 2009, and it recovered for the rest of that year. In 2011 a sharp fall in August left the year almost exactly where it started, which is why its label reads `-0.0%`.
 
 The table uses the techniques from this chapter in a few places:
 
