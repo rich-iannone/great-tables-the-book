@@ -175,9 +175,21 @@ survey = pl.DataFrame({
     GT(survey, rowname_col="respondent")
     .fmt_integer(columns="age")
     .fmt_currency(columns="income", decimals=0)
-    .sub_values(columns=["age", "income"], values=-99, replacement="Refused")
-    .sub_values(columns=["age", "income"], values=-98, replacement="Don't know")
-    .sub_values(columns="region", pattern=r"(?i)^n/a$", replacement="Not given")
+    .sub_values(
+        columns=["age", "income"],
+        values=-99,
+        replacement="Refused",
+    )
+    .sub_values(
+        columns=["age", "income"],
+        values=-98,
+        replacement="Don't know",
+    )
+    .sub_values(
+        columns="region",
+        pattern=r"(?i)^n/a$",
+        replacement="Not given",
+    )
 )
 ```
 
