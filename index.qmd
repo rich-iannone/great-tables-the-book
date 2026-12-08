@@ -4,6 +4,13 @@ jupyter: great-tables-book
 
 ## Welcome {.unnumbered}
 
+```{python}
+#| echo: false
+import great_tables
+
+version = great_tables.__version__
+```
+
 This is "Creating Effective Display Tables with **Great Tables**", a book about making tables for publication in Python. It starts with basic table creation and works up to detailed customization with the **Great Tables** library.
 
 A table is often the last step of an analysis. Python has good tools for manipulating and modeling data, but turning the results into clear tables has been harder. **Great Tables** lets you build a table in layers: you start with the data, then add parts and styles one at a time until the table looks the way you want.
