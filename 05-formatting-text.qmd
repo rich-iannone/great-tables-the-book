@@ -376,7 +376,13 @@ Many icons come in a regular (outlined) style and a solid style. When both exist
 
 ```{python}
 health = pl.DataFrame({
-    "service": ["Web server", "Database", "Cache", "Queue", "Scheduler"],
+    "service": [
+        "Web server",
+        "Database",
+        "Cache",
+        "Queue",
+        "Scheduler",
+    ],
     "icon": [
         "circle-check",
         "circle-check",
