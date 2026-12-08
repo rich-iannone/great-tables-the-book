@@ -325,11 +325,9 @@ The `alt=` argument sets the alternative text that screen readers announce. In a
 ```{python}
 populations = (
     data.pl.countrypops
-    .filter(
-        pl.col("country_code_2").is_in(["IN", "CN", "US", "ID", "PK", "NG", "BR", "BD"])
-        & (pl.col("year") == 2025)
-    )
+    .filter(pl.col("year") == 2025)
     .sort("population", descending=True)
+    .head(8)
     .select("country_code_2", "country_name", "population")
 )
 
