@@ -141,7 +141,7 @@ The code follows the way people think about a table: "I need a title", "these co
 
 **Purposeful formatting.** Every formatting choice should serve the reader. Right-align numbers so decimal points align for comparison. Round to the precision that matters, which is two significant digits for most purposes, not the fourteen that a float can carry (Ehrenberg, 1977). Use locale-aware formatting so that readers in different countries see numbers, dates, and currencies in conventions they expect. Use color to encode data, not to decorate.
 
-**Reproducibility.** A table defined in code can be regenerated exactly. When data changes, the table updates automatically. When a colleague reviews your work, they see the full specification of the table (not a screenshot of a manually formatted spreadsheet). This is especially valuable in regulated or audited environments where provenance matters.
+**Reproducibility.** A table defined in code can be regenerated exactly. When the data changes, running the same code makes the updated table. When a colleague reviews your work, they see the full specification of the table (not a screenshot of a manually formatted spreadsheet). This is especially valuable in regulated or audited environments where provenance matters.
 
 ## Working with Python data
 
