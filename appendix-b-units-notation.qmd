@@ -291,12 +291,49 @@ common_df = pl.DataFrame({
 )
 ```
 
-## Using units notation in `fmt_units()`
+## `define_units()`
 
-Apply `fmt_units()` to a column containing units notation strings:
+`define_units()` reads the notation outside a table. Its `.to_html()` and `.to_latex()` methods give the units as HTML and as LaTeX:
 
-```python
-.fmt_units(columns="unit_col")
+```{python}
+from great_tables import define_units
+
+density = define_units("kg m^-3")
+
+print(density.to_html())
+```
+
+```{python}
+print(density.to_latex())
+```
+
+Braces around the whole string are dropped, so `define_units("{{kg m^-3}}")` gives the same units. The HTML can go into a title or a note with `html()`, as @sec-formatting-text shows. In LaTeX output, the tags of `html()` text are removed, so the exponent is shown as ordinary text there.
+
+## LaTeX output
+
+In LaTeX output, from `as_latex()` (@sec-output-formats), units in `fmt_units()` cells and in label strings are written with LaTeX commands. Exponents and subscripts use `\textsuperscript{}` and `\textsubscript{}`, a minus sign is `\ensuremath{-}`, and the symbols and Greek letters use the commands in the table of named symbols. Some examples:
+
+```{python}
+#| echo: false
+latex_examples = [
+    "m s^-1", "kg /m^3", "E_h", "m[_0^2]", "x10^3 kg", "ug / L",
+    "degC", "%H2O%", "*m*^**2**", ":mu:m",
+]
+
+latex_df = pl.DataFrame({
+    "notation": latex_examples,
+    "latex": [
+        define_units(n).to_latex() for n in latex_examples
+    ],
+})
+
+(
+    GT(latex_df, rowname_col="notation")
+    .cols_label(latex="LaTeX")
+    .tab_style(style=MONO, locations=[
+        loc.stub(), loc.body(columns="latex")
+    ])
+)
 ```
 
 The formatter processes each cell value as a units notation string and renders it with proper typography.
