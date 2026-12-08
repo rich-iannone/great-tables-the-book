@@ -214,9 +214,9 @@ To put all the source notes on one line, use `tab_options(source_notes_multiline
 
 Three locations target the footer for `tab_style()`:
 
-- `loc.footnotes()` is the footnotes.
-- `loc.source_notes()` is the source notes.
-- `loc.footer()` is both.
+- `loc.footnotes()` for the footnotes.
+- `loc.source_notes()` for the source notes.
+- `loc.footer()` for both.
 
 Here the source notes are made gray and the footnotes a little smaller:
 
