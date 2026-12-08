@@ -15,7 +15,7 @@ A column of numbers is read one value at a time. Coloring each cell by its value
 
 ## Coloring a column
 
-This table shows the ten most populous municipalities in Ontario, from the `towny` dataset, with their population in 2021, their density, and their growth over two census periods. It's saved as `cities_table`, so the sections below can color it:
+This table shows the ten most populous municipalities in Ontario, from the `towny` dataset, with their population in 2021, their density, and their growth over two census periods. It's saved as `cities_table`, and `growth` selects the two growth columns, so the sections below can use both:
 
 ```{python}
 cities = (
