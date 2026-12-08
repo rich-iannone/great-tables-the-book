@@ -110,8 +110,15 @@ Here a line is drawn above and below the row of the Aventador, the car with the 
 
 ```{python}
 cars_table.tab_style(
-    style=style.borders(sides=["top", "bottom"], color="#1F3A5F", weight=2),
-    locations=[loc.stub(rows=["Aventador"]), loc.body(rows=["Aventador"])],
+    style=style.borders(
+        sides=["top", "bottom"],
+        color="#1F3A5F",
+        weight=2,
+    ),
+    locations=[
+        loc.stub(rows=["Aventador"]),
+        loc.body(rows=["Aventador"]),
+    ],
 )
 ```
 
