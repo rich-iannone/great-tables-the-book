@@ -322,6 +322,8 @@ The text given to the `text_*()` methods is the cell's text as it will be writte
 
 Text returned by the functions isn't escaped. That lets a transformation add HTML, like `text_replace("(berry)", r"<mark>\1</mark>")`, but it also means the function shouldn't add text from an outside source without escaping it.
 
+Column labels work the other way around. Their text arrives as it was written, without escaping, and the text that comes back is escaped. A label set with `md()` or `html()` doesn't arrive as its text, so transform only plain labels.
+
 When several transformations apply to the same cell, they run in the order they were called, each one working on the result of the one before.
 
 ## Putting it all together
