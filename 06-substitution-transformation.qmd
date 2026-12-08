@@ -201,7 +201,7 @@ When a table has codes like these, it's often better to fix the data before buil
 
 ## Transforming text
 
-The `text_*()` methods change the text of cells, after formatting and substitution. They can work on the body (the default), the stub, the row group labels, and the column labels, chosen with `locations=` and the `loc` module. They are also applied in LaTeX output, so a transformation that adds HTML only works for HTML.
+The `text_*()` methods change the text of cells, after formatting and substitution. They can work on the body (the default), the stub, the row group labels, and the column labels, chosen with `locations=` and the `loc` module. They also run when the table is written as LaTeX, so a transformation that adds HTML tags is only suited to HTML output.
 
 ### `text_replace()`
 
