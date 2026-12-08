@@ -189,8 +189,11 @@ Here the totals in the `towns` table are bolded and the grand summary row gets a
 (
     GT(towns, rowname_col="name", groupname_col="census_div")
     .fmt_integer(columns=pops)
-    .summary_rows(fns={"Total": pl.col(pops).sum()}, fmt=vals.fmt_integer)
-    .grand_summary_rows(fns={"All three": pl.col(pops).sum()}, fmt=vals.fmt_integer)
+    .summary_rows(fns={"Total": pop_sum}, fmt=vals.fmt_integer)
+    .grand_summary_rows(
+        fns={"All three": pop_sum},
+        fmt=vals.fmt_integer,
+    )
     .tab_style(
         style=style.text(weight="bold"),
         locations=[loc.summary(), loc.summary_stub()],
