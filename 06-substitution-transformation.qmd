@@ -10,7 +10,7 @@ from great_tables import GT, data, loc, md
 import polars as pl
 ```
 
-Formatting turns values into text, but some values shouldn't be shown as they are. A missing value is better shown as a dash or a short note than as "None". A column of mostly zeros is easier to read when the zeros are replaced. A lab result below the detection limit should read "<0.05" and not as a number that looks exact, and a code like `-99` that means "refused to answer" should be shown in words. This chapter covers the `sub_*()` methods, which replace values like these, and the `text_*()` methods, which change the text of cells after everything else is done.
+Formatting turns values into text, but some values shouldn't be shown as they are. A missing value is better shown as a dash or a short note than as "None". A column of mostly zeros is easier to read when the zeros are replaced. A lab result below the detection limit should read "<0.05", not a number that looks exact, and a code like `-99` that means "refused to answer" should be shown in words. This chapter covers the `sub_*()` methods, which replace values like these, and the `text_*()` methods, which change the text of cells after everything else is done.
 
 ## Three stages
 
