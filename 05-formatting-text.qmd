@@ -157,7 +157,12 @@ With `as_button=True`, the links look like buttons, with white text on a steel b
 ```{python}
 (
     GT(libraries, rowname_col="library")
-    .fmt_url(columns="site", label="Visit", as_button=True, button_width="80px")
+    .fmt_url(
+        columns="site",
+        label="Visit",
+        as_button=True,
+        button_width="80px",
+    )
 )
 ```
 
@@ -170,8 +175,15 @@ The `color=` and `show_underline=` arguments change the link text, and `target=N
 ```{python}
 contacts = pl.DataFrame({
     "role": ["Editor", "Reviewer", "Designer"],
-    "email": ["ana.ruiz@example.org", "kofi.mensah@example.org", "mei.lin@example.org"],
+    "email": [
+        "ana.ruiz@example.org",
+        "kofi.mensah@example.org",
+        "mei.lin@example.org",
+    ],
 })
+
+def name_from(email):
+    return email.split("@")[0].replace(".", " ").title()
 
 (
     GT(contacts, rowname_col="role")
