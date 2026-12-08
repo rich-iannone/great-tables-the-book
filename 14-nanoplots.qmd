@@ -328,7 +328,7 @@ Box plots always share one scale across the column, since the point of them is c
 
 ## Scales
 
-Line plots and bar plots give each row its own scale by default. This is the right choice when the shapes of the series matter more than their sizes, but it can mislead. Here are the six municipalities from earlier with their population trends:
+Line plots and bar plots give each row its own scale by default. This is the right choice when the shapes of the series matter more than their sizes, but it can mislead. Here are the six municipalities from earlier with their population trends. The table without its nanoplots is saved as `growth_table`, so the examples below can reuse it:
 
 ```{python}
 (
