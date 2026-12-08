@@ -197,15 +197,26 @@ Very small proportions are easier to read in units smaller than a percent. `fmt_
 
 ```{python}
 concentrations = pl.DataFrame({
-    "measure": ["Salinity of seawater", "CO₂ in air", "Lead limit in drinking water"],
-    "fraction": [0.035, 0.000425, 0.000000015],
+    "measure": [
+        "Salinity of seawater",
+        "CO₂ in air",
+        "WHO guideline for lead in water",
+    ],
+    "fraction": [0.035, 0.000425, 0.00000001],
 })
 
 (
     GT(concentrations, rowname_col="measure")
-    .fmt_partsper(columns="fraction", rows=[0], to_units="per-mille", decimals=0)
-    .fmt_partsper(columns="fraction", rows=[1], to_units="ppm", decimals=0)
-    .fmt_partsper(columns="fraction", rows=[2], to_units="ppb", decimals=0)
+    .fmt_partsper(
+        columns="fraction", rows=[0], to_units="per-mille",
+        decimals=0
+    )
+    .fmt_partsper(
+        columns="fraction", rows=[1], to_units="ppm", decimals=0
+    )
+    .fmt_partsper(
+        columns="fraction", rows=[2], to_units="ppb", decimals=0
+    )
     .cols_label(fraction="Concentration")
 )
 ```
