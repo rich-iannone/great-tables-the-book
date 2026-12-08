@@ -386,10 +386,10 @@ The heights of the lines are now in proportion to the populations. Toronto's lin
 
 The `missing_vals=` argument decides what happens to missing values (a `None` in a list, or `"NA"` in a string of numbers). There are four choices:
 
-- `"gap"`, the default, leaves a gap in the line or a blank space where the bar would be
-- `"marker"` draws an open circle at the position of the missing value
-- `"zero"` treats the missing value as zero
-- `"remove"` drops the missing value and joins its neighbors
+- `"gap"`, the default, leaves a gap in the line or a blank space where the bar would be.
+- `"marker"` draws an open circle at the position of the missing value.
+- `"zero"` treats the missing value as zero.
+- `"remove"` drops the missing value and joins its neighbors.
 
 The next table shows the same series with each choice. It uses `rows=` to apply a different `fmt_nanoplot()` call to each row:
 
