@@ -430,11 +430,9 @@ gt_missing.cols_label(line="Line plot", bar="Bar plot")
 A reference line is a dashed horizontal line drawn across a plot at a value of interest. The `reference_line=` argument takes a number or one of these keywords, which are computed from each row's values: `"mean"`, `"median"`, `"min"`, `"max"`, `"q1"`, `"q3"`, `"first"`, and `"last"`. The `"first"` keyword is useful for a time series, because it shows whether each later value is above or below the starting point:
 
 ```{python}
-(
-    GT(growth, rowname_col="name")
-    .fmt_nanoplot(columns="trend", reference_line="first")
-    .fmt_number(columns="change", decimals=0, pattern="{x}%", force_sign=True)
-    .cols_label(trend="1996 to 2021", change="Change")
+growth_table.fmt_nanoplot(
+    columns="trend",
+    reference_line="first",
 )
 ```
 
