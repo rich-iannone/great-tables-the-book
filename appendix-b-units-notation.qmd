@@ -75,15 +75,26 @@ Extra spaces don't matter, so `"m  s"` is the same as `"m s"`. Parentheses and b
 
 ## Exponents and subscripts
 
-| Syntax | Result | Notes |
-|---|---|---|
-| `"^2"` | ² (superscript) | Positive integer exponent |
-| `"^-1"` | ⁻¹ (superscript) | Negative integer exponent |
-| `"^0.5"` | ^0.5 (superscript) | Decimal exponent |
-| `"_2"` | ₂ (subscript) | Subscript number |
-| `"_max"` | (subscript "max") | Subscript text |
+`^` starts an exponent and `_` starts a subscript. Each one runs to the end of the unit, or to the `^` when a subscript comes first:
 
-## Unit prefixes
+```{python}
+#| echo: false
+notation_table([
+    ("m^2", "An exponent"),
+    ("m s^-1", "A negative exponent, with a minus sign"),
+    ("m^0.5", "Exponents can be decimals"),
+    ("m^1/2", "or fractions"),
+    ("E_h", "A subscript"),
+    ("T_max", "Subscripts can be words"),
+    ("t_i^2.5", "A subscript and then an exponent"),
+    ("m[_0^2]", "An exponent stacked above a subscript"),
+    ("-h^2", "A hyphen is shown as a minus sign"),
+    ("x10^3 kg", "`x` before `10` is a multiplication sign"),
+    ("x10^-6", "A multiplier with a negative exponent"),
+])
+```
+
+An exponent or a subscript needs something before it in its unit. A unit that starts with `^` or `_`, such as `"^2"`, isn't read correctly. The stacked form, `[_subscript^exponent]`, is drawn in HTML only. In LaTeX output, the subscript and the exponent are written one after the other.
 
 | Input | Output | Description |
 |---|---|---|
