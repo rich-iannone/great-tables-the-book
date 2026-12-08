@@ -388,7 +388,7 @@ A few things are worth noting:
 - `pattern=r"\b14\b"` finds 14 in the text of the `lines` column, like `"3, 12, 13, 14"`. Each `\b` matches the edge of a word, so the pattern only finds 14 as a whole number.
 - With `extents=["body", "stub"]`, the station names are bolded along with their lines, so the line 14 stations can be found down the stub.
 - The `lines` column holds text made of numbers, which is right-aligned by default (@sec-modifying-columns). `cols_align()` puts it on the left, so each list starts in the same place.
-- A source note says what the fill and the bold mean. Readers can't be expected to guess it, and a style alone isn't seen by everyone, such as readers using a screen reader.
+- A source note says what the fill and the bold mean. Readers can't be expected to guess it, and a style alone doesn't reach every reader, such as someone using a screen reader.
 
 ## Summary
 
