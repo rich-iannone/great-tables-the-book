@@ -290,15 +290,28 @@ When the values in a column all have the same number of decimal places, right al
 
 ```{python}
 water = pl.DataFrame({
-    "analyte": ["Calcium", "Magnesium", "Sodium", "Potassium", "Iron"],
+    "analyte": [
+        "Calcium",
+        "Magnesium",
+        "Sodium",
+        "Potassium",
+        "Iron",
+    ],
     "result": [41.2, 9.85, 103.0, 2.375, 0.06],
 }).with_columns(aligned=pl.col("result"))
 
 (
     GT(water, rowname_col="analyte")
-    .fmt_number(columns=["result", "aligned"], decimals=3, drop_trailing_zeros=True)
+    .fmt_number(
+        columns=["result", "aligned"],
+        decimals=3,
+        drop_trailing_zeros=True,
+    )
     .cols_align_decimal(columns="aligned")
-    .cols_label(result="Right-aligned", aligned="Decimal-aligned")
+    .cols_label(
+        result="Right-aligned",
+        aligned="Decimal-aligned",
+    )
 )
 ```
 
