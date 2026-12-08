@@ -457,7 +457,7 @@ pizza_summary = (
         locations=loc.column_labels(columns="avg_price")
     )
     .tab_source_note(
-        source_note=md("Data from the `pizzaplace` dataset in **Great Tables**.")
+        source_note=md("Data from the `pizzaplace` dataset.")
     )
     .opt_align_table_header(align="left")
 )
@@ -486,6 +486,6 @@ This chapter covered the parts of a table and the methods that create them:
 - `tab_footnote()` and `tab_source_note()` add notes to the footer.
 - The `rm_*()` methods remove parts again.
 
-These parts organize the data before any formatting or styling. The header gives context, the stub and row groups organize the rows, the column labels and spanners organize the columns, and the footer holds supporting information.
+These parts give a table its structure before any formatting or styling. The header gives context, the stub and row groups organize the rows, the column labels and spanners organize the columns, and the footer holds supporting information.
 
 @sec-formatting-numbers starts Part II with the methods that format numeric values in the table body.
