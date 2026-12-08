@@ -641,8 +641,14 @@ statuses = pl.DataFrame({
 })
 
 def uptime_badge(x):
-    color = "seagreen" if x >= 0.999 else "darkorange" if x >= 0.98 else "firebrick"
-    return f"<span style='color: {color}; font-weight: bold;'>{x:.2%}</span>"
+    if x >= 0.999:
+        color = "seagreen"
+    elif x >= 0.98:
+        color = "darkorange"
+    else:
+        color = "firebrick"
+    style = f"color: {color}; font-weight: bold;"
+    return f"<span style='{style}'>{x:.2%}</span>"
 
 (
     GT(statuses, rowname_col="service")
