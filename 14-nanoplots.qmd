@@ -573,7 +573,7 @@ Nanoplots are SVG graphics written into the table's HTML, so they work wherever 
 
 ## Putting it all together
 
-This last table shows seven years of the S&P 500 with three nanoplots, one of each kind of value. The daily closes of each year are plotted against the day of the year, with a reference line at the year's first close. The monthly returns are bars on a shared scale. The change over the whole year is a single bar with its value written on it.
+This last table shows seven years of the S&P 500 with three nanoplots, one for each form of data: values with x positions, a list, and a single value. The daily closes of each year are plotted against the day of the year, with a reference line at the year's first close. The monthly returns are bars on a shared scale. The change over the whole year is a single bar with its value written on it.
 
 ```{python}
 daily = daily.with_columns(
