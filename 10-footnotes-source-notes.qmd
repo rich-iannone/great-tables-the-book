@@ -58,7 +58,7 @@ LaTeX output doesn't support footnotes. `as_latex()` raises an error for a table
 
 By default, the mark goes before a value that looks like a number and after anything else. In the table above, the mark on Mississauga's population sits to the left of the value, so the column's digits stay lined up. The rule looks at the text and not at the alignment. A number with a unit, like "3.2 kg", gets its mark after it.
 
-`placement="right"` or `placement="left"` puts the mark on one side, whatever the cell holds. It's needed for numbers in the stub, like years, which are left-aligned: with the default, their marks would go in front and push the marked labels out of line with the others.
+`placement="right"` or `placement="left"` puts the mark on one side, whatever the cell holds. It's needed for numbers in the stub, like years. The stub is left-aligned, so with the default, the marks would go in front of the years and push those labels out of line with the others.
 
 ## Where footnotes can go
 
