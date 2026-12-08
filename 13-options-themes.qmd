@@ -491,7 +491,7 @@ house = Theme(
 films_table.opt_theme(house)
 ```
 
-The same theme gives a second table, of five physical constants from the `constants` dataset, the same look:
+The same theme gives the same look to a second table, of five physical constants from the `constants` dataset:
 
 ```{python}
 constants = data.pl.constants.filter(
