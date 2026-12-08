@@ -28,17 +28,19 @@ cities = (
     )
 )
 
+growth = cs.starts_with("pop_change")
+
 cities_table = (
     GT(cities, rowname_col="name")
     .fmt_integer(columns=["population_2021", "density_2021"])
-    .fmt_percent(columns=cs.starts_with("pop_change"), decimals=1)
+    .fmt_percent(columns=growth, decimals=1)
     .cols_label(
         population_2021="Population",
         density_2021="People per km²",
         pop_change_2011_2016_pct="2011–2016",
         pop_change_2016_2021_pct="2016–2021",
     )
-    .tab_spanner(label="Growth", columns=cs.starts_with("pop_change"))
+    .tab_spanner(label="Growth", columns=growth)
 )
 
 cities_table.data_color(columns="density_2021", palette="Blues")
