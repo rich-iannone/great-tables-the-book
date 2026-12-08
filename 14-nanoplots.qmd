@@ -453,7 +453,7 @@ A reference area is a shaded band between two values. The `reference_area=` argu
 )
 ```
 
-Most months of 2006 stay inside the band. Few months of 2008 and 2009 do. A keyword pair such as `["q1", "q3"]` shades the middle half of each row's values instead.
+Seven months of 2006 stay inside the band, but only three months of 2009 and two of 2010 do. A keyword pair such as `["q1", "q3"]` shades the middle half of each row's values instead.
 
 ## Showing the values
 
