@@ -281,9 +281,9 @@ By default, `fmt_duration()` uses the largest units that fit and leaves out any 
 - `max_output_units=` caps how many units are shown. With `max_output_units=1`, 135 minutes becomes "2h". Smaller units are dropped, not rounded, so the result can read a little short.
 - `trim_zero_units=False` keeps the units whose value is zero. You can also give `"leading"`, `"trailing"`, or `"internal"` (or a list of them) to remove only the zeros in those positions.
 
-For the colon-separated style, `output_units=` accepts four combinations: `["minutes", "seconds"]` for `MM:SS`, `["hours", "minutes"]` for `HH:MM`, `["hours", "minutes", "seconds"]` for `HH:MM:SS`, and `["days", "hours", "minutes"]`.
+For the colon-separated style, `output_units=` accepts four combinations: `["minutes", "seconds"]` for `MM:SS`, `["hours", "minutes"]` for `HH:MM`, `["hours", "minutes", "seconds"]` for `HH:MM:SS`, and `["days", "hours", "minutes"]`. Any other list gives the full form with days, hours, minutes, and seconds.
 
-A duration above zero but smaller than one of the smallest unit shown is written with a less-than sign. Half a second is "<1s", and 30 seconds with `output_units=["minutes"]` is "<1m". This keeps a short duration from looking like no time at all.
+If a duration is more than zero but less than one of the smallest unit shown, it's written with a less-than sign. Half a second is "<1s", and 30 seconds with `output_units=["minutes"]` is "<1m". This keeps a short duration from looking like no time at all.
 
 `fmt_duration()` also shares some options with the number formatters. `force_sign=True` adds a plus sign to positive durations, which is useful for differences such as "+1h 30m" against a schedule. `locale=` translates the unit words in the wide style, so with `locale="de"` a duration of 3,725 seconds is "1 Stunde 2 Minuten 5 Sekunden".
 
