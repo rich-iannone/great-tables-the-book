@@ -303,7 +303,12 @@ busiest = (
 
 (
     GT(busiest, rowname_col="name")
-    .fmt_image(columns="lines", path=metro_images, file_pattern="metro_{}.svg", alt="Line {x}")
+    .fmt_image(
+        columns="lines",
+        path=metro_images,
+        file_pattern="metro_{}.svg",
+        alt="Line {x}",
+    )
     .fmt_integer(columns="passengers")
     .cols_label(lines="Lines", passengers="Passengers")
 )
