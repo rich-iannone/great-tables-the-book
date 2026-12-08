@@ -106,7 +106,7 @@ Mississauga's −0.5% is gray, since it's below the domain. A value outside the 
 Some other arguments change what's colored and how:
 
 - **Missing values.** A missing value gets `na_color=`, which is a mid gray (`"#808080"`) by default. A light gray, like `na_color="#F2F2F2"`, is often a better choice, since a dark fill draws the eye to cells that have nothing in them.
-- **Rows.** `rows=` takes the same values as it does in the formatters, so `rows=pl.col("population_2021") > 500_000` colors the larger cities only. The domain then comes from the chosen rows, and the other rows keep their plain look.
+- **Rows.** `rows=` takes the same values as it does in the formatters, so `rows=pl.col("population_2021") > 500_000` colors the larger cities only. The domain then comes from the chosen rows, and the other rows aren't colored.
 - **Transparency.** `alpha=` makes the fills partly transparent, from 0 (clear) to 1 (solid). The table's background shows through. The text color is chosen as if the fill were on white.
 
 ## Diverging scales
