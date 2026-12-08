@@ -106,7 +106,7 @@ The string column can be passed to `fmt_nanoplot()` as it is:
 )
 ```
 
-Each compound absorbs most strongly at its shortest wavelength, and absorption falls off as the wavelength increases. These plots space the values evenly from left to right, though. That's only correct when the values were measured at even steps, and the three compounds here also start at different wavelengths. The next form fixes both problems.
+Each compound absorbs most strongly at its shortest wavelength, and absorption falls off as the wavelength increases. These plots space the values evenly from left to right, though. Even spacing is only accurate when the measurements were taken at even steps of wavelength, and the three compounds here also start at different wavelengths. Giving the x values solves both problems.
 
 ### Values with x positions
 
