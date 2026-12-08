@@ -17,14 +17,23 @@ Columns hold variables and rows hold observations. @sec-modifying-columns covere
 A stub is made by giving a column to `rowname_col=`, either in `GT()` or in `tab_stub()`. That column's values become the row labels, and the column is no longer shown in the body. A good stub column holds a short name for each row, like a model of car or a country:
 
 ```{python}
-cars = data.pl.gtcars.select("model", "mfr", "year", "hp", "msrp").head(5)
+cars = (
+    data.pl.gtcars
+    .select("model", "mfr", "year", "hp", "msrp")
+    .head(5)
+)
 
 (
     GT(cars, rowname_col="model")
     .tab_stubhead(label="Model")
     .fmt_integer(columns="hp")
     .fmt_currency(columns="msrp", decimals=0)
-    .cols_label(mfr="Manufacturer", year="Year", hp="HP", msrp="MSRP")
+    .cols_label(
+        mfr="Manufacturer",
+        year="Year",
+        hp="HP",
+        msrp="MSRP",
+    )
 )
 ```
 
