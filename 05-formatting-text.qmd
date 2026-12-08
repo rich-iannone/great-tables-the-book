@@ -187,7 +187,7 @@ def name_from(email):
 
 (
     GT(contacts, rowname_col="role")
-    .fmt_email(columns="email", display_name=lambda e: e.split("@")[0].replace(".", " ").title())
+    .fmt_email(columns="email", display_name=name_from)
 )
 ```
 
@@ -201,7 +201,13 @@ Units of measure are full of exponents, subscripts, and symbols that are hard to
 
 ```{python}
 measurements = pl.DataFrame({
-    "quantity": ["Speed of sound", "Gravity", "Water density", "Lead limit", "Boiling point"],
+    "quantity": [
+        "Speed of sound",
+        "Gravity",
+        "Water density",
+        "Lead limit",
+        "Boiling point",
+    ],
     "value": [343.0, 9.81, 1000.0, 10.0, 100.0],
     "units": ["m s^-1", "m s^-2", "kg /m^3", "ug / L", "degC"],
 })
