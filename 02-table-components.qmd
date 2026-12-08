@@ -75,7 +75,7 @@ exibble = data.pl.exibble
 GT(exibble)
 ```
 
-We get a simple table with column labels and all of the body cells below them. It doesn't restructure the data at all and looks much like a printed DataFrame. The difference is that it's now a GT object, which we can add parts to and format.
+The result has column labels with the body cells below them. Nothing is rearranged, so it looks much like a printed DataFrame. The difference is that it's a GT object, which we can add parts to and format.
 
 This dataset has `row` and `group` columns. The values in `row` are unique, which makes them good labels for rows. Row labels go in the *stub*, an area on the left of the table set aside for them. To put the `row` column in the stub, pass its name to `rowname_col=`:
 
