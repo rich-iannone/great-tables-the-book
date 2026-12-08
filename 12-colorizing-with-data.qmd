@@ -276,7 +276,7 @@ The bins are 0 to 500, 500 to 1,000, 1,000 to 2,000, and 2,000 to 5,000 people p
 
 ### `col_factor()`
 
-`col_factor()` colors categories. Its levels are the values in `domain=`, in that order, and the level in each place gets the color in the same place of the palette. A value that isn't in the domain is colored as missing. Here each pizza type is given a color, with the four types in the domain:
+`col_factor()` colors categories. Its levels are the values in `domain=`, in that order. The first level gets the first color of the palette, the second level gets the second, and so on. A value that isn't in the domain is colored as missing. Here each pizza type is given a color, with the four types in the domain:
 
 ```{python}
 type_colors = col_factor(
