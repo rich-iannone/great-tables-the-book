@@ -265,7 +265,10 @@ Values below 0 get a red and values from 0 up get a green, so Mississauga's smal
 ```{python}
 cities_table.data_color(
     columns="density_2021",
-    fn=col_bin(palette="YlGnBu", bins=[0, 500, 1000, 2000, 5000]),
+    fn=col_bin(
+        palette="YlGnBu",
+        bins=[0, 500, 1000, 2000, 5000],
+    ),
 )
 ```
 
