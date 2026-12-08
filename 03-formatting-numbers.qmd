@@ -359,7 +359,12 @@ income = pl.DataFrame({
 
 (
     GT(income, rowname_col="line")
-    .fmt_currency(columns="amount", currency="USD", decimals=0, accounting=True)
+    .fmt_currency(
+        columns="amount",
+        currency="USD",
+        decimals=0,
+        accounting=True,
+    )
     .cols_label(amount="2025")
 )
 ```
@@ -374,7 +379,13 @@ The two costs appear as "($320,000)" and "($95,000)". A parenthesis is harder to
 
 ```{python}
 files = pl.DataFrame({
-    "file": ["notes.txt", "report.pdf", "photo.png", "archive.zip", "video.mp4"],
+    "file": [
+        "notes.txt",
+        "report.pdf",
+        "photo.png",
+        "archive.zip",
+        "video.mp4",
+    ],
     "decimal": [1024, 245760, 3145728, 52428800, 1073741824],
 }).with_columns(binary=pl.col("decimal"))
 
