@@ -59,9 +59,9 @@ Here is the signature of `GT()`:
 ```python
 GT(
     data,                # A Polars, Pandas, or PyArrow table
-    rowname_col=None,    # Column (or list of columns) for the stub
+    rowname_col=None,    # Column (or columns) for the stub
     groupname_col=None,  # Column whose values form row groups
-    auto_align=True,     # Align columns based on their data types
+    auto_align=True,     # Align columns by data type
     id=None,             # An ID for the table's HTML
     locale=None          # Default locale for formatting
 )
