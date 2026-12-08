@@ -119,7 +119,7 @@ films_table.tab_options(
 )
 ```
 
-`table_layout` is `"fixed"` by default, which lets column widths set with `cols_width()` (@sec-modifying-columns) be kept. With `"auto"`, the browser sizes the columns by their contents.
+`table_layout` is `"fixed"` by default, which keeps the column widths set with `cols_width()` (@sec-modifying-columns). With `"auto"`, the browser sizes the columns by their contents.
 
 ### Spacing
 
