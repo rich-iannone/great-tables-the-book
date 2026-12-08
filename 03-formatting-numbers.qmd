@@ -96,7 +96,7 @@ pi_table
 - `use_seps=`: whether to group digits with separators (the default is `True`)
 - `compact=`: whether to shorten large numbers with a suffix, as in "1.46B"
 
-The `countrypops` dataset has a population for each country and year. Here it is reshaped so that each column is a year, for five populous countries:
+The `countrypops` dataset has a population for each country and year. Here it is filtered to five populous countries and reshaped so that each year is a column:
 
 ```{python}
 pop_wide = (
