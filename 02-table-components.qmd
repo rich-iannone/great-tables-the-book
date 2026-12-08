@@ -133,7 +133,7 @@ Many formatting methods take a `locale=` argument, which sets conventions such a
 )
 ```
 
-The `fmt_number()` and `fmt_date()` calls don't have a `locale=` argument, but both use French conventions. The numbers have a comma as the decimal mark and a space between groups of thousands, and the dates use French day and month names. A formatting method's own `locale=` still takes precedence over the table's.
+The `fmt_number()` and `fmt_date()` calls don't have a `locale=` argument, but both use French conventions. The numbers have a comma as the decimal mark and a narrow space between groups of thousands. The dates use French day and month names and put the day before the month. The `"yMMMEd"` date style leaves the order of the parts to the locale (@sec-formatting-dates-text covers the date styles). A `locale=` given to a formatting method still overrides the table's.
 
 The `with_locale()` method sets the same default after the table has been created. A formatter uses the locale the table has when the formatter is called, so call `with_locale()` before the formatters it should affect:
 
