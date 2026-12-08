@@ -43,7 +43,7 @@ Row labels don't have to be unique, but it helps if they are. The `rows=` argume
 
 ### Formatting the stub
 
-The stub is left-aligned, whatever its type. Its values can be formatted like any column's. To refer to the stub without knowing its column name, use `stub` (imported from `great_tables`) in `columns=`. Here the stub holds doses, which `fmt_number()` gives one decimal place and a unit:
+The stub is left-aligned, whatever its type. Its values can be formatted like any column's. To refer to the stub without knowing its column name, use `stub` (imported from `great_tables`) in `columns=`. Here the stub holds doses, and `fmt_number()` gives them one decimal place and a unit:
 
 ```{python}
 doses = pl.DataFrame({
