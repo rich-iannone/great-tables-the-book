@@ -113,7 +113,10 @@ The vertical lines are off by default, since their style is `"none"`. The border
 `table_width` sets the width of the table, as a length or a percentage. By default the table is as wide as its contents, and it's centered on the page. `table_margin_left` and `table_margin_right` move it, so `table_margin_left="0px"` puts it at the left edge:
 
 ```{python}
-films_table.tab_options(table_width="80%", table_margin_left="0px")
+films_table.tab_options(
+    table_width="80%",
+    table_margin_left="0px",
+)
 ```
 
 `table_layout` is `"fixed"` by default, which lets column widths set with `cols_width()` (@sec-modifying-columns) be kept. With `"auto"`, the browser sizes the columns by their contents.
