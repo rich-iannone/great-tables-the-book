@@ -336,4 +336,4 @@ latex_df = pl.DataFrame({
 )
 ```
 
-The formatter processes each cell value as a units notation string and renders it with proper typography.
+@sec-appendix-palettes shows the named color palettes that `data_color()` accepts.
