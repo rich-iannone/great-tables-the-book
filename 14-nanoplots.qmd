@@ -158,10 +158,20 @@ The x values can also be dates written as ISO 8601 strings, such as `"2008-10-01
 fall_2008 = (
     data.pl.sp500
     .with_columns(date=pl.col("date").str.to_date())
-    .filter(pl.col("date").is_between(pl.date(2008, 9, 1), pl.date(2008, 11, 30)))
+    .filter(
+        pl.col("date").is_between(
+            pl.date(2008, 9, 1), pl.date(2008, 11, 30)
+        )
+    )
     .sort("date")
-    .group_by(pl.col("date").dt.strftime("%B").alias("month"), maintain_order=True)
-    .agg(dates=pl.col("date").dt.to_string(), closes=pl.col("close"))
+    .group_by(
+        pl.col("date").dt.strftime("%B").alias("month"),
+        maintain_order=True,
+    )
+    .agg(
+        dates=pl.col("date").dt.to_string(),
+        closes=pl.col("close"),
+    )
     .with_columns(daily=pl.struct(x="dates", y="closes"))
     .select("month", "daily")
 )
