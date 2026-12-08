@@ -222,7 +222,7 @@ growth = (
 )
 ```
 
-Timmins, Sault Ste. Marie, and Thunder Bay lost between 4% and 13% of their people. Milton grew by more than 300%. With `plot_type="line"`, each value is drawn as a line ending in a point.
+Timmins, Sault Ste. Marie, and Thunder Bay lost between 4% and 13% of their people. Milton grew by more than 300%. With the default `plot_type="line"`, each value would be drawn as a line ending in a point instead.
 
 ## Line plots
 
