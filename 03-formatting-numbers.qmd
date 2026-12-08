@@ -618,7 +618,8 @@ scores = pl.DataFrame({
 def letter_grade(x):
     if x is None:
         return "absent"
-    for cutoff, letter in [(90, "A"), (80, "B"), (70, "C"), (60, "D")]:
+    cutoffs = [(90, "A"), (80, "B"), (70, "C"), (60, "D")]
+    for cutoff, letter in cutoffs:
         if x >= cutoff:
             return f"{letter} ({x:.0f})"
     return f"F ({x:.0f})"
@@ -714,7 +715,9 @@ total_text = vals.fmt_number(
         ),
     )
     .fmt_integer(columns="rank")
-    .fmt_number(columns="population", scale_by=1 / 1e6, decimals=1)
+    .fmt_number(
+        columns="population", scale_by=1 / 1e6, decimals=1
+    )
     .fmt_percent(columns="share", decimals=1)
     .fmt_percent(columns="growth", decimals=0, force_sign=True)
     .fmt_percent(
@@ -729,7 +732,9 @@ total_text = vals.fmt_number(
         share="Share of total",
         growth="Growth since 2015",
     )
-    .tab_source_note(source_note="Data: the countrypops dataset in Great Tables.")
+    .tab_source_note(
+        source_note="Data from the countrypops dataset."
+    )
 )
 ```
 
