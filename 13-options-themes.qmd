@@ -148,7 +148,9 @@ A left-aligned heading lines up with the text around a table, which suits a repo
 `opt_all_caps()` puts the column labels, the stub, and the row group labels in uppercase, in a smaller and bolder font. `locations=` limits it to some of them. It takes `loc.column_labels`, `loc.stub`, and `loc.row_groups`, written without parentheses, unlike the locations of `tab_style()`:
 
 ```{python}
-films_table.opt_all_caps(locations=[loc.column_labels, loc.row_groups])
+films_table.opt_all_caps(
+    locations=[loc.column_labels, loc.row_groups],
+)
 ```
 
 `opt_all_caps(all_caps=False)` sets these options back to their defaults.
