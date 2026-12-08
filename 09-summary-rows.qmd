@@ -242,9 +242,10 @@ pizzas = (
     .sort("type", "size")
 )
 
+avg_price = pl.col("revenue").sum() / pl.col("sold").sum()
 totals = [
     pl.col("sold", "revenue").sum(),
-    (pl.col("revenue").sum() / pl.col("sold").sum()).alias("avg_price"),
+    avg_price.alias("avg_price"),
 ]
 
 def fmt_count_or_money(x):
@@ -254,12 +255,21 @@ def fmt_count_or_money(x):
 
 (
     GT(pizzas, rowname_col="size", groupname_col="type")
-    .tab_header(title="Pizza sales by type and size", subtitle="All orders in 2015")
+    .tab_header(
+        title="Pizza sales by type and size",
+        subtitle="All orders in 2015",
+    )
     .tab_stubhead(label="Size")
     .fmt_integer(columns="sold")
     .fmt_currency(columns=["revenue", "avg_price"])
-    .summary_rows(fns={"All sizes": totals}, fmt=fmt_count_or_money)
-    .grand_summary_rows(fns={"All pizzas": totals}, fmt=fmt_count_or_money)
+    .summary_rows(
+        fns={"All sizes": totals},
+        fmt=fmt_count_or_money,
+    )
+    .grand_summary_rows(
+        fns={"All pizzas": totals},
+        fmt=fmt_count_or_money,
+    )
     .tab_style(
         style=style.text(weight="bold"),
         locations=[loc.grand_summary(), loc.grand_summary_stub()],
