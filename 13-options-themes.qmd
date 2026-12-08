@@ -352,7 +352,11 @@ paper = Theme(
     background="#FFFBF0",
     border="#D9CBB0",
     stripe="#F6EFDF",
-    dark=Theme(background="#2B2418", border="#5C4F3A", stripe="#352D20"),
+    dark=Theme(
+        background="#2B2418",
+        border="#5C4F3A",
+        stripe="#352D20",
+    ),
 )
 
 films_table.opt_row_striping().opt_theme(paper)
