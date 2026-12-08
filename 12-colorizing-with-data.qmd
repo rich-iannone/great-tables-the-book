@@ -52,7 +52,7 @@ The colors come from the values in the data, not from the formatted text, so for
 
 `columns=` takes the same values as it does in the formatters: a name, a list of names, or a Polars selector. Without it, every column of the body is colored, each with its own scale. The stub and the row group labels aren't colored.
 
-Always give a palette for numbers. Without one, `data_color()` uses a palette of eight unrelated colors, from black to gray, that's made for categories. On numbers it gives a scale that runs from black through blue to gray, which is hard to read as more or less.
+Always give a palette for numbers. Without one, `data_color()` uses a default palette of eight unrelated colors, from black to gray, that's made for categories. On numbers it gives a scale from black to gray through red, green, blue, and other hues, which is hard to read as more or less.
 
 ## Palettes
 
