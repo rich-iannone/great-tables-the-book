@@ -108,7 +108,7 @@ prices = ["open", "high", "low", "close"]
 Each year appears once, next to its four quarters. A few things in this example are specific to hierarchical stubs:
 
 - `tab_stubhead()` takes a list, with one label for each stub column. A single label would span all of them.
-- `stub(1)` refers to one level of the stub, counting from the right. `stub(1)` is the column of row labels (the quarters), and `stub(2)` is the one to its left (the years). Plain `stub` refers to every stub column. These work in `columns=` and as keys in `cols_width()`.
+- `stub(n)` refers to one level of the stub, counting from the right. `stub(1)` is the column of row labels (the quarters), and `stub(2)` is the one to its left (the years). Plain `stub` refers to every stub column. These work in `columns=` and as keys in `cols_width()`.
 - The quarters are numbers in the data, so `fmt_integer()` with a pattern turns them into "Q1" and so on. The years are left alone.
 
 Cells are only merged when the rows are next to each other, so sort the data by the outer levels first. A value is also never merged across a change in a level further out, or across row groups. In a stub of region, state, and city, a state name that appeared under two regions would be shown once in each.
