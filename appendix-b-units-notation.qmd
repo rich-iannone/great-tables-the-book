@@ -125,19 +125,49 @@ notation_table([
 Symbols are named between colons. A name is converted anywhere in a unit, so `":micro:s"` gives µs and `"m:cdot:s"` gives m⋅s. The LaTeX column shows what each one is written as in LaTeX output:
 
 ```{python}
-temp_prefix_df = pl.DataFrame({
-    "notation": ["degC", "degF", "degK", "um", "ug", "umol/L"],
-    "description": [
-        "Degrees Celsius", "Degrees Fahrenheit", "Kelvin",
-        "Micrometer", "Microgram", "Micromolar concentration",
-    ],
+#| echo: false
+symbols = [
+    (":pm:", "Plus or minus"),
+    (":plusminus:", "Plus or minus"),
+    (":mp:", "Minus or plus"),
+    (":lt:", "Less than"),
+    (":gt:", "Greater than"),
+    (":le:", "Less than or equal to"),
+    (":ge:", "Greater than or equal to"),
+    (":ne:", "Not equal to"),
+    (":times:", "Multiplication sign"),
+    (":cdot:", "Multiplication dot"),
+    (":div:", "Division sign"),
+    (":prime:", "Prime"),
+    (":rightarrow:", "Arrow to the right"),
+    (":leftarrow:", "Arrow to the left"),
+    (":micro:", "Micro sign"),
+    (":ohm:", "Ohm sign"),
+    (":angstrom:", "Angstrom sign"),
+    (":degree:", "Degree sign"),
+    (":degrees:", "Degree sign"),
+    (":permil:", "Per mille sign"),
+    (":permille:", "Per mille sign"),
+    (":space:", "A space that doesn't break"),
+]
+
+symbol_df = pl.DataFrame({
+    "notation": [s for s, _ in symbols],
+    "output": [s for s, _ in symbols],
+    "latex": [define_units(s).to_latex() for s, _ in symbols],
+    "meaning": [m for _, m in symbols],
 })
 
 (
-    GT(temp_prefix_df)
-    .fmt_units(columns="notation")
-    .cols_label(notation="Rendered", description="Description")
-    .tab_header(title="Temperature & Prefix Notation")
+    GT(symbol_df, rowname_col="notation")
+    .fmt_units(columns="output")
+    .cols_label(
+        output="Output", latex="LaTeX", meaning="Meaning"
+    )
+    .cols_align(align="center", columns="output")
+    .tab_style(style=MONO, locations=[
+        loc.stub(), loc.body(columns="latex")
+    ])
 )
 ```
 
