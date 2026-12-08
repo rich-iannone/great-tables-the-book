@@ -195,7 +195,13 @@ Only line plots use x values. Box plots ignore them, and a bar plot raises an er
 A plain numeric column also works. Each cell then gets a plot of its single value, and all the cells share one scale with a zero line, so the plots can be compared down the column. Here are the 1996 to 2021 population changes for six municipalities, three that shrank and three that grew:
 
 ```{python}
-towns = ["Timmins", "Sault Ste. Marie", "Thunder Bay", "Milton", "Brampton", "Vaughan"]
+towns = [
+    "Timmins", "Sault Ste. Marie", "Thunder Bay",
+    "Milton", "Brampton", "Vaughan",
+]
+change = (
+    pl.col("population_2021") / pl.col("population_1996") - 1
+) * 100
 
 growth = (
     data.pl.towny
@@ -204,7 +210,7 @@ growth = (
     .select(
         "name",
         pl.concat_list(pop_cols).alias("trend"),
-        ((pl.col("population_2021") / pl.col("population_1996") - 1) * 100).alias("change"),
+        change.alias("change"),
     )
 )
 
