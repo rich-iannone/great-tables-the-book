@@ -106,26 +106,12 @@ In the tables below, the colors of each palette are numbered in order. `reverse=
 The 18 sequential palettes of ColorBrewer run from a light color to a dark one. They suit values that go from low to high:
 
 ```{python}
-import random
+#| echo: false
+kinds = {}
+for name, (kind, _) in COLORBREWER_PALETTE_KINDS.items():
+    kinds.setdefault(kind, []).append(name)
 
-random.seed(42)
-seq_df = pl.DataFrame({
-    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
-    "Blues": random.sample(range(10, 100), 8),
-    "Greens": random.sample(range(10, 100), 8),
-    "YlOrRd": random.sample(range(10, 100), 8),
-    "PuBu": random.sample(range(10, 100), 8),
-})
-
-(
-    GT(seq_df, rowname_col="label")
-    .data_color(columns="Blues", palette="Blues")
-    .data_color(columns="Greens", palette="Greens")
-    .data_color(columns="YlOrRd", palette="YlOrRd")
-    .data_color(columns="PuBu", palette="PuBu")
-    .tab_header(title="Sequential Palette Comparison")
-    .tab_stubhead(label="")
-)
+palette_table(kinds["Sequential"])
 ```
 
 ## Diverging palettes
