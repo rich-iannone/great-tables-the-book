@@ -585,7 +585,7 @@ year_end = (
     daily
     .group_by("year", maintain_order=True)
     .agg(close=pl.col("close").last())
-    .with_columns(change=(pl.col("close") / pl.col("close").shift(1) - 1) * 100)
+    .with_columns(change=pl.col("close").pct_change() * 100)
 )
 
 sp500_years = (
