@@ -603,7 +603,10 @@ sp500_years = (
     GT(sp500_years, rowname_col="year")
     .tab_header(
         title="The S&P 500 from 2006 to 2012",
-        subtitle="Daily closes, monthly returns, and the change over each year",
+        subtitle=(
+            "Daily closes, monthly returns, "
+            "and the change over each year"
+        ),
     )
     .fmt_nanoplot(
         columns="daily",
@@ -616,7 +619,11 @@ sp500_years = (
             show_data_area=False,
         ),
     )
-    .fmt_nanoplot(columns="returns", plot_type="bar", autoscale=True)
+    .fmt_nanoplot(
+        columns="returns",
+        plot_type="bar",
+        autoscale=True,
+    )
     .fmt_nanoplot(
         columns="change",
         plot_type="bar",
@@ -626,7 +633,10 @@ sp500_years = (
         ),
     )
     .fmt_number(columns="close", decimals=2)
-    .tab_style(style=style.css("overflow-x: visible;"), locations=loc.body(columns="change"))
+    .tab_style(
+        style=style.css("overflow-x: visible;"),
+        locations=loc.body(columns="change"),
+    )
     .cols_label(
         daily="Daily close",
         returns="Monthly returns",
