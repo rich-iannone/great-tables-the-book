@@ -415,7 +415,7 @@ Other arguments set the icon size (`height=`), outline (`stroke_color=`, `stroke
 
 ### Alt text and output formats
 
-The three graphical formatters treat screen readers differently:
+The three graphical formatters handle screen readers differently:
 
 - `fmt_image()` uses the text from `alt=`. By default the images are decorative and skipped.
 - `fmt_flag()` uses the country name, unless `use_title=False`.
