@@ -168,9 +168,18 @@ weather = (
     .with_columns(pl.col("date").str.to_date())
     .filter(
         pl.col("date") <= pl.date(2023, 5, 3),
-        pl.col("time").is_in(["05:50", "11:50", "17:50", "23:50"]),
+        pl.col("time").is_in(
+            ["05:50", "11:50", "17:50", "23:50"]
+        ),
     )
-    .select("date", "time", "temp", "humidity", "wind_speed", "condition")
+    .select(
+        "date",
+        "time",
+        "temp",
+        "humidity",
+        "wind_speed",
+        "condition",
+    )
 )
 
 (
