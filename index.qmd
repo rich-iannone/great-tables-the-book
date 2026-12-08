@@ -43,6 +43,8 @@ The book has six parts:
 - **Interactive Tables** covers interactive tables (@sec-interactive-tables) and their use in notebooks and apps and with large data (@sec-interactive-apps).
 - **Output and the Ecosystem** covers output formats (@sec-output-formats) and how **Great Tables** works with the rest of Python (@sec-python-ecosystem).
 
+The appendices are for reference. They list the date and time styles (@sec-appendix-datetime), the units notation (@sec-appendix-units), the color palettes (@sec-appendix-palettes), the built-in datasets (@sec-appendix-datasets), and the functions and methods of **Great Tables** (@sec-appendix-api).
+
 ## Who this book is for
 
 This book is for Python users who want to make better tables. That includes analysts writing reports, researchers preparing manuscripts, consultants building client presentations, and students learning how to present data.
