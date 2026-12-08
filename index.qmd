@@ -51,6 +51,16 @@ This book is for Python users who want to make better tables. That includes anal
 
 Some familiarity with Python and with **Polars** or **Pandas** helps, but the book gives enough background to get started. Much of it is about the reasoning behind good table design, which applies whatever your technical background.
 
+## Running the examples
+
+The examples need **Great Tables** and **Polars**. This book was built with **Great Tables** `{python} version`, a development version that's newer than the latest release, 1.2.0. Until the next release, install it from GitHub:
+
+```bash
+pip install "great_tables @ git+https://github.com/posit-dev/great-tables" polars
+```
+
+Where a chapter needs an optional package, such as Pandas, PyArrow, or one of the extras of **Great Tables**, it says what to install.
+
 ## About this book
 
 This website is free to use and will stay free. You can read it from start to finish as a tutorial, or return to a chapter when you have a specific table problem. Each chapter builds on the earlier ones, but most can also be read on their own.
