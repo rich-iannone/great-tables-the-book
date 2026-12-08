@@ -223,9 +223,15 @@ Here the source notes are made gray and the footnotes a little smaller:
 ```{python}
 (
     towns_table
-    .tab_source_note(md("Source: Statistics Canada, *Census of Population*, 2016 and 2021."))
-    .tab_style(style=style.text(color="#666666"), locations=loc.source_notes())
-    .tab_style(style=style.text(size="small"), locations=loc.footnotes())
+    .tab_source_note(source)
+    .tab_style(
+        style=style.text(color="#666666"),
+        locations=loc.source_notes(),
+    )
+    .tab_style(
+        style=style.text(size="small"),
+        locations=loc.footnotes(),
+    )
 )
 ```
 
