@@ -191,10 +191,18 @@ A string with any other characters raises an error. All three `opt_footnote_*()`
 `tab_source_note()` adds a source note. Each call adds one more, in the order of the calls, and each starts on its own line. Like footnotes, source notes are shown as written unless they're wrapped in `md()` or `html()`:
 
 ```{python}
+source = md(
+    "Source: Statistics Canada, *Census of Population*, "
+    "2016 and 2021."
+)
+credit = md(
+    "Data from the `towny` dataset in **Great Tables**."
+)
+
 (
     towns_table
-    .tab_source_note(md("Source: Statistics Canada, *Census of Population*, 2016 and 2021."))
-    .tab_source_note(md("Data from the `towny` dataset in **Great Tables**."))
+    .tab_source_note(source)
+    .tab_source_note(credit)
 )
 ```
 
