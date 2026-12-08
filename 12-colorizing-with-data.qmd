@@ -86,7 +86,7 @@ The colors in between are mixed in the CIELAB color space, which is made so that
 The range of values that a palette spans is called its *domain*. By default, it's the range of the values in the column, from the lowest to the highest. When several columns are colored in one call, each column gets its own domain:
 
 ```{python}
-cities_table.data_color(columns=cs.starts_with("pop_change"), palette="Greens")
+cities_table.data_color(columns=growth, palette="Greens")
 ```
 
 Both columns have a cell of the darkest green, but they mean different things: 13.3% growth in the first column and 10.6% in the second. To compare the colors across columns, the columns need the same domain. `domain=` sets it, as a list of the lowest and the highest value:
