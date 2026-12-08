@@ -6,8 +6,32 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT, md, html
 import polars as pl
+from great_tables import GT, define_units, loc, style
+
+MONO = style.text(font="monospace")
+NOWRAP = style.css("white-space: nowrap")
+
+
+def notation_table(rows):
+    # The output column starts as a copy of the notation,
+    # which fmt_units() then formats
+    df = pl.DataFrame({
+        "notation": [notation for notation, _ in rows],
+        "output": [notation for notation, _ in rows],
+        "notes": [notes for _, notes in rows],
+    })
+    return (
+        GT(df, rowname_col="notation")
+        .fmt_units(columns="output")
+        .fmt_markdown(columns="notes")
+        .cols_label(output="Output", notes="Notes")
+        .cols_align(align="left", columns="output")
+        .tab_style(style=[MONO, NOWRAP], locations=loc.stub())
+        .tab_style(
+            style=NOWRAP, locations=loc.body(columns="output")
+        )
+    )
 ```
 
 This appendix provides a complete reference for the units notation syntax used in `fmt_units()` and `cols_label()` (within `md("{{...}}")` delimiters).
