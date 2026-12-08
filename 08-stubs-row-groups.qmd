@@ -213,9 +213,21 @@ cars_by_country = (
     .select("ctry_origin", "model", "mfr", "msrp")
 )
 
+countries = [
+    "Germany",
+    "Italy",
+    "Japan",
+    "United Kingdom",
+    "United States",
+]
+
 (
-    GT(cars_by_country, rowname_col="model", groupname_col="ctry_origin")
-    .row_group_order(["Germany", "Italy", "Japan", "United Kingdom", "United States"])
+    GT(
+        cars_by_country,
+        rowname_col="model",
+        groupname_col="ctry_origin",
+    )
+    .row_group_order(countries)
     .fmt_currency(columns="msrp", decimals=0)
     .cols_label(mfr="Manufacturer", msrp="MSRP")
 )
