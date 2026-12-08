@@ -424,7 +424,8 @@ The shared CSS is a string. It goes into a `<style>` element in the page's `<hea
 
 ```python
 tables = "".join(
-    t.opt_shared_css().as_raw_html() for t in [table_1, table_2, table_3]
+    t.opt_shared_css().as_raw_html()
+    for t in [table_1, table_2, table_3]
 )
 
 page = f"""
