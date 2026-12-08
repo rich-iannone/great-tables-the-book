@@ -112,8 +112,13 @@ Some numbers are too small or too large to show as they are. A measurement below
 
 ```{python}
 nitrate = pl.DataFrame({
-    "site": ["North well", "South well", "River intake", "Reservoir"],
-    "nitrate": [2.314, 0.003, 0.051, 0.0],
+    "site": [
+        "North well",
+        "South well",
+        "River intake",
+        "Reservoir",
+    ],
+    "nitrate": [2.314, 0.003, 0.082, 0.0],
 })
 
 (
@@ -137,7 +142,11 @@ ecoli = pl.DataFrame({
 (
     GT(ecoli, rowname_col="site")
     .fmt_number(columns="ecoli", decimals=1)
-    .sub_large_vals(columns="ecoli", threshold=2419.6, large_pattern=">{x}")
+    .sub_large_vals(
+        columns="ecoli",
+        threshold=2419.6,
+        large_pattern=">{x}",
+    )
     .cols_label(ecoli="E. coli (per 100 mL)")
 )
 ```
