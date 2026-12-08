@@ -175,7 +175,7 @@ populations = (
 
 The flag column (`country_code_2`) is formatted with `fmt_flag()`, which turns ISO country codes into flag icons without any image files or hand-written HTML. The population figures use `fmt_integer()` to add thousands separators, so a ten-digit number like India's population is easy to read.
 
-Polars expressions work in **Great Tables**' row targeting. Where you might specify `rows=[0, 1, 2]` with integer indices, you can instead write `rows=pl.col("population") > 100_000_000` to select rows by their values. `fmt_*()`, `tab_style()`, and `data_color()` all accept Polars expressions for row selection.
+When the data is a Polars DataFrame, Polars expressions work in **Great Tables**' row targeting. Where you might specify `rows=[0, 1, 2]` with integer indices, you can instead write `rows=pl.col("population") > 100_000_000` to select rows by their values. `fmt_*()`, `tab_style()`, and `data_color()` all accept Polars expressions for row selection.
 
 Tables render as HTML by default, so they display in Jupyter, VS Code notebooks, Quarto documents, and web apps without extra steps. `gtsave()` writes a table to a file. It produces PNG, JPEG, WebP, and PDF files through a headless Chrome browser, and Word, Excel, PowerPoint, RTF, Typst, and SVG files through the optional gridwell extra. `as_latex()` produces LaTeX, and `as_raw_html()` and `write_raw_html()` give you the HTML itself. A table can also be made interactive, with sorting, searching, and filtering, by calling `opt_interactive()` or by building it with `GTI`.
 
