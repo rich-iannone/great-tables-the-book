@@ -203,7 +203,10 @@ under_150k = pl.col("msrp") < 150_000
 
 cars_table.tab_style(
     style=style.fill(color="#E8F1FA"),
-    locations=[loc.stub(rows=under_150k), loc.body(rows=under_150k)],
+    locations=[
+        loc.stub(rows=under_150k),
+        loc.body(rows=under_150k),
+    ],
 )
 ```
 
