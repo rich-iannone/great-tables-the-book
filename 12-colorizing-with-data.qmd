@@ -321,7 +321,7 @@ def as_is(colors):
 )
 ```
 
-For the dark blue, the light blue, and the red, the two methods give the same text. For the medium blues, the orange, and the green, APCA gives white text and WCAG 2 gives black. The WCAG 2 ratio is known to favor black text on mid-tone fills, where many readers find white text easier to read, and APCA was made in part to correct this. `contrast_algo="wcag"` is there for when a table has to meet WCAG 2.
+For the dark blue, the light blue, and the red, the two methods give the same text. For the medium blues, the orange, and the green, APCA gives white text and WCAG 2 gives black. The WCAG 2 ratio is known to favor black text on mid-tone fills, where many readers find white text easier to read, and APCA was made in part to correct this. `contrast_algo="wcag"` is for tables that have to meet WCAG 2.
 
 With `autocolor_text=False`, the text keeps the table's own text color, which can be hard to read on a dark fill. Use it with light palettes, or when another style sets the text color.
 
