@@ -47,7 +47,8 @@ Some familiarity with Python and with **Polars** or **Pandas** helps, but the bo
 The examples need **Great Tables** and **Polars**. This book was built with **Great Tables** `{python} version`, a development version that's newer than the latest release, 1.2.0. Until the next release, install it from GitHub:
 
 ```bash
-pip install "great_tables @ git+https://github.com/posit-dev/great-tables" polars
+pip install polars \
+  "great_tables @ git+https://github.com/posit-dev/great-tables"
 ```
 
 Where a chapter needs an optional package, such as Pandas, PyArrow, or one of the extras of **Great Tables**, it says what to install.
