@@ -415,16 +415,50 @@ columns_table("nuclides", [
 ])
 ```
 
-**Columns**: `name`, `website`, `status`, `csd_type`, `census_div`, `latitude`, `longitude`, `land_area_km2`, `population_1996` through `population_2021`, `density_1996` through `density_2021`, `pop_change_*`
-**Rows**: ~400+
-**Use cases**: Geographic data, wide tables, column spanners, data coloring across many columns
+## `peeps` {#sec-data-peeps}
 
-## `metro`
-
-Metropolitan area data with demographic and economic information.
+`peeps` has `{python} F["peeps"]` made-up people in `{python} F["peeps_countries"]` countries, with addresses, email addresses, phone numbers, dates of birth, heights, and weights. The names aren't those of real people, and the street names are real but the house numbers are random. The email addresses suit `fmt_email()`, the 3-letter country codes `fmt_flag()`, and the two names can be joined with `cols_merge()`.
 
 ```{python}
-GT(pl.from_pandas(metro).head(5).select("name", "caption", "latitude", "longitude")).tab_header(title="metro")
+#| echo: false
+columns_table("peeps", [
+    ("name_given name_family", "The given name and the family "
+     "name"),
+    ("address", "The street address"),
+    ("city", "The city or town"),
+    ("state_prov", "The state or province. Missing in "
+     "countries where an address doesn't need one"),
+    ("postcode", "The postal code"),
+    ("country", "The 3-letter ISO 3166-1 country code"),
+    ("email_addr", "The email address"),
+    ("phone_number country_code",
+     "The phone number and its country calling code"),
+    ("gender", "The gender"),
+    ("dob", "The date of birth"),
+    ("height_cm weight_kg",
+     "The height in centimeters and the weight in kilograms"),
+])
+```
+
+## `photolysis` {#sec-data-photolysis}
+
+`photolysis` has `{python} F["ph_rows"]` ways that sunlight breaks up `{python} F["ph_cmpds"]` compounds of importance in the chemistry of the air, with one row for each compound and product. The formulas suit `fmt_chem()`, and the products are written after `->`, which `fmt_chem()` turns into an arrow. `wavelength_nm` and `sigma_298_cm2` each hold a list of numbers as text, separated by commas. Split into lists, they make a spectrum with a nanoplot.
+
+```{python}
+#| echo: false
+columns_table("photolysis", [
+    ("cmpd_name", "The name of the compound"),
+    ("cmpd_formula", "The chemical formula"),
+    ("products", "The products, written after `->`"),
+    ("type", "The kind of compound"),
+    ("l m n", "The parameters of the photolysis rate *J* at "
+     "the solar zenith angle *X*, in radians: "
+     "`J = l * cos(X)^m * exp(-n * sec(X))`"),
+    ("quantum_yield", "The quantum yield, where there is one"),
+    ("wavelength_nm sigma_298_cm2", "The wavelengths, in "
+     "nanometers, and the absorption cross sections at 298 K, "
+     "in cm² per molecule, as text"),
+])
 ```
 
 **Columns**: `name`, `caption`, `latitude`, `longitude`, and various demographic fields
