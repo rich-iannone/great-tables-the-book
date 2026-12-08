@@ -293,13 +293,19 @@ long_names = (
 )
 
 def shorten(x, limit=28):
-    return x if len(x) <= limit else x[: limit - 1].rstrip(" ,") + "…"
+    if len(x) <= limit:
+        return x
+    return x[: limit - 1].rstrip(" ,") + "…"
 
 (
     GT(long_names)
     .fmt_integer(columns="population_2021")
     .text_transform(loc.body(columns="name"), shorten)
-    .cols_label(name="Name", census_div="Census division", population_2021="Population")
+    .cols_label(
+        name="Name",
+        census_div="Census division",
+        population_2021="Population",
+    )
 )
 ```
 
