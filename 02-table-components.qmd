@@ -324,7 +324,9 @@ The *stubhead* is the cell above the stub, to the left of the column labels. It'
 ```{python}
 (
     GT(
-        data.pl.gtcars.select("model", "year", "hp", "trq").head(5),
+        data.pl.gtcars
+        .select("model", "year", "hp", "trq")
+        .head(5),
         rowname_col="model"
     )
     .tab_stubhead(label="Car")
