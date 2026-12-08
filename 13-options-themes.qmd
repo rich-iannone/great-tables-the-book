@@ -481,7 +481,11 @@ house = Theme(
     heading_align="left",
     column_labels_font_weight="bold",
     row_striping_include_table_body=True,
-    dark=Theme(border="#3A4654", border_strong="#8FA9C7", stripe="#232A33"),
+    dark=Theme(
+        border="#3A4654",
+        border_strong="#8FA9C7",
+        stripe="#232A33",
+    ),
 )
 
 films_table.opt_theme(house)
