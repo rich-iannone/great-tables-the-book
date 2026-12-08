@@ -145,42 +145,53 @@ The 5 viridis palettes run from a dark color to a light one, with the lightness 
 palette_table(list(VIRIDIS_NAME_TO_PALETTE))
 ```
 
-## Perceptually uniform palettes
+## The default palette
 
-These palettes are designed to be equally readable across their full range, even when printed in grayscale.
-
-| Palette Name | Description | Best For |
-|---|---|---|
-| `"viridis"` | Purple → green → yellow | General purpose (default in many tools) |
-| `"plasma"` | Purple → orange → yellow | High contrast |
-| `"inferno"` | Black → red → yellow | Dark backgrounds |
-| `"magma"` | Black → purple → yellow | Dark backgrounds |
-| `"cividis"` | Blue → yellow | Color-blind friendly |
-
-All five perceptually uniform palettes, applied to the same data:
+With `palette=None`, `data_color()` uses a palette of eight unrelated colors, made for categories:
 
 ```{python}
-random.seed(7)
-pu_values = random.sample(range(1, 100), 8)
+#| echo: false
+palette_table([None])
+```
 
-pu_df = pl.DataFrame({
-    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
-    "viridis": pu_values,
-    "plasma": pu_values,
-    "inferno": pu_values,
-    "magma": pu_values,
-    "cividis": pu_values,
+On numbers, it gives a scale from black through blue to gray, so give a palette for numbers.
+
+## Colors in a list
+
+A list of colors can mix these forms:
+
+```{python}
+#| echo: false
+forms = [
+    ("A color name", "steelblue"),
+    ("A name in any case", "SteelBlue"),
+    ("An X11 name with a number", "steelblue3"),
+    ("A gray, from 0 to 100", "gray40"),
+    ("`#RRGGBB`", "#4682B4"),
+    ("`#RGB`", "#48B"),
+    ("`#RRGGBBAA`, with alpha", "#4682B480"),
+    ("`#RGBA`, with alpha", "#48B8"),
+    ("`rgb()`", "rgb(70, 130, 180)"),
+    ("`rgb()` with alpha", "rgb(70 130 180 / 50%)"),
+    ("`hsl()`", "hsl(207, 44%, 49%)"),
+    ("`hsla()`", "hsla(207, 44%, 49%, 0.5)"),
+    ("Transparent", "transparent"),
+]
+
+forms_df = pl.DataFrame({
+    "form": [f for f, _ in forms],
+    "example": [e for _, e in forms],
+    "hex": [_html_color([e])[0] for _, e in forms],
 })
 
 (
-    GT(pu_df, rowname_col="label")
-    .data_color(columns="viridis", palette="viridis")
-    .data_color(columns="plasma", palette="plasma")
-    .data_color(columns="inferno", palette="inferno")
-    .data_color(columns="magma", palette="magma")
-    .data_color(columns="cividis", palette="cividis")
-    .tab_header(title="Perceptually Uniform Palette Comparison")
-    .tab_stubhead(label="")
+    color_cells(GT(forms_df, rowname_col="form"), ["hex"])
+    .fmt_markdown(columns="form")
+    .cols_label(example="Example", hex="Hex value")
+    .tab_style(
+        style=[MONO, NOWRAP],
+        locations=loc.body(columns=["example", "hex"]),
+    )
 )
 ```
 
