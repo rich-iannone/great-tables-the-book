@@ -53,12 +53,22 @@ A plain string is only read for units in a column or spanner label. In a title o
 
 ## Units and spaces
 
-(
-    GT(basic_units_df)
-    .fmt_units(columns="notation")
-    .cols_label(notation="Rendered", description="Description")
-    .tab_header(title="Basic Units Notation")
-)
+The notation is split at spaces into units. Each unit can have its own exponent and subscript, and the units are joined with one space between them:
+
+```{python}
+#| echo: false
+notation_table([
+    ("J kg^-1 K^-1", "Three units, each with an exponent"),
+    ("m /s", "A `/` before a unit makes its exponent negative"),
+    ("kg /m^3", "An exponent after a `/` is negated"),
+    ("/s^-1", "A negated `-1` leaves no exponent"),
+    ("m/s", "A `/` inside a unit is kept as written"),
+    ("m / s", "A `/` between two units loses its spaces"),
+    ("x10^9 / L", "This works for any two units"),
+    ("kg m / s", "With more than two units, the spaces stay"),
+    ("( m s^-1 )", "Parentheses on their own are joined"),
+    ("(m s^-1)", "A `)` after an exponent is in the exponent"),
+])
 ```
 
 ## Exponents and subscripts
