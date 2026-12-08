@@ -158,7 +158,7 @@ labs = (
 )
 ```
 
-Each row runs from its own lightest orange to its own darkest, so the reader can follow each test over the days. The liver enzymes, ALT and AST, fall from day 3. BNP and TnI, which measure strain on the heart, rise, with TnI rising hundreds of times. On one scale for the whole table, the largest enzyme values would be dark and nearly every other cell would be white.
+Each row runs from its own lightest orange to its own darkest, so the reader can follow each test over the days. The liver enzymes, ALT and AST, fall from day 3. BNP and TnI, which measure strain on the heart, rise, and TnI ends more than 300 times higher than it starts. On one scale for the whole table, the largest enzyme values would be dark and nearly every other cell would be white.
 
 The `units` column holds text, so it's left out of `columns=`. All the values in a row's colored cells need to be numbers, or all of them text. Missing values get the light gray of `na_color=`, and `sub_missing()` leaves those cells empty.
 
