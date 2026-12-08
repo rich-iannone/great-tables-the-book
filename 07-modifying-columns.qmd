@@ -296,6 +296,8 @@ Columns can also be put in order in Polars, with `select()`, before the table is
 
 `tab_style()` is covered in @sec-styling. Hidden columns can also be used in the `rows=` of any formatter, and with `from_column()`, which reads style values from another column.
 
+Stub columns can be hidden too. Hiding the only stub column removes the stub, and hiding one level of a stub with several columns leaves the others. The row group column can't be hidden, since its values are the group labels.
+
 A column that is never used should be left out of the DataFrame instead, with `select()` or `drop()` in Polars. `cols_hide()` is for columns the table needs but the reader doesn't.
 
 ### `cols_unhide()`
@@ -467,7 +469,7 @@ A few things are worth noting:
 
 This chapter covered the methods that change how columns are shown:
 
-- **Labels.** `cols_label()` sets labels, with `md()`, `html()`, and units notation in `{{ }}`. `cols_label_with()` makes labels from column names with a function, and `tab_spanner_label_with()` does the same for spanners. `cols_label_rotate()` turns labels sideways for narrow columns.
+- **Labels.** `cols_label()` sets labels, with `md()`, `html()`, and units notation in `{{ }}`. `cols_label_with()` changes labels with a function, and `tab_spanner_label_with()` does the same for spanners. `cols_label_rotate()` turns labels sideways for narrow columns.
 - **Widths.** `cols_width()` sets widths in pixels or percentages, with `stub` for the stub.
 - **Alignment.** Columns are aligned by data type. `cols_align()` changes it, and `cols_align_decimal()` lines up decimal marks.
 - **Order.** `cols_move_to_start()`, `cols_move_to_end()`, `cols_move()`, and `cols_reorder()` move columns.
