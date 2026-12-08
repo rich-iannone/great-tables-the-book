@@ -97,11 +97,9 @@ This appendix shows every palette that `data_color()` knows by name, the forms o
 - A list of two or more colors, as in `["white", "#1B7837"]`.
 - `None`, the default, which gives the default palette at the end of this appendix.
 
-Or pass a list of color strings for custom palettes:
+A string that isn't the name of a palette is read as one color, and a single color raises an error, since a palette needs at least two. `col_numeric()`, `col_bin()`, and `col_factor()` take the same names and lists for their `palette=`.
 
-```python
-.data_color(columns="value", palette=["#FF0000", "#FFFF00", "#00FF00"])
-```
+In the tables below, the colors of each palette are numbered in order. `reverse=True` runs them from the last to the first. The last column gives the rating of the palette for readers with the common forms of color blindness.
 
 ## Sequential palettes
 
