@@ -376,16 +376,43 @@ columns_table("metro", [
 ])
 ```
 
-**Columns**: `date`, `open`, `high`, `low`, `close`, `volume`, `adj_close`
-**Rows**: ~2,500+
-**Use cases**: Financial tables, date formatting, nanoplots, data coloring
+## `nuclides` {#sec-data-nuclides}
 
-## `towny`
-    
-Population and demographic data for municipalities in Ontario, Canada.
+`nuclides` has `{python} F["nu_nuclides"]` known nuclides of `{python} F["nu_elements"]` elements, with their structure, decay modes, and masses, of which `{python} F["nu_stable"]` are stable. Many of the columns are uncertainties, for `cols_merge_uncert()`. The half-lives range over more than `{python} F["nu_orders"]` orders of magnitude, which suits `fmt_scientific()`. `is_stable` holds the text `"TRUE"` or `"FALSE"`, so filtering on it means comparing with a string, as in `pl.col("is_stable") == "TRUE"`.
 
 ```{python}
-GT(pl.from_pandas(towny).select("name", "status", "population_2021", "density_2021", "land_area_km2").head(5)).tab_header(title="towny")
+#| echo: false
+columns_table("nuclides", [
+    ("nuclide", "The symbol of the nuclide, ending in its "
+     "number of neutrons, as in `^{1}_{1}H0`"),
+    ("z n", "The numbers of protons and of neutrons"),
+    ("element", "The symbol of the element"),
+    ("radius radius_uncert",
+     "The charge radius, in femtometers, and its uncertainty"),
+    ("abundance abundance_uncert", "The abundance among the "
+     "stable isotopes of the element, as a mole fraction, and "
+     "its uncertainty"),
+    ("is_stable", "`TRUE` or `FALSE`, as text"),
+    ("half_life half_life_uncert",
+     "The half-life, in seconds, and its uncertainty"),
+    ("isospin", "The isospin"),
+    ("decay_1 decay_2 decay_3",
+     "The first, second, and third decay modes", "decay_N"),
+    ("decay_1_pct decay_1_pct_uncert decay_2_pct "
+     "decay_2_pct_uncert decay_3_pct decay_3_pct_uncert",
+     "The share of each decay mode, and its uncertainty",
+     "decay_N_pct decay_N_pct_uncert"),
+    ("magnetic_dipole magnetic_dipole_uncert",
+     "The magnetic dipole moment, in nuclear magnetons, and "
+     "its uncertainty"),
+    ("electric_quadrupole electric_quadrupole_uncert",
+     "The electric quadrupole moment, in barns, and its "
+     "uncertainty"),
+    ("atomic_mass atomic_mass_uncert", "The atomic mass, in "
+     "micro atomic mass units, and its uncertainty"),
+    ("mass_excess mass_excess_uncert",
+     "The mass excess, in keV, and its uncertainty"),
+])
 ```
 
 **Columns**: `name`, `website`, `status`, `csd_type`, `census_div`, `latitude`, `longitude`, `land_area_km2`, `population_1996` through `population_2021`, `density_1996` through `density_2021`, `pop_change_*`
