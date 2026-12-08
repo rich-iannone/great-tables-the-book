@@ -144,7 +144,14 @@ A table with many narrow columns, like a sports league table, often has labels t
 
 ```{python}
 standings = pl.DataFrame({
-    "team": ["Manchester City", "Arsenal", "Liverpool", "Aston Villa", "Tottenham", "Chelsea"],
+    "team": [
+        "Manchester City",
+        "Arsenal",
+        "Liverpool",
+        "Aston Villa",
+        "Tottenham",
+        "Chelsea",
+    ],
     "played": [38, 38, 38, 38, 38, 38],
     "won": [28, 28, 24, 20, 20, 18],
     "drawn": [7, 5, 10, 8, 6, 9],
@@ -156,8 +163,11 @@ standings = pl.DataFrame({
 
 (
     GT(standings, rowname_col="team")
-    .tab_header(title="Premier League 2023–24", subtitle="The top six")
-    .cols_label_with(fn=lambda name: name.replace("_", " ").capitalize())
+    .tab_header(
+        title="Premier League 2023–24",
+        subtitle="The top six",
+    )
+    .cols_label_with(fn=tidy)
     .cols_label_rotate()
 )
 ```
