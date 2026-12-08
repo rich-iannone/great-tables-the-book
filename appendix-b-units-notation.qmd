@@ -216,82 +216,21 @@ greek_df = pl.DataFrame({
 )
 ```
 
-## Greek letters
+`:mu:` is the Greek letter mu, and `:micro:` and the `u` of `ug` give the micro sign. The two look alike, but they're different characters, and the micro sign is the one for units. In LaTeX output, both are written as `\mu`. The uppercase letters that look like Latin letters, such as `:Alpha:` and `:Beta:`, are written as the Latin letters A and B.
 
-Use colon-delimited names for Greek letters:
+## Chemical formulas
 
-| Input | Output |
-|---|---|
-| `":alpha:"` | α |
-| `":beta:"` | β |
-| `":gamma:"` | γ |
-| `":delta:"` | δ |
-| `":epsilon:"` | ε |
-| `":theta:"` | θ |
-| `":lambda:"` | λ |
-| `":mu:"` | μ |
-| `":pi:"` | π |
-| `":sigma:"` | σ |
-| `":omega:"` | ω |
-| `":Delta:"` | Δ |
-| `":Sigma:"` | Σ |
-| `":Omega:"` | Ω |
-
-## Special symbols
-
-| Input | Output | Description |
-|---|---|---|
-| `":angstrom:"` | Å | Ångström unit |
-| `":ohm:"` | Ω | Ohm (resistance) |
-| `":micro:"` | µ | Micro prefix |
-| `":times:"` | × | Multiplication sign |
-| `":plusminus:"` | ± | Plus/minus |
-
-## Multiplication and division
-
-| Syntax | Result | Notes |
-|---|---|---|
-| `"m*s"` | m·s | Multiplication (interpunct) |
-| `"m/s"` | m/s | Division (solidus) |
-| `"kg*m/s^2"` | kg·m/s² | Combined |
-
-## Common unit examples
-
-| Input | Rendered | Description |
-|---|---|---|
-| `"m s^-1"` | m s⁻¹ | Velocity |
-| `"m s^-2"` | m s⁻² | Acceleration |
-| `"kg*m/s^2"` | kg·m/s² | Force (Newton) |
-| `"J/mol*K"` | J/mol·K | Molar heat capacity |
-| `"W/m^2"` | W/m² | Irradiance |
-| `"kg/m^3"` | kg/m³ | Density |
-| `"mol/L"` | mol/L | Molar concentration |
-| `"umol/L"` | µmol/L | Micromolar concentration |
-| `"mg/dL"` | mg/dL | Mass concentration |
-| `"mL/min"` | mL/min | Flow rate |
-| `"degC/min"` | °C/min | Temperature rate |
-| `"km/h"` | km/h | Speed |
-
-Here is a table showing a selection of common scientific units, properly rendered:
+A unit between `%` signs is a chemical formula, and every number in it becomes a subscript:
 
 ```{python}
-common_units_df = pl.DataFrame({
-    "notation": [
-        "m s^-2", "kg*m/s^2", "W/m^2", "kg/m^3",
-        "umol/L", "degC/min", "J/mol*K", "km/h",
-    ],
-    "quantity": [
-        "Acceleration", "Force (Newton)", "Irradiance", "Density",
-        "Micromolar conc.", "Temp. rate", "Molar heat capacity", "Speed",
-    ],
-})
-
-(
-    GT(common_units_df)
-    .fmt_units(columns="notation")
-    .cols_label(notation="Rendered Units", quantity="Quantity")
-    .tab_header(title="Common Scientific Units")
-)
+#| echo: false
+notation_table([
+    ("%H2O%", "Water"),
+    ("%C6H12O6%", "Glucose"),
+    ("%Fe2O3%", "Iron(III) oxide"),
+    ("g/L %C6H12O6%", "A formula after other units"),
+    ("mg %CaCO3% L^-1", "A formula between other units"),
+])
 ```
 
 ## Using units notation in column labels
