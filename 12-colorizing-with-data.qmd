@@ -304,14 +304,20 @@ With `autocolor_text=True`, the default, the text in each colored cell is black 
 The two agree on most fills but not on the mid-tones. In this table, the values are the fill colors, and `fn=as_is` passes them through unchanged. Each column uses one of the methods:
 
 ```{python}
-fills = ["#08519C", "#3182BD", "#4A90D9", "#6BAED6", "#E66101", "#1A9641", "#D7191C"]
+fills = [
+    "#08519C", "#3182BD", "#4A90D9", "#6BAED6",
+    "#E66101", "#1A9641", "#D7191C",
+]
 swatches = pl.DataFrame({"apca": fills, "wcag": fills})
+
+def as_is(colors):
+    return colors
 
 (
     GT(swatches)
     .cols_label(apca="APCA", wcag="WCAG 2")
-    .data_color(columns="apca", fn=lambda colors: colors)
-    .data_color(columns="wcag", fn=lambda colors: colors, contrast_algo="wcag")
+    .data_color(columns="apca", fn=as_is)
+    .data_color(columns="wcag", fn=as_is, contrast_algo="wcag")
 )
 ```
 
