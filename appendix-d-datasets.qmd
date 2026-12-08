@@ -13,6 +13,57 @@ import warnings
 import polars as pl
 from great_tables import GT, data, loc, style
 
+MONO = style.text(font="monospace")
+
+NAMES = sorted(x for x in data.__all__ if x != "load_dataset")
+
+
+def n(x):
+    return f"{x:,}"
+
+
+def columns_table(name, specs):
+    # One row for each column, or for a set of columns that
+    # share a description, with one name on each line. A third
+    # item in a spec gives the names to show for a set of
+    # columns that follow one pattern.
+    df = getattr(data.pl, name)
+    groups = [spec[0].split() for spec in specs]
+    listed = [c for g in groups for c in g]
+    assert sorted(listed) == sorted(df.columns), name
+
+    def label(spec, cols):
+        names = spec[2].split() if len(spec) == 3 else cols
+        return "\n".join(names)
+
+    rows = pl.DataFrame({
+        "column": [
+            label(sp, g) for sp, g in zip(specs, groups)
+        ],
+        "type": [
+            ", ".join(
+                dict.fromkeys(str(df[c].dtype) for c in g)
+            )
+            for g in groups
+        ],
+        "missing": [
+            sum(df[c].null_count() for c in g) for g in groups
+        ],
+        "description": [spec[1] for spec in specs],
+    })
+    return (
+        GT(rows, rowname_col="column")
+        .fmt_integer(columns="missing")
+        .fmt_markdown(columns="description")
+        .cols_label(
+            type="Type", missing="Missing",
+            description="Description",
+        )
+        .tab_style(
+            style=[MONO, style.css("white-space: pre-line")],
+            locations=loc.stub(),
+        )
+    )
 ```
 
 **Great Tables** ships with several built-in datasets for learning and experimentation. All datasets are available as Pandas DataFrames from `great_tables.data`. This appendix documents each one.
