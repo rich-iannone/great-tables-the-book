@@ -245,9 +245,18 @@ Rows with a missing value in the group column are put in a group of their own, a
 
 ```{python}
 tasks = pl.DataFrame({
-    "team": ["Design", "Design", None, "Engineering", "Engineering", None],
-    "task": ["Wireframes", "Style guide", "Budget review", "API", "Test suite", "Vendor contract"],
-    "due": ["Mar 3", "Mar 10", "Mar 12", "Mar 17", "Mar 24", "Mar 28"],
+    "team": [
+        "Design", "Design", None,
+        "Engineering", "Engineering", None,
+    ],
+    "task": [
+        "Wireframes", "Style guide", "Budget review",
+        "API", "Test suite", "Vendor contract",
+    ],
+    "due": [
+        "Mar 3", "Mar 10", "Mar 12",
+        "Mar 17", "Mar 24", "Mar 28",
+    ],
 })
 
 (
