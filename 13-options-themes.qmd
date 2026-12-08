@@ -401,7 +401,7 @@ Here the title is set in small capitals with wider spacing between the letters, 
 )
 ```
 
-The added CSS is placed after the CSS that the table makes, so a rule that targets the same part with the same selector takes precedence. A rule with a less specific selector may need `!important`. Each call adds to the CSS from earlier calls, and the same CSS added twice is kept once. `add=False` replaces the CSS from earlier calls, and `allow_duplicates=True` keeps a repeated rule.
+The added CSS is placed after the CSS that the table makes, so a rule that targets the same part with the same selector takes precedence. A rule with a less specific selector may need `!important`. Each call adds to the CSS from earlier calls, and the same CSS added twice is kept once. `add=False` replaces the CSS from earlier calls. `allow_duplicates=True` doesn't change the output, since the table writes each rule once.
 
 The table's own classes, like `gt_title`, `gt_col_heading`, `gt_row`, and `gt_sourcenote`, can be found by inspecting a table in the browser. They may change between releases, so CSS that targets them should be checked after an upgrade.
 
