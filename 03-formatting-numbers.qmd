@@ -664,7 +664,9 @@ The function is used for every output format, so HTML written this way only work
 The `vals` module has functions that apply the same formatting to values outside a table, such as `vals.fmt_number()`, `vals.fmt_currency()`, and `vals.fmt_percent()`. Each one takes a list of values and returns a list of strings:
 
 ```{python}
-vals.fmt_currency([1234.5, -99, 1500000], currency="USD", accounting=True)
+vals.fmt_currency(
+    [1234.5, -99, 1500000], currency="USD", accounting=True
+)
 ```
 
 These functions are useful for numbers that appear in a title, a subtitle, or a source note, or in the text around a table. Using the same formatter for both keeps the numbers consistent. Like the table formatters, the `vals` functions return HTML for symbols such as the multiplication sign in scientific notation, so their output is meant for HTML contexts.
