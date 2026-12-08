@@ -333,7 +333,7 @@ With `autocolor_text=False`, the text keeps the table's own text color, which ca
 - `data_color()` sets the text color of each cell it fills. A `style.fill()` added later keeps that text color, which may not suit the new fill, so add a `style.text(color=)` with it.
 - Styles that set other properties, such as `style.text(weight="bold")` or a border, combine with the colors in either order.
 
-Since the colors are styles, they're kept in HTML and in images, and left out of LaTeX output, with the same warning that @sec-styling describes. A table meant for LaTeX should not depend on its colors to carry meaning.
+Since the colors are styles, they're kept in HTML and in images, and left out of LaTeX output, with the same warning that @sec-styling describes. A table meant for LaTeX shouldn't rely on its colors to carry meaning.
 
 ## Putting it all together
 
