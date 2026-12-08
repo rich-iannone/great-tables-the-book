@@ -77,7 +77,9 @@ values = pl.DataFrame(
 pi_table = GT(values, rowname_col="dec")
 
 for d in range(4):
-    pi_table = pi_table.fmt_number(columns="value", rows=[d], decimals=d)
+    pi_table = pi_table.fmt_number(
+        columns="value", rows=[d], decimals=d
+    )
 
 pi_table
 ```
