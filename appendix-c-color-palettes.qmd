@@ -116,20 +116,16 @@ palette_table(kinds["Sequential"])
 
 ## Diverging palettes
 
-Diverging palettes emphasize deviation from a central value. Best for data with a meaningful midpoint (zero, average, threshold).
+The 9 diverging palettes of ColorBrewer have a light color in the middle and a dark color at each end. They suit values on either side of a middle value, which `midpoint=` sets:
 
-| Palette Name | Description | Best For |
-|---|---|---|
-| `"RdYlGn"` | Red → yellow → green | Performance (bad→good) |
-| `"RdYlBu"` | Red → yellow → blue | Temperature anomalies |
-| `"RdBu"` | Red → blue | Two-way comparison |
-| `"PiYG"` | Pink → yellow-green | Biological data |
-| `"PRGn"` | Purple → green | Two-category contrast |
-| `"BrBG"` | Brown → blue-green | Environmental data |
-| `"RdGy"` | Red → gray | Emphasis vs. neutral |
-| `"Spectral"` | Red → yellow → blue | Rainbow-like |
+```{python}
+#| echo: false
+palette_table(kinds["Diverging"])
+```
 
-Here are three diverging palettes applied to data centered around zero:
+## Qualitative palettes
+
+The 8 qualitative palettes of ColorBrewer have colors that don't follow an order. They suit categories:
 
 ```{python}
 random.seed(99)
