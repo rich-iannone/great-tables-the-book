@@ -464,7 +464,7 @@ week = pl.DataFrame({
 )
 ```
 
-"−8.5 to −1.0" is clear in a way that "−8.5–−1.0" isn't. If one end of a range is missing, only the other is shown. If both are missing, the cell is missing, and `sub_missing()` can fill it.
+"−8.5 to −1.0" is clear in a way that "−8.5–−1.0" isn't. If one end of a range is missing, only the other is shown. If both are missing, the cell is empty, and `sub_missing()` can fill it.
 
 ### `cols_merge_uncert()`
 
