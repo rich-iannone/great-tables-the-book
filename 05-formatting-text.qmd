@@ -152,7 +152,7 @@ The last row has no label, so its address is shown.
 
 A label is shown as written, so `label="<b>Docs</b>"` shows the tags as text. For bold or italic labels, give the label with `md()` or `html()`, as in `label=md("**Docs**")`. A function can return `md()` or `html()` too.
 
-With `as_button=True`, the links look like buttons, with white text on a steel blue fill. `button_fill=` changes the fill, and when you change it the text color is chosen to contrast with it. `button_width=` gives all the buttons the same width:
+With `as_button=True`, the links look like buttons, with white text on a steel blue fill. `button_fill=` changes the fill, and the text color then changes to contrast with it. `button_width=` gives all the buttons the same width:
 
 ```{python}
 (
