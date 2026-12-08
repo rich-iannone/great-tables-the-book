@@ -240,12 +240,13 @@ The main parts of the notation are these:
 from great_tables import define_units
 
 density = define_units("kg m^-3")
+title = f"Water density in {density.to_html()}"
 
 (
     GT(measurements.slice(2, 1), rowname_col="quantity")
     .fmt_number(columns="value", drop_trailing_zeros=True)
     .fmt_units(columns="units")
-    .tab_header(title=html(f"Water density in {density.to_html()}"))
+    .tab_header(title=html(title))
 )
 ```
 
