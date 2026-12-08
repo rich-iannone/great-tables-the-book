@@ -326,7 +326,10 @@ sza_wide = (
     )
     .pivot(on="tst", index=["latitude", "month"], values="sza")
 )
-times = [col for col in sza_wide.columns if col not in ("latitude", "month")]
+times = sza_wide.columns[2:]
+
+def clock(tst):
+    return f"{int(tst[:2])}:{tst[2:]}"
 
 (
     GT(sza_wide, rowname_col="month", groupname_col="latitude")
@@ -340,9 +343,12 @@ times = [col for col in sza_wide.columns if col not in ("latitude", "month")]
     .fmt_number(columns=times, decimals=1)
     .sub_missing(missing_text="")
     .tab_spanner(label="True solar time", columns=times)
-    .cols_label_with(columns=times, fn=lambda x: f"{int(x[:2])}:{x[2:]}")
+    .cols_label_with(columns=times, fn=clock)
     .tab_stubhead(label="Latitude and month")
-    .tab_source_note("Blank cells are times before sunrise. Afternoon values mirror the morning ones.")
+    .tab_source_note(
+        "Blank cells are times before sunrise. Afternoon "
+        "values mirror the morning ones."
+    )
 )
 ```
 
