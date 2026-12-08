@@ -221,7 +221,7 @@ concentrations = pl.DataFrame({
 )
 ```
 
-All three values are stored the same way, as a fraction of the whole. Each row is formatted in the unit that people in its field use, so readers see "35‰", "425 ppm", and "15 ppb" instead of three percentages with many leading zeros.
+All three values are stored the same way, as a fraction of the whole. Each row is formatted in the unit that people in its field use, so readers see "35‰", "425 ppm", and "10 ppb" instead of three percentages with many leading zeros.
 
 ## Scientific, engineering, and SI notation
 
