@@ -78,17 +78,20 @@ from great_tables import data
 data.pl.towny.shape
 ```
 
-## `exibble`
+A dataset is read the first time it's used. After that, `data.pl` and `data.pd` give back the same DataFrame. A Pandas DataFrame can be changed in place, so a change made to `data.pd.towny` is seen by any code that uses `data.pd.towny` later. Call `.copy()` on it first to change a copy.
 
-A small example tibble for testing. Contains various column types including numeric, character, factor, date, time, and datetime.
+`load_dataset()` takes the name of a dataset as a string. `tbl_type=` is `"pandas"` by default, or `"polars"`:
 
 ```{python}
-GT(pl.from_pandas(exibble).head(4)).tab_header(title="exibble")
+from great_tables.data import load_dataset
+
+gtcars = load_dataset("gtcars", tbl_type="polars")
+type(gtcars)
 ```
 
-**Columns**: `num`, `char`, `fctr`, `date`, `time`, `datetime`, `row`, `group`
-**Rows**: 8
-**Use cases**: Testing formatters, demonstrating basic table features, quick prototyping
+`load_dataset()` reads the dataset again on each call, so the DataFrame it gives can be changed without changing what other code gets. A name it doesn't know, or another `tbl_type=`, raises a `ValueError` that lists the names or types it takes. It suits code that gets the name of a dataset as a string, such as a function with a `dataset=` parameter.
+
+A dataset can also be imported by name, as in `from great_tables.data import towny`, or used as `data.towny`. That gives a Pandas DataFrame when Pandas is installed and a Polars DataFrame when it isn't. `exibble` can also be imported from `great_tables` itself. This book uses `data.pl` throughout.
 
 ## `gtcars`
 
