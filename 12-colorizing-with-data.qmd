@@ -256,7 +256,7 @@ cities_table.data_color(
 )
 ```
 
-Each value from −15% to 0 gets a red, and each value from 0 to 15% gets a green, so Mississauga's small loss is a different color from the small gains. A function made by `col_numeric()` can be given to several `data_color()` calls, or several tables, and it colors them all on the same scale. `stops=` can't be used with `domain=` or `midpoint=`, since the stops set both.
+Values below 0 get a red and values from 0 up get a green, so Mississauga's small loss stands apart from the small gains. A function made by `col_numeric()` can be given to several `data_color()` calls, or several tables, and it colors them all on the same scale. `stops=` can't be used with `domain=` or `midpoint=`, since the stops set both.
 
 ### `col_bin()`
 
