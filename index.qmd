@@ -21,12 +21,13 @@ This book covers how to do that and why. You'll learn how to structure data for 
 
 The book covers the whole **Great Tables** workflow:
 
-- the parts of a table, and how **Great Tables** lets you build complex layouts from them
-- formatting raw values as numbers, dates, times, and currencies
-- applying colors, fonts, borders, and spacing
-- adding source notes and conditional formatting without cluttering the table
-- putting nanoplots (sparklines and small bar charts) in table cells
-- preparing tables for different outputs (HTML, notebooks, Quarto documents) and how design choices affect readability
+- the parts of a table (the header, column labels and spanners, the stub and row groups, summary rows, footnotes, and source notes) and how to build each one
+- formatting numbers, currencies, dates, times, durations, and text, and handling missing and special values
+- styling with fills, fonts, and borders, coloring cells by their values, and setting options and themes, including dark mode
+- putting nanoplots (small line, bar, and box plots) in table cells
+- making interactive tables for notebooks, web apps, and large data
+- saving tables as HTML, images, PDF, Word, LaTeX, and other formats
+- using **Great Tables** with Polars, Pandas, and PyArrow, and writing your own table functions
 - when to use each table feature so the table is clear and easy to read
 
 The examples use real datasets and show when and why to use a method, as well as how. Along the way, you'll learn to make deliberate decisions about formatting, layout, and emphasis.
