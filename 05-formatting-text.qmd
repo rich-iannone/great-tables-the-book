@@ -445,7 +445,12 @@ talks = pl.DataFrame({
         "Formatting units: `m s^-1` and beyond",
         "From notebook to report",
     ],
-    "format": ["chalkboard-user", "laptop-code", "chalkboard-user", "users"],
+    "format": [
+        "chalkboard-user",
+        "laptop-code",
+        "chalkboard-user",
+        "users",
+    ],
     "format_name": ["Talk", "Live demo", "Talk", "Panel"],
     "slides": [
         "https://example.org/slides/ruiz",
