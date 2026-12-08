@@ -251,16 +251,9 @@ A duration is a length of time rather than a point in time: how long a task took
 
 ```{python}
 minutes = [45, 135, 1500, 10250]
-duration_demo = pl.DataFrame({
-    "narrow": minutes, "wide": minutes, "colon-sep": minutes, "iso": minutes,
-})
-
-(
-    GT(duration_demo)
-    .fmt_duration(columns="narrow", input_units="minutes", duration_style="narrow")
-    .fmt_duration(columns="wide", input_units="minutes", duration_style="wide")
-    .fmt_duration(columns="colon-sep", input_units="minutes", duration_style="colon-sep")
-    .fmt_duration(columns="iso", input_units="minutes", duration_style="iso")
+duration_styles = ["narrow", "wide", "colon-sep", "iso"]
+duration_demo = pl.DataFrame(
+    {style: minutes for style in duration_styles}
 )
 ```
 
