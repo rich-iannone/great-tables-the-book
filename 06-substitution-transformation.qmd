@@ -357,7 +357,11 @@ water = pl.DataFrame({
     .fmt_number(columns="ecoli", decimals=1)
     # Stage 2: substitution
     .sub_small_vals(columns="nitrate", threshold=0.05)
-    .sub_large_vals(columns="ecoli", threshold=2419.6, large_pattern=">{x}")
+    .sub_large_vals(
+        columns="ecoli",
+        threshold=2419.6,
+        large_pattern=">{x}",
+    )
     .sub_missing(missing_text="Not sampled")
     # Stage 3: text transformation
     .text_case_match(
@@ -367,7 +371,10 @@ water = pl.DataFrame({
         ("incomplete", "Incomplete"),
         locations=loc.body(columns="result"),
     )
-    .text_transform(loc.row_groups(), lambda x: x.replace("_", " ").title())
+    .text_transform(
+        loc.row_groups(),
+        lambda x: x.replace("_", " ").title(),
+    )
     .cols_label(
         nitrate="Nitrate (mg/L)",
         ecoli="E. coli (per 100 mL)",
