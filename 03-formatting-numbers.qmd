@@ -519,7 +519,12 @@ Many of the `fmt_*()` methods share the same arguments, and they work the same w
 
 ```{python}
 measurements = pl.DataFrame({
-    "measurement": ["Distance (m)", "Mass (kg)", "Temperature (°F)", "Voltage (V)"],
+    "measurement": [
+        "Distance (m)",
+        "Mass (kg)",
+        "Temperature (°F)",
+        "Voltage (V)",
+    ],
     "value": [12345.6, 0.004532, 98.6, 3300000.0],
 })
 
