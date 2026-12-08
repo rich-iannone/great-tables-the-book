@@ -374,8 +374,14 @@ The `tab_source_note()` method adds a source note to the footer. Each call adds 
 ```{python}
 (
     GT(gtcars_mini)
-    .tab_source_note(source_note=md("Data from [edmunds.com](https://www.edmunds.com)."))
-    .tab_source_note(source_note=md("*Prices shown are MSRP in USD.*"))
+    .tab_source_note(
+        source_note=md(
+            "Data from [edmunds.com](https://www.edmunds.com)."
+        )
+    )
+    .tab_source_note(
+        source_note=md("*Prices are MSRP in USD.*")
+    )
 )
 ```
 
@@ -398,7 +404,7 @@ base_table = (
     GT(gtcars_mini)
     .tab_header(title="Five cars from gtcars")
     .tab_source_note(source_note="Data from edmunds.com.")
-    .tab_source_note(source_note="Prices shown are MSRP in USD.")
+    .tab_source_note(source_note="Prices are MSRP in USD.")
 )
 
 base_table.rm_header().rm_source_notes(source_notes=1)
