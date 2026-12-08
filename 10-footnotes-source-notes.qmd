@@ -17,28 +17,33 @@ Some things a reader needs to know don't fit in a table's cells or labels. A col
 `tab_footnote()` adds a footnote. It takes the text of the note and the location to mark, given with the `loc` functions that @sec-table-components introduced. This table shows the six largest municipalities in Ontario, from `towny`, with a footnote on a column label and another on one cell:
 
 ```{python}
+numbers = ["population_2016", "population_2021", "density_2021"]
+
 largest = (
     data.pl.towny
     .sort("population_2021", descending=True)
     .head(6)
-    .select("name", "status", "population_2016", "population_2021", "density_2021")
+    .select("name", "status", *numbers)
 )
 
 (
     GT(largest.drop("status"), rowname_col="name")
-    .fmt_integer(columns=["population_2016", "population_2021", "density_2021"])
+    .fmt_integer(columns=numbers)
     .cols_label(
         population_2016="Population (2016)",
         population_2021="Population (2021)",
         density_2021="Density",
     )
     .tab_footnote(
-        footnote="Residents per square kilometer of land, in 2021.",
+        "Residents per square kilometer of land, in 2021.",
         locations=loc.column_labels(columns="density_2021"),
     )
     .tab_footnote(
-        footnote="The only one of these municipalities to lose residents.",
-        locations=loc.body(columns="population_2021", rows=["Mississauga"]),
+        "The only one of these six to lose residents.",
+        locations=loc.body(
+            columns="population_2021",
+            rows=["Mississauga"],
+        ),
     )
 )
 ```
