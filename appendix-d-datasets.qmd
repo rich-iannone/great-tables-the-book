@@ -93,27 +93,244 @@ type(gtcars)
 
 A dataset can also be imported by name, as in `from great_tables.data import towny`, or used as `data.towny`. That gives a Pandas DataFrame when Pandas is installed and a Polars DataFrame when it isn't. `exibble` can also be imported from `great_tables` itself. This book uses `data.pl` throughout.
 
-## `gtcars`
+Neither Polars nor Pandas is installed with **Great Tables**, so each way of loading a dataset needs its library. There's no PyArrow version of the datasets, but a Polars dataset becomes a PyArrow table with `.to_arrow()`, as @sec-python-ecosystem shows.
 
-Specifications and prices for luxury and exotic cars.
+## The datasets
 
 ```{python}
-GT(pl.from_pandas(gtcars).select("mfr", "model", "year", "hp", "msrp").head(5)).tab_header(title="gtcars")
+#| echo: false
+ABOUT = {
+    "constants": "Fundamental physical constants",
+    "countrypops": "Populations of countries by year",
+    "exibble": "A small table of mixed types",
+    "films": "Films in competition at the Cannes Film Festival",
+    "gibraltar": "Weather at Gibraltar Airport in May 2023",
+    "gtcars": "Specifications of grand tourer cars",
+    "illness": "Lab results of a patient with yellow fever",
+    "metro": "The stations of the Paris Métro",
+    "nuclides": "Properties of the known nuclides",
+    "peeps": "Made-up people, with addresses and details",
+    "photolysis": "Photolysis rates of compounds in the air",
+    "pizzaplace": "A year of sales at a pizza place",
+    "reactions": "Rate constants of gas-phase reactions",
+    "sp500": "Daily prices of the S&P 500 index",
+    "sza": "Solar zenith angles by latitude, month, and time",
+    "towny": "Census populations of Ontario's municipalities",
+}
+
+summary = pl.DataFrame({
+    "name": [f"[{x}](#sec-data-{x})" for x in NAMES],
+    "about": [ABOUT[x] for x in NAMES],
+    "rows": [getattr(data.pl, x).height for x in NAMES],
+    "cols": [getattr(data.pl, x).width for x in NAMES],
+})
+
+(
+    GT(summary, rowname_col="name")
+    .fmt_markdown(columns="name")
+    .fmt_integer(columns="rows")
+    .cols_label(about="Contents", rows="Rows", cols="Columns")
+    .tab_style(style=MONO, locations=loc.stub())
+)
 ```
 
-**Columns**: `mfr`, `model`, `year`, `trim`, `bdy_style`, `hp`, `hp_rpm`, `trq`, `trq_rpm`, `mpg_c`, `mpg_h`, `drivetrain`, `trsmn`, `ctry_origin`, `msrp`
-**Rows**: 47
-**Use cases**: Column formatting, sorting, filtering, grouping by manufacturer or country
-
-## `countrypops`
-
-Country population data from the World Bank (1960–2023).
+The sections below take the datasets in this order. Each has a table of its columns, with their Polars types and the number of missing values in them. A row of the table can describe a set of columns that hold the same kind of value, such as a population for each census year.
 
 ```{python}
-(
-    GT(pl.from_pandas(countrypops).filter(pl.col("country_code_2") == "US").tail(5))
-    .tab_header(title="countrypops (US, recent)")
-)
+#| echo: false
+# The Pandas type of each Polars type, checked for every column
+pandas_types = {}
+for x in NAMES:
+    pdf = getattr(data.pd, x)
+    for col, dtype in getattr(data.pl, x).schema.items():
+        key = (str(dtype), str(pdf[col].dtype))
+        pandas_types.setdefault(key, []).append((x, col))
+
+assert set(pandas_types) == {
+    ("String", "object"), ("Float64", "float64"),
+    ("Int64", "Int64"), ("Int64", "int64"),
+}
+assert pandas_types[("Int64", "int64")] == [("gtcars", "year")]
+```
+
+In the Pandas versions, `String` columns are `object` columns, `Float64` columns are `float64`, and `Int64` columns are `Int64`, the Pandas integer type that allows missing values. The one exception is the `year` column of `gtcars`, which is `int64`.
+
+Dates and times are stored as text, in the ISO 8601 form (`"2015-01-15"`, `"13:35"`). `fmt_date()`, `fmt_time()`, and `fmt_datetime()` format that text as it is (@sec-formatting-dates-text), and Polars' `str.to_date()` turns it into dates for filtering and sorting.
+
+```{python}
+#| echo: false
+cp = data.pl.countrypops
+sp = data.pl.sp500
+pz = data.pl.pizzaplace
+gc = data.pl.gtcars
+gb = data.pl.gibraltar
+gb_day = gb.group_by("date").len()["len"]
+nu = data.pl.nuclides
+il = data.pl.illness
+day_cols = [c for c in il.columns if c.startswith("day_")]
+mt = data.pl.metro
+ph = data.pl.photolysis
+
+F = {
+    "constants": n(data.pl.constants.height),
+    "cp_countries": n(cp["country_name"].n_unique()),
+    "cp_first": cp["year"].min(),
+    "cp_last": cp["year"].max(),
+    "films_first": data.pl.films["year"].min(),
+    "films_last": data.pl.films["year"].max(),
+    "gb_min": gb_day.min(),
+    "gb_max": gb_day.max(),
+    "gc_cars": gc.height,
+    "gc_first": gc["year"].min(),
+    "gc_last": gc["year"].max(),
+    "il_tests": il.height,
+    "il_first": day_cols[0].removeprefix("day_"),
+    "il_last": day_cols[-1].removeprefix("day_"),
+    "mt_stations": mt.height,
+    "mt_no_count": mt["passengers"].null_count(),
+    "nu_nuclides": n(nu.height),
+    "nu_elements": nu["element"].n_unique(),
+    "nu_stable": (nu["is_stable"] == "TRUE").sum(),
+    "nu_orders": math.floor(math.log10(
+        nu["half_life"].max() / nu["half_life"].min()
+    )),
+    "peeps": data.pl.peeps.height,
+    "peeps_countries": data.pl.peeps["country"].n_unique(),
+    "ph_rows": ph.height,
+    "ph_cmpds": ph["cmpd_name"].n_unique(),
+    "pz_pizzas": n(pz.height),
+    "pz_orders": n(pz["id"].n_unique()),
+    "pz_kinds": pz["name"].n_unique(),
+    "pz_year": pz["date"].min()[:4],
+    "reactions": n(data.pl.reactions["cmpd_name"].n_unique()),
+    "sp_days": n(sp.height),
+    "sp_first": sp["date"].min(),
+    "sp_last": sp["date"].max(),
+    "towny": data.pl.towny.height,
+}
+```
+
+## `constants` {#sec-data-constants}
+
+`constants` has the values of `{python} F["constants"]` fundamental physical constants from the 2018 CODATA adjustment, as published by NIST. The values range over many orders of magnitude, which suits `fmt_scientific()`, and `cols_merge_uncert()` puts each value beside its uncertainty. The units are written in the units notation (@sec-appendix-units), for `fmt_units()`.
+
+```{python}
+#| echo: false
+columns_table("constants", [
+    ("name", "The name of the constant"),
+    ("value", "The value"),
+    ("uncert", "The uncertainty. Missing for exact values"),
+    ("sf_value sf_uncert", "The number of significant figures "
+     "of the value and of the uncertainty"),
+    ("units", "The units, in the units notation. Missing for "
+     "constants without units"),
+])
+```
+
+## `countrypops` {#sec-data-countrypops}
+
+`countrypops` has the population of `{python} F["cp_countries"]` countries and territories in each year from `{python} F["cp_first"]` to `{python} F["cp_last"]`, with one row for each country and year. Most tables take a slice of it first, such as a few countries over the years or every country in one year. The 2-letter codes suit `fmt_flag()`, and a country's populations over the years make a nanoplot (@sec-nanoplots). Namibia's 2-letter code is `"NA"`, which is read as text and not as a missing value.
+
+```{python}
+#| echo: false
+columns_table("countrypops", [
+    ("country_name", "The name of the country"),
+    ("country_code_2 country_code_3",
+     "The 2- and 3-letter ISO 3166-1 country codes"),
+    ("year", "The year"),
+    ("population", "The population at the middle of the year. "
+     "Missing for years in which the country didn't exist"),
+])
+```
+
+## `exibble` {#sec-data-exibble}
+
+`exibble` is a small table with a column for each kind of value: numbers, text, dates, times, datetimes, and amounts of money. Most of the `fmt_*()` methods have a column in it to work on, and the whole table fits on a screen. The `row` and `group` columns are there for `rowname_col=` and `groupname_col=`, and the last four rows have missing values, for `sub_missing()`.
+
+```{python}
+#| echo: false
+columns_table("exibble", [
+    ("num", "Numbers, each one larger than the last"),
+    ("char", "Names of fruits"),
+    ("fctr", "The numbers `one` to `eight`, as text"),
+    ("date time datetime",
+     "Dates, times, and datetimes, as text"),
+    ("currency", "Amounts, for trying currency formats"),
+    ("row", "Row labels, `row_1` to `row_8`"),
+    ("group", "Two groups, `grp_a` and `grp_b`, of four rows"),
+])
+```
+
+## `films` {#sec-data-films}
+
+`films` lists the feature films in competition at the Cannes Film Festival, from `{python} F["films_first"]` to `{python} F["films_last"]`. The year is the year of the festival, which isn't always the year the film came out. Several columns hold lists as text, separated by commas, and the country codes in `"IT,FR"` form suit `fmt_flag()`, which gives a flag for each one. The links to IMDb suit `fmt_url()`.
+
+```{python}
+#| echo: false
+columns_table("films", [
+    ("year", "The year of the festival"),
+    ("title", "The title in English"),
+    ("original_title", "The title in the film's own language, "
+     "in Roman letters. Missing when it's close to `title`"),
+    ("director", "The director, or the directors separated "
+     "by commas"),
+    ("languages", "The ISO 639 codes of the languages spoken, "
+     "in the order they appear"),
+    ("countries_of_origin",
+     "The 2-letter ISO 3166-1 codes of the countries of "
+     "origin"),
+    ("run_time", "The run time, as text like `1h 30m`"),
+    ("imdb_url", "The address of the film's page on IMDb"),
+])
+```
+
+## `gibraltar` {#sec-data-gibraltar}
+
+`gibraltar` has the weather observations of the station at Gibraltar Airport for each day of May 2023, with `{python} F["gb_min"]` to `{python} F["gb_max"]` observations a day. Tables made from it usually sum it up by day: the low and high temperatures, put together with `cols_merge_range()`, the humidity with `fmt_percent()`, and a day's readings as a nanoplot.
+
+```{python}
+#| echo: false
+columns_table("gibraltar", [
+    ("date time", "The date and time of the observation"),
+    ("temp dew_point", "The air temperature and the dew point, "
+     "in degrees Celsius"),
+    ("humidity", "The relative humidity, from 0 to 1"),
+    ("wind_dir", "The direction the wind blows from, as one of "
+     "16 compass points, or `CALM`"),
+    ("wind_speed", "The wind speed, in meters per second"),
+    ("wind_gust", "The speed of the strongest gust, in meters "
+     "per second, or 0 if there was none"),
+    ("pressure", "The air pressure, in hectopascals"),
+    ("condition", "The weather, as text like `Fair` or `Mist`"),
+])
+```
+
+## `gtcars` {#sec-data-gtcars}
+
+`gtcars` describes `{python} F["gc_cars"]` grand tourer cars, from the model years `{python} F["gc_first"]` to `{python} F["gc_last"]`, with one row for each make, model, year, and trim. It's a good size for a complete table: the manufacturers can make row groups, the models the stub, and the specifications can go under spanners. The prices suit `fmt_currency()`. The Tesla Model S has no torque RPM or fuel economy figures, so those are missing.
+
+```{python}
+#| echo: false
+columns_table("gtcars", [
+    ("mfr", "The manufacturer"),
+    ("model", "The model"),
+    ("year", "The model year"),
+    ("trim", "A short description of the trim"),
+    ("bdy_style", "The body style: `coupe`, `convertible`, "
+     "`sedan`, or `hatchback`"),
+    ("hp hp_rpm",
+     "The horsepower, and the RPM it's reached at"),
+    ("trq trq_rpm", "The torque, and the RPM it's reached at"),
+    ("mpg_c mpg_h",
+     "The miles per gallon in city and highway driving"),
+    ("drivetrain", "`rwd` (rear-wheel drive) or `awd` "
+     "(all-wheel drive)"),
+    ("trsmn", "The number of gears and the transmission: `a` "
+     "(automatic), `m` (manual), `am` (either), or `dd` "
+     "(direct drive)"),
+    ("ctry_origin", "The country of the manufacturer"),
+    ("msrp", "The suggested retail price, in US dollars"),
+])
 ```
 
 **Columns**: `country_name`, `country_code_2`, `country_code_3`, `year`, `population`
