@@ -93,7 +93,7 @@ Both columns have a cell of the darkest green, but they mean different things: 1
 
 ```{python}
 cities_table.data_color(
-    columns=cs.starts_with("pop_change"),
+    columns=growth,
     palette="Greens",
     domain=[0, 0.15],
 )
