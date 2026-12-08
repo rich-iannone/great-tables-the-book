@@ -440,7 +440,7 @@ In a notebook, `shared_css()` in a cell of its own shows as a `<style>` element.
 
 The shared CSS can hold a theme for the page's tables. Give the theme to `shared_css()`, and give the same theme to each table with `opt_shared_css(theme=)`. The tables then have the theme without repeating its CSS.
 
-A table still comes with all of its CSS, whatever `opt_shared_css()` says, where its HTML has to work alone. That's the case for a page that the table makes with `as_raw_html(make_page=True)`, for `show()`, for email HTML from `inline_css=True`, and for images saved with `gtsave()`.
+Where a table's HTML has to work on its own, it keeps all of its CSS, even with `opt_shared_css()`. That's the case for a page that the table makes with `as_raw_html(make_page=True)`, for `show()`, for email HTML from `inline_css=True`, and for images saved with `gtsave()`.
 
 ## Which setting wins
 
