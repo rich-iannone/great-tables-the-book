@@ -96,20 +96,31 @@ notation_table([
 
 An exponent or a subscript needs something before it in its unit. A unit that starts with `^` or `_`, such as `"^2"`, isn't read correctly. The stacked form, `[_subscript^exponent]`, is drawn in HTML only. In LaTeX output, the subscript and the exponent are written one after the other.
 
-| Input | Output | Description |
-|---|---|---|
-| `"um"` | µm | Micrometer (u → µ) |
-| `"ug"` | µg | Microgram |
-| `"uL"` | µL | Microliter |
-| `"umol"` | µmol | Micromole |
+## Prefixes and temperatures
 
-## Temperature and degree symbols
+A few units that are hard to type are written with letters and converted:
 
-| Input | Output | Description |
-|---|---|---|
-| `"degC"` | °C | Degrees Celsius |
-| `"degF"` | °F | Degrees Fahrenheit |
-| `"degK"` | K | Kelvin (no degree symbol) |
+```{python}
+#| echo: false
+notation_table([
+    ("ug", "Micrograms"),
+    ("um", "Micrometers"),
+    ("uL", "Microliters"),
+    ("umol", "Micromoles"),
+    ("umol/L", "`umol` is converted at the start of a unit"),
+    ("ug / L", "Micrograms per liter"),
+    ("ug/L", "`ug`, `um`, and `uL` only on their own"),
+    ("us", "Other units with `u` aren't converted"),
+    (":micro:s", "`:micro:` is the micro sign, for any unit"),
+    ("degC", "Degrees Celsius"),
+    ("degF", "Degrees Fahrenheit"),
+    ("degC/min", "`degC` and `degF` anywhere in a unit"),
+    ("ohm", "Ohms, when the whole unit is `ohm`"),
+    ("degK", "Not converted. Kelvins are written `K`"),
+])
+```
+
+## Named symbols
 
 Here is a rendered comparison of temperature and prefix notations:
 
