@@ -482,7 +482,13 @@ Symbols are well suited to feature comparisons, where readers scan for gaps. The
 
 ```{python}
 features = pl.DataFrame({
-    "feature": ["Dark mode", "Offline sync", "Encryption", "API access", "Audit log"],
+    "feature": [
+        "Dark mode",
+        "Offline sync",
+        "Encryption",
+        "API access",
+        "Audit log",
+    ],
     "free": [True, False, False, False, False],
     "pro": [True, True, True, False, None],
     "enterprise": [True, True, True, True, True],
