@@ -153,8 +153,10 @@ The following example filters `countrypops` to five countries in 2025, sorts the
 populations = (
     data.pl.countrypops
     .filter(
-        pl.col("country_code_2").is_in(["US", "DE", "JP", "BR", "IN"])
-        & (pl.col("year") == 2025)
+        pl.col("country_code_2").is_in(
+            ["US", "DE", "JP", "BR", "IN"]
+        ),
+        pl.col("year") == 2025,
     )
     .select("country_name", "country_code_2", "population")
     .sort("population", descending=True)
@@ -164,7 +166,9 @@ populations = (
     GT(populations, rowname_col="country_name")
     .fmt_flag(columns="country_code_2")
     .fmt_integer(columns="population")
-    .cols_label(country_code_2="", population="Population (2025)")
+    .cols_label(
+        country_code_2="", population="Population (2025)"
+    )
     .tab_header(title="Population of Selected Countries")
 )
 ```
