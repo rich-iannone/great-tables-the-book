@@ -233,7 +233,10 @@ The line plot is the default plot type. It suits values that follow each other i
     GT(largest, rowname_col="name")
     .fmt_nanoplot(
         columns="trend",
-        options=nanoplot_options(data_line_type="straight", show_data_area=False),
+        options=nanoplot_options(
+            data_line_type="straight",
+            show_data_area=False,
+        ),
     )
     .fmt_integer(columns="population_2021")
     .cols_label(trend="1996 to 2021", population_2021="2021")
