@@ -306,7 +306,7 @@ Write a new `style.text()` for each table that uses a Google Font. `tab_style()`
 
 ## Styles in other output formats
 
-Styles are made for HTML, and they're kept when a table is saved as an image, since the image is made from the HTML. They aren't carried to LaTeX output yet. `as_latex()` gives a warning, "Styles are not yet supported in LaTeX output.", and leaves the styles out. A table meant for LaTeX should not depend on its styles to carry meaning. @sec-output-formats covers the output formats.
+Styles are made for HTML, and they're kept when a table is saved as an image, since the image is made from the HTML. LaTeX output doesn't include them. `as_latex()` gives a warning, "Styles are not yet supported in LaTeX output.", and leaves the styles out. A table meant for LaTeX shouldn't rely on its styles to carry meaning. @sec-output-formats covers the output formats.
 
 ## Putting it all together
 
