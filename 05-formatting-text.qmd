@@ -122,9 +122,12 @@ GT(libraries, rowname_col="library").fmt_url(columns="site")
 Long addresses take up a lot of room. The `label=` argument changes the text that is shown. A string gives every link the same text. A function receives each URL and returns its label, so this one shows only the domain:
 
 ```{python}
+def domain(url):
+    return url.split("//")[1].split("/")[0]
+
 (
     GT(libraries, rowname_col="library")
-    .fmt_url(columns="site", label=lambda url: url.split("//")[1].split("/")[0])
+    .fmt_url(columns="site", label=domain)
 )
 ```
 
