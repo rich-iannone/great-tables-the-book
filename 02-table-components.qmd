@@ -48,7 +48,7 @@ parts = pl.DataFrame({
 )
 ```
 
-Once we have the input data for the table, we need to decide which of these parts to use. Most of the methods that add or change a part begin with `tab_`, and a part is only displayed when it has content. For example, there's no footer unless you add a footnote or a source note. Every table starts with the `GT()` class.
+Once you have the data, you decide which of these parts the table needs. Most of the methods that add or change a part begin with `tab_`, and a part is only shown when it has content. For example, there's no footer unless you add a footnote or a source note. Every table starts with the `GT()` class.
 
 ## Making a table: start with `GT()`
 
