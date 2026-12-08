@@ -57,7 +57,9 @@ A Polars expression is usually the clearest choice, because it says which rows a
 (
     GT(exibble_num)
     .fmt_number(columns="num", decimals=2)
-    .fmt_number(columns="num", rows=pl.col("num") > 100, decimals=0)
+    .fmt_number(
+        columns="num", rows=pl.col("num") > 100, decimals=0
+    )
 )
 ```
 
@@ -68,7 +70,9 @@ The example above formats the `num` column twice. When two formatters target the
 Each method returns a new table and leaves the original one unchanged. This lets you build up a table in steps, including in a loop:
 
 ```{python}
-values = pl.DataFrame({"dec": [0, 1, 2, 3], "value": [3.14159265] * 4})
+values = pl.DataFrame(
+    {"dec": [0, 1, 2, 3], "value": [3.14159265] * 4}
+)
 
 pi_table = GT(values, rowname_col="dec")
 
