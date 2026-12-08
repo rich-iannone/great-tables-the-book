@@ -112,7 +112,7 @@ Each manufacturer's name appears once, next to all of its models. @sec-row-group
 
 ### Other `GT()` options
 
-By default, values in the body of a table (and their column labels) are aligned according to the type of data in each column. Numbers are right-aligned and text is left-aligned. You can turn this off with `auto_align=False`:
+By default, each column's values and label are aligned by the column's data type. For example, numbers are right-aligned and text is left-aligned. You can turn this off with `auto_align=False`:
 
 ```{python}
 GT(exibble, rowname_col="row", auto_align=False)
