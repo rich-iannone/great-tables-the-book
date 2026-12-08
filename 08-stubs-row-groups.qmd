@@ -306,7 +306,12 @@ Not every table needs this structure. In a short table, groups add labels withou
 This table shows the solar zenith angle, the angle between the sun and a line straight up, from the `sza` dataset. The angles are for the first day of four months, at four latitudes in the northern hemisphere, every hour from 5:00 to noon in true solar time. The latitudes are row groups, shown as a column and ordered from north to south. The months are the row labels.
 
 ```{python}
-months = {"mar": "March", "jun": "June", "sep": "September", "dec": "December"}
+months = {
+    "mar": "March",
+    "jun": "June",
+    "sep": "September",
+    "dec": "December",
+}
 
 sza_wide = (
     data.pl.sza
