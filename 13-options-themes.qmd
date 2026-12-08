@@ -382,7 +382,7 @@ Following the page needs a browser, so some outputs have one mode. Email HTML, f
 
 ## Adding CSS with `opt_css()`
 
-The options cover most of what a table needs. For anything else, `opt_css()` adds CSS of your own to the table's CSS. The rules should start with the table's ID, so that they apply to this table and not to others on the page. The ID is set with `id=` in `GT()`, or with `with_id()` on a table that has been made. Without one, a table gets a random ID, which changes each time.
+The options cover most of what a table needs. For anything else, `opt_css()` adds CSS of your own to the table's CSS. The rules should start with the table's ID, so that they apply to this table and not to others on the page. The ID is set with `id=` in `GT()`, or with `with_id()` on an existing table. Without one, a table gets a random ID, which changes each time.
 
 Here the title is set in small capitals with wider spacing between the letters, which no option does:
 
