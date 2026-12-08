@@ -226,9 +226,15 @@ Booleans are colored as numbers, with `False` at the low end and `True` at the h
 `fn=` takes a function that chooses the colors itself. It gets the values of a column as a list, with `None` for missing values, and returns a list with a color for each one. A `None` in the returned list gets `na_color=`. Here the growth is colored by whether it's above or below 5%:
 
 ```{python}
+def by_5_pct(values):
+    return [
+        "#D9F0D3" if x > 0.05 else "#FDE0EF"
+        for x in values
+    ]
+
 cities_table.data_color(
     columns="pop_change_2016_2021_pct",
-    fn=lambda values: ["#D9F0D3" if x > 0.05 else "#FDE0EF" for x in values],
+    fn=by_5_pct,
 )
 ```
 
@@ -242,7 +248,7 @@ Three helpers make functions for `fn=`. They're imported from `great_tables`, an
 
 ```{python}
 cities_table.data_color(
-    columns=cs.starts_with("pop_change"),
+    columns=growth,
     fn=col_numeric(
         palette=["#B2182B", "#FDDBC7", "#D9F0D3", "#1B7837"],
         stops=[-0.15, 0, 0, 0.15],
