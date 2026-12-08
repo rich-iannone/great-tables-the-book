@@ -472,7 +472,12 @@ week = pl.DataFrame({
 
 ```{python}
 growth = pl.DataFrame({
-    "treatment": ["Control", "Low nitrogen", "High nitrogen", "High nitrogen + water"],
+    "treatment": [
+        "Control",
+        "Low nitrogen",
+        "High nitrogen",
+        "High nitrogen + water",
+    ],
     "height": [24.31, 27.85, 33.12, 38.6],
     "sd": [2.14, 3.02, 2.87, 4.11],
 })
@@ -493,7 +498,13 @@ The default separator, `" +/- "`, is written as a `±` sign. `sep=` changes it. 
 
 ```{python}
 responses = pl.DataFrame({
-    "answer": ["Search engine", "Friend or colleague", "Social media", "Newsletter", "Podcast"],
+    "answer": [
+        "Search engine",
+        "Friend or colleague",
+        "Social media",
+        "Newsletter",
+        "Podcast",
+    ],
     "n": [148, 96, 61, 23, 0],
 }).with_columns(pct=pl.col("n") / pl.col("n").sum())
 
