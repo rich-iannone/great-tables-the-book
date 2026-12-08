@@ -39,7 +39,7 @@ import polars.selectors as cs
 )
 ```
 
-If you leave out `columns=`, the formatter targets every column in the table. A numeric formatter can't handle a text column, so it's best to always name the columns you want.
+If you leave out `columns=`, the formatter targets every column in the table. Values it can't format, such as the text in a text column for a numeric formatter, are left as they are. It's still best to name the columns you want, because a formatter on every column also formats numbers that should stay plain, like years and IDs.
 
 ### Choosing rows
 
