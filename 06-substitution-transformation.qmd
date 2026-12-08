@@ -44,9 +44,21 @@ A dash doesn't say *why* nothing is there, though. When the reason matters, give
 
 ```{python}
 lab_results = pl.DataFrame({
-    "test": ["Hemoglobin", "White blood cells", "Platelets", "Glucose", "Ferritin"],
+    "test": [
+        "Hemoglobin",
+        "White blood cells",
+        "Platelets",
+        "Glucose",
+        "Ferritin",
+    ],
     "result": [14.2, None, 250.0, None, 85.0],
-    "reference_range": ["12.0–17.5", "4.5–11.0", "150–400", "70–100", None],
+    "ref_range": [
+        "12.0–17.5",
+        "4.5–11.0",
+        "150–400",
+        "70–100",
+        None,
+    ],
 })
 
 (
