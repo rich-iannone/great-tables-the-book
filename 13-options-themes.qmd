@@ -163,7 +163,7 @@ films_table.opt_all_caps(
 films_table.opt_vertical_padding(scale=0.5)
 ```
 
-They scale the current value of each option, which is the default unless `tab_options()` has set it. The values must be in pixels. If one of these options was set in another unit, such as `"0.5em"`, the two methods raise an error.
+They scale the current value of each option, which is the default unless `tab_options()` has set it. The values must be in pixels. If one of these options was set in another unit, such as `"0.5em"`, the method that scales it raises an error.
 
 ### A table outline
 
