@@ -407,8 +407,17 @@ gt_missing = GT(readings, rowname_col="missing_vals")
 for i, mode in enumerate(modes):
     gt_missing = (
         gt_missing
-        .fmt_nanoplot(columns="line", rows=[i], missing_vals=mode)
-        .fmt_nanoplot(columns="bar", rows=[i], plot_type="bar", missing_vals=mode)
+        .fmt_nanoplot(
+            columns="line",
+            rows=[i],
+            missing_vals=mode,
+        )
+        .fmt_nanoplot(
+            columns="bar",
+            rows=[i],
+            plot_type="bar",
+            missing_vals=mode,
+        )
     )
 
 gt_missing.cols_label(line="Line plot", bar="Bar plot")
