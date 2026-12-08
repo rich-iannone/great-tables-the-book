@@ -170,7 +170,11 @@ They scale the current value of each option, which is the default unless `tab_op
 A table has borders at the top and bottom, and none at the sides. `opt_table_outline()` draws a border on all four sides. Its `style=`, `width=`, and `color=` default to a solid, 3-pixel, light gray line:
 
 ```{python}
-films_table.opt_table_outline(style="solid", width="2px", color="#1F3A5F")
+films_table.opt_table_outline(
+    style="solid",
+    width="2px",
+    color="#1F3A5F",
+)
 ```
 
 `style="none"` removes all four borders.
