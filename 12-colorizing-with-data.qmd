@@ -129,7 +129,7 @@ A symmetric domain shows the size of each change fairly, with a loss of 2% as st
 
 ## Coloring across rows
 
-By default, the domain comes from each column. With `direction="row"`, it comes from each row instead, and each row is colored on its own scale. This is for tables where each row measures something different. Here each row of the `illness` dataset is a lab test of one patient, over seven days in the hospital, and the tests have different units:
+By default, the domain comes from each column. With `direction="row"`, it comes from each row instead, and each row is colored on its own scale. This is for tables where each row measures something different. In the `illness` dataset, each row is one lab test of a single patient over seven days in the hospital, and the tests have different units:
 
 ```{python}
 days = [f"day_{d}" for d in range(3, 10)]
