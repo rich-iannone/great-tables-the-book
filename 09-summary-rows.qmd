@@ -76,13 +76,15 @@ Some other things to know about the summary values:
 
 ```{python}
 pops = ["population_2001", "population_2011", "population_2021"]
+divisions = ["Halton", "Peel", "Lennox and Addington"]
 
 towns = (
     data.pl.towny
-    .filter(pl.col("census_div").is_in(["Halton", "Peel", "Lennox and Addington"]))
+    .filter(pl.col("census_div").is_in(divisions))
     .select("census_div", "name", *pops)
     .sort("census_div", "name")
 )
+pop_sum = pl.col(pops).sum()
 
 (
     GT(towns, rowname_col="name", groupname_col="census_div")
@@ -90,9 +92,16 @@ towns = (
     .tab_stubhead(label="Municipality")
     .tab_spanner(label="Population", columns=pops)
     .fmt_integer(columns=pops)
-    .summary_rows(fns={"Total": pl.col(pops).sum()}, fmt=vals.fmt_integer)
-    .grand_summary_rows(fns={"All three": pl.col(pops).sum()}, fmt=vals.fmt_integer)
-    .cols_label(population_2001="2001", population_2011="2011", population_2021="2021")
+    .summary_rows(fns={"Total": pop_sum}, fmt=vals.fmt_integer)
+    .grand_summary_rows(
+        fns={"All three": pop_sum},
+        fmt=vals.fmt_integer,
+    )
+    .cols_label(
+        population_2001="2001",
+        population_2011="2011",
+        population_2021="2021",
+    )
 )
 ```
 
