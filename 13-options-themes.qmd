@@ -279,7 +279,7 @@ A table has one theme at a time. Calling `opt_theme()` with another theme replac
 
 ### Themes from brand.yml
 
-[brand.yml](https://posit-dev.github.io/brand-yml/) is a file format for an organization's colors and fonts, which Quarto and Shiny also read. `Theme.from_brand()` makes a theme from such a file. It needs the `brand_yml` package, which is installed with `pip install great_tables[brand]`. Take this `_brand.yml` file:
+[brand.yml](https://posit-dev.github.io/brand-yml/) is a file format for an organization's colors and fonts, which Quarto and Shiny also read. `Theme.from_brand()` makes a theme from such a file. It needs the `brand_yml` package, which is installed with `pip install great_tables[brand]`. Here is a `_brand.yml` file:
 
 ```yaml
 color:
