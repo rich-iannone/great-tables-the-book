@@ -180,7 +180,9 @@ The `md()` helper turns `**gtcars**` into bold text and the backticks into code 
     GT(gtcars_mini)
     .tab_header(
         title=html("Data listing from <strong>gtcars</strong>"),
-        subtitle=html("From <span style='color:red;'>gtcars</span>")
+        subtitle=html(
+            "From <span style='color:red;'>gtcars</span>"
+        )
     )
 )
 ```
