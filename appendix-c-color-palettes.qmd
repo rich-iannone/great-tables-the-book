@@ -195,34 +195,41 @@ forms_df = pl.DataFrame({
 )
 ```
 
-## Using the `reverse` parameter
-
-Flip any palette direction with `reverse=True`:
-
-```python
-.data_color(columns="value", palette="Blues", reverse=True)
+```{python}
+#| echo: false
+n_names = len(COLOR_NAME_TO_HEX)
 ```
 
-This is useful when lower values should appear darker (e.g., depth, deficit).
+There are `{python} n_names` color names. They're the CSS color names, the X11 names with a number from 1 to 4 for four shades, from light to dark (like `"steelblue1"` to `"steelblue4"`), the grays from `"gray0"` (black) to `"gray100"` (white), and `"transparent"`. Most of the names with `"gray"` can also be spelled with `"grey"`, as in `"lightgrey"`. `rgb()`, `rgba()`, `hsl()`, and `hsla()` take commas between their values or spaces with a `/` before the alpha, as in CSS.
 
-Here is an example showing the effect of reversing a palette:
+The same forms work for `na_color=`, whose default is `"#808080"`.
+
+Four names have one color in CSS and another in X11. **Great Tables** uses three of the X11 colors and the CSS green:
 
 ```{python}
-random.seed(21)
-rev_values = random.sample(range(10, 100), 6)
-
-rev_df = pl.DataFrame({
-    "label": ["A", "B", "C", "D", "E", "F"],
-    "Blues": rev_values,
-    "Blues (reversed)": rev_values,
+#| echo: false
+clashes = pl.DataFrame({
+    "name": ["gray", "green", "maroon", "purple"],
+    "great_tables": [
+        COLOR_NAME_TO_HEX[n]
+        for n in ["gray", "green", "maroon", "purple"]
+    ],
+    "css": ["#808080", "#008000", "#800000", "#800080"],
+    "x11": ["#BEBEBE", "#00FF00", "#B03060", "#A020F0"],
 })
 
 (
-    GT(rev_df, rowname_col="label")
-    .data_color(columns="Blues", palette="Blues")
-    .data_color(columns="Blues (reversed)", palette="Blues", reverse=True)
-    .tab_header(title="Effect of reverse=True", subtitle="Same data, same palette, opposite direction")
-    .tab_stubhead(label="")
+    color_cells(
+        GT(clashes, rowname_col="name"),
+        ["great_tables", "css", "x11"],
+    )
+    .cols_label(
+        great_tables="Great Tables", css="CSS", x11="X11"
+    )
+    .cols_align(align="left")
+    .tab_style(style=MONO, locations=[
+        loc.stub(), loc.body()
+    ])
 )
 ```
 
