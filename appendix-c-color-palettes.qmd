@@ -2,7 +2,7 @@
 jupyter: great-tables-book
 ---
 
-# Color palettes {#sec-appendix-palettes}
+# Color palettes reference {#sec-appendix-palettes}
 
 ```{python}
 #| echo: false
