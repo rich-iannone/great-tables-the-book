@@ -181,7 +181,10 @@ pizzas = (
     GT(pizzas, rowname_col="name")
     .fmt_integer(columns="sold")
     .cols_label(type="Type", sold="Pizzas sold")
-    .data_color(columns="type", palette=["#E5C494", "#FC8D62", "#8DA0CB"])
+    .data_color(
+        columns="type",
+        palette=["#E5C494", "#FC8D62", "#8DA0CB"],
+    )
 )
 ```
 
