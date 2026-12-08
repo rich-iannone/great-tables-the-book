@@ -34,16 +34,7 @@ The examples use real datasets and show when and why to use a method, as well as
 
 ## How the book is organized
 
-The book has six parts:
-
-- **Getting Started** introduces **Great Tables** (@sec-introduction) and the parts of a table (@sec-table-components).
-- **Formatting Data** covers numbers (@sec-formatting-numbers), dates and times (@sec-formatting-dates-text), text and special values (@sec-formatting-text), and replacing and transforming values (@sec-substitution-transformation).
-- **Table Structure** covers columns (@sec-modifying-columns), the stub and row groups (@sec-row-groups), summary rows (@sec-summary-rows), and footnotes and source notes (@sec-source-notes).
-- **Styling and Presentation** covers styles (@sec-styling), colors from data (@sec-colorizing), options and themes (@sec-options-themes), and nanoplots (@sec-nanoplots).
-- **Interactive Tables** covers interactive tables (@sec-interactive-tables) and their use in notebooks and apps and with large data (@sec-interactive-apps).
-- **Output and the Ecosystem** covers output formats (@sec-output-formats) and how **Great Tables** works with the rest of Python (@sec-python-ecosystem).
-
-The appendices are for reference. They list the date and time styles (@sec-appendix-datetime), the units notation (@sec-appendix-units), the color palettes (@sec-appendix-palettes), the built-in datasets (@sec-appendix-datasets), and the functions and methods of **Great Tables** (@sec-appendix-api).
+The book has six parts: Getting Started, Formatting Data, Table Structure, Styling and Presentation, Interactive Tables, and Output and the Ecosystem. Five appendices follow for reference. The end of @sec-introduction describes what each chapter covers.
 
 ## Who this book is for
 
