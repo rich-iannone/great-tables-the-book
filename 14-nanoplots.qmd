@@ -28,7 +28,11 @@ largest = (
     data.pl.towny
     .sort("population_2021", descending=True)
     .head(8)
-    .select("name", pl.concat_list(pop_cols).alias("trend"), "population_2021")
+    .select(
+        "name",
+        pl.concat_list(pop_cols).alias("trend"),
+        "population_2021",
+    )
 )
 
 largest.head(2)
@@ -42,7 +46,9 @@ Each value in `trend` is a list of six populations. Passing that column to `fmt_
     .fmt_nanoplot(columns="trend")
     .fmt_integer(columns="population_2021")
     .cols_label(trend="1996 to 2021", population_2021="2021")
-    .tab_header(title="The eight largest municipalities in Ontario")
+    .tab_header(
+        title="The eight largest municipalities in Ontario",
+    )
 )
 ```
 
