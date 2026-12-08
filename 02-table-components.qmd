@@ -67,7 +67,7 @@ GT(
 )
 ```
 
-Let's use the `exibble` dataset for the next few examples. The most basic thing to do is to pass the dataset to `GT()` and nothing else:
+The next few examples use the `exibble` dataset. The simplest table comes from passing the data to `GT()` and nothing else:
 
 ```{python}
 exibble = data.pl.exibble
