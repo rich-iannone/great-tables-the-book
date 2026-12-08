@@ -255,6 +255,17 @@ duration_styles = ["narrow", "wide", "colon-sep", "iso"]
 duration_demo = pl.DataFrame(
     {style: minutes for style in duration_styles}
 )
+
+duration_table = GT(duration_demo)
+
+for style in duration_styles:
+    duration_table = duration_table.fmt_duration(
+        columns=style,
+        input_units="minutes",
+        duration_style=style,
+    )
+
+duration_table
 ```
 
 - **narrow** (the default) uses one-letter units: "2h 15m".
