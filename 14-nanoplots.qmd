@@ -186,9 +186,9 @@ fall_2008 = (
 )
 ```
 
-The gaps between points are wider over weekends and holidays, when the market was closed. Note how the struct is built. The `agg()` call collects the dates and the closing values into two separate lists, and `pl.struct()` combines them afterward. Building the struct inside `agg()` gives a list of structs instead, which `fmt_nanoplot()` doesn't accept.
+The gaps between points are wider over weekends and holidays, when the market was closed. The struct is built in two steps. The `agg()` call collects the dates and the closing values into two separate lists, and `pl.struct()` combines them afterward. Building the struct inside `agg()` gives a list of structs instead, which `fmt_nanoplot()` doesn't accept.
 
-The x values only affect line plots. Bar plots and box plots ignore them.
+Only line plots use x values. Box plots ignore them, and a bar plot raises an error when its cells have them.
 
 ### One value per cell
 
