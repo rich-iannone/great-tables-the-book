@@ -27,7 +27,11 @@ None of these methods change the data. A column keeps its name in the DataFrame,
 @sec-table-components introduced `cols_label()`, which replaces column names written for code with labels written for readers:
 
 ```{python}
-gtcars_mini = data.pl.gtcars.select("mfr", "model", "year", "hp", "mpg_c", "msrp").head(5)
+gtcars_mini = (
+    data.pl.gtcars
+    .select("mfr", "model", "year", "hp", "mpg_c", "msrp")
+    .head(5)
+)
 
 (
     GT(gtcars_mini)
