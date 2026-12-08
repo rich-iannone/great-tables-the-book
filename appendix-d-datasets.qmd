@@ -510,16 +510,35 @@ columns_table("reactions", [
 ])
 ```
 
-**Columns**: `latitude`, `month`, `tst` (true solar time), `sza` (solar zenith angle)
-**Rows**: ~800+
-**Use cases**: Heatmap-style data coloring, pivoted tables, scientific data
+## `sp500` {#sec-data-sp500}
 
-## `pizzaplace`
-
-A year's worth of pizza sales data from a fictional pizza restaurant.
+`sp500` has the daily prices of the S&P 500 index for `{python} F["sp_days"]` trading days, from `{python} F["sp_first"]` to `{python} F["sp_last"]`. The rows run from the newest day to the oldest. Tables made from it usually take a span of days, or sum it up by month or by year. The prices suit `fmt_currency()`, the volumes read well with `fmt_number(compact=True)`, and a month of closing prices makes a nanoplot.
 
 ```{python}
-GT(pl.from_pandas(pizzaplace).head(5)).tab_header(title="pizzaplace")
+#| echo: false
+columns_table("sp500", [
+    ("date", "The trading day"),
+    ("open high low close", "The opening, highest, lowest, "
+     "and closing prices"),
+    ("volume", "The volume traded"),
+    ("adj_close", "The closing price adjusted for dividends "
+     "and splits"),
+])
+```
+
+## `sza` {#sec-data-sza}
+
+`sza` has the solar zenith angle, the angle between the sun and the point straight overhead, at four latitudes in the northern hemisphere. The angles are for the first day of each month, every half hour from 4:00 to 12:00 in true solar time. The afternoon is the mirror of the morning. The data comes in a long form, so it's a dataset for pivoting: with the times as columns, `data_color()` shows the sun climbing through the day and the year. The latitudes, months, and times are text.
+
+```{python}
+#| echo: false
+columns_table("sza", [
+    ("latitude", "The latitude in degrees, as text like `20`"),
+    ("month", "The month, as text like `jan`"),
+    ("tst", "The true solar time, as text like `0430`"),
+    ("sza", "The solar zenith angle in degrees. Missing before "
+     "sunrise"),
+])
 ```
 
 **Columns**: `id`, `date`, `time`, `name`, `size`, `type`, `price`
