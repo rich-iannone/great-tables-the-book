@@ -257,7 +257,10 @@ years = (
     .with_columns(pl.col("date").str.to_date())
     .filter(pl.col("date").dt.year().is_between(2016, 2025))
     .sort("date")
-    .group_by(year=pl.col("date").dt.year(), maintain_order=True)
+    .group_by(
+        year=pl.col("date").dt.year(),
+        maintain_order=True,
+    )
     .agg(
         open=pl.col("open").first(),
         high=pl.col("high").max(),
@@ -266,34 +269,56 @@ years = (
     )
     .with_columns(change=pl.col("close") / pl.col("open") - 1)
 )
+prices = ["open", "high", "low", "close"]
+year = pl.col("year")
+method = md(
+    "Computed from the daily prices in the `sp500` dataset "
+    "of **Great Tables**."
+)
 
 (
     GT(years, rowname_col="year")
-    .tab_header(title="S&P 500 by year", subtitle="Index points, 2016 to 2025")
-    .fmt_number(columns=["open", "high", "low", "close"], decimals=2)
+    .tab_header(
+        title="S&P 500 by year",
+        subtitle="Index points, 2016 to 2025",
+    )
+    .fmt_number(columns=prices, decimals=2)
     .fmt_percent(columns="change", decimals=1, force_sign=True)
-    .cols_label(open="Open", high="High", low="Low", close="Close", change="Change")
+    .cols_label(
+        open="Open",
+        high="High",
+        low="Low",
+        close="Close",
+        change="Change",
+    )
     .tab_footnote(
-        "From the open on the first trading day to the close on the last.",
+        "From the open on the first trading day to the close "
+        "on the last.",
         locations=loc.column_labels(columns="change"),
     )
     .tab_footnote(
         "Reached on March 23, 2020.",
-        locations=loc.body(columns="low", rows=pl.col("year") == 2020),
+        locations=loc.body(columns="low", rows=year == 2020),
     )
     .tab_footnote(
         "Reached on April 7, 2025.",
-        locations=loc.body(columns="low", rows=pl.col("year") == 2025),
+        locations=loc.body(columns="low", rows=year == 2025),
     )
     .tab_footnote(
         "The index fell in these years.",
         locations=loc.stub(rows=pl.col("change") < 0),
         placement="right",
     )
-    .tab_source_note(md("Computed from the daily prices in the `sp500` dataset of **Great Tables**."))
-    .tab_source_note("The high and low are the highest and lowest prices during each year.")
+    .tab_source_note(method)
+    .tab_source_note(
+        "The high and low are the highest and lowest prices "
+        "during each year."
+    )
     .opt_footnote_marks("standard")
-    .tab_style(style=style.text(color="#666666"), locations=loc.source_notes())
+    .tab_style(
+        style=style.text(color="#666666"),
+        locations=loc.source_notes(),
+    )
 )
 ```
 
