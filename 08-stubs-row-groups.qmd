@@ -63,7 +63,7 @@ doses = pl.DataFrame({
 
 ## Hierarchical stubs
 
-A stub can have more than one column. Passing a list of columns to `rowname_col=` makes a *hierarchical* stub. The last column holds the row labels, and the columns before it are outer levels, given from the outermost in. When neighboring rows have the same value in an outer level, the value is shown once, in a cell that spans those rows.
+A stub can have more than one column. Passing a list of columns to `rowname_col=` makes a *hierarchical* stub. The last column holds the row labels, and the columns before it are the outer levels, starting with the outermost. When neighboring rows have the same value in an outer level, the value is shown once, in a cell that spans those rows.
 
 Quarterly results are a good fit, since each quarter belongs to a year. This table uses daily prices from `sp500` to find the open, high, low, and close of the S&P 500 index in each quarter of 2024 and 2025:
 
