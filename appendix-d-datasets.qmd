@@ -6,9 +6,13 @@ jupyter: great-tables-book
 
 ```{python}
 #| echo: false
-from great_tables import GT
-from great_tables.data import countrypops, sza, gtcars, sp500, pizzaplace, exibble, towny, metro, peeps, films, reactions, photolysis, nuclides, constants, illness, gibraltar
+import math
+import textwrap
+import warnings
+
 import polars as pl
+from great_tables import GT, data, loc, style
+
 ```
 
 **Great Tables** ships with several built-in datasets for learning and experimentation. All datasets are available as Pandas DataFrames from `great_tables.data`. This appendix documents each one.
