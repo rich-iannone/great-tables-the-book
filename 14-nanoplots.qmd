@@ -459,9 +459,9 @@ Seven months of 2006 stay inside the band, but only three months of 2009 and two
 
 By default the data values of a nanoplot appear only when the pointer is over the plot. This keeps the plots clean, but it only works in a web browser. In a PNG image or a PDF there's no pointer, so readers see the shape of each plot and no values at all.
 
-Setting `interactive_data_values=False` in `nanoplot_options()` writes the values on the plot all the time. This works well for plots of single values, where there's one label per plot. It works badly for plots with many values, where the labels crowd each other.
+Setting `interactive_data_values=False` in `nanoplot_options()` writes the values on the plot all the time. This works well for plots of single values, where there's one label per plot. For plots with many values, the labels crowd each other.
 
-The labels use the same compact format as the hover values, which for the population changes would give labels like `314` and `−13.0`. The `y_val_fmt_fn=` option takes a function that formats each value instead:
+The labels use the same compact format as the hover values, which for the population changes would give labels like `314` and `−13.4`. The `y_val_fmt_fn=` option takes a function that formats each value instead:
 
 ```{python}
 (
