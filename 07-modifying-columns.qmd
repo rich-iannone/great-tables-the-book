@@ -540,6 +540,7 @@ large_places = (
         "density_2021",
     )
 )
+pop_label = html("Population<br>(change since 2016)")
 
 (
     GT(large_places, rowname_col="name")
