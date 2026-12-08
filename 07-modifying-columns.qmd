@@ -521,7 +521,7 @@ A count of zero is shown as "0" without a percentage, since "0 (0.0%)" says noth
 
 ## Adding columns
 
-**gt** has a `cols_add()` function for adding columns to a table. **Great Tables** leaves this to the DataFrame. Add the column with Polars before making the table, as the percentages were computed in the last example with `with_columns()`. Then format, label, and place it like any other column.
+The R package **gt** has a `cols_add()` function for adding columns to a table. **Great Tables** leaves this to the DataFrame. Add the column with Polars before making the table, as the percentages were computed in the last example with `with_columns()`. Then format, label, and place it like any other column.
 
 ## Putting it all together
 
