@@ -86,15 +86,22 @@ quarters = (
     )
     .with_columns(change=pl.col("close") / pl.col("open") - 1)
 )
+prices = ["open", "high", "low", "close"]
 
 (
     GT(quarters, rowname_col=["year", "quarter"])
     .tab_header(title="S&P 500 by quarter")
     .tab_stubhead(label=["Year", "Quarter"])
     .fmt_integer(columns=stub(1), pattern="Q{x}")
-    .fmt_number(columns=["open", "high", "low", "close"], decimals=2)
+    .fmt_number(columns=prices, decimals=2)
     .fmt_percent(columns="change", decimals=1, force_sign=True)
-    .cols_label(open="Open", high="High", low="Low", close="Close", change="Change")
+    .cols_label(
+        open="Open",
+        high="High",
+        low="Low",
+        close="Close",
+        change="Change",
+    )
 )
 ```
 
