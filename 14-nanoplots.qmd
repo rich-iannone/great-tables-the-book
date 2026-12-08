@@ -543,7 +543,7 @@ last_point = nanoplot_options(
 )
 ```
 
-The list has to be the same length as every row's values, or Great Tables raises an error. That makes this kind of option suited to columns where every row has the same number of values, like the six censuses here.
+The list has to be the same length as every row's values, or Great Tables raises an error. So these options suit columns where every row has the same number of values, like the six censuses here.
 
 The `plot_height=` argument of `fmt_nanoplot()` sets the height of the plots. It's `"2em"` by default, so the plots grow with the table's font size. The plots keep their proportions as the height changes, so a taller plot is also a wider one.
 
