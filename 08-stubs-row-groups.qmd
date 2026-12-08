@@ -154,7 +154,7 @@ top = pl.col("level") == 0
 
 The `level` column says how far each row should be indented. It's hidden, but the Polars expressions in `rows=` can still use it. Keeping the level in the data like this means the table code doesn't need to list the rows by name.
 
-`indent=` takes a level from 0 (no indent) to 5. It can also be `"increase"`, the default, or `"decrease"`, which move the rows one level from where they are. Calling `tab_stub_indent(rows=["Fire"])` twice would indent that row by two levels. Indentation is also kept in LaTeX output. With a hierarchical stub, it's applied to the column of row labels.
+`indent=` takes a level from 0 (no indent) to 5. A level outside that range is clamped to it. `indent=` can also be `"increase"`, the default, or `"decrease"`, which add or remove one level from each row's current indent. Calling `tab_stub_indent(rows=["Fire"])` twice would indent that row by two levels. Indentation is also kept in LaTeX output. With a hierarchical stub, it's applied to the column of row labels.
 
 ## Row groups
 
