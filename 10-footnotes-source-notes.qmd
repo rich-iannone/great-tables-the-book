@@ -325,7 +325,7 @@ method = md(
 A few things are worth noting:
 
 - The change is computed from the year's open and close, so the column label's footnote says so. Without it, a reader might take it for the change from one year's close to the next.
-- The lows of 2020 and 2025 are marked with their dates. The dates came from the data, as the days of the lowest price in each year.
+- The lows of 2020 and 2025 are marked with their dates. The dates are the days with the lowest price in each year, found in the data.
 - The years in which the index fell, 2018 and 2022, share one note, with marks on their row labels. The rows are chosen with an expression on the `change` column, and `placement="right"` puts the marks after the years.
 - The source notes are in gray, so the footnotes stand out more than the notes about the method.
 
