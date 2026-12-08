@@ -52,7 +52,7 @@ Each value in `trend` is a list of six populations. Passing that column to `fmt_
 )
 ```
 
-Each plot is made of three layers: a line through the values, a point at each value, and a shaded area under the line. Most rows rise steadily. Mississauga stands out because it grew, levelled off, and then fell slightly in 2021.
+Each plot is made of three layers: a line through the values, a point at each value, and a shaded area under the line. Most rows rise steadily. Mississauga stands out because it grew, leveled off, and then fell slightly in 2021.
 
 In HTML output the plots respond to the mouse. Moving the pointer over a point shows its value next to a vertical guide line. Moving it to the left edge of a plot shows the highest and lowest values in that plot. These values are written in a compact form, so Toronto's 2021 population appears as 2.79M.
 
