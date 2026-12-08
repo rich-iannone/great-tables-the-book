@@ -65,8 +65,8 @@ lab_results = pl.DataFrame({
     GT(lab_results, rowname_col="test")
     .fmt_number(columns="result", decimals=1)
     .sub_missing(columns="result", missing_text="Pending")
-    .sub_missing(columns="reference_range", missing_text="Not set")
-    .cols_label(result="Result", reference_range="Reference range")
+    .sub_missing(columns="ref_range", missing_text="Not set")
+    .cols_label(result="Result", ref_range="Reference range")
 )
 ```
 
