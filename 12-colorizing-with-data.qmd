@@ -195,7 +195,7 @@ The order of first appearance depends on how the data is sorted, so the same typ
 - A Polars `Enum` holds its levels in a set order, and `data_color()` uses it.
 - A pandas `Categorical` with `ordered=True` does the same.
 
-The levels of an ordered type are used even when some of them don't appear in the column. Here the ten best-selling pizzas, counted separately for each size, are colored by size, with the sizes in an `Enum`:
+The levels of an ordered type are used even when some of them don't appear in the column. Here the pizzas are counted by name and size, and the ten best sellers are colored by size, with the sizes in an `Enum`:
 
 ```{python}
 sizes = pl.Enum(["S", "M", "L", "XL", "XXL"])
