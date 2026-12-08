@@ -47,7 +47,7 @@ films_table = (
         countries_of_origin="Countries",
         run_time="Run time",
     )
-    .tab_source_note(source_note="Countries are given as ISO 3166 codes.")
+    .tab_source_note("Countries are given as ISO 3166 codes.")
 )
 
 films_table
