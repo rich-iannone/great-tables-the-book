@@ -468,7 +468,10 @@ talks = pl.DataFrame({
 
 (
     GT(talks, rowname_col="time")
-    .tab_header(title="Session 2: Tables in practice", subtitle="Room B, Thursday morning")
+    .tab_header(
+        title="Session 2: Tables in practice",
+        subtitle="Room B, Thursday morning",
+    )
     .fmt_flag(columns="country")
     .fmt_markdown(columns="title")
     .fmt_icon(columns="format", fill_color="steelblue")
