@@ -36,17 +36,18 @@ def notation_table(rows):
 
 This appendix lists every part of the units notation, the short way of writing units of measure that **Great Tables** reads. @sec-formatting-text introduces it, and @sec-modifying-columns uses it in column labels. The outputs in the tables were made by **Great Tables** when this book was built, so they're what the installed version gives.
 
-## Basic syntax
+## Where the notation is read
 
-Units notation converts text patterns into properly typeset scientific and physical units.
+The notation is read in these places:
 
-| Input | Output | Description |
-|---|---|---|
-| `"m"` | m | Plain text (no transformation) |
-| `"m/s"` | m/s | Division |
-| `"m s^-1"` | m s⁻¹ | Negative exponent (superscript) |
-| `"m^2"` | m² | Positive exponent |
-| `"E_h"` | E_h (subscript h) | Subscript |
+| Where | How | HTML | LaTeX |
+|---|---|---|---|
+| The cells of a column | `fmt_units()` | Yes | Yes |
+| Column labels | A string with units in `{{ }}`, in `cols_label()` | Yes | Yes |
+| Spanner labels | A string with units in `{{ }}`, in `tab_spanner()` | Yes | Yes |
+| Text made with `md()` or `html()` | Units in `{{ }}` | Yes | No |
+| Cells formatted with `fmt_markdown()` | Units in `{{ }}` | Yes | No |
+| Anywhere else | `define_units()` | `.to_html()` | `.to_latex()` |
 
 Here is a table that renders basic units notation using `fmt_units()`:
 
