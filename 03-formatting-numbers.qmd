@@ -677,15 +677,16 @@ This table ranks the ten most populous countries in 2025. It shows each country'
 
 ```{python}
 countrypops = data.pl.countrypops
-total_2025 = countrypops.filter(pl.col("year") == 2025)["population"].sum()
+countries_2025 = countrypops.filter(pl.col("year") == 2025)
+total_2025 = countries_2025["population"].sum()
+n_countries = countries_2025.height
 
 pop_2015 = countrypops.filter(pl.col("year") == 2015).select(
     "country_code_3", pop_2015="population"
 )
 
 largest = (
-    countrypops
-    .filter(pl.col("year") == 2025)
+    countries_2025
     .join(pop_2015, on="country_code_3")
     .sort("population", descending=True)
     .head(10)
@@ -699,13 +700,18 @@ largest = (
     )
 )
 
-total_text = vals.fmt_number([total_2025], compact=True, n_sigfig=3)[0]
+total_text = vals.fmt_number(
+    [total_2025], compact=True, n_sigfig=3
+)[0]
 
 (
     GT(largest, rowname_col="country_name")
     .tab_header(
         title="The ten most populous countries in 2025",
-        subtitle=f"Compared with the {total_text} people in all 215 countries in the data",
+        subtitle=(
+            f"Compared with the {total_text} people in all "
+            f"{n_countries} countries in the data"
+        ),
     )
     .fmt_integer(columns="rank")
     .fmt_number(columns="population", scale_by=1 / 1e6, decimals=1)
