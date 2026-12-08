@@ -432,7 +432,12 @@ This table lists the talks in one session of a conference. It uses flags for eac
 ```{python}
 talks = pl.DataFrame({
     "time": ["09:00", "09:30", "10:00", "10:30"],
-    "speaker": ["Ana Ruiz", "Kofi Mensah", "Mei Lin", "Lukas Berg"],
+    "speaker": [
+        "Ana Ruiz",
+        "Kofi Mensah",
+        "Mei Lin",
+        "Lukas Berg",
+    ],
     "country": ["ES", "GH", "TW", "AT"],
     "title": [
         "Tables that *explain* themselves",
