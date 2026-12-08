@@ -97,7 +97,7 @@ As a reminder, units are separated by spaces, `^` makes an exponent, `_` makes a
 
 ### `cols_label_with()`
 
-`cols_label_with()` makes labels with a function. The function gets each column's name and returns its label. This turns every snake_case name in a table into a readable label at once:
+`cols_label_with()` makes labels with a function. The function gets each column's current label, which is its name until a label is set, and returns a new label. This turns every snake_case name in a table into a readable label at once:
 
 ```{python}
 (
