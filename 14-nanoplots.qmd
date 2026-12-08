@@ -556,7 +556,10 @@ The `alt=` argument replaces the summary. A string applies to every plot in the 
 ```{python}
 gt_alt = (
     GT(largest.head(2), rowname_col="name")
-    .fmt_nanoplot(columns="trend", alt="Population at each census, 1996 to 2021. {x}")
+    .fmt_nanoplot(
+        columns="trend",
+        alt="Population at each census, 1996 to 2021. {x}",
+    )
 )
 
 gt_alt
