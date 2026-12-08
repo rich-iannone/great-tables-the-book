@@ -66,19 +66,16 @@ def columns_table(name, specs):
     )
 ```
 
-**Great Tables** ships with several built-in datasets for learning and experimentation. All datasets are available as Pandas DataFrames from `great_tables.data`. This appendix documents each one.
+This appendix describes the 16 datasets that come with **Great Tables**, the ways of loading them, and two older datasets that are deprecated. The row counts, types, and missing values in the tables were taken from the datasets when this book was built.
 
-## Importing datasets
+## Loading a dataset
 
-```python
-from great_tables.data import exibble, gtcars, countrypops
-import polars as pl
+The datasets are in `great_tables.data`. `data.pl` gives each one as a Polars DataFrame, and `data.pd` gives it as a Pandas DataFrame:
 
-# Use directly as Pandas
-GT(exibble)
+```{python}
+from great_tables import data
 
-# Convert to Polars
-pl.from_pandas(gtcars)
+data.pl.towny.shape
 ```
 
 ## `exibble`
