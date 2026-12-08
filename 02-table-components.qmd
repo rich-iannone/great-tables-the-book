@@ -282,7 +282,7 @@ exibble_narrow = exibble.head(3)
 )
 ```
 
-"Numbers and Text" sits on the second level, over "Numeric Values" and "Text Values". We gave those two spanners explicit IDs so the fourth call could refer to them with `spanners=`. Giving the same columns to `columns=` would have had the same result. A spanner's ID defaults to its label, but an explicit ID is easier to refer to when the label is long or contains markup. The `level=` argument places a spanner on a particular level, with `0` just above the column labels.
+"Numbers and Text" sits on the second level, over "Numeric Values" and "Text Values". The `currency` column has moved next to `num`, because of `gather=True`. We gave those two spanners explicit IDs so the fourth call could refer to them with `spanners=`. Giving the same columns to `columns=` would have had the same result. A spanner's ID defaults to its label, but an explicit ID is easier to refer to when the label is long or contains markup. The `level=` argument places a spanner on a particular level, with `0` just above the column labels.
 
 ### `tab_spanner_delim()`
 
