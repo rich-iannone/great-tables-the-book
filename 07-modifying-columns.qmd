@@ -353,13 +353,20 @@ Columns can also be put in order in Polars, with `select()`, before the table is
 `cols_hide()` removes columns from the display. The data is still there, so a hidden column can still be used by other methods. Here the country of origin decides which rows are bold, but it isn't shown:
 
 ```{python}
+cars = (
+    data.pl.gtcars
+    .select("mfr", "model", "ctry_origin", "hp", "msrp")
+    .head(8)
+)
+is_italian = pl.col("ctry_origin") == "Italy"
+
 (
-    GT(data.pl.gtcars.select("mfr", "model", "ctry_origin", "hp", "msrp").head(8), rowname_col="model")
+    GT(cars, rowname_col="model")
     .fmt_integer(columns="hp")
     .fmt_currency(columns="msrp", decimals=0)
     .tab_style(
         style=style.text(weight="bold"),
-        locations=loc.body(rows=pl.col("ctry_origin") == "Italy"),
+        locations=loc.body(rows=is_italian),
     )
     .cols_hide(columns="ctry_origin")
     .cols_label(mfr="Manufacturer", hp="HP", msrp="MSRP")
@@ -415,7 +422,10 @@ books = pl.DataFrame({
 
 (
     GT(books)
-    .cols_merge(columns=["title", "subtitle"], pattern="{0}<<: {1}>>")
+    .cols_merge(
+        columns=["title", "subtitle"],
+        pattern="{0}<<: {1}>>",
+    )
     .cols_merge(columns=["author", "year"], pattern="{0} ({1})")
     .cols_label(title="Title", author="Author")
 )
