@@ -166,7 +166,7 @@ The first call capitalizes every spanner label. The second is limited to the den
 
 ### `cols_width()`
 
-By default, each column is as wide as its content needs. `cols_width()` sets widths yourself, in pixels or as percentages. It takes a dictionary or keyword arguments, and each width is a string like `"120px"` or `"20%"`. The `px()` and `pct()` helpers make the same strings, so `px(120)` is `"120px"`.
+By default, each column is as wide as its content needs. `cols_width()` sets widths yourself, in pixels or as percentages. It takes a dictionary or keyword arguments, and each width is usually a string like `"120px"` or `"20%"`. The `px()` and `pct()` helpers make the same strings, so `px(120)` is `"120px"`. A number on its own, as in `120` or `"120"`, is taken as pixels, and other CSS lengths, such as `"10em"`, work too. A width that isn't a length raises an error.
 
 ```{python}
 (
