@@ -124,9 +124,12 @@ Many formatting methods take a `locale=` argument, which sets conventions such a
 
 ```{python}
 (
-    GT(exibble, rowname_col="row", groupname_col="group", locale="fr")
+    GT(
+        exibble, rowname_col="row", groupname_col="group",
+        locale="fr"
+    )
     .fmt_number(columns=["num", "currency"])
-    .fmt_date(columns="date", date_style="wd_m_day_year")
+    .fmt_date(columns="date", date_style="yMMMEd")
 )
 ```
 
