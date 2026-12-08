@@ -356,7 +356,11 @@ Now the lines are drawn against one population scale. The three shrinking towns,
 ```{python}
 (
     GT(returns, rowname_col="year")
-    .fmt_nanoplot(columns="returns", plot_type="bar", autoscale=True)
+    .fmt_nanoplot(
+        columns="returns",
+        plot_type="bar",
+        autoscale=True,
+    )
     .cols_label(returns="Monthly returns (%)")
 )
 ```
