@@ -103,30 +103,7 @@ In the tables below, the colors of each palette are numbered in order. `reverse=
 
 ## Sequential palettes
 
-Sequential palettes map a range of values from low to high. Best for data that progresses in one direction.
-
-| Palette Name | Description | Best For |
-|---|---|---|
-| `"Blues"` | White to blue | General numeric |
-| `"Greens"` | White to green | Positive metrics |
-| `"Reds"` | White to red | Attention/warning |
-| `"Purples"` | White to purple | General numeric |
-| `"Oranges"` | White to orange | Moderate emphasis |
-| `"Greys"` / `"Grays"` | White to gray | Neutral, subtle |
-| `"YlOrRd"` | Yellow → orange → red | Heat, intensity |
-| `"YlOrBr"` | Yellow → orange → brown | Earth tones |
-| `"YlGn"` | Yellow → green | Natural, environmental |
-| `"YlGnBu"` | Yellow → green → blue | Multi-range |
-| `"BuGn"` | Blue → green | Cool tones |
-| `"BuPu"` | Blue → purple | Cool tones |
-| `"GnBu"` | Green → blue | Cool tones |
-| `"OrRd"` | Orange → red | Warm progression |
-| `"PuBu"` | Purple → blue | Cool tones |
-| `"PuBuGn"` | Purple → blue → green | Cool multi |
-| `"PuRd"` | Purple → red | Warm progression |
-| `"RdPu"` | Red → purple | Warm progression |
-
-The following table applies four sequential palettes to the same data so you can compare them side by side:
+The 18 sequential palettes of ColorBrewer run from a light color to a dark one. They suit values that go from low to high:
 
 ```{python}
 import random
