@@ -51,7 +51,11 @@ gtcars_mini = (
 The labels can also be given as a dictionary. That's necessary when a column name isn't a valid Python name, like `"2021 total"` or `"class"`, and it's handy when the labels come from somewhere else, like a file that describes the data:
 
 ```python
-labels = {"mfr": "Manufacturer", "model": "Model", "msrp": "MSRP"}
+labels = {
+    "mfr": "Manufacturer",
+    "model": "Model",
+    "msrp": "MSRP",
+}
 
 GT(gtcars_mini).cols_label(labels)
 ```
