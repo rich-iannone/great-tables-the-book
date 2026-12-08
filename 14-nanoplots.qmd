@@ -324,7 +324,7 @@ by_decade = (
 
 The box spans the middle half of the values, from the first quartile to the third, and the line inside it marks the median. The whiskers reach to the furthest values that lie within 1.5 times the box's length from the box. Values beyond the whiskers are drawn as separate points. When a row has fewer than 20 values, every value is also drawn as a faint point behind the box.
 
-Box plots always share one scale across the column, since the point of them is comparison. The median running time rises from 99 minutes in the 1940s to 120 minutes in the 2020s. Most of the outliers are long films on the right, but a few short films appear on the left, the shortest being 11 minutes long. In HTML output, hovering over a box shows the quartiles, the median, and the ends of the whiskers.
+Box plots always share one scale across the column, since the point of them is comparison. The median running time grows from 99 minutes in the 1940s to 120 minutes in the 2020s, with most of the rise after the 1960s. Most of the outliers are long films, on the right. A few short films appear on the left, and the shortest is 11 minutes long. In HTML output, hovering over a box shows the quartiles, the median, and the ends of the whiskers.
 
 ## Scales
 
