@@ -122,21 +122,29 @@ A hierarchical stub puts each level in its own column. Another way to show a hie
 ```{python}
 budget = pl.DataFrame({
     "item": [
-        "Revenue", "Property tax", "User fees", "Grants", "Provincial", "Federal",
+        "Revenue", "Property tax", "User fees", "Grants",
+        "Provincial", "Federal",
         "Expenses", "Police", "Fire", "Transit", "Roads",
     ],
     "level": [0, 1, 1, 1, 2, 2, 0, 1, 1, 1, 1],
-    "amount": [512.4, 318.0, 96.2, 98.2, 71.5, 26.7, 498.9, 142.3, 88.6, 171.4, 96.6],
+    "amount": [
+        512.4, 318.0, 96.2, 98.2, 71.5, 26.7,
+        498.9, 142.3, 88.6, 171.4, 96.6,
+    ],
 })
+top = pl.col("level") == 0
 
 (
     GT(budget, rowname_col="item")
-    .tab_header(title="Operating budget", subtitle="Millions of dollars")
+    .tab_header(
+        title="Operating budget",
+        subtitle="Millions of dollars",
+    )
     .tab_stub_indent(rows=pl.col("level") == 1, indent=1)
     .tab_stub_indent(rows=pl.col("level") == 2, indent=2)
     .tab_style(
         style=style.text(weight="bold"),
-        locations=[loc.stub(rows=pl.col("level") == 0), loc.body(rows=pl.col("level") == 0)],
+        locations=[loc.stub(rows=top), loc.body(rows=top)],
     )
     .fmt_number(columns="amount", decimals=1)
     .cols_hide(columns="level")
