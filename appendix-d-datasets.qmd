@@ -333,16 +333,47 @@ columns_table("gtcars", [
 ])
 ```
 
-**Columns**: `country_name`, `country_code_2`, `country_code_3`, `year`, `population`
-**Rows**: ~12,000+
-**Use cases**: Time series, population visualizations, flag formatting, filtering/grouping by country
+## `illness` {#sec-data-illness}
 
-## `sp500`
-
-Daily stock market data for the S&P 500 index.
+`illness` has `{python} F["il_tests"]` lab tests of a patient with yellow fever, made up for the dataset, from day `{python} F["il_first"]` to day `{python} F["il_last"]` of the illness. It's a wide table, with a column for each day, so the days can go under one spanner. The units are written in the units notation, for `fmt_units()`, and `cols_merge_range()` puts the bounds of each normal range together. The tests are named with short forms such as `WBC` (white blood cells) and `PLT` (platelets).
 
 ```{python}
-GT(pl.from_pandas(sp500).head(5)).tab_header(title="sp500")
+#| echo: false
+columns_table("illness", [
+    ("test", "The name of the test"),
+    ("units",
+     "The units of the results, in the units notation"),
+    (" ".join(day_cols), f"The results for days "
+     f"{F['il_first']} to {F['il_last']}. Missing when the "
+     "test wasn't done that day", "day_N"),
+    ("norm_l norm_u",
+     "The lower and upper bounds of the normal range"),
+])
+```
+
+## `metro` {#sec-data-metro}
+
+`metro` has the `{python} F["mt_stations"]` stations of the Paris Métro, with their lines, their connections to other kinds of transit, their locations, and the number of people who entered them in 2021. Most stations have no caption and no connections, so many values are missing. The lines and connections are lists separated by commas. **Great Tables** comes with an SVG logo for each line, in its `data/metro_images` folder, which `fmt_image()` can show in place of the names (@sec-formatting-text).
+
+```{python}
+#| echo: false
+columns_table("metro", [
+    ("name", "The name of the station"),
+    ("caption", "A place of interest near the station. "
+     "Missing when there's none"),
+    ("lines", "The Métro lines at the station"),
+    ("connect_rer", "The RER lines at the station"),
+    ("connect_tramway", "The tramway lines at the station"),
+    ("connect_transilien", "The Transilien lines at the "
+     "station"),
+    ("connect_other", "Other connections, such as main-line "
+     "trains or an airport shuttle"),
+    ("passengers", "The number of entries in 2021. Missing for "
+     "stations that opened later"),
+    ("latitude longitude", "The location, in decimal degrees"),
+    ("location", "The arrondissement or town, or a list of "
+     "them for a station on a border"),
+])
 ```
 
 **Columns**: `date`, `open`, `high`, `low`, `close`, `volume`, `adj_close`
