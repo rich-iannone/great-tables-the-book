@@ -263,11 +263,22 @@ The label of a column is aligned the same way as its values. Formatting doesn't 
 `cols_align()` changes the alignment of columns, and of their labels, to `"left"`, `"center"`, or `"right"`. Short codes are often easier to read when they're centered:
 
 ```{python}
+drive = (
+    data.pl.gtcars
+    .select("model", "year", "drivetrain", "trsmn", "hp")
+    .head(5)
+)
+
 (
-    GT(data.pl.gtcars.select("model", "year", "drivetrain", "trsmn", "hp").head(5), rowname_col="model")
+    GT(drive, rowname_col="model")
     .fmt_integer(columns="hp")
     .cols_align(align="center", columns=["drivetrain", "trsmn"])
-    .cols_label(year="Year", drivetrain="Drive", trsmn="Gearbox", hp="HP")
+    .cols_label(
+        year="Year",
+        drivetrain="Drive",
+        trsmn="Gearbox",
+        hp="HP",
+    )
 )
 ```
 
