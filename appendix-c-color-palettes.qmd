@@ -239,36 +239,37 @@ clashes = pl.DataFrame({
 
 `alpha=` gives every color of the palette the same transparency, from `0` (transparent) to `1` (opaque). An alpha in the colors of a palette, as in `"#4682B480"`, isn't kept: the cells are filled with the opaque color. Use `alpha=` for transparent fills.
 
-# Corporate branding
-.data_color(palette=["#FFFFFF", "#003366"])
+## How colors are mixed
 
-# Grayscale
-.data_color(palette=["#F0F0F0", "#333333"])
-
-# Rainbow (use sparingly)
-.data_color(palette=["#FF0000", "#FF7F00", "#FFFF00", "#00FF00", "#0000FF", "#8B00FF"])
-```
-
-Here is a rendered comparison of custom palettes:
+The colors of a palette are spread evenly over the domain. The first color is at the lowest value, the last at the highest, and with three colors the second is at the middle. A value between two colors gets a mix of the two, made in the CIELAB color space. CIELAB is made so that equal steps in it look like equal changes in color, so the mixes change evenly from one color to the next. Mixing the red, green, and blue (RGB) channels of the two colors instead can pass through a dull color in the middle. This table shows the mixes of blue and yellow at five places:
 
 ```{python}
-random.seed(55)
-custom_values = random.sample(range(1, 100), 8)
+#| echo: false
+steps = [0, 0.25, 0.5, 0.75, 1]
+labels = ["0%", "25%", "50%", "75%", "100%"]
 
-custom_df = pl.DataFrame({
-    "label": ["A", "B", "C", "D", "E", "F", "G", "H"],
-    "Traffic light": custom_values,
-    "Corporate": custom_values,
-    "Grayscale": custom_values,
+blue_to_yellow = col_numeric(
+    palette=["blue", "yellow"], domain=[0, 1]
+)
+
+
+def rgb_mix(t):
+    # Mix blue (0, 0, 255) and yellow (255, 255, 0) channel
+    # by channel
+    r, g, b = (round(a + (z - a) * t) for a, z in
+               zip((0, 0, 255), (255, 255, 0)))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+mix_df = pl.DataFrame({
+    "method": ["CIELAB", "RGB channels"],
+    **{label: [lab, rgb_mix(t)] for label, t, lab in
+       zip(labels, steps, blue_to_yellow(steps))},
 })
 
 (
-    GT(custom_df, rowname_col="label")
-    .data_color(columns="Traffic light", palette=["#27AE60", "#F1C40F", "#E74C3C"])
-    .data_color(columns="Corporate", palette=["#FFFFFF", "#003366"])
-    .data_color(columns="Grayscale", palette=["#F0F0F0", "#333333"])
-    .tab_header(title="Custom Palette Examples")
-    .tab_stubhead(label="")
+    color_cells(GT(mix_df, rowname_col="method"), labels)
+    .tab_style(style=MONO, locations=loc.body())
 )
 ```
 
