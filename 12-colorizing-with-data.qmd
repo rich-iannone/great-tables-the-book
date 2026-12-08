@@ -340,21 +340,32 @@ Since the colors are styles, they're kept in HTML and in images, and left out of
 This table shows the solar zenith angle at 40°N, from the `sza` dataset: the angle between the sun and the point straight overhead, on the first day of each month. An angle of 0° puts the sun overhead, and 90° puts it on the horizon. The values are for the morning, in true solar time, and the afternoon mirrors them.
 
 ```{python}
-hours = ["0500", "0600", "0700", "0800", "0900", "1000", "1100", "1200"]
+hours = [
+    "0500", "0600", "0700", "0800",
+    "0900", "1000", "1100", "1200",
+]
 
 sza_40 = (
     data.pl.sza
-    .filter(pl.col("latitude") == "40", pl.col("tst").is_in(hours))
+    .filter(
+        pl.col("latitude") == "40",
+        pl.col("tst").is_in(hours),
+    )
     .pivot(on="tst", index="month", values="sza")
     .with_columns(pl.col("month").str.to_titlecase())
 )
 
 (
     GT(sza_40, rowname_col="month")
-    .tab_header(title="The height of the sun at 40°N", subtitle="Solar zenith angle in degrees")
+    .tab_header(
+        title="The height of the sun at 40°N",
+        subtitle="Solar zenith angle in degrees",
+    )
     .fmt_number(columns=hours, decimals=0)
     .sub_missing(columns=hours, missing_text="")
-    .cols_label(cases={hour: f"{int(hour[:2])}:00" for hour in hours})
+    .cols_label(
+        cases={h: f"{int(h[:2])}:00" for h in hours},
+    )
     .data_color(
         columns=hours,
         palette="YlOrRd",
@@ -362,7 +373,10 @@ sza_40 = (
         domain=[0, 90],
         na_color="#3B4252",
     )
-    .tab_source_note("Times are true solar time. Dark cells are before sunrise.")
+    .tab_source_note(
+        "Times are true solar time. "
+        "Dark cells are before sunrise."
+    )
 )
 ```
 
