@@ -243,7 +243,7 @@ A table can carry extra text in three places: the subtitle, a footnote, and a so
 
 - **The subtitle** is for what every reader needs to read the table correctly, such as the units of every value or the period covered.
 - **A footnote** is for something about one part of the table: the definition of a column, a value that's estimated or unusual, or a row that's an exception. Readers who don't need it can skip it.
-- **A source note** is for things about the whole table that most readers can skip: the source, the method, and the date the data was taken.
+- **A source note** is for things about the whole table that most readers can skip: the source, the method, and when the data was collected.
 
 Footnotes are best kept few and short. A table where most cells have marks is hard to read, and a note that applies to every row is better as a source note, or as part of the column label.
 
