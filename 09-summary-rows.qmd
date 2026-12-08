@@ -272,10 +272,17 @@ def fmt_count_or_money(x):
     )
     .tab_style(
         style=style.text(weight="bold"),
-        locations=[loc.grand_summary(), loc.grand_summary_stub()],
+        locations=[
+            loc.grand_summary(),
+            loc.grand_summary_stub(),
+        ],
     )
     .tab_options(summary_row_background_color="#F7F7F7")
-    .cols_label(sold="Pizzas sold", revenue="Revenue", avg_price="Average price")
+    .cols_label(
+        sold="Pizzas sold",
+        revenue="Revenue",
+        avg_price="Average price",
+    )
 )
 ```
 
