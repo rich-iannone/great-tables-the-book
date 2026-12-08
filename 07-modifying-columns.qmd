@@ -203,9 +203,9 @@ Quarto processes the HTML tables in a document, and that processing can change o
 
 **Great Tables** aligns each column based on its data type:
 
-- Numbers, dates, and datetimes are right-aligned.
+- Numbers, dates, datetimes, and durations are right-aligned.
 - Text is left-aligned. A text column whose values all look like numbers or dates, such as `"14:05"` or `"2024-01-15"`, is right-aligned.
-- Everything else is centered. This includes booleans, times, durations, and categorical columns.
+- Everything else is centered. This includes booleans, times, and categorical columns.
 
 The label of a column is aligned the same way as its values. Formatting doesn't change the alignment, so a number formatted as currency is still right-aligned.
 
