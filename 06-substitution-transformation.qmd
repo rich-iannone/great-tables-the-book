@@ -208,12 +208,17 @@ The `text_*()` methods change the text of cells, after formatting and substituti
 `text_replace()` finds text with a regular expression and replaces it. The replacement can use groups from the pattern, written `\1`, `\2`, and so on. The row labels in `exibble` look like `row_1`. This changes them to "Row 1":
 
 ```{python}
+grouped = data.pl.exibble.select("row", "group", "num", "char")
+
 (
-    GT(data.pl.exibble.select("row", "group", "num", "char"), rowname_col="row", groupname_col="group")
+    GT(grouped, rowname_col="row", groupname_col="group")
     .fmt_number(columns="num", decimals=2)
     .sub_missing()
     .text_replace(r"row_(\d+)", r"Row \1", locations=loc.stub())
-    .text_transform(loc.row_groups(), lambda x: "Group " + x[-1].upper())
+    .text_transform(
+        loc.row_groups(),
+        lambda x: "Group " + x[-1].upper(),
+    )
 )
 ```
 
