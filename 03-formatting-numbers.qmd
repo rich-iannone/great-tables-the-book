@@ -549,7 +549,9 @@ temps = pl.DataFrame({
 
 (
     GT(temps, rowname_col="city")
-    .fmt_number(columns=["high", "low"], decimals=1, pattern="{x} °C")
+    .fmt_number(
+        columns=["high", "low"], decimals=1, pattern="{x} °C"
+    )
     .cols_label(high="Record high", low="Record low")
 )
 ```
@@ -568,7 +570,9 @@ sales = pl.DataFrame({
 
 (
     GT(sales, rowname_col="product")
-    .fmt_currency(columns="revenue_cents", currency="USD", scale_by=0.01)
+    .fmt_currency(
+        columns="revenue_cents", currency="USD", scale_by=0.01
+    )
     .cols_label(revenue_cents="Revenue")
 )
 ```
@@ -578,7 +582,9 @@ sales = pl.DataFrame({
 A locale sets the number conventions for a language and region: the decimal mark, the digit separator, and the grouping threshold. Every number formatter takes a `locale=` argument:
 
 ```{python}
-amounts = pl.DataFrame({"value": [1234567.891, 9876.54, 42.1]}).with_columns(
+amounts = pl.DataFrame(
+    {"value": [1234567.891, 9876.54, 42.1]}
+).with_columns(
     en=pl.col("value"),
     de=pl.col("value"),
     fr=pl.col("value"),
