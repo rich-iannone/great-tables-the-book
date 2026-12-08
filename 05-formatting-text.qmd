@@ -93,7 +93,7 @@ products = pl.DataFrame({
 )
 ```
 
-The text is read as CommonMark, with GitHub-style tables also supported, so a cell can even hold a small table of its own. Text inside `{{ }}` is read as units notation, which is covered later in this chapter. Missing values are left alone, so `sub_missing()` (@sec-substitution-transformation) can still replace them. In LaTeX output, the Markdown is converted to LaTeX.
+The text is read as CommonMark, plus GitHub-style tables, so a cell can even hold a small table of its own. Text inside `{{ }}` is read as units notation, which is covered later in this chapter. Missing values are left alone, so `sub_missing()` (@sec-substitution-transformation) can still replace them. In LaTeX output, the Markdown is converted to LaTeX.
 
 Strikethrough (`~~text~~`) is not part of CommonMark, and it isn't rendered. The tildes stay in the text.
 
