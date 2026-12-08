@@ -18,14 +18,21 @@ This table lists eight films from the competition at the Cannes Film Festival in
 
 ```{python}
 picks = [
-    "Pulp Fiction", "Three Colours: Red", "Burnt by the Sun", "To Live",
-    "Underground", "La haine", "Dead Man", "Ed Wood",
+    "Pulp Fiction", "Three Colours: Red", "Burnt by the Sun",
+    "To Live", "Underground", "La haine",
+    "Dead Man", "Ed Wood",
 ]
 
 cannes = (
     data.pl.films
-    .filter(pl.col("year").is_in([1994, 1995]), pl.col("title").is_in(picks))
-    .select("year", "title", "director", "countries_of_origin", "run_time")
+    .filter(
+        pl.col("year").is_in([1994, 1995]),
+        pl.col("title").is_in(picks),
+    )
+    .select(
+        "year", "title", "director",
+        "countries_of_origin", "run_time",
+    )
 )
 
 films_table = (
