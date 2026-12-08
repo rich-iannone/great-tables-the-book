@@ -98,7 +98,10 @@ To see this in practice, here is a table built from Ontario municipal census dat
 ```{python}
 top_towns = (
     data.pl.towny
-    .select("name", "population_2021", "density_2021", "land_area_km2")
+    .select(
+        "name", "population_2021", "density_2021",
+        "land_area_km2"
+    )
     .sort("population_2021", descending=True)
     .head(6)
 )
@@ -117,7 +120,9 @@ top_towns = (
     .fmt_integer(columns="population_2021")
     .fmt_number(columns="density_2021", decimals=1)
     .fmt_number(columns="land_area_km2", decimals=1)
-    .data_color(columns="density_2021", palette=["white", "steelblue"])
+    .data_color(
+        columns="density_2021", palette=["white", "steelblue"]
+    )
     .tab_source_note(source_note="Source: Statistics Canada")
 )
 ```
