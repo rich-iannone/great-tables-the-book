@@ -212,7 +212,7 @@ GT(exibble_datetimes.head(3)).fmt_datetime(
 
 The first value is "Jan 1 at 2 o'clock AM". Without the quotes around "at", the `a` would be read as the AM/PM field, and `t` isn't a field at all, so `fmt_datetime()` raises an error that points to the stray letter.
 
-A pattern takes the locale into account for names and words, so `format_str="EEEE, d MMMM y"` with `locale="de"` gives "Sonntag, 15 Juni 2025". It doesn't reorder the fields, though. A pattern is shown in the order you write it, in every locale. Use a pattern when you need an exact layout, and a flexible style when you want each locale's usual order.
+A pattern uses the locale for month and weekday names and other words, so `format_str="EEEE, d MMMM y"` with `locale="de"` gives "Sonntag, 15 Juni 2025". It doesn't change anything else, though. The fields stay in the order you wrote them, in every locale, and the period that German puts after the day number isn't added. Use a pattern when you need an exact layout, and a flexible style when you want each locale's usual order.
 
 ### `strftime` patterns
 
