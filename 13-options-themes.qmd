@@ -64,7 +64,7 @@ films_table
 
 The parts are `container`, `table`, `heading`, `column_labels`, `row_group`, `stub`, `stub_row_group`, `table_body`, `data_row`, `summary_row`, `grand_summary_row`, `footnotes`, `source_notes`, and `row_striping`. There are also `quarto_*` options for Quarto and `ihtml_*` options for interactive tables (@sec-interactive-tables).
 
-Every option is `None` by default, which leaves it as it is. Calling `tab_options()` again changes only the options it's given. A misspelled name raises an error, so a typo doesn't pass unnoticed.
+Every argument is `None` by default, which leaves that option unchanged. Calling `tab_options()` again changes only the options it's given. A misspelled name raises an error, so a typo doesn't pass unnoticed.
 
 ### Colors and fonts
 
