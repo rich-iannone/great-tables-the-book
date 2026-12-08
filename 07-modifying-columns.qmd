@@ -267,9 +267,9 @@ When several columns are moved together, they keep the order they're given in. H
 )
 ```
 
-The same order could be set in a single call, with `cols_reorder(["model", "mfr", "msrp", "year", "hp", "mpg_c"])`. `cols_reorder()` needs every column in the table, so it raises an error if one is left out.
+The same order could be set in a single call, with `cols_reorder(["model", "mfr", "msrp", "year", "hp", "mpg_c"])`. `cols_reorder()` needs every column in the table except the stub and row group columns, so it raises an error if one is left out.
 
-Stub and row group columns can't be moved. Their place is set by `rowname_col=` and `groupname_col=` in `GT()`.
+Stub and row group columns can't be moved, and naming one in any of these methods raises an error. Their place is set by `rowname_col=` and `groupname_col=` in `GT()`.
 
 Columns can also be put in order in Polars, with `select()`, before the table is made. That's often the simplest way. The `cols_move*()` methods are useful when the DataFrame's order is needed for something else, or when a table is made by other code and you only get the `GT` object.
 
