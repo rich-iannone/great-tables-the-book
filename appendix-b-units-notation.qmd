@@ -171,31 +171,48 @@ symbol_df = pl.DataFrame({
 )
 ```
 
-## Chemical formulas
+`*` isn't a multiplication sign in the notation. It marks emphasis, as the section on emphasis below shows, so `"m*s"` is shown as written. Use `:cdot:` or `:times:` between units instead, as in `"N :cdot: m"`.
 
-Wrap chemical formulas in `%` signs to auto-subscript numbers:
+## Greek letters
 
-| Input | Output | Description |
-|---|---|---|
-| `"%H2O%"` | H₂O | Water |
-| `"%CO2%"` | CO₂ | Carbon dioxide |
-| `"%C6H12O6%"` | C₆H₁₂O₆ | Glucose |
-| `"%NaCl%"` | NaCl | Sodium chloride |
-| `"%Fe2O3%"` | Fe₂O₃ | Iron(III) oxide |
-
-Format chemical formulas using `fmt_units()` with the `%...%` syntax:
+Greek letters are named in lowercase for the lowercase letters, as in `:alpha:`, and with a capital for the uppercase ones, as in `:Alpha:`:
 
 ```{python}
-chem_df = pl.DataFrame({
-    "formula": ["%H2O%", "%CO2%", "%C6H12O6%", "%NaCl%", "%Fe2O3%"],
-    "name": ["Water", "Carbon dioxide", "Glucose", "Sodium chloride", "Iron(III) oxide"],
+#| echo: false
+letters = [
+    "alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta",
+    "theta", "iota", "kappa", "lambda", "mu", "nu", "xi",
+    "omicron", "pi", "rho", "sigma", "tau", "upsilon", "phi",
+    "chi", "psi", "omega",
+]
+variants = ["varepsilon", "vartheta", "sigmaf", "varsigma"]
+
+greek_df = pl.DataFrame({
+    "name": letters + variants,
+    "group": ["Letters"] * len(letters) + ["Variants"] * 4,
+    "lower": [f":{n}:" for n in letters + variants],
+    "lower_out": [f":{n}:" for n in letters + variants],
+    "upper": [f":{n.capitalize()}:" for n in letters]
+    + [None] * 4,
+    "upper_out": [f":{n.capitalize()}:" for n in letters]
+    + [None] * 4,
 })
 
 (
-    GT(chem_df)
-    .fmt_units(columns="formula")
-    .cols_label(formula="Formula", name="Compound")
-    .tab_header(title="Chemical Formula Rendering")
+    GT(greek_df, rowname_col="name", groupname_col="group")
+    .fmt_units(columns=["lower_out", "upper_out"])
+    .sub_missing(missing_text="")
+    .cols_label(
+        lower="Lowercase", lower_out="", upper="Uppercase",
+        upper_out="",
+    )
+    .cols_align(
+        align="center", columns=["lower_out", "upper_out"]
+    )
+    .tab_style(
+        style=MONO,
+        locations=loc.body(columns=["lower", "upper"]),
+    )
 )
 ```
 
