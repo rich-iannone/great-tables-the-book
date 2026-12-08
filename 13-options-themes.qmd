@@ -184,7 +184,11 @@ films_table.opt_table_outline(
 `opt_row_striping()` gives every other body row a background color. The color is set with the `row_striping_background_color` option:
 
 ```{python}
-films_table.opt_row_striping().tab_options(row_striping_background_color="#EEF3F8")
+(
+    films_table
+    .opt_row_striping()
+    .tab_options(row_striping_background_color="#EEF3F8")
+)
 ```
 
 `opt_row_striping(row_striping=False)` turns the stripes off. By default the stub isn't striped, and the option `row_striping_include_stub=True` stripes it too.
