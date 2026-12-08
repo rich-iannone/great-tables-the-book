@@ -133,10 +133,11 @@ By default, the domain comes from each column. With `direction="row"`, it comes 
 
 ```{python}
 days = [f"day_{d}" for d in range(3, 10)]
+tests = ["ALT", "AST", "CREA", "BUN", "BNP", "TnI", "CRP"]
 
 labs = (
     data.pl.illness
-    .filter(pl.col("test").is_in(["ALT", "AST", "CREA", "BUN", "BNP", "TnI", "CRP"]))
+    .filter(pl.col("test").is_in(tests))
     .select("test", "units", *days)
 )
 
@@ -144,8 +145,16 @@ labs = (
     GT(labs, rowname_col="test")
     .fmt_number(columns=days, n_sigfig=3)
     .sub_missing(columns=days, missing_text="")
-    .cols_label(cases={day: f"Day {day[4:]}" for day in days}, units="Units")
-    .data_color(columns=days, palette="Oranges", direction="row", na_color="#F2F2F2")
+    .cols_label(
+        cases={day: f"Day {day[4:]}" for day in days},
+        units="Units",
+    )
+    .data_color(
+        columns=days,
+        palette="Oranges",
+        direction="row",
+        na_color="#F2F2F2",
+    )
 )
 ```
 
