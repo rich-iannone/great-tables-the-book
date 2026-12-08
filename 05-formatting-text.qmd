@@ -78,7 +78,8 @@ Only use `escape=False` on text you control. The output of a function given to `
 products = pl.DataFrame({
     "product": ["**Trail** backpack", "*Day* pack", "Hip pack"],
     "details": [
-        "Rain cover included. See the [size guide](https://example.com/sizes).",
+        "Rain cover included. See the "
+        "[size guide](https://example.com/sizes).",
         "- 22 L capacity\n- Laptop sleeve\n- Two side pockets",
         "Fits a phone, keys, and a `500 mL` bottle.",
     ],
