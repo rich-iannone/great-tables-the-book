@@ -541,16 +541,63 @@ columns_table("sza", [
 ])
 ```
 
-**Columns**: `id`, `date`, `time`, `name`, `size`, `type`, `price`
-**Rows**: ~49,000+
-**Use cases**: Large dataset handling, aggregation, grouping, date/time formatting
+## `towny` {#sec-data-towny}
 
-## `illness`
-
-Data on infectious diseases by year.
+`towny` has the `{python} F["towny"]` local municipalities of Ontario, with their populations in the census years 1996, 2001, 2006, 2011, 2016, and 2021. In the table below, `YYYY` stands for a census year. It also has each municipality's website, status, location, and land area, and the density and the change in population computed for each census. The websites suit `fmt_url()`, the populations `fmt_integer()`, and the changes, which are proportions, `fmt_percent()`. The columns for the census years come in sets that suit spanners.
 
 ```{python}
-GT(pl.from_pandas(illness).head(5).select("test", "units", "day_3", "day_4", "day_5")).tab_header(title="illness")
+#| echo: false
+years = [1996, 2001, 2006, 2011, 2016, 2021]
+pairs = zip(years, years[1:])
+
+columns_table("towny", [
+    ("name", "The name of the municipality"),
+    ("website", "The website. Missing when there isn't one"),
+    ("status", "`lower-tier` or `single-tier`"),
+    ("csd_type", "The census subdivision type: `village`, "
+     "`town`, `township`, `municipality`, or `city`"),
+    ("census_div", "The census division"),
+    ("latitude longitude", "The location, in decimal degrees"),
+    ("land_area_km2", "The land area, in square kilometers"),
+    (" ".join(f"population_{y}" for y in years),
+     "The population in each census year", "population_YYYY"),
+    (" ".join(f"density_{y}" for y in years),
+     "The people per square kilometer in each census year",
+     "density_YYYY"),
+    (" ".join(f"pop_change_{a}_{b}_pct" for a, b in pairs),
+     "The change in population from one census to the next, "
+     "as a proportion", "pop_change_YYYY_YYYY_pct"),
+])
+```
+
+## Updated datasets
+
+Four datasets have more rows than in version 1.2.0 of **Great Tables**:
+
+```{python}
+#| echo: false
+updated = pl.DataFrame({
+    "name": ["countrypops", "sp500", "films", "metro"],
+    "before": [13545, 16607, 1851, 314],
+    "now": [
+        getattr(data.pl, x).height
+        for x in ["countrypops", "sp500", "films", "metro"]
+    ],
+    "change": [
+        f"Years to {F['cp_last']}",
+        f"Days to {F['sp_last']}",
+        f"Festivals to {F['films_last']}",
+        "Stations of the line 14 extensions",
+    ],
+})
+
+(
+    GT(updated, rowname_col="name")
+    .fmt_integer(columns=["before", "now"])
+    .tab_spanner(label="Rows", columns=["before", "now"])
+    .cols_label(before="1.2.0", now="Now", change="Added")
+    .tab_style(style=MONO, locations=loc.stub())
+)
 ```
 
 **Columns**: `test`, `units`, `day_3` through `day_9`
