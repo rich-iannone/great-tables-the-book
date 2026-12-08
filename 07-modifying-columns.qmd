@@ -160,7 +160,7 @@ The labels take up much less width, and the table is narrower as a result. Rotat
 )
 ```
 
-The first call capitalizes every spanner label. The second is limited to the density spanner with `spanners=` and adds its units. Unlike `cols_label_with()`, the function gets the current label, so the second call works on "Density". A spanner's ID doesn't change when it's relabeled, so `spanners="density"` still finds it.
+The first call capitalizes every spanner label. The second is limited to the density spanner with `spanners=` and adds its units. As with `cols_label_with()`, the function gets the current label, so the second call works on "Density". A spanner's ID doesn't change when it's relabeled, so `spanners="density"` still finds it.
 
 ## Column widths
 
