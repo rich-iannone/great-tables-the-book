@@ -301,7 +301,7 @@ With `autocolor_text=True`, the default, the text in each colored cell is black 
 - `"apca"`, the default, is the Accessible Perceptual Contrast Algorithm, a newer method. It accounts for how the eye sees light text on a dark fill differently from dark text on a light fill.
 - `"wcag"` is the contrast ratio of WCAG 2, the accessibility guidelines in wide use today.
 
-The two agree on most fills but not on the mid-tones. In this table, each fill is colored with `fn=` (the values are the colors themselves), and the two columns use the two methods:
+The two agree on most fills but not on the mid-tones. In this table, the values are the fill colors, and `fn=as_is` passes them through unchanged. Each column uses one of the methods:
 
 ```{python}
 fills = ["#08519C", "#3182BD", "#4A90D9", "#6BAED6", "#E66101", "#1A9641", "#D7191C"]
