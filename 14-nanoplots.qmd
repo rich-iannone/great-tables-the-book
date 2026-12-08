@@ -289,11 +289,16 @@ Every year has twelve values, so every plot has the same width. Each plot still 
 A box plot summarizes the distribution of a set of values instead of their order. The `films` dataset lists the films shown in competition at the Cannes Film Festival, with running times written like `"1h 30m"`. The next table converts the running times to minutes and collects them by decade:
 
 ```{python}
+def run_time_part(unit):
+    return (
+        pl.col("run_time")
+        .str.extract(rf"(\d+){unit}", 1)
+        .cast(pl.Int64)
+        .fill_null(0)
+    )
+
 films = data.pl.films.with_columns(
-    minutes=(
-        pl.col("run_time").str.extract(r"(\d+)h", 1).cast(pl.Int64).fill_null(0) * 60
-        + pl.col("run_time").str.extract(r"(\d+)m", 1).cast(pl.Int64).fill_null(0)
-    ),
+    minutes=run_time_part("h") * 60 + run_time_part("m"),
     decade=pl.col("year") // 10 * 10,
 )
 
@@ -307,7 +312,12 @@ by_decade = (
 (
     GT(by_decade, rowname_col="decade")
     .fmt_nanoplot(columns="minutes", plot_type="boxplot")
-    .fmt_number(columns="decade", pattern="{x}s", decimals=0, use_seps=False)
+    .fmt_number(
+        columns="decade",
+        pattern="{x}s",
+        decimals=0,
+        use_seps=False,
+    )
     .cols_label(n="Films", minutes="Running time (minutes)")
 )
 ```
