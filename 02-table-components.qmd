@@ -303,7 +303,7 @@ towny_pop = data.pl.towny.select("name", *pop_cols).head(10)
 )
 ```
 
-A single "population" spanner now covers the six columns, and the column labels are the years. That would otherwise take a `tab_spanner()` call and a `cols_label()` call with six labels. The columns keep their original names, so `fmt_integer()` still refers to them as `population_1996` and so on.
+A single "population" spanner now covers the six columns, and the column labels are the years. Without `tab_spanner_delim()`, this would take a `tab_spanner()` call and a `cols_label()` call with six labels. The columns keep their original names, so `fmt_integer()` still refers to them as `population_1996` and so on.
 
 ## The stub and row groups
 
