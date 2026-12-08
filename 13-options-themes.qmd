@@ -461,7 +461,7 @@ films_table.opt_theme(Theme(border="#C0392B")).tab_options(
 )
 ```
 
-The lines between the rows are a pale gray, and the other lines are red. The order of the calls doesn't matter, since the theme is kept apart from the table's options. `opt_theme()` before or after `tab_options()` gives the same table.
+The lines between the rows are a pale gray, and the other light gray lines are red. The order of the calls doesn't matter, since the theme is kept apart from the table's options. `opt_theme()` before or after `tab_options()` gives the same table.
 
 The padding and font shortcuts compute their values from the table's options, not from the theme. `opt_vertical_padding(scale=2)` on a table whose theme sets `data_row_padding="3px"` doubles the default 8 pixels, and the rows get 16 pixels.
 
