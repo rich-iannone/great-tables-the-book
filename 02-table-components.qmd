@@ -359,7 +359,7 @@ The `tab_footnote()` method adds a footnote and places a mark at the locations i
     GT(gtcars_mini)
     .cols_label(mfr="Manufacturer", model="Model", msrp="MSRP")
     .tab_footnote(
-        footnote="Manufacturer's suggested retail price, in US dollars.",
+        footnote="Suggested retail price, in US dollars.",
         locations=loc.column_labels(columns="msrp")
     )
 )
