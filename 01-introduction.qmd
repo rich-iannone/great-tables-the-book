@@ -14,11 +14,11 @@ This chapter makes the case for treating tables as something written for a reade
 
 ## Why tables still matter
 
-Data professionals spend a lot of effort learning to wrangle, model, and visualize data. Far less attention goes to *presenting* it. This is odd, given how often the final output of an analysis is a table rather than a chart or a model: a grid of values that someone else will read, compare, and act on. Regression coefficients, financial summaries, experimental results, inventory reports, and API usage metrics all take tabular form, and all of them benefit from careful presentation.
+Data professionals spend a lot of effort learning to clean, model, and visualize data. Far less attention goes to *presenting* it. This is odd, given how often the final output of an analysis is a table rather than a chart or a model: a grid of values that someone else will read, compare, and act on. Regression coefficients, financial summaries, experimental results, inventory reports, and API usage metrics all take tabular form, and all of them benefit from careful presentation.
 
 Yet most analytical tools give little attention to how tables look. A Pandas DataFrame renders in a notebook with generic styling. A dictionary printed to the console is barely legible. These defaults treat a table as intermediate output rather than something to be read. This book takes the opposite view: a table is written for a reader, and it deserves the same care as the text around it.
 
-Part of the case for taking tables seriously comes from how people read. A sentence that carries several data points ("GDP grew by 2.1% in 2022, 2.5% in 2023, and 2.8% in 2024") makes the reader parse the grammar and keep each number in mind while reading the rest. Working memory holds only a handful of items at once (Miller, 1956), so this gets hard quickly. A table keeps the values on the page instead. Readers find a value by scanning along a row and down a column to where the two meet, and its position tells them which year and which measure it belongs to. Tufte goes further and observes that "tables usually outperform graphics in reporting on small data sets of 20 numbers or less" (Tufte, 2001).
+Part of the case for taking tables seriously comes from how people read. A sentence with several data points ("GDP grew by 2.1% in 2022, 2.5% in 2023, and 2.8% in 2024") makes the reader parse the grammar and keep each number in mind while reading the rest. Working memory holds only a handful of items at once (Miller, 1956), so this gets hard quickly. A table keeps the values on the page instead. Readers find a value by scanning along a row and down a column to where the two meet, and its position tells them which year and which measure it belongs to. Tufte goes further and observes that "tables usually outperform graphics in reporting on small data sets of 20 numbers or less" (Tufte, 2001).
 
 ```{python}
 economic = pl.DataFrame({
@@ -55,7 +55,7 @@ Charts and graphs do a different job. They are good at showing the shape of a di
 
 Tables are very old. Some of the oldest surviving examples are clay tablets from Mesopotamia. More than 4,000 years ago, scribes there were recording accounts in rows and columns with headings, and students learned arithmetic from tables of multiplication and reciprocals (Robson, 2008). Much later, Babylonian astronomers computed long tables of the positions of the moon and planets (Neugebauer, 1957). A reader of any of these found a value by looking up its row and its column. Every spreadsheet, DataFrame, and database table today uses the same layout, with rows for cases and columns for attributes.
 
-The format has lasted because of how people read space. Each cell gets its meaning from two positions at once: the row it's in and the column it's in. Position does the work that connecting words do in prose ("the population of France in 2020 was..."), so a table doesn't need them.
+The format has lasted because of how people read space. Each cell gets its meaning from two positions at once: the row it's in and the column it's in. Position takes the place of the connecting words in prose ("the population of France in 2020 was..."), so a table doesn't need them.
 
 Through centuries of manuscript copying, printed almanacs, logarithmic reference books, railway timetables, and census publications, typesetters gradually developed the conventions that now seem obvious: right-aligned numbers so decimals line up, left-aligned text, horizontal rules between headers and data, few vertical rules, and careful use of whitespace. Andrew Ehrenberg wrote many of these down in his work on "numeracy", arguing that tables should round heavily, put rows in a meaningful order, and favor comparison over completeness (Ehrenberg, 1977). Edward Tufte argued for the same restraint: anything on a table that doesn't show data should be removed if it can be (Tufte, 2001).
 
@@ -73,7 +73,7 @@ The most common approach is to let a DataFrame render in a Jupyter notebook thro
 - **itables** displays DataFrames as interactive DataTables widgets, with sorting, searching, and paging. Its focus is browsing data rather than presenting it.
 - **Plotly** can draw a table inside a figure with `go.Table`. The result is a graphic, not an HTML table, so it lacks the structure that screen readers and copy-and-paste depend on.
 
-None of these tools covers the whole process that a publication-quality table needs: starting from raw data, defining the table's parts (headers, footers, stubs, spanners), formatting values by type, styling chosen parts of the table, and writing the result to the formats people actually use. **Great Tables** was written to cover that process. It also makes interactive tables, so the same table definition can be published as a static table or browsed interactively.
+None of these tools covers the whole process that a publication-quality table needs: starting from raw data, defining the table's parts (headers, footers, stubs, spanners), formatting values by type, styling chosen parts of the table, and writing the result to the formats people use. **Great Tables** was written to cover that process. It also makes interactive tables, so the same table definition can be published as a static table or browsed interactively.
 
 ## What Great Tables is
 
@@ -139,7 +139,7 @@ The code follows the way people think about a table: "I need a title", "these co
 
 **Structure over decoration.** The library encourages thinking in terms of table components (headers, stubs, spanners, source notes) rather than individual cell properties. Working this way gives tables consistent typography and a logical organization. Decoration (colors, fonts, borders) is applied *after* structure is in place, using a targeting system that references structural regions rather than cell coordinates.
 
-**Purposeful formatting.** Every formatting choice should serve the reader. Right-align numbers so decimal points align for comparison. Round to the precision that matters, which is two significant digits for most purposes, not the fourteen that a float can carry (Ehrenberg, 1977). Use locale-aware formatting so that readers in different countries see numbers, dates, and currencies in conventions they expect. Use color to encode data, not to decorate.
+**Purposeful formatting.** Every formatting choice should serve the reader. Right-align numbers so decimal points align for comparison. Round to the precision that matters, which is two significant digits for most purposes, not the fourteen that a float can hold (Ehrenberg, 1977). Use locale-aware formatting so that readers in different countries see numbers, dates, and currencies in conventions they expect. Use color to encode data, not to decorate.
 
 **Reproducibility.** A table defined in code can be regenerated exactly. When the data changes, running the same code makes the updated table. When a colleague reviews your work, they see the full specification of the table (not a screenshot of a manually formatted spreadsheet). This is especially valuable in regulated or audited environments where provenance matters.
 
