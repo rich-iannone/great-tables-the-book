@@ -595,6 +595,8 @@ most_stable = (
 )
 ```
 
+Tin, with 10 stable nuclides, has the most. Numbers stored as text, such as `"1,234"`, need the same kind of step: `str.replace_all(",", "")` and then `.cast(pl.Int64)`.
+
 ### Names and labels
 
 ```{python}
