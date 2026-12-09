@@ -1,0 +1,6 @@
+---
+jupyter: great-tables-book
+---
+
+# Designing a table {#sec-designing-tables}
+
