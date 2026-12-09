@@ -56,7 +56,9 @@ book:
 
 format:
   html:
-    theme: [default, assets/theme.scss]
+    theme:
+      light: [default, assets/theme.scss]
+      dark: [darkly, assets/theme.scss, assets/theme-dark.scss]
     toc: true
     toc-depth: 2
     code-link: true
