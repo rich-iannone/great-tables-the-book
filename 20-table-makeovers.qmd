@@ -742,3 +742,6 @@ This chapter made over five tables, starting each from `GT()` with no other meth
 - **Populations.** A long table pivoted to a few years, with the growth computed and the rows sorted by the latest year. Flags merged with the names, populations in millions, and color for the growth, which the sort doesn't show.
 - **Market changes.** Years by months, with signed percentages so that rises and falls differ without color. A diverging color scale with zero in the middle, and a rule to set off the full-year column.
 - **Sales.** The days in calendar order with `pl.Enum`, a rate per day to compare like with like, and a total row in the data so that each column keeps its format. The revenue and its share merged in one cell.
+- **Lab results.** Units in units notation, the normal range merged into one column next to the units, the precision of the measurements kept, and results outside the range marked with an arrow and a fill.
+
+@sec-preparing-data covers the Polars work that these makeovers did before calling `GT()`: reshaping, computing new columns, putting categories in order, and adding total rows.
