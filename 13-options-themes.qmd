@@ -442,7 +442,7 @@ The shared CSS can hold a theme for the page's tables. Give the theme to `shared
 
 Where a table's HTML has to work on its own, it keeps all of its CSS, even with `opt_shared_css()`. That's the case for a page that the table makes with `as_raw_html(make_page=True)`, for `show()`, for email HTML from `inline_css=True`, and for images saved with `gtsave()`.
 
-## Which setting wins
+## Which setting is used
 
 A value can come from several places. For each option, the first of these that has a value is used:
 
@@ -516,7 +516,7 @@ constants = (
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The font is a font stack from `system_fonts()`, passed as a list. It's put ahead of the default fonts, as `font=` is in `opt_table_font()`.
 - `row_striping_include_table_body=True` is the option that `opt_row_striping()` sets. Any option of `tab_options()` can go in a theme this way.
@@ -534,6 +534,6 @@ This chapter covered the options and themes that set the look of a whole table:
 - **Dark mode.** A table follows the page by default, and `mode=` pins it. A theme's `dark=` sets the colors of dark mode. A background set with `tab_options()` or `opt_stylize()` keeps the table light.
 - **`opt_css()`.** It adds CSS of your own, with rules that start with the table's ID.
 - **Shared CSS.** On a page with many tables, `shared_css()` gives the common CSS once, and `opt_shared_css()` leaves it out of each table.
-- **Which setting wins.** Options set on the table, then the theme's options, then its tokens, then the defaults. `tab_style()` is applied on top.
+- **Which setting is used.** Options set on the table, then the theme's options, then its tokens, then the defaults. `tab_style()` is applied on top.
 
 @sec-nanoplots covers nanoplots, the small line, bar, and box plots that can be placed in the cells of a table.
