@@ -141,7 +141,7 @@ has the rest.
 | `style.borders(sides, color, style, ...)` | A style specification for cell borders |
 | `style.css(rule)` | A style specification for custom CSS rules |
 
-## Helper Functions
+## Helper functions
 
 | API | Purpose |
 |---|---|
