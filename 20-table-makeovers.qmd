@@ -12,6 +12,8 @@ import polars as pl
 
 @sec-designing-tables makes the choices of table design for one table. This chapter makes them for five more, each with a different dataset and a different purpose. Each makeover starts with the table that `GT()` makes from the data, with no other methods. Then it makes the table over in steps, and each step names the choice it makes and shows only the code for that step. At the end of each makeover, two tabs show the finished table and the table it started from.
 
+Every method used here comes from an earlier chapter, and each step points to the chapter that covers its methods. Some of the work happens in Polars before `GT()` is called, such as reshaping the data, computing new columns, and putting categories in order. @sec-preparing-data covers that work in full.
+
 ## Cars under $100,000
 
 The `gtcars` dataset has 47 luxury and sports cars. This makeover uses the ones with a base price under $100,000, and their power, fuel economy, and price:
