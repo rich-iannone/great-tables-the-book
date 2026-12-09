@@ -39,6 +39,15 @@ GT(sold, rowname_col="type")
 
 
 ```{python}
+(
+    GT(sold, rowname_col="type")
+    .fmt_integer()
+    .sub_missing()
+)
+```
+
+
+```{python}
 import polars.selectors as cs
 
 gta = ["Toronto", "Peel", "York", "Durham", "Halton"]
