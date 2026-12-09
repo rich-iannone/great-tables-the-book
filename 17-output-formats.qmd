@@ -416,7 +416,7 @@ import re
 re.search(r'<td headers="[^"]*"', html).group()
 ```
 
-The ids that the headers refer to come from the column names, the row groups, and the stub. With `GT(id="cars")`, each one starts with the table's id, as in `cars-title`, so that two tables on one page don't share ids. Interactive tables keep this markup, and they announce the changes a reader makes, such as a new sort order.
+The ids that the headers refer to come from the column names, the row groups, and the stub. Without an id from `GT(id=)`, they have no prefix, so two tables on one page can share ids such as `title`. With `GT(id="cars")`, each one starts with the table's id, as in `cars-title`. Give each table on a page its own id. Interactive tables keep this markup, and they announce the changes a reader makes, such as a new sort order.
 
 The content of the cells needs care too:
 
