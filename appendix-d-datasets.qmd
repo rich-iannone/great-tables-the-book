@@ -93,7 +93,7 @@ type(gtcars)
 
 A dataset can also be imported by name, as in `from great_tables.data import towny`, or used as `data.towny`. That gives a Pandas DataFrame when Pandas is installed and a Polars DataFrame when it isn't. `exibble` can also be imported from `great_tables` itself. This book uses `data.pl` throughout.
 
-Neither Polars nor Pandas is installed with **Great Tables**, so each way of loading a dataset needs its library. There's no PyArrow version of the datasets, but a Polars dataset becomes a PyArrow table with `.to_arrow()`, as @sec-python-ecosystem shows.
+Neither Polars nor Pandas is installed with **Great Tables**, so `data.pl` needs Polars to be installed and `data.pd` needs Pandas. There's no PyArrow version of the datasets, but a Polars dataset becomes a PyArrow table with `.to_arrow()`, as @sec-python-ecosystem shows.
 
 ## The datasets
 
