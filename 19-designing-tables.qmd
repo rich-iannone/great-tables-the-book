@@ -203,6 +203,10 @@ by_census = york_censuses.transpose(
 
 In the first table, comparing the places in 2021 means reading down a column of nine values. In the second, it means reading across a row, where the values are spaced out by the widths of the names above them, such as "Whitchurch-Stouffville". The second table is also wider. It's already too wide for this page, so it scrolls, and each place added makes it wider.
 
+## Alignment
+
+Numbers are right-aligned, so that the units digits line up, and then the tens and the hundreds. A number with more digits then sticks out further to the left. Text is left-aligned, so that each name starts in the same place. **Great Tables** aligns columns this way by default, by their data types. The column labels take the alignment of their columns.
+
 ## Lines and white space
 
 A table needs few lines. The rules below the column labels and around the body separate the parts of the table, and white space separates the columns. A spreadsheet's gridlines around every cell add lines that show no information, and the reader has to look past them. Here is the York part of the ranked table with lines between all the columns:
