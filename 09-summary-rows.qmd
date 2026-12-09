@@ -112,7 +112,7 @@ The summary rows are computed from each group's rows in the table, and they move
 - `groups=` takes a list of the groups to summarize. The default is every group. The names are the group values as they are in the data, like the names given to `row_group_order()`, and a name that isn't a group is skipped.
 - `side="top"` puts the summary rows above each group's rows, just under its label.
 
-Group summary rows also work with `tab_options(row_group_as_column=True)`, where they sit inside their group's cell, with their labels in the stub. With a stub of more than one column, each summary label spans all of the stub's columns.
+Group summary rows also work with `tab_options(row_group_as_column=True)`, where they're placed within their group's cell, with their labels in the stub. With a stub of more than one column, each summary label spans all of the stub's columns.
 
 ## Summaries built from several columns
 
@@ -286,7 +286,7 @@ def fmt_count_or_money(x):
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The same list of expressions, `totals`, is used for the group and grand summary rows. Each is computed from its own rows.
 - `pl.len()` counts are integers and the revenue values are floats, so `fmt_count_or_money()` can tell them apart.
