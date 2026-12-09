@@ -344,6 +344,32 @@ GT(
 )
 ```
 
+```{python}
+def run_time_part(unit):
+    return (
+        pl.col("run_time")
+        .str.extract(rf"(\d+){unit}")
+        .cast(pl.Int64)
+        .fill_null(0)
+    )
+
+festival = festival.with_columns(
+    run_time=pl.duration(
+        hours=run_time_part("h"),
+        minutes=run_time_part("m"),
+    )
+)
+
+(
+    GT(
+        festival.sort("run_time")
+        .select("title", "run_time")
+        .tail(4)
+    )
+    .fmt_duration(columns="run_time")
+)
+```
+
 
 ### Codes to labels
 
