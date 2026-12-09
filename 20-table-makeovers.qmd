@@ -183,6 +183,8 @@ A table of all 792 rows would be accurate, but a reader can't compare countries 
 
 ### Shape the data for the comparison
 
+The table is for comparing the countries by their size now and by how much they've grown. That needs one row for each country, the populations of a few years, and the growth. The years are 25 years apart, from 1975 to 2025. `pivot()` turns their rows into columns, and the growth is computed from the first and last years. Most readers know the country as Venezuela, so the ", RB" of its name in the data is dropped. The rows are sorted by the latest population:
+
 ```{python}
 years = ["1975", "2000", "2025"]
 
