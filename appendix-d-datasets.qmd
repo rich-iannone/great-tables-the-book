@@ -134,7 +134,7 @@ summary = pl.DataFrame({
 )
 ```
 
-The sections below take the datasets in this order. Each has a table of its columns, with their Polars types and the number of missing values in them. A row of the table can describe a set of columns that hold the same kind of value, such as a population for each census year.
+The sections below describe the datasets in this order. Each has a table of its columns, with their Polars types and the number of missing values in them. A row of the table can describe a set of columns that hold the same kind of value, such as a population for each census year.
 
 ```{python}
 #| echo: false
