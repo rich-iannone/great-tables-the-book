@@ -410,6 +410,9 @@ GT(by_day)
 
 ### Order, rates, and a total
 
+The days of the week have an order that readers know, so they go in it. A `pl.Enum` of the day names sorts them in the order it's given (@sec-row-groups). `calendar.day_name` has the names from Monday to Sunday.
+
+To compare like with like, the revenue per day the shop was open is computed, along with each day's share of the revenue. A total row is added to the data with `pl.concat()`. It's a body row, so each column's formatter applies to it, which a summary row with values of mixed formats can't do (@sec-summary-rows). The revenue per day in the total row is computed from the totals, not by averaging the rows:
 
 ```{python}
 import calendar
