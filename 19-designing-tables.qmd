@@ -50,3 +50,5 @@ Before choosing anything else, decide what the reader will do with the table. Mo
 
 It also matters who reads the table and where. A table in a paper is read closely and can be long. A table on a slide is read from across a room in a few seconds, so it needs fewer rows and larger text. A table on a web page can be interactive (@sec-interactive-tables), so the reader can sort it for a comparison and search it for a lookup.
 
+The table in this chapter is for a comparison: how fast the municipalities of York and Durham grew from 2001 to 2021, and which grew fastest. Each section below makes its choice for that purpose and says what would change for a table made for looking up values.
+
