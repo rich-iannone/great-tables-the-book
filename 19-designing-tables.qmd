@@ -40,3 +40,11 @@ places = (
 GT(places)
 ```
 
+## Start with what the table is for
+
+Before choosing anything else, decide what the reader will do with the table. Most tables are made for one of three things:
+
+- **Looking up a value.** The reader comes with a name and wants the value that goes with it, as in a reference table or an appendix. The rows go in an order the reader can search, such as alphabetical order or the order of a code. More precision is useful, since the reader may copy a value, and there's little to emphasize.
+- **Comparing values.** The reader wants to know which values are larger and by how much. The rows go in the order of the value being compared, the values are rounded so that the differences show, and the values to compare go next to each other in a column.
+- **Showing a pattern.** The reader wants to see a trend over time or a difference between groups. The table can be smaller, with rows in groups, color for the values, or a small plot in each row.
+
