@@ -56,3 +56,28 @@ The table in this chapter is for a comparison: how fast the municipalities of Yo
 
 Exact values are hard to compare. Is Markham much larger than Vaughan? With the exact populations, the reader compares 338,503 and 323,103 digit by digit. With the populations in thousands, 339 and 323 can be compared, and subtracted, in the head. The table below shows the 2021 population and the growth both ways:
 
+```{python}
+(
+    GT(
+        places.select(
+            "name", "population_2021", "growth",
+            pop_rounded=pl.col("population_2021"),
+            growth_rounded=pl.col("growth"),
+        ),
+        rowname_col="name",
+    )
+    .tab_spanner(
+        "Exact", columns=["population_2021", "growth"]
+    )
+    .tab_spanner(
+        "Rounded", columns=["pop_rounded", "growth_rounded"]
+    )
+    .fmt_integer(columns="population_2021")
+    .fmt_percent(columns="growth", decimals=2)
+    .fmt_number(
+        columns="pop_rounded", scale_by=1 / 1000, decimals=0
+    )
+    .fmt_percent(columns="growth_rounded", decimals=0)
+)
+```
+
