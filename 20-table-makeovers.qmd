@@ -592,6 +592,17 @@ labs_tbl
 
 ### Values
 
+
+```{python}
+lab_fmt = dict(decimals=2, drop_trailing_zeros=True)
+
+labs_tbl = labs_tbl.fmt_number(
+    columns=[*days, "norm_l", "norm_u"], **lab_fmt
+)
+
+labs_tbl
+```
+
 ### Marking results outside the range
 
 ### Title and notes
