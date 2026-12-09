@@ -278,6 +278,8 @@ A few details make this work:
 
 ### Computed columns, written once
 
+A Polars expression is a Python object, so an expression that a table uses more than once can be given a name. Here the growth of each municipality in `towny` from 2001 to 2021:
+
 ```{python}
 growth = (
     pl.col("population_2021") / pl.col("population_2001") - 1
