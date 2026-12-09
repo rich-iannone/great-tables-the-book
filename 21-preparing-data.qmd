@@ -18,6 +18,61 @@ import polars as pl
 
 ### Long and wide
 
+```{python}
+sizes = ["S", "M", "L", "XL", "XXL"]
+
+sold = (
+    data.pl.pizzaplace
+    .group_by("type", "size")
+    .agg(sold=pl.len())
+    .pivot(
+        on="size",
+        on_columns=sizes,
+        index="type",
+        values="sold",
+    )
+    .sort("type")
+)
+
+GT(sold, rowname_col="type")
+```
+
+
+```{python}
+import polars.selectors as cs
+
+gta = ["Toronto", "Peel", "York", "Durham", "Halton"]
+
+by_census = (
+    data.pl.towny
+    .filter(pl.col("census_div").is_in(gta))
+    .unpivot(
+        on=cs.starts_with("population_"),
+        index="census_div",
+        variable_name="year",
+        value_name="population",
+    )
+    .with_columns(
+        pl.col("year").str.strip_prefix("population_")
+    )
+    .group_by("census_div", "year")
+    .agg(pl.col("population").sum())
+    .pivot(
+        on="census_div",
+        on_columns=gta,
+        index="year",
+        values="population",
+    )
+    .sort("year")
+)
+
+(
+    GT(by_census, rowname_col="year")
+    .tab_stubhead("Census")
+    .tab_spanner("Population", columns=gta)
+    .fmt_integer()
+)
+```
 
 ### Putting categories in order
 
