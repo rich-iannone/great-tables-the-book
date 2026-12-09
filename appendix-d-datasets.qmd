@@ -335,7 +335,7 @@ columns_table("gtcars", [
 
 ## `illness` {#sec-data-illness}
 
-`illness` has `{python} F["il_tests"]` lab tests of a patient with yellow fever, made up for the dataset, from day `{python} F["il_first"]` to day `{python} F["il_last"]` of the illness. It's a wide table, with a column for each day, so the days can go under one spanner. The units are written in the units notation, for `fmt_units()`, and `cols_merge_range()` puts the bounds of each normal range together. The tests are named with short forms such as `WBC` (white blood cells) and `PLT` (platelets).
+`illness` has the results of `{python} F["il_tests"]` lab tests for a made-up patient with yellow fever, from day `{python} F["il_first"]` to day `{python} F["il_last"]` of the illness. It's a wide table, with a column for each day, so the days can go under one spanner. The units are written in the units notation that `fmt_units()` reads, and `cols_merge_range()` puts the bounds of each normal range together. The tests are named with short forms such as `WBC` (white blood cells) and `PLT` (platelets).
 
 ```{python}
 #| echo: false
