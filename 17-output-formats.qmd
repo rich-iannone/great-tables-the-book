@@ -527,13 +527,15 @@ The colors in the density column are in every file, with text that contrasts wit
 
 ## Summary
 
-- A table is shown as HTML in notebooks and Quarto documents. `show()` shows it from anywhere, in a notebook or in the browser.
-- In Quarto, a cell with a `tbl-` label and a `tbl-cap` caption makes a table that can be cross-referenced. For formats other than HTML, the CSS is written as literal values. Typst keeps the look, and Word gets a plain table. For a PDF made with LaTeX, `Latex(tbl.as_latex())` gives Quarto the table as LaTeX.
-- `as_raw_html()` returns the HTML and `write_raw_html()` writes it to a file. `make_page=True` makes a full page, and `inline_css=True` makes HTML for email.
-- `gtsave()` saves PNG, JPEG, WebP, and PDF files through headless Chrome, with `zoom=`, `expand=`, `selector=`, `vwidth=`, `vheight=`, and `delay=` to change the capture. It replaces `save()`.
-- With the gridwell extra, `gtsave()` also writes Word, Excel, PowerPoint, RTF, Typst, and SVG files, which hold native tables with their fills and text colors.
-- `as_latex()` writes LaTeX that uses booktabs. It leaves out styles and doesn't support footnotes, nanoplots, images, flags, or icons.
-- Shiny apps show tables with `render_gt` and `output_gt()`. Streamlit uses `st.html()`, Jinja templates take the table as it is, Django needs `mark_safe()`, and FastHTML routes can return the table.
-- The HTML has markup for screen readers, and its colors come with contrasting text. Images, PDF, and LaTeX don't have the markup, so give their information in text as well.
+This chapter covered the ways to show and save a table:
+
+- **Showing a table.** A table is shown as HTML in notebooks and Quarto documents. `show()` shows it from anywhere, in a notebook or in the browser.
+- **Quarto.** A `tbl-` label and a `tbl-cap` caption make a table that can be cross-referenced. Quarto's table processing restyles HTML tables, and `html-table-processing: none` turns it off. For other formats, the processing converts the table, with its CSS written as literal values. Typst keeps the look, and Word gets a plain table. For a PDF made with LaTeX, `Latex(tbl.as_latex())` gives Quarto the table as LaTeX.
+- **HTML.** `as_raw_html()` returns the HTML, and `write_raw_html()` writes it to a file. `make_page=True` makes a full page, and `inline_css=True` makes HTML for email.
+- **Images and PDF.** `gtsave()` saves PNG, JPEG, WebP, and PDF files through headless Chrome. `zoom=`, `expand=`, `selector=`, `vwidth=`, `vheight=`, and `delay=` change the capture. It replaces `save()`.
+- **Document formats.** With the gridwell extra, `gtsave()` also writes Word, Excel, PowerPoint, RTF, Typst, and SVG files, which hold native tables with their fills and text colors.
+- **LaTeX.** `as_latex()` writes LaTeX that uses booktabs. It leaves out styles and doesn't support footnotes, nanoplots, images, flags, or icons.
+- **Static tables in apps.** Shiny apps show tables with `render_gt` and `output_gt()`. Streamlit uses `st.html()`, Jinja templates take the table as it is, Django needs `mark_safe()`, and FastHTML routes can return the table.
+- **Accessibility.** The HTML has markup for screen readers, and its colors come with contrasting text. Images, PDF, and LaTeX don't have the markup, so give their information in text as well.
 
 @sec-python-ecosystem covers how **Great Tables** works with the DataFrame libraries it supports, how to write functions that make tables, and the extensions built on it.
