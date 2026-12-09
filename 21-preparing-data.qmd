@@ -268,6 +268,13 @@ top_share = top.filter(pl.col("country") != rest)["share"].sum()
 )
 ```
 
+A few details make this work:
+
+- **The rank.** `rank("ordinal")` gives tied values different ranks, so exactly eight countries are kept even if two have the same population.
+- **The label.** The rest of the countries get one label, so the sum by `country` adds them up into one row. The label is computed from the number of countries, as the title is from the shares.
+- **The sort.** The other countries together have more people than any one country, so a sort by population alone would put their row first. Sorting first by whether a row is the rest puts it last. A rule above it sets it apart from the ranked rows.
+
+@sec-formatting-numbers ranks the ten most populous countries, with each one's share of the total. Without a row for the rest, that table puts the total in its subtitle.
 
 ### Computed columns, written once
 
