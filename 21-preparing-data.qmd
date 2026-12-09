@@ -737,5 +737,12 @@ longest = films_2026.row(0, named=True)
 )
 ```
 
+Some details of this example:
+
+- The running time is a `Duration`, so the sort puts the films in order of their length and `fmt_duration()` formats it. The text in the data would have sorted "2h 7m" after "2h 47m".
+- The languages come from the `languages` expression of the section on codes, so the names are written once. The countries are kept as codes, which `fmt_flag()` needs, and each flag has the country's name as its title.
+- The original title is merged into the title, on a line of its own. Its null means that the original title is the same as the English one, so `<< >>` drops the line break and the italics with it (@sec-modifying-columns). The spaces inside `<< >>` keep the markers apart from the brackets of the HTML tags, which the pattern would otherwise read wrongly.
+- The `assert` checks that the titles are unique before they become the stub. The title and subtitle come from the data.
+
 ## Summary
 
