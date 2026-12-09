@@ -608,7 +608,7 @@ def server(input, output, session):
 app = App(app_ui, server)
 ```
 
-When the app starts, the text reads "49,574 pizzas sold for \$817,860.05". The browser gets the first page of ten rows, and the facet counts come from the server. After the button is clicked, the table has a "Size: L" filter and is sorted by price, and the text reads "18,956 pizzas sold for \$375,318.70". With the rows kept on the server, `input.pizzas_rows()` is found by Python from the table's view. The summary is computed from the same rows the reader sees.
+When the app starts, the text reads "49,574 pizzas sold for \$817,860.05". The browser gets the first page of ten rows, and the facet counts come from the server. After the button is clicked, the table has a "Size: L" filter and is sorted by price, and the text reads "18,956 pizzas sold for \$375,318.70". With the rows kept on the server, Python finds `input.pizzas_rows()` from the table's view, so the summary uses the same rows the reader sees.
 
 ## Summary
 
