@@ -748,3 +748,15 @@ Some details of this example:
 
 ## Summary
 
+This chapter prepared data for tables in Polars, before calling `GT()`:
+
+- **Long and wide.** `pivot()` turns the values of a column into columns, with `on_columns=` for their order. `unpivot()` stacks columns into one. A null after a pivot means a pair that wasn't in the data, which may be a zero or may not.
+- **Order.** A Polars `Enum`, or a Pandas `Categorical` with `ordered=True`, holds categories in their order for sorting, row groups, colors, and pivoted columns.
+- **Summaries.** `group_by().agg()` gives one row per group. `.over()` puts a group's total on each of its rows. Subtotal rows added with `pl.concat()` keep each column's format, and an extra `Enum` category sorts them last.
+- **Top N and the rest.** A rank chooses the top rows, one label collects the others, and a sort on whether a row is the rest puts it at the end.
+- **Computed and hidden columns.** Expressions can be named and reused. Where they're computed, before or after a filter, decides which rows they see. A column that only chooses rows for a style or a footnote is hidden with `cols_hide()`.
+- **Types.** Text becomes dates and times with `str.to_date()` and `str.to_time()`, durations with `str.extract()` and `pl.duration()`, and booleans with a comparison.
+- **Codes and missing values.** Codes become names through a dictionary or a join, with an anti join to find the codes that have no name. `null_values=` and `replace()` turn the text and numbers that mean missing into nulls, and `fill_nan(None)` does the same for `NaN`.
+- **Checks.** Row counts, unique keys, null counts, and totals, as `assert` statements in the code that makes the table.
+
+@sec-summary-statistics starts the case studies with a table of summary statistics, the kind of table that opens many papers and reports.
