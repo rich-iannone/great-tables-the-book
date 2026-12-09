@@ -175,6 +175,8 @@ by_size = (
 )
 ```
 
+The `Enum` has one more category than the sizes, `"All"`, for a subtotal row in each type. The subtotals are a `group_by()` of the detail, with `"All"` as their size. `pl.concat()` adds them to the detail, and the sort puts each one last in its type, since `"All"` is last in the `Enum`:
+
 ```{python}
 subtotals = (
     by_size
