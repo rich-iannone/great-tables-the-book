@@ -137,6 +137,8 @@ def places_table(df, groups=None):
     )
 ```
 
+@sec-python-ecosystem covers functions like this one, and @sec-house-style covers sets of them for many tables.
+
 ## Row order
 
 The order of the rows is the first thing a reader uses. Alphabetical order, as in the `towny` data, suits a lookup, since the reader knows the name they want. It does nothing for a comparison, because the largest and smallest values could be anywhere.
