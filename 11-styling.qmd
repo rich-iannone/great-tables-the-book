@@ -248,7 +248,7 @@ cars_table.tab_style(
 
 ## When styles overlap
 
-A cell can get styles from several `tab_style()` calls. They're all applied, in the order of the calls. When two of them set the same property, like two fills or two weights, the later call wins. A style that covers a whole row can come first, and a style for a few of its cells can follow and replace it there. The text color of a fill follows the fill that's shown.
+A cell can get styles from several `tab_style()` calls. They're all applied, in the order of the calls. When two of them set the same property, like two fills or two weights, the later call is used. A style that covers a whole row can come first, and a style for a few of its cells can follow and replace it there. The text color of a fill follows the fill that's shown.
 
 Styles from `tab_style()` are set on the cells themselves, so they also take the place of the table's options for the same property. A fill on the column labels shows over `tab_options(column_labels_background_color=)`, for one.
 
@@ -306,7 +306,7 @@ Write a new `style.text()` for each table that uses a Google Font. `tab_style()`
 
 ## Styles in other output formats
 
-Styles are made for HTML, and they're kept when a table is saved as an image, since the image is made from the HTML. LaTeX output doesn't include them. `as_latex()` gives a warning, "Styles are not yet supported in LaTeX output.", and leaves the styles out. A table meant for LaTeX shouldn't rely on its styles to carry meaning. @sec-output-formats covers the output formats.
+Styles are made for HTML, and they're kept when a table is saved as an image, since the image is made from the HTML. LaTeX output doesn't include them. `as_latex()` gives a warning, "Styles are not yet supported in LaTeX output.", and leaves the styles out. A table meant for LaTeX shouldn't depend on its styles for its meaning. @sec-output-formats covers the output formats.
 
 ## Putting it all together
 
@@ -382,7 +382,7 @@ mainline = pl.col("connect_other").is_not_null()
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The fill uses an expression on `connect_other`, a column that's hidden. The data says which stations are mainline stations, so the table code doesn't have to list them.
 - `pattern=r"\b14\b"` finds 14 in the text of the `lines` column, like `"3, 12, 13, 14"`. Each `\b` matches the edge of a word, so the pattern only finds 14 as a whole number.
@@ -398,7 +398,7 @@ This chapter covered styling parts of a table:
 - **Styles.** `style.text()` changes the text, `style.fill()` the background (with a readable text color), and `style.borders()` the lines around a cell. `style.css()` takes any other CSS rule.
 - **Locations.** Each part of a table has a `loc` function, from `loc.title()` to `loc.source_notes()`, and `loc.header()`, `loc.column_header()`, and `loc.footer()` cover several parts at once.
 - **Rows.** `rows=` takes labels, positions, Polars expressions, or functions. A style's values can also come from an expression or from `from_column()`.
-- **Overlaps.** When two styles set the same property on a cell, the later call wins.
+- **Overlaps.** When two styles set the same property on a cell, the later call is used.
 - **`tab_style_body()`.** It styles body cells that match `values=`, `pattern=`, or `fn=`, and can extend each match to its row, its column, or its row label.
 - **Output.** Styles are kept in HTML and images, but not in LaTeX.
 
