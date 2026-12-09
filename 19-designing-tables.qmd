@@ -190,3 +190,12 @@ york = ranked.filter(pl.col("census_div") == "York")
 )
 ```
 
+The default table, as in the row order section, draws a light rule between rows and none between columns. With as few rows as this, the row rules can go as well, and the alignment of the values keeps each column together:
+
+```{python}
+(
+    places_table(york, groups="census_div")
+    .tab_options(table_body_hlines_style="none")
+)
+```
+
