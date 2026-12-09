@@ -537,6 +537,9 @@ rain = pl.read_csv(io.StringIO(rain_csv))
 
 rain.schema
 ```
+
+The `"NA"` makes `rain_mm` a text column, so `fmt_number()` would leave it as it is and `sub_missing()` would find nothing there to replace. The empty notes are already nulls, since Polars reads an empty field as a null. `null_values=` tells `read_csv()` which text means missing, and `replace()` turns the `-999` into a null:
+
 ```{python}
 rain = (
     pl.read_csv(io.StringIO(rain_csv), null_values=["NA"])
