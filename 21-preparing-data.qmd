@@ -152,6 +152,8 @@ The average price is the revenue per pizza. Each row of `pizzaplace` is one pizz
 
 ### Totals next to the detail
 
+A share within a group needs the group's total on every row of the group. `.over()` computes an expression within each group and gives the result to each row, without collapsing the rows. Here each size's share of its type:
+
 ```{python}
 size_order = pl.Enum([*sizes, "All"])
 
