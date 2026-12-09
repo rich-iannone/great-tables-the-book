@@ -599,6 +599,7 @@ labs_tbl
 
 ### Values
 
+The results are measurements, so they keep the precision the lab reported them with (@sec-designing-tables). `drop_trailing_zeros=True` removes the ".0" from whole numbers without rounding the others:
 
 ```{python}
 lab_fmt = dict(decimals=2, drop_trailing_zeros=True)
