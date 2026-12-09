@@ -563,6 +563,8 @@ A null can also mean something other than "missing". The `original_title` column
 
 ### Text that should be another type
 
+The `is_stable` column of `nuclides` holds the text `"TRUE"` and `"FALSE"` (@sec-appendix-datasets). `fmt_tf()` leaves text as it is, and Polars can't cast text to a boolean, so `.cast(pl.Boolean)` raises an error. A comparison makes the booleans:
+
 ```{python}
 nuclides = data.pl.nuclides.with_columns(
     pl.col("is_stable") == "TRUE"
