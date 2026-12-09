@@ -215,3 +215,5 @@ Some data is better shown as a chart. A chart shows the shape of a trend, a dist
 
 The choices in this chapter come down to a few questions to ask of any table:
 
+## Putting it all together
+
