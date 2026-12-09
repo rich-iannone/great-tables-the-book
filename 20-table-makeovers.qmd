@@ -447,6 +447,29 @@ week_tbl
 ### Formats, merging, and labels
 
 
+```{python}
+week_tbl = (
+    week_tbl
+    .fmt_integer(columns=["days", "orders", "pizzas"])
+    .fmt_currency(columns=["revenue", "per_day"], decimals=0)
+    .fmt_percent(columns="share", decimals=0)
+    .cols_merge(
+        columns=["revenue", "share"], pattern="{0} ({1})"
+    )
+    .tab_spanner("Revenue", columns=["revenue", "per_day"])
+    .cols_label(
+        days="Days open",
+        orders="Orders",
+        pizzas="Pizzas",
+        revenue="Total (share)",
+        per_day="Per day",
+    )
+)
+
+week_tbl
+```
+
+
 ### Setting off the total
 
 
