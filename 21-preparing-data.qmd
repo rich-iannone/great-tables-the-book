@@ -521,6 +521,8 @@ top_countries = (
 
 ### Values that mean "missing"
 
+Data from a file often marks a missing value with text such as `"NA"` or with a number that can't be real, such as `-999`. Here's a small CSV of rainfall at four weather stations, read as it is:
+
 ```{python}
 import io
 
