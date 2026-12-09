@@ -56,6 +56,26 @@ The groups come in the order of their first rows, so the country of the car with
 
 Two pairs of columns measure one thing each: horsepower and torque are power, and the city and highway figures are fuel economy. A spanner over each pair holds the shared word (@sec-modifying-columns). The units go in the labels:
 
+```{python}
+cars_tbl = (
+    cars_tbl
+    .tab_stubhead("Car")
+    .tab_spanner("Power", columns=["hp", "trq"])
+    .tab_spanner(
+        "Fuel economy (mpg)", columns=["mpg_c", "mpg_h"]
+    )
+    .cols_label(
+        hp="Horsepower",
+        trq="Torque (lb-ft)",
+        mpg_c="City",
+        mpg_h="Highway",
+        msrp="Price ($K)",
+    )
+)
+
+cars_tbl
+```
+
 ### Rounding
 
 ### Emphasis
