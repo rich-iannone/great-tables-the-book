@@ -79,8 +79,8 @@ Most arguments work the same way with each library. Column names, column positio
 |---|---|---|---|
 | A Polars selector in `columns=` | Yes | No | No |
 | A Polars expression in `rows=` | Yes | No | No |
-| A function in `rows=` returns | A Series or an expression | A boolean Series | A boolean array |
-| A function in `fns=` of summary rows | No, use an expression | Yes | Yes |
+| What a function in `rows=` returns | A Series or an expression | A boolean Series | A boolean array |
+| A function in `fns=` for summary rows | No, use an expression | Yes | Yes |
 
 The next section shows the ways to select columns and rows that work with Pandas and PyArrow data. @sec-summary-rows covers the functions in `fns=`.
 
