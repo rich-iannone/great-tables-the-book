@@ -217,6 +217,8 @@ pops_tbl
 
 ### Color for the second comparison
 
+The rows are in order of size, so the growth column is in no particular order. Color from `data_color()` shows its pattern (@sec-colorizing). The domain starts at 0, so the lightest color means no growth:
+
 ```{python}
 pops_tbl = pops_tbl.data_color(
     columns="growth",
