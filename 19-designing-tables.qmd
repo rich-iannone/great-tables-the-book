@@ -83,3 +83,5 @@ Exact values are hard to compare. Is Markham much larger than Vaughan? With the 
 
 Ehrenberg (1977) suggested rounding to two effective digits, which are the digits that change from one value to the next. Populations in thousands have two or three digits here, and whole percentages have one to three, which is close. The reader loses nothing they would use: the difference between 71.74% and 72% doesn't change any comparison in this table.
 
+Keep the precision when the reader needs it. That's when they look up a value to copy or to check against another source, when the values are accounts that must add up to the cent, and when small differences matter, as with measurements (@sec-measurements).
+
