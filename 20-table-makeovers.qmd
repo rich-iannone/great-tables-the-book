@@ -699,6 +699,8 @@ GT(labs)
 
 ## Putting it all together
 
+The makeovers above build each table over several cells, so that each step can be shown with its result. In a script or a report, a table is usually one chain of methods. Here is the car table from the first makeover in that form, with the steps in the same order:
+
 ```{python}
 top = by_power.row(0, named=True)
 
