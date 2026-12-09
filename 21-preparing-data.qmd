@@ -599,6 +599,10 @@ Tin, with 10 stable nuclides, has the most. Numbers stored as text, such as `"1,
 
 ### Names and labels
 
+Column names are for code and labels are for readers. Names such as `population_2021` and `avg_price` are easy to type and can't be confused with each other, and labels such as "Population, 2021" can have spaces, units, and capitals. Renaming the columns of the DataFrame to their labels makes the code harder to write, so keep the names in the data and set the labels in `cols_label()` (@sec-modifying-columns).
+
+When several tables share columns, a dictionary of labels can be written once and passed to each of them:
+
 ```{python}
 labels = {
     "size": "Size",
