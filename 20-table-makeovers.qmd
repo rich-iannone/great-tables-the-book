@@ -390,6 +390,23 @@ GT(changes_wide)
 
 ## Pizza sales by day of the week
 
+```{python}
+by_day = (
+    data.pl.pizzaplace
+    .with_columns(pl.col("date").str.to_date())
+    .group_by(day=pl.col("date").dt.strftime("%A"))
+    .agg(
+        days=pl.col("date").n_unique(),
+        orders=pl.col("id").n_unique(),
+        pizzas=pl.len(),
+        revenue=pl.col("price").sum(),
+    )
+    .sort("day")
+)
+
+GT(by_day)
+```
+
 
 ### Order, rates, and a total
 
