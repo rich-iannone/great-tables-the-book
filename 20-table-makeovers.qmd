@@ -577,6 +577,7 @@ labs_tbl
 
 ### Units and the normal range
 
+`fmt_units()` sets the units in the notation of @sec-appendix-units, so "x10^9 / L" becomes ×10^9^/L and "umol / L" becomes µmol/L. `cols_merge_range()` makes the two limits of the normal range into one range, and `cols_move()` puts it next to the units, before the results (@sec-modifying-columns). The days get a spanner and short labels:
 
 ```{python}
 labs_tbl = (
