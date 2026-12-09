@@ -504,6 +504,33 @@ rain = (
 
 ### Text that should be another type
 
+```{python}
+nuclides = data.pl.nuclides.with_columns(
+    pl.col("is_stable") == "TRUE"
+)
+```
+
+```{python}
+most_stable = (
+    nuclides
+    .group_by("element", "z")
+    .agg(
+        nuclides=pl.len(),
+        stable=pl.col("is_stable").sum(),
+    )
+    .filter(pl.col("stable") >= 7)
+    .sort("stable", "z", descending=[True, False])
+)
+
+(
+    GT(most_stable, rowname_col="element")
+    .cols_label(
+        z="Atomic number",
+        nuclides="Nuclides",
+        stable="Stable",
+    )
+)
+```
 
 ### Names and labels
 
