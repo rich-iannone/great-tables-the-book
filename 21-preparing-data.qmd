@@ -27,3 +27,9 @@ import polars as pl
 
 ### Totals next to the detail
 
+
+### Top N and the rest
+
+
+### Computed columns, written once
+
