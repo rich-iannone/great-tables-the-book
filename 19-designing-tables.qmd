@@ -225,6 +225,10 @@ A centered column of numbers loses this. The two columns below have the same val
 )
 ```
 
+In the centered column, the decimal marks of the three-digit values and the two-digit values don't line up, so the reader has to count digits to see which is larger.
+
+Right alignment lines up the decimal marks only when every value has the same number of decimal places. When they don't, `cols_align_decimal()` lines them up (@sec-modifying-columns). The digits also need to be the same width. In many fonts, a 1 is narrower than an 8, so a column of right-aligned numbers can still look ragged. Many fonts also have "tabular" figures, which are all the same width. **Great Tables** asks for them in right-aligned cells, through the CSS property `font-variant-numeric: tabular-nums`. A font that has no tabular figures ignores it, which is something to check when choosing a font for a table (@sec-options-themes).
+
 ## Lines and white space
 
 A table needs few lines. The rules below the column labels and around the body separate the parts of the table, and white space separates the columns. A spreadsheet's gridlines around every cell add lines that show no information, and the reader has to look past them. Here is the York part of the ranked table with lines between all the columns:
