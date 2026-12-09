@@ -279,6 +279,10 @@ highlighted = places_table(ranked).tab_style(
 highlighted
 ```
 
+There are two kinds of color in a table, and they do different jobs. Color that marks a few cells, as above, is a style (@sec-styling). Color that encodes data fills every cell of a column by its value (@sec-colorizing), and the reader sees the high and low values and the pattern across the rows before reading the numbers. The first says "look here". The second shows a pattern. Using both on the same column makes it hard to tell which is which.
+
+Color should also never be the only way to show something. Some readers can't tell the colors apart, and a table printed in grayscale loses them. Here the row is also in bold and first in the order. @sec-accessible-tables covers this further.
+
 ## Titles and notes
 
 A table's title can say what the table shows, or what it shows about the data. "Population of York and Durham, 2001 and 2021" is a label. "Whitchurch-Stouffville grew the fastest, by 118%" is a finding. A finding suits a table made for a comparison, since it tells the reader what to look for. A label suits a reference table, where there's no single finding.
