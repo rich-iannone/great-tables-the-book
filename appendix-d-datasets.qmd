@@ -417,7 +417,7 @@ columns_table("nuclides", [
 
 ## `peeps` {#sec-data-peeps}
 
-`peeps` has `{python} F["peeps"]` made-up people in `{python} F["peeps_countries"]` countries, with addresses, email addresses, phone numbers, dates of birth, heights, and weights. The names aren't those of real people, and the street names are real but the house numbers are random. The email addresses suit `fmt_email()`, the 3-letter country codes `fmt_flag()`, and the two names can be joined with `cols_merge()`.
+`peeps` has `{python} F["peeps"]` made-up people in `{python} F["peeps_countries"]` countries, with addresses, email addresses, phone numbers, dates of birth, heights, and weights. The people aren't real. The street names are real, but the house numbers are random. The email addresses suit `fmt_email()`, the 3-letter country codes `fmt_flag()`, and the two names can be joined with `cols_merge()`.
 
 ```{python}
 #| echo: false
