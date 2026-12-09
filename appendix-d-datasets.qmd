@@ -80,7 +80,7 @@ data.pl.towny.shape
 
 A dataset is read the first time it's used. After that, `data.pl` and `data.pd` give back the same DataFrame. A Pandas DataFrame can be changed in place, so a change made to `data.pd.towny` is seen by any code that uses `data.pd.towny` later. To change it without affecting other code, call `.copy()` first and change the copy.
 
-`load_dataset()` takes the name of a dataset as a string. `tbl_type=` is `"pandas"` by default, or `"polars"`:
+`load_dataset()` takes the name of a dataset as a string. `tbl_type=` can be `"pandas"`, the default, or `"polars"`:
 
 ```{python}
 from great_tables.data import load_dataset
