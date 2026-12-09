@@ -10,7 +10,7 @@ from great_tables import GT, data, vals
 import polars as pl
 ```
 
-The values in the body of a table carry most of its information, and how they are shown decides how easily a reader can use them. A raw value like `1463865525` makes the reader count digits. The same value shown as "1,463,865,525", or as "1.46B" when only the size matters, can be read at once. This chapter covers the methods that turn numbers into text: plain numbers, percentages, scientific notation, currencies, file sizes, fractions, Roman numerals, and true/false values. It also covers how to write your own formatter with `fmt()`.
+The values in the body of a table hold most of its information, and how they are shown decides how easily a reader can use them. A raw value like `1463865525` makes the reader count digits. The same value shown as "1,463,865,525", or as "1.46B" when only the size matters, can be read at once. This chapter covers the methods that turn numbers into text: plain numbers, percentages, scientific notation, currencies, file sizes, fractions, Roman numerals, and true/false values. It also covers how to write your own formatter with `fmt()`.
 
 ## How formatting works
 
@@ -63,7 +63,7 @@ A Polars expression is usually the clearest choice, because it says which rows a
 )
 ```
 
-### The last call wins
+### When formatters overlap
 
 The example above formats the `num` column twice. When two formatters target the same cell, the one called last decides how the cell looks. That makes it easy to set a general format for a column and then override it for some rows. The order matters, though. If the two calls above were swapped, the second call (with `decimals=2` for every row) would replace the first.
 
@@ -534,7 +534,7 @@ measurements = pl.DataFrame({
 )
 ```
 
-With `decimals=2`, the mass would show as "0.00" and the voltage as "3,300,000.00". With `n_sigfig=3`, each value shows only the digits that carry information.
+With `decimals=2`, the mass would show as "0.00" and the voltage as "3,300,000.00". With `n_sigfig=3`, each value is rounded to three significant figures.
 
 ### Decorating values with `pattern=`
 
@@ -742,7 +742,7 @@ Each column has a format chosen for what the reader needs from it:
 
 - **Population** is scaled to millions with one decimal place. The unit goes in the column label, so the cells stay short and their decimal points line up.
 - **Share of total** is a percentage with one decimal place. That's enough to tell Pakistan's share from Nigeria's.
-- **Growth since 2015** uses `force_sign=True`, so growth and decline read differently. Most values are rounded to whole percents. A second call to `fmt_percent()` gives one decimal place to values within five percent of zero, so China's "+1.9%" and Russia's "−0.8%" don't lose most of their precision by rounding to "+2%" and "−1%". Because the second call comes later, it wins for those rows.
+- **Growth since 2015** uses `force_sign=True`, so growth and decline read differently. Most values are rounded to whole percents. A second call to `fmt_percent()` gives one decimal place to values within five percent of zero, so China's "+1.9%" and Russia's "−0.8%" don't lose most of their precision by rounding to "+2%" and "−1%". Because the second call comes later, its format is the one used for those rows.
 - **The subtitle** gets the total ("8.19B") from `vals.fmt_number()`, with the same `compact=True` and `n_sigfig=3` used for the population table earlier in the chapter.
 
 ## Summary
