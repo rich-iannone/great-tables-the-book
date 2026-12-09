@@ -18,3 +18,9 @@ import polars as pl
 
 ### Long and wide
 
+
+### Putting categories in order
+
+
+### Group summaries
+
