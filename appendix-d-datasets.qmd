@@ -378,7 +378,7 @@ columns_table("metro", [
 
 ## `nuclides` {#sec-data-nuclides}
 
-`nuclides` has `{python} F["nu_nuclides"]` known nuclides of `{python} F["nu_elements"]` elements, with their structure, decay modes, and masses, of which `{python} F["nu_stable"]` are stable. Many of the columns are uncertainties, for `cols_merge_uncert()`. The half-lives range over more than `{python} F["nu_orders"]` orders of magnitude, which suits `fmt_scientific()`. `is_stable` holds the text `"TRUE"` or `"FALSE"`, so filtering on it means comparing with a string, as in `pl.col("is_stable") == "TRUE"`.
+`nuclides` has `{python} F["nu_nuclides"]` known nuclides of `{python} F["nu_elements"]` elements, `{python} F["nu_stable"]` of them stable, with their structure, decay modes, and masses. Many of the columns are uncertainties, for `cols_merge_uncert()`. The half-lives range over more than `{python} F["nu_orders"]` orders of magnitude, which suits `fmt_scientific()`. `is_stable` holds the text `"TRUE"` or `"FALSE"`, so filtering on it means comparing with a string, as in `pl.col("is_stable") == "TRUE"`.
 
 ```{python}
 #| echo: false
