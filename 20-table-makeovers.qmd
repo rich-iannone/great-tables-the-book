@@ -29,6 +29,8 @@ cars = (
 GT(cars)
 ```
 
+The rows are in the order of the data. The maker and the model of each car are in two columns, and the country of origin is repeated on every row. The power and fuel economy are shown with a decimal place they don't need, the Tesla's missing fuel economy shows as "None", and the prices are exact.
+
 ### What the table is for
 
 Someone reading this table is comparing cars in one price range, and the question here is which cars have the most power for the money. That's a comparison, so the rows are sorted by horsepower. The maker and model together name the car, so they become one column in the stub. The country is shared by many rows, so the rows are grouped by it instead of repeating it on each one (@sec-row-groups):
