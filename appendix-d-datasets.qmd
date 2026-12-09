@@ -479,7 +479,7 @@ columns_table("pizzaplace", [
 
 ## `reactions` {#sec-data-reactions}
 
-`reactions` has the rate constants of gas-phase reactions of `{python} F["reactions"]` organic compounds with four oxidants of the air: OH, ozone (O₃), the nitrate radical (NO₃), and chlorine atoms (Cl). Each oxidant has the same set of columns, which suit spanners. In the table below, `OX` stands for `OH`, `O3`, `NO3`, or `Cl`, so `OX_k298` is the four columns `OH_k298`, `O3_k298`, `NO3_k298`, and `Cl_k298`. The rate constants are very small numbers, for `fmt_scientific()`, and most compounds have values for only some of the oxidants, so many values are missing.
+`reactions` has the rate constants of gas-phase reactions of `{python} F["reactions"]` organic compounds with four oxidants in the air: OH, ozone (O₃), the nitrate radical (NO₃), and chlorine atoms (Cl). Each oxidant has the same set of columns, which suit spanners. In the table below, `OX` stands for `OH`, `O3`, `NO3`, or `Cl`, so `OX_k298` is the four columns `OH_k298`, `O3_k298`, `NO3_k298`, and `Cl_k298`. The rate constants are very small numbers, which suit `fmt_scientific()`, and most compounds have values for only some of the oxidants, so many values are missing.
 
 ```{python}
 #| echo: false
