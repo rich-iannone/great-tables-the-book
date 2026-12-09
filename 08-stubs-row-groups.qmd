@@ -37,7 +37,7 @@ cars = (
 )
 ```
 
-The stub is set apart from the body by a vertical line, and its label, the stubhead, sits above it. In HTML, the stub's cells are written as row headers. Screen readers can then announce a row's label along with each value in the row.
+The stub is set apart from the body by a vertical line, and its label, the stubhead, is above it. In HTML, the stub's cells are written as row headers. Screen readers can then announce a row's label along with each value in the row.
 
 Row labels don't have to be unique, but it helps if they are. The `rows=` argument of the formatters and of `loc.body()` accepts row labels, as in `rows=["GT", "458 Italia"]`, and a label that appears twice selects both rows.
 
@@ -269,7 +269,7 @@ tasks = pl.DataFrame({
 
 ### Groups as a column
 
-By default, each group label sits on its own row across the table. With `tab_options(row_group_as_column=True)`, the labels go in a column of their own at the left of the stub instead. Each label spans the rows of its group:
+By default, each group label is on its own row across the table. With `tab_options(row_group_as_column=True)`, the labels go in a column of their own at the left of the stub instead. Each label spans the rows of its group:
 
 ```{python}
 (
@@ -352,7 +352,7 @@ def clock(tst):
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The latitudes are numbers in the data. `fmt_integer()` on the group column writes them as "50°N", and `row_group_order()` is given the numbers.
 - The months were turned into full names in Polars, and they keep the data's order within each group.
