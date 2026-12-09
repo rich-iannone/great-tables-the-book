@@ -91,3 +91,24 @@ The rounded populations above are in thousands, but nothing in the table says so
 
 Where several labels share a word, a spanner can hold it once. "Population 2001" and "Population 2021" become "2001" and "2021" under a "Population (thousands)" spanner. The stubhead names what the rows are.
 
+The rest of the chapter uses the same formats and labels, so they go in a function. It takes the data and, optionally, the column to group the rows by:
+
+```{python}
+def places_table(df, groups=None):
+    return (
+        GT(df, rowname_col="name", groupname_col=groups)
+        .tab_stubhead("Municipality")
+        .tab_spanner("Population (thousands)", columns=pops)
+        .cols_label(
+            census_div="Division",
+            land_area_km2="Area ({{km^2}})",
+            population_2001="2001",
+            population_2021="2021",
+            growth="Growth",
+        )
+        .fmt_number(columns="land_area_km2", decimals=0)
+        .fmt_number(columns=pops, scale_by=1 / 1000, decimals=0)
+        .fmt_percent(columns="growth", decimals=0)
+    )
+```
+
