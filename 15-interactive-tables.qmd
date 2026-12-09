@@ -328,7 +328,7 @@ makes = cars.group_by("mfr").agg(models=pl.len()).sort("mfr")
 )
 ```
 
-The second table says in its control bar which selection is filtering it. The link works in the browser, so it needs no server.
+When makes are selected in the first table, the second lists them below its rows (for example, "Selected in Makes: Ferrari"), and its info panel says which table is filtering it. Each table is named by its title. The link works in the browser, so it needs no server.
 
 ## Narrow screens
 
