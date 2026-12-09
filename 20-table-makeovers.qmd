@@ -638,6 +638,10 @@ labs_tbl = labs_tbl.opt_horizontal_padding(scale=0.5)
 labs_tbl
 ```
 
+The arrows make the cells wider, so `opt_horizontal_padding()` halves the space at the sides of each cell to keep the table within the page (@sec-options-themes). The arrows go before the values, so the last digits of the values still line up. The fill shows the pattern across the days, and the arrows show the direction. Without the arrows, a reader would need the fill to see which results are outside the range, and the fill isn't visible to every reader (@sec-accessible-tables).
+
+The table marks many results. That would be too much emphasis in most tables, but here each mark is information the reader came for, and the unmarked cells are the normal results.
+
 ### Title and notes
 
 
