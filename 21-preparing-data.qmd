@@ -76,6 +76,16 @@ by_census = (
 
 ### Putting categories in order
 
+```{python}
+import pandas as pd
+
+pizzas_pd = data.pd.pizzaplace.assign(
+    size=lambda df: pd.Categorical(
+        df["size"], categories=sizes, ordered=True
+    )
+)
+```
+
 
 ### Group summaries
 
