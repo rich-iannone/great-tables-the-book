@@ -241,7 +241,7 @@ clashes = pl.DataFrame({
 
 ## How colors are mixed
 
-The colors of a palette are spread evenly over the domain. The first color is at the lowest value, the last at the highest, and with three colors the second is at the middle. A value between two colors gets a mix of the two, made in the CIELAB color space. CIELAB is made so that equal steps in it look like equal changes in color, so the mixes change evenly from one color to the next. Mixing the red, green, and blue (RGB) channels of the two colors instead can pass through a dull color in the middle. This table shows the mixes of blue and yellow at five places:
+The colors of a palette are spread evenly over the domain. The first color is at the lowest value, the last at the highest, and with three colors the second is at the middle. A value between two colors gets a mix of the two, made in the CIELAB color space. CIELAB is designed so that equal steps in it look like equal changes in color, so the mixes change evenly from one color to the next. Mixing the red, green, and blue (RGB) channels of the two colors instead can pass through a dull color in the middle. This table shows the mixes of blue and yellow at five points between them:
 
 ```{python}
 #| echo: false
