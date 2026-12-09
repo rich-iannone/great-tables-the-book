@@ -19,6 +19,8 @@ A table's rows and columns are the DataFrame's rows and columns. When the data h
 
 ### Long and wide
 
+The `pizzaplace` dataset has one row for each pizza sold in 2015. A table of how many pizzas of each type and size were sold needs one row per type and one column per size. Counting by type and size gives one row per pair, and `pivot()` turns the sizes into columns:
+
 ```{python}
 sizes = ["S", "M", "L", "XL", "XXL"]
 
