@@ -491,6 +491,8 @@ week_tbl
 
 ### Title and notes
 
+The title states the finding, from the day with the most revenue per day. The footnote explains how that's measured:
+
 ```{python}
 best = week.filter(~is_total).sort("per_day").row(
     -1, named=True
