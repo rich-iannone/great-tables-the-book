@@ -117,6 +117,7 @@ pizzas_pd = data.pd.pizzaplace.assign(
 )
 ```
 
+`sort_values()` and `data_color()` both use its order. `groupby()` on a `Categorical` keeps only the pairs that appear, which is the default from Pandas 3.0. With `observed=False`, it makes a row for every pair, and counts them as zero.
 
 ### Group summaries
 
