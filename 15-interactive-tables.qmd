@@ -247,7 +247,7 @@ Parts are joined with `and` and `or`, and `not` reverses one. Parentheses group 
 ]}
 ```
 
-A query can only use a filter that the column has. The query above needs filters on `csd_type` and `population_2021`, which is why `i_cols_filter()` comes before `i_view()`.
+A query can only use the filters the table has. Each part needs a filter of a matching kind on its column, so the query above needs the filters on `csd_type` and `population_2021`. The query is checked when the table is rendered, so `i_view()` can come before or after `i_cols_filter()`.
 
 `i_view_state()` keeps the reader's view of the table. By default, the view is written into the page's URL as it changes, so reloading the page or sharing its link opens the table as the reader left it. With `storage=True`, the view is also kept in the browser, for the next visit. The control bar gets undo and redo buttons, and the info panel gets a button that resets the view to the one `i_view()` set. The view is stored under the table's ID, so the table needs one, set with `id=` in `GTI()`.
 
