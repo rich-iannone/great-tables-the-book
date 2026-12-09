@@ -416,7 +416,9 @@ municipalities = data.pl.towny.select(
     "land_area_km2", "population_2016", "population_2021",
     "pop_change_2016_2021_pct",
 )
-filters = ["csd_type", "status", "census_div", "population_2021"]
+filters = [
+    "csd_type", "status", "census_div", "population_2021",
+]
 
 (
     GTI(municipalities, rowname_col="name", id="ontario")
