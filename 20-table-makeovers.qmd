@@ -179,6 +179,8 @@ south_america = data.pl.countrypops.filter(
 GT(south_america.head(10))
 ```
 
+A table of all 792 rows would be accurate, but a reader can't compare countries in it. Each country's populations are spread over 66 rows, one after another.
+
 ### Shape the data for the comparison
 
 ```{python}
