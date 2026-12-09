@@ -12,6 +12,7 @@ import polars as pl
 
 `GT()` shows the DataFrame it's given. It doesn't reshape the data, add up groups, or turn text into numbers, so the DataFrame needs the rows, columns, and types that the table will show before `GT()` is called. @sec-table-makeovers did some of this work in Polars without much comment. This chapter covers it in full.
 
+The first half is about shaping the data: turning long data into wide data and back, summarizing groups, putting totals next to the rows they total, putting categories in order, and computing the columns that a table shows or uses. The second half is about cleaning: turning text into dates, durations, and booleans, replacing codes with names, finding values that mean "missing", and checking the data before it's shown. The examples use Polars. Pandas is shown where it works differently. @sec-python-ecosystem covers how `GT()` takes each kind of DataFrame.
 
 ## Shaping the data
 
@@ -52,6 +53,7 @@ Only classic pizzas were sold in XL and XXL, so the other types have nulls there
 )
 ```
 
+The opposite case is data that's wide when the table needs another shape. The `towny` dataset has one column for each census, from `population_1996` to `population_2021`. A table of the five census divisions of the Greater Toronto Area, with the censuses as rows and the divisions as columns, needs two steps. `unpivot()` stacks the census columns into one, and `pivot()` spreads the divisions out:
 
 ```{python}
 import polars.selectors as cs
