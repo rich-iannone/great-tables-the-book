@@ -93,6 +93,16 @@ by_census = (
 
 ### Putting categories in order
 
+Sizes, days of the week, and ratings have an order that isn't alphabetical. Sorted as text, the sizes come out as L, M, S, XL, XXL. A Polars `Enum` holds the categories in their order, and earlier chapters showed where that order is used:
+
+- **Sorting.** `sort()` uses the order of the `Enum` (@sec-table-components).
+- **Row groups.** Groups come in the order of their first rows, so sorting by an `Enum` puts the groups in its order (@sec-row-groups).
+- **Colors.** `data_color()` colors the categories in the order of the `Enum`, even when some of them don't appear (@sec-colorizing).
+
+A pivot on an `Enum` column with `sort_columns=True` also puts the new columns in that order, so `on_columns=` isn't needed there. A column can only hold the values of its `Enum`, and casting a column with any other value raises an error. That catches a typo such as `"Xl"` before the table is made.
+
+In Pandas, the same type is a `Categorical` with `ordered=True`:
+
 ```{python}
 import pandas as pd
 
