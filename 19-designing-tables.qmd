@@ -310,6 +310,8 @@ top = ranked.row(0, named=True)
 )
 ```
 
+Each part of the header and footer has its own job. The title gives the subject or the finding. The subtitle gives what the title leaves out, such as the place and the time. A footnote explains one part of the table, here how the growth is measured. The source note says where the data came from. @sec-source-notes covers footnotes and source notes, and the choice of where a note goes.
+
 ## Table or chart
 
 Some data is better shown as a chart. A chart shows the shape of a trend, a distribution, or a relationship between two measures. A table gives exact values, which a reader can look up and compare, and Tufte (2001) observed that tables often work better than charts for small sets of numbers. The growth of the 17 municipalities is a small set, and the reader may want each value, so a table suits it. The populations of all of Ontario's municipalities in six censuses would make a better chart, since the reader would want the trends more than the values.
