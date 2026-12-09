@@ -101,6 +101,24 @@ cars_tbl
 
 ### Emphasis
 
+The table is about power, and its rows are sorted by horsepower, so that column gets a light fill and a bold label (@sec-styling). Nothing else is emphasized:
+
+```{python}
+cars_tbl = (
+    cars_tbl
+    .tab_style(
+        style=style.fill("#FFF0FA"),
+        locations=loc.body(columns="hp"),
+    )
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=loc.column_labels(columns="hp"),
+    )
+)
+
+cars_tbl
+```
+
 ### Title and notes
 
 
