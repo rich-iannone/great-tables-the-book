@@ -360,6 +360,9 @@ busiest = by_hour.sort("orders", descending=True).row(
 )
 ```
 
+`pl.time()` makes a time from the hour, so the stub is a time column and `fmt_time()` can show it as "12 PM". The `days` column counts the days that had an order in that hour, so "Orders per day" is a rate for the days when the shop was open then.
+
+A date and a time in two columns can be put together with `pl.col("date").dt.combine(pl.col("time"))`, and text with both, such as `"2015-01-01 11:38:36"`, becomes a datetime with `str.to_datetime()`. The other datasets with dates as text are listed in @sec-appendix-datasets.
 
 ### Text to durations
 
