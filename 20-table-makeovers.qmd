@@ -411,6 +411,39 @@ GT(by_day)
 ### Order, rates, and a total
 
 
+```{python}
+import calendar
+
+weekdays = pl.Enum(list(calendar.day_name))
+
+week = (
+    by_day
+    .with_columns(
+        pl.col("day").cast(weekdays),
+        share=pl.col("revenue") / pl.col("revenue").sum(),
+        per_day=pl.col("revenue") / pl.col("days"),
+    )
+    .sort("day")
+    .with_columns(pl.col("day").cast(pl.String))
+)
+
+total = week.select(
+    day=pl.lit("Total"),
+    days=pl.col("days").sum(),
+    orders=pl.col("orders").sum(),
+    pizzas=pl.col("pizzas").sum(),
+    revenue=pl.col("revenue").sum(),
+    share=pl.col("share").sum(),
+    per_day=pl.col("revenue").sum() / pl.col("days").sum(),
+)
+
+week = pl.concat([week, total])
+
+week_tbl = GT(week, rowname_col="day")
+
+week_tbl
+```
+
 ### Formats, merging, and labels
 
 
