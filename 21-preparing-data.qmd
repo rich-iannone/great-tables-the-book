@@ -24,3 +24,6 @@ import polars as pl
 
 ### Group summaries
 
+
+### Totals next to the detail
+
