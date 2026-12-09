@@ -260,6 +260,8 @@ The default table, as in the row order section, draws a light rule between rows 
 )
 ```
 
+Lines are more useful in long tables and wide ones, where the eye can slip to the next row while reading across. Light stripes on every other row (`opt_row_striping()`, @sec-options-themes) do the same job as row rules with less ink. Row groups put space and a label between categories, so they rarely need rules of their own.
+
 ## Emphasis
 
 Emphasis tells the reader where to look first. It works only when little of the table is emphasized. Bold text or a fill on one row stands out. On half of the rows, it's no longer clear what's important.
