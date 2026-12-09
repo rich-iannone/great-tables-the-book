@@ -4,3 +4,17 @@ jupyter: great-tables-book
 
 # Designing a table {#sec-designing-tables}
 
+```{python}
+#| echo: false
+import warnings
+
+from great_tables import GT, data, loc, style, vals
+import polars as pl
+import polars.selectors as cs
+
+# See "Column widths in Quarto" in the chapter on columns
+warnings.filterwarnings(
+    "ignore", message=r"Rendering table with \.cols_width\(\)"
+)
+```
+
