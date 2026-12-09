@@ -517,7 +517,7 @@ print(len(lazy.rows))
 print(type(lazy.view()))
 ```
 
-A Polars LazyFrame keeps its own row order. A DuckDB relation or an Ibis table has no fixed order, so its rows are sorted by the columns given to `order_by=`, and then by every other column. A column of unique values works best for `order_by=`. Here the order ID is used, and the other columns break ties between pizzas in the same order:
+A Polars LazyFrame keeps its own row order. A DuckDB relation or an Ibis table has no fixed order, so its rows are sorted by the columns given to `order_by=`, and then by every other column. A column of unique values works best for `order_by=`. Here the order ID is used, and the other columns break ties between pizzas in the same order. The data comes from a Parquet file, which `data.pl.pizzaplace.write_parquet("pizzaplace.parquet")` writes:
 
 ```python
 import duckdb
