@@ -273,6 +273,6 @@ mix_df = pl.DataFrame({
 )
 ```
 
-The CIELAB mixes go from blue through purple and pink to yellow, and the middle one is as light as the two ends are on average. The channel mixes reach a flat gray in the middle. `col_numeric(stops=)` places the colors at chosen values instead of spreading them evenly, as @sec-colorizing shows.
+The CIELAB mixes go from blue through purple and pink to yellow, and the lightness of the middle mix is halfway between that of the two ends. The channel mixes reach a flat gray in the middle. `col_numeric(stops=)` places the colors at chosen values instead of spreading them evenly, as @sec-colorizing shows.
 
 @sec-appendix-datasets describes the datasets that come with **Great Tables**.
