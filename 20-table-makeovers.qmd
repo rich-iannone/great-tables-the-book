@@ -678,6 +678,52 @@ GT(labs)
 
 ## Putting it all together
 
+```{python}
+top = by_power.row(0, named=True)
+
+(
+    GT(by_power, rowname_col="car", groupname_col="ctry_origin")
+    # Labels and units
+    .tab_stubhead("Car")
+    .tab_spanner("Power", columns=["hp", "trq"])
+    .tab_spanner(
+        "Fuel economy (mpg)", columns=["mpg_c", "mpg_h"]
+    )
+    .cols_label(
+        hp="Horsepower",
+        trq="Torque (lb-ft)",
+        mpg_c="City",
+        mpg_h="Highway",
+        msrp="Price ($K)",
+    )
+    # Rounding and missing values
+    .fmt_integer(columns=["hp", "trq", "mpg_c", "mpg_h"])
+    .fmt_number(columns="msrp", scale_by=1 / 1000, decimals=1)
+    .sub_missing(columns=["mpg_c", "mpg_h"])
+    .tab_footnote(
+        "Electric, so it isn't rated in miles per gallon.",
+        locations=loc.stub(rows=pl.col("mpg_c").is_null()),
+    )
+    # Emphasis
+    .tab_style(
+        style=style.fill("#FFF0FA"),
+        locations=loc.body(columns="hp"),
+    )
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=loc.column_labels(columns="hp"),
+    )
+    # Title and notes
+    .tab_header(
+        title=f"The {top['car']} has the most power "
+        "for under $100,000",
+        subtitle="Power, fuel economy, and base price of "
+        f"{by_power.height} cars",
+    )
+    .tab_source_note(md("Source: the `gtcars` dataset."))
+)
+```
+
 Some details of this example:
 
 ## Summary
