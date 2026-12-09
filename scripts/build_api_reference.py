@@ -73,6 +73,21 @@ These parameters appear in many of the `fmt_*()` methods:
 | `force_sign` | Show a plus sign for positive values |
 """
 
+# Summaries that read poorly in the book, in place of the docstring's (checked against the pin)
+SUMMARIES = {
+    "GT.as_gridwell": "Get the JSON description of the table that gridwell renders",
+    "data.exibble": "A small table of mixed types, for trying out formats",
+    "data.illness": "Lab results of a made-up patient with yellow fever",
+}
+
+
+def sentence_case(title: str) -> str:
+    """`"Helper Functions"` becomes `"Helper functions"`. Titles already in sentence case are kept."""
+    words = title.split()
+    if all(w[0].isupper() for w in words if len(w) > 3):
+        return " ".join([words[0]] + [w.lower() for w in words[1:]])
+    return title
+
 
 def pinned_revision() -> str:
     """The commit (or version) of the installed Great Tables."""
