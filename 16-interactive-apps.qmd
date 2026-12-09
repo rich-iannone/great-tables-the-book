@@ -36,7 +36,7 @@ The notebook widget is made from a `GTI` table. The marimo element and the app i
 
 ## In a Jupyter notebook {#sec-interactive-apps-widget}
 
-The `i_as_widget()` method turns a `GTI` table into a widget for Jupyter, VS Code, or Colab notebooks. It needs the anywidget package, which `pip install great_tables[widget]` installs. The widget shows the same table as before, and the table still does its work in the browser. The widget reports to Python what the table shows.
+The `i_as_widget()` method turns a `GTI` table into a widget for Jupyter, VS Code, or Colab notebooks. It needs the anywidget package, which `pip install great_tables[widget]` installs. The widget shows the same table, which still works in the browser, and it tells Python what the table shows.
 
 ```{python}
 cars = data.pl.gtcars.select(
