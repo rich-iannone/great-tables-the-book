@@ -460,7 +460,7 @@ filters = [
 )
 ```
 
-The table opens on the 52 cities, largest first. In a container as narrow as this page, the census division, the area, and the 2016 population are dropped, and each row's button shows them. A reader looking for the fastest-growing towns can change the type filter to towns and sort by change. Because of `i_view_state()`, the link to the page then opens the table with that view, and the undo button steps back through the changes.
+The table opens on the 52 cities, largest first. In a container as wide as this page, the 2016 population is dropped, and each row's button shows it. On a narrower screen, the area and then the census division are dropped too. A reader looking for the fastest-growing towns can change the type filter to towns and sort by change. Because of `i_view_state()`, the link to the page then opens the table with that view, and the undo button steps back through the changes.
 
 ## Summary
 
