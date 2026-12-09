@@ -199,3 +199,7 @@ The default table, as in the row order section, draws a light rule between rows 
 )
 ```
 
+## Emphasis
+
+Emphasis tells the reader where to look first. It works only when little of the table is emphasized. Bold text or a fill on one row stands out. On half of the rows, it's no longer clear what's important.
+
