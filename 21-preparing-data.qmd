@@ -366,6 +366,8 @@ A date and a time in two columns can be put together with `pl.col("date").dt.com
 
 ### Text to durations
 
+The `films` dataset has the running time of each film shown in competition at the Cannes Film Festival, as text such as `"1h 51m"`. Sorted as text, the running times come out in the wrong order. These are the four longest films of the 2026 festival, by the text:
+
 ```{python}
 festival = data.pl.films.filter(pl.col("year") == 2026)
 
