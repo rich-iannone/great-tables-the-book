@@ -473,6 +473,8 @@ The revenue per day changes one comparison. Monday's total is lower than Tuesday
 
 ### Setting off the total
 
+The total row is styled like the other rows, because it's part of the data. Bold text and a rule above it set it apart (@sec-styling):
+
 ```{python}
 is_total = pl.col("day") == "Total"
 
