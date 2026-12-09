@@ -56,7 +56,7 @@ LaTeX output doesn't support footnotes. `as_latex()` raises an error for a table
 
 ### Placing the mark
 
-By default, the mark goes before a value that looks like a number and after anything else. In the table above, the mark on Mississauga's population sits to the left of the value, so the column's digits stay lined up. The rule looks at the text and not at the alignment. A number with a unit, like "3.2 kg", gets its mark after it.
+By default, the mark goes before a value that looks like a number and after anything else. In the table above, the mark on Mississauga's population is to the left of the value, so the column's digits stay lined up. The rule looks at the text and not at the alignment. A number with a unit, like "3.2 kg", gets its mark after it.
 
 `placement="right"` or `placement="left"` puts the mark on one side, whatever the cell holds. It's needed for numbers in the stub, like years. The stub is left-aligned, so with the default, the marks would go in front of the years and push those labels out of line with the others.
 
@@ -239,7 +239,7 @@ Here the source notes are made gray and the footnotes a little smaller:
 
 ## Choosing where a note goes
 
-A table can carry extra text in three places: the subtitle, a footnote, and a source note. Some things to consider when choosing:
+A table can have extra text in three places: the subtitle, a footnote, and a source note. Some things to consider when choosing:
 
 - **The subtitle** is for what every reader needs to read the table correctly, such as the units of every value or the period covered.
 - **A footnote** is for something about one part of the table: the definition of a column, a value that's estimated or unusual, or a row that's an exception. Readers who don't need it can skip it.
@@ -322,7 +322,7 @@ method = md(
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The change is computed from the year's open and close, so the column label's footnote says so. Without it, a reader might take it for the change from one year's close to the next.
 - The lows of 2020 and 2025 are marked with their dates. The dates are the days with the lowest price in each year, found in the data.
