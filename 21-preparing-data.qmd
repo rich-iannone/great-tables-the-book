@@ -33,3 +33,6 @@ import polars as pl
 
 ### Computed columns, written once
 
+
+### Columns for later use
+
