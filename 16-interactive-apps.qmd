@@ -151,7 +151,7 @@ The rows in `table.value` can be `None` for a short time. This happens after Pyt
 
 In a Shiny app, `render_gt()` from `great_tables.shiny` renders a table in an output, and `output_gt()` places the output in the UI. The same pair shows static tables, which @sec-output-formats covers. An interactive table also gives the server three inputs, named after the output's id:
 
-- `input.<id>_view()` is a dictionary with the `"query"`, `"search"`, `"sort"`, `"page"`, `"page_size"`, `"hidden"` columns, and `"group_by"` column.
+- `input.<id>_view()` is a dictionary with the keys `"query"`, `"search"`, `"sort"`, `"page"`, `"page_size"`, `"hidden"` (the hidden columns), and `"group_by"` (the column the rows are grouped by).
 - `input.<id>_rows()` is the data rows kept, in the order shown.
 - `input.<id>_selection()` is the data rows selected.
 
