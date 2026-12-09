@@ -557,6 +557,10 @@ GT(labs)
 
 ### Rows and columns
 
+A lab report is read for two things: which results are outside their normal range, and how each test changes from day to day. The days go across, as they do on most lab reports. That goes against the rule of @sec-designing-tables that values to compare run down a column, but here the values in a column aren't comparable. Each row has its own units, so a reader compares the values in a row, which are the same test on different days.
+
+The tests are grouped by panel, which is how a clinician thinks of them (@sec-row-groups):
+
 ```{python}
 days = [f"day_{d}" for d in range(3, 10)]
 
