@@ -142,8 +142,19 @@ cars_tbl = (
 
 #### After
 
+```{python}
+#| echo: false
+cars_tbl
+```
 
 #### Before
+
+```{python}
+#| echo: false
+GT(cars)
+```
+
+:::
 
 ## The populations of South America
 
