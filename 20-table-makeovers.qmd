@@ -52,3 +52,7 @@ Two pairs of columns measure one thing each: horsepower and torque are power, an
 
 Some details of this example:
 
+## Summary
+
+This chapter made over five tables, starting each from `GT()` with no other methods:
+
