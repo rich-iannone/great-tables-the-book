@@ -325,6 +325,8 @@ changes_tbl
 
 ### A diverging color scale
 
+A change can go either way from zero, so the color scale diverges from a neutral color at zero, with one color for rises and another for falls (@sec-colorizing). The domain runs from minus to plus the largest change, so that zero is in the middle of the scale and a rise and a fall of the same size get colors of the same strength. Orange and purple are used instead of the usual red and green, which many readers can't tell apart:
+
 ```{python}
 largest = monthly["change"].abs().max()
 
