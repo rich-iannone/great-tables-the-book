@@ -571,6 +571,8 @@ nuclides = data.pl.nuclides.with_columns(
 )
 ```
 
+With booleans, `fmt_tf()` works, and `sum()` counts the stable nuclides of each element:
+
 ```{python}
 most_stable = (
     nuclides
