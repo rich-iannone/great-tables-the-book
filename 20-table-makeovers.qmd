@@ -644,6 +644,7 @@ The table marks many results. That would be too much emphasis in most tables, bu
 
 ### Title and notes
 
+A lab report is read to look up results, so its title says what it holds rather than stating a finding (@sec-designing-tables). The subtitle counts the results outside the range, from the data put in long form with `unpivot()`. A footnote explains the arrows:
 
 ```{python}
 results = labs.unpivot(
