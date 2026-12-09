@@ -198,6 +198,8 @@ pops_tbl
 
 ### Flags, labels, and rounding
 
+`fmt_flag()` turns the country codes into flags (@sec-formatting-text), and `cols_merge()` puts each flag in the same cell as the name of its country (@sec-modifying-columns). The flag helps a reader find a country, and the name says which country it is. The populations are in millions with one decimal place, so the smallest countries don't round to 0 or 1, and the growth is in whole percentages (@sec-formatting-numbers):
+
 ```{python}
 pops_tbl = (
     pops_tbl
