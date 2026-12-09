@@ -429,6 +429,7 @@ by_day = (
 GT(by_day)
 ```
 
+The days are in alphabetical order, which is the order of their names but not of the week. The revenue has cents, which don't matter in totals of this size. There's also a problem that the table hides: the shop wasn't open the same number of days for each day of the week, so the totals aren't a fair comparison.
 
 ### Order, rates, and a total
 
