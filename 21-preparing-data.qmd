@@ -131,6 +131,55 @@ by_type = (
 
 ### Totals next to the detail
 
+```{python}
+size_order = pl.Enum([*sizes, "All"])
+
+by_size = (
+    data.pl.pizzaplace
+    .with_columns(
+        pl.col("type").str.to_titlecase(),
+        pl.col("size").cast(size_order),
+    )
+    .group_by("type", "size")
+    .agg(sold=pl.len())
+    .with_columns(
+        share=pl.col("sold") / pl.col("sold").sum().over("type")
+    )
+)
+```
+
+```{python}
+subtotals = (
+    by_size
+    .group_by("type")
+    .agg(pl.col("sold", "share").sum())
+    .with_columns(size=pl.lit("All", dtype=size_order))
+)
+
+with_subtotals = (
+    pl.concat([by_size, subtotals], how="diagonal")
+    .sort("type", "size")
+)
+
+(
+    GT(
+        with_subtotals,
+        rowname_col="size",
+        groupname_col="type",
+    )
+    .fmt_integer(columns="sold")
+    .fmt_percent(columns="share", decimals=1)
+    .cols_label(sold="Pizzas", share="Share of type")
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=[
+            loc.stub(rows=pl.col("size") == "All"),
+            loc.body(rows=pl.col("size") == "All"),
+        ],
+    )
+)
+```
+
 
 ### Top N and the rest
 
