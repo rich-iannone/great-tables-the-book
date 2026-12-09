@@ -198,6 +198,23 @@ pops_tbl
 
 ### Flags, labels, and rounding
 
+```{python}
+pops_tbl = (
+    pops_tbl
+    .fmt_flag(columns="country_code_2")
+    .cols_merge(
+        columns=["country_code_2", "country_name"],
+        pattern="{0} {1}",
+    )
+    .fmt_number(columns=years, scale_by=1e-6, decimals=1)
+    .fmt_percent(columns="growth", decimals=0)
+    .tab_spanner("Population (millions)", columns=years)
+    .cols_label(country_code_2="Country", growth="Growth")
+)
+
+pops_tbl
+```
+
 ### Color for the second comparison
 
 ### Title and notes
