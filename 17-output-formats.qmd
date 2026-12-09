@@ -255,7 +255,7 @@ Widths set with `cols_width()` (@sec-modifying-columns) are kept. A width in per
 
 ### `as_gridwell()`
 
-`as_gridwell()` returns the description of the table that gridwell works from. It's a dictionary in gridwell's own format, which can be saved as JSON or given to gridwell to make one of its formats. It's experimental, and most tables only need `gtsave()`.
+`as_gridwell()` returns the description of the table that gridwell works from, as a JSON string in gridwell's own format. The string can be saved to a file or given to gridwell to make one of its formats. It's experimental, and most tables only need `gtsave()`.
 
 ## LaTeX
 
