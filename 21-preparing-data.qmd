@@ -40,6 +40,9 @@ sold = (
 GT(sold, rowname_col="type")
 ```
 
+`on_columns=` gives the new columns and their order. Without it, the columns come in the order that the sizes appear in the counts, and `group_by()` doesn't keep any order unless it's given `maintain_order=True`. The table could have its sizes in a different order each time it's made.
+
+Only classic pizzas were sold in XL and XXL, so the other types have nulls there. A null after a pivot means that no row had that pair of values, and what that means depends on the data. Here those pizzas weren't sold in those sizes at all, so a dash is clearer than a zero (@sec-substitution-transformation). When a null means a count of zero, `fill_null(0)` puts the zero in the data instead:
 
 ```{python}
 (
