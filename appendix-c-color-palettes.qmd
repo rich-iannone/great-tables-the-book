@@ -138,7 +138,7 @@ A qualitative palette can be used for numbers, but the values between two of its
 
 ## Viridis palettes
 
-The 5 viridis palettes run from a dark color to a light one, with the lightness rising evenly. They stay readable for readers with color blindness and in grayscale:
+The 5 viridis palettes run from a dark color to a light one, with the lightness rising evenly. They work for readers with color blindness and in grayscale prints:
 
 ```{python}
 #| echo: false
