@@ -155,7 +155,7 @@ assert pandas_types[("Int64", "int64")] == [("gtcars", "year")]
 
 In the Pandas versions, `String` columns are `object` columns, `Float64` columns are `float64`, and `Int64` columns are `Int64`, the Pandas integer type that allows missing values. The one exception is the `year` column of `gtcars`, which is `int64`.
 
-Dates and times are stored as text, in the ISO 8601 form (`"2015-01-15"`, `"13:35"`). `fmt_date()`, `fmt_time()`, and `fmt_datetime()` format that text as it is (@sec-formatting-dates-text), and Polars' `str.to_date()` turns it into dates for filtering and sorting.
+Dates and times are stored as text, in the ISO 8601 form (`"2015-01-15"`, `"13:35"`). `fmt_date()`, `fmt_time()`, and `fmt_datetime()` format that text directly (@sec-formatting-dates-text), and Polars' `str.to_date()` turns it into dates for filtering and sorting.
 
 ```{python}
 #| echo: false
