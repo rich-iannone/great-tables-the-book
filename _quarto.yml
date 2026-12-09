@@ -13,7 +13,7 @@ book:
   subtitle: "Building Publication-Quality Tables in Python"
   author: "Richard Iannone"
   search: true
-  repo-url: https://github.com/posit-dev/great-tables-the-book
+  repo-url: https://github.com/rich-iannone/great-tables-the-book
   favicon: assets/GT_favicon.svg
   chapters:
     - index.qmd
