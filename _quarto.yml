@@ -14,7 +14,7 @@ book:
   author: "Richard Iannone"
   search: true
   repo-url: https://github.com/rich-iannone/great-tables-the-book
-  favicon: assets/GT_favicon.svg
+  favicon: assets/book_favicon.svg
   chapters:
     - index.qmd
     - part: "Getting Started"
