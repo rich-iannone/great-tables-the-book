@@ -94,9 +94,9 @@ A Quarto document shows a table in the same way as a notebook, so the last expre
 html-table-processing: none
 ```
 
-This book uses that option. For one table, `tab_options(quarto_disable_processing=True)` does the same.
+This book uses that option. For one table, `tab_options(quarto_disable_processing=True)` does the same. Cross-references work with the processing on or off.
 
-A cell with a `tbl-` label and a `tbl-cap` caption makes the table one that can be cross-referenced. Quarto numbers it, puts the caption above it, and links `@tbl-cars` in the text to it:
+A `tbl-` label and a `tbl-cap` caption on a cell let the table be cross-referenced. Quarto numbers it, puts the caption above it, and links `@tbl-cars` in the text to it:
 
 ```{{python}}
 #| label: tbl-cars
