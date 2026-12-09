@@ -215,6 +215,8 @@ with_subtotals = (
 
 ### Top N and the rest
 
+A table of the largest few items often needs one more row for everything else, so that the rows add up to the whole. Here the eight most populous countries of 2025, and one row for all the other countries:
+
 ```{python}
 n_top = 8
 
