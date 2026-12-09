@@ -14,7 +14,7 @@ Every table in the book so far has been static. The reader sees its rows in the 
 
 There are two ways to make an interactive table. The `opt_interactive()` method turns on interactive features for a `GT` table. The `GTI` class makes a `GT` table built for interactivity. It has more features, and each one is set with a method whose name starts with `i_`. The two use the same code to render the table.
 
-This chapter starts with `opt_interactive()`. It then covers `GTI`: the parts of its table, its two presets, and a set of its `i_` methods for sorting, searching, paging, filtering, the table's first view, its columns, selection, narrow screens, and exports. It ends with advice on when a table should be interactive and a table that brings several of the features together.
+This chapter starts with `opt_interactive()`. It then covers `GTI`: its controls, its two presets, and its `i_` methods for sorting, searching, paging, filtering, the table's first view, its columns, selection, narrow screens, and exports. It ends with advice on when a table should be interactive and a table that brings several of the features together.
 
 The `GTI` class is marked as experimental in the API reference. Its methods and what they do may change in later releases.
 
