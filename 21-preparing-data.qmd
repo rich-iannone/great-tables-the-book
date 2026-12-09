@@ -420,6 +420,8 @@ language_names = dict(Locale.parse("en").languages)
 language_names["nl"]
 ```
 
+Each cell has a list of codes separated by commas, so the codes are split into a list, each one is replaced by its name, and the names are joined again:
+
 ```{python}
 languages = (
     pl.col("languages")
