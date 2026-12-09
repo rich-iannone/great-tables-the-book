@@ -84,6 +84,21 @@ Horsepower, torque, and miles per gallon are whole numbers, so `fmt_integer()` d
 vals.fmt_number(99_900, scale_by=1 / 1000, decimals=0)
 ```
 
+```{python}
+cars_tbl = (
+    cars_tbl
+    .fmt_integer(columns=["hp", "trq", "mpg_c", "mpg_h"])
+    .fmt_number(columns="msrp", scale_by=1 / 1000, decimals=1)
+    .sub_missing(columns=["mpg_c", "mpg_h"])
+    .tab_footnote(
+        "Electric, so it isn't rated in miles per gallon.",
+        locations=loc.stub(rows=pl.col("mpg_c").is_null()),
+    )
+)
+
+cars_tbl
+```
+
 ### Emphasis
 
 ### Title and notes
