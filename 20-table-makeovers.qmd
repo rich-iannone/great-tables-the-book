@@ -472,6 +472,22 @@ week_tbl
 
 ### Setting off the total
 
+```{python}
+is_total = pl.col("day") == "Total"
+
+week_tbl = week_tbl.tab_style(
+    style=[
+        style.text(weight="bold"),
+        style.borders(sides="top", weight="2px"),
+    ],
+    locations=[
+        loc.stub(rows=is_total),
+        loc.body(rows=is_total),
+    ],
+)
+
+week_tbl
+```
 
 ### Title and notes
 
