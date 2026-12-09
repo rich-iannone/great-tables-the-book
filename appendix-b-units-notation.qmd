@@ -98,7 +98,7 @@ An exponent or a subscript needs something before it in its unit. A unit that st
 
 ## Prefixes and temperatures
 
-A few units that are hard to type are written with letters and converted:
+A few units that are hard to type can be written with plain letters, which are then converted:
 
 ```{python}
 #| echo: false
