@@ -455,7 +455,7 @@ pizzas = data.pl.pizzaplace.select(
 )
 ```
 
-A paged table with more than 3,000 rows, or more than 10,000 cells, keeps the rows past its first page as data in the HTML. The browser makes them into table rows only as they're shown, so the page loads quickly. A table with row details, or one that collapses its columns on narrow screens, keeps all of its rows as HTML rows instead. Where the script can't run, the reader sees only the first page.
+A paged table with more than 3,000 rows, or more than 10,000 cells, keeps the rows past its first page as data in the HTML. The browser makes them into table rows only as they're shown, so the page loads quickly. A table with row details, colors from `data_color()`, or columns that collapse on narrow screens keeps all of its rows as HTML rows instead. Where the script can't run, the reader sees only the first page.
 
 Great Tables warns when a table may be slow in the browser. That happens with more than 3,000 rows (100,000 for most paged tables), with more than 10 MB of HTML, or with more than 1,000 rows shown at once. To turn the warning off, use `warnings.filterwarnings("ignore", message="This interactive table may be slow")`.
 
