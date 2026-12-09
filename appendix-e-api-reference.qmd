@@ -288,14 +288,14 @@ has the rest.
 | `data.gtcars` | Deluxe automobiles from the 2014-2017 period |
 | `data.sp500` | Daily S&P 500 Index data from 1950 to 2025 |
 | `data.pizzaplace` | A year of pizza sales from a pizza place |
-| `data.exibble` | A toy example table for testing with great_tables: exibble |
+| `data.exibble` | A small table of mixed types, for trying out formats |
 | `data.towny` | Populations of all municipalities in Ontario from 1996 to 2021 |
 | `data.peeps` | A table of personal information for people all over the world |
 | `data.films` | Feature films in competition at the Cannes Film Festival |
 | `data.metro` | The stations of the Paris Metro |
 | `data.gibraltar` | Weather conditions in Gibraltar, May 2023 |
 | `data.constants` | The fundamental physical constants |
-| `data.illness` | Lab tests for one suffering from an illness |
+| `data.illness` | Lab results of a made-up patient with yellow fever |
 | `data.reactions` | Reaction rates for gas-phase atmospheric reactions of organic compounds |
 | `data.photolysis` | Data on photolysis rates for gas-phase organic compounds |
 | `data.nuclides` | Nuclide data |
