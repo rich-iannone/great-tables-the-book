@@ -150,7 +150,7 @@ Each `i_` method sets all the settings of one feature, and any argument left out
 GTI(towns).i_pagination(page_size=25).i_pagination(info=False)
 ```
 
-The methods whose names start with `i_cols_` take a `columns=` argument and set the settings of those columns only. A later call for a column replaces what an earlier call set for it, and the other columns keep their settings.
+The methods whose names start with `i_cols_` work differently. They take a `columns=` argument, and a later call for a column changes only the settings it's given. The column keeps its other settings, and the other columns keep theirs.
 
 By default, a `GTI` table can be sorted, searched, and paged ten rows at a time, and its columns can be resized by dragging the edges of their labels. Selection, filters, and exports are off.
 
