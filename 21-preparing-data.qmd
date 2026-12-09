@@ -448,6 +448,11 @@ codes = (
 
 sorted(set(codes) - set(language_names))
 ```
+
+These are ISO 639-2 and 639-3 codes, such as `"wol"` for Wolof. Adding their names to the dictionary covers them.
+
+The `countries_of_origin` column has two-letter country codes. `fmt_flag()` shows them as flags, and each flag has the country's name as a title (@sec-formatting-text). Where the names should be shown as text, a lookup table gives them. The `countrypops` dataset has a name for each code, so a join adds the names to a count of films by country:
+
 ```{python}
 country_names = (
     data.pl.countrypops
