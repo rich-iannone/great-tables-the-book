@@ -663,6 +663,10 @@ pizzas = data.pl.pizzaplace
 pizzas.height, pizzas["id"].n_unique()
 ```
 
+So `pl.len()` counts pizzas and `pl.col("id").n_unique()` counts orders, as the table of orders by the hour did.
+
+`null_count()` counts the nulls in every column at once. In `films`, the only ones besides `original_title` are three films without any languages:
+
 ```{python}
 films_nulls = data.pl.films.null_count()
 
