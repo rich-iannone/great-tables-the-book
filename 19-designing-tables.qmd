@@ -258,6 +258,19 @@ The default table, as in the row order section, draws a light rule between rows 
 
 Emphasis tells the reader where to look first. It works only when little of the table is emphasized. Bold text or a fill on one row stands out. On half of the rows, it's no longer clear what's important.
 
+The table in this chapter is about growth, and its title will name the place that grew fastest. A fill and bold text mark that row. The row is chosen by an expression, so the code marks the right row if the data changes:
+
+```{python}
+fastest = pl.col("growth") == pl.col("growth").max()
+
+highlighted = places_table(ranked).tab_style(
+    style=[style.fill("#FFF0FA"), style.text(weight="bold")],
+    locations=[loc.stub(rows=fastest), loc.body(rows=fastest)],
+)
+
+highlighted
+```
+
 ## Titles and notes
 
 A table's title can say what the table shows, or what it shows about the data. "Population of York and Durham, 2001 and 2021" is a label. "Whitchurch-Stouffville grew the fastest, by 118%" is a finding. A finding suits a table made for a comparison, since it tells the reader what to look for. A label suits a reference table, where there's no single finding.
