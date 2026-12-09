@@ -7,7 +7,7 @@ package's own API reference. Each entry shows the first few parameters and a one
 from its docstring. The [full API reference](https://posit-dev.github.io/great-tables/reference/)
 has the rest.
 
-## Table Creation
+## Table creation
 
 | API | Purpose |
 |---|---|
