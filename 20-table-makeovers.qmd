@@ -555,6 +555,20 @@ GT(labs)
 
 ### Rows and columns
 
+```{python}
+days = [f"day_{d}" for d in range(3, 10)]
+
+labs_tbl = GT(
+    labs.with_columns(
+        panel=pl.col("test").replace_strict(panels)
+    ),
+    rowname_col="test",
+    groupname_col="panel",
+)
+
+labs_tbl
+```
+
 ### Units and the normal range
 
 ### Values
