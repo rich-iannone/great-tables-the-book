@@ -337,6 +337,10 @@ changes_tbl = changes_tbl.data_color(
 changes_tbl
 ```
 
+The colors now show what the numbers alone don't: the falls of February and March 2020, the many falls of 2022, and 2017, when the index rose in every month but March, when it hardly changed.
+
+The full-year changes are left out of the color scale, since they're larger than any monthly change and would stretch it. A rule on their left separates them from the months (@sec-styling).
+
 ```{python}
 changes_tbl = changes_tbl.tab_style(
     style=style.borders(sides="left", weight="2px"),
