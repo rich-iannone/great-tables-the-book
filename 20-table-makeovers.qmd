@@ -272,6 +272,8 @@ GT(south_america.head(10))
 
 ## Monthly changes in the S&P 500
 
+The `sp500` dataset has the daily prices of the S&P 500 index. A table of the change from month to month needs the close at the end of each month. `group_by_dynamic()` finds the last close of each month or each year, and `pct_change()` gives the change from the one before. The changes are computed from all the data and then filtered, so that January 2016 is compared with December 2015. The months then become columns, with one row for each year and a column for the change over the whole year:
+
 ```{python}
 daily = (
     data.pl.sp500
