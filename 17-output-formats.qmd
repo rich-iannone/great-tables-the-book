@@ -328,7 +328,7 @@ def server(input, output, session):
 app = App(app_ui, server)
 ```
 
-With Shiny 1.9, the app gives a `ShinyDeprecationWarning` about `output_transformer()`, which `render_gt` uses. The app works as it should.
+With Shiny 1.9, the app gives a `ShinyDeprecationWarning` about `output_transformer()`, which `render_gt` uses. The warning doesn't affect the app.
 
 ### Streamlit
 
