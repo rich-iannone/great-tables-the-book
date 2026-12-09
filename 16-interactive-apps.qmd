@@ -552,7 +552,7 @@ The table is made again from each page of rows, so anything that needs every row
 - For a table in a report, a Quarto document, or a static web page, keep the rows in the browser. A paged table can hold tens of thousands of rows. Filtering or summarizing the data first usually makes a better table than sending every row.
 - When Python needs to react to the reader, use the widget, marimo, or an app framework. Pick the one that fits the rest of the work. The table's state is the same in each.
 - When the data has hundreds of thousands of rows or more, keep the rows in Python with `i_scale()`. Check that the features the table needs are still available.
-- When the data is too large to load into memory, or lives in a database, use a lazy frame. Avoid the methods that need every row.
+- When the data is too large to load into memory, or is in a database, use a lazy frame. Avoid the methods that need every row.
 
 ## Putting it all together {#sec-interactive-apps-together}
 
