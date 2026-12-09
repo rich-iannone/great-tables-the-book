@@ -89,7 +89,7 @@ gtcars = load_dataset("gtcars", tbl_type="polars")
 type(gtcars)
 ```
 
-`load_dataset()` reads the dataset again on each call, so the DataFrame it gives can be changed without changing what other code gets. A name it doesn't know, or another `tbl_type=`, raises a `ValueError` that lists the names or types it takes. It suits code that gets the name of a dataset as a string, such as a function with a `dataset=` parameter.
+`load_dataset()` reads the dataset again on each call, so the DataFrame it returns can be changed without affecting other code. A name it doesn't know, or another `tbl_type=`, raises a `ValueError` that lists the names or types it takes. It suits code that gets the name of a dataset as a string, such as a function with a `dataset=` parameter.
 
 A dataset can also be imported by name, as in `from great_tables.data import towny`, or used as `data.towny`. That gives a Pandas DataFrame when Pandas is installed and a Polars DataFrame when it isn't. `exibble` can also be imported from `great_tables` itself. This book uses `data.pl` throughout.
 
