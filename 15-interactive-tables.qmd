@@ -379,7 +379,7 @@ Whatever the mode, in a container narrower than 30em, the control bar folds its 
 )
 ```
 
-An export has the rows the reader sees, in the order shown, with every page and not only the current one. The cells are exported as the table shows them, formatted. The `"code"` format copies Polars, Pandas, or Narwhals code that filters and sorts the original DataFrame (called `df`) the way the reader's view does. A reader who has found the rows they want can paste the code into their own analysis.
+An export has the rows the reader sees, in the order shown, with every page and not only the current one. The cells are exported as the table shows them, formatted. The `"code"` format copies Polars, Pandas, or Narwhals code that filters and sorts the original DataFrame (called `df`) the way the reader's view does, but it leaves out the search. A reader who has found the rows they want can paste the code into their own analysis.
 
 ## Other features
 
