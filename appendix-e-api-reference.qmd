@@ -244,7 +244,7 @@ has the rest.
 | `.as_raw_html(inline_css, make_page, all_important, ...)` | Get the HTML content of a GT object |
 | `.write_raw_html(filename, encoding, inline_css, ...)` | Write the table to an HTML file |
 | `.as_latex(use_longtable, tbl_pos)` | Output a GT object as LaTeX |
-| `.as_gridwell()` | Output a GT object as gridwell IR |
+| `.as_gridwell()` | Get the JSON description of the table that gridwell renders |
 
 ## Pipeline
 
