@@ -306,6 +306,23 @@ GT(changes_wide)
 
 ### Signed changes in percent
 
+```{python}
+months = changes_wide.drop("year", "full_year").columns
+
+changes_tbl = (
+    GT(changes_wide, rowname_col="year")
+    .fmt_number(
+        columns=[*months, "full_year"],
+        scale_by=100,
+        decimals=1,
+        force_sign=True,
+    )
+    .cols_label(full_year="Full year")
+)
+
+changes_tbl
+```
+
 ### A diverging color scale
 
 ### Title and notes
