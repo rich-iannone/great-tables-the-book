@@ -306,6 +306,8 @@ GT(changes_wide)
 
 ### Signed changes in percent
 
+The changes are proportions, and readers expect them in percent. `fmt_number()` with `scale_by=100` shows them that way, with one decimal place, and `force_sign=True` puts a plus sign in front of each rise, so rises and falls look different even without color (@sec-formatting-numbers). The percent sign would take up room in every cell of a table this wide, so it goes in the subtitle instead, in the last step. The year goes in the stub:
+
 ```{python}
 months = changes_wide.drop("year", "full_year").columns
 
