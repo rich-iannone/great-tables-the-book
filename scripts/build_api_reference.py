@@ -68,7 +68,7 @@ These parameters appear in many of the `fmt_*()` methods:
 | `sep_mark` | Digit group separator |
 | `dec_mark` | Decimal mark |
 | `scale_by` | Multiply values by this factor before formatting |
-| `compact` | Use compact notation (K, M, B) |
+| `compact` | Use compact notation, as in `1.23K` or `2.00M` |
 | `accounting` | Use accounting notation for negative values |
 | `force_sign` | Show a plus sign for positive values |
 """
