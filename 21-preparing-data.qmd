@@ -148,6 +148,7 @@ by_type = (
 )
 ```
 
+The average price is the revenue per pizza. Each row of `pizzaplace` is one pizza, so `pl.col("price").mean()` in `agg()` would give the same. A mean of the average prices of the sizes wouldn't, since it would give each size the same weight however many were sold. @sec-summary-rows makes the same point about summary rows.
 
 ### Totals next to the detail
 
