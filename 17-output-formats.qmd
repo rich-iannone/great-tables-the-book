@@ -443,7 +443,7 @@ The best format depends on where the table will be read:
 | Typst document | Typst | `gtsave("table.typ")` or a Quarto Typst render |
 | LaTeX paper | LaTeX | `as_latex()` |
 
-HTML keeps the most. It has every style, the accessibility markup, and dark mode, and it's the only format that can be interactive. Images keep the look, but not the text as a table. The gridwell formats keep the table as a table that can be edited, with its fills and text colors. LaTeX keeps the structure and leaves out styles and footnotes.
+HTML keeps the most. It has every style, the accessibility markup, and dark mode, and it's the only format that can be interactive. Images keep the look, but they lose the table's structure. The gridwell formats keep the table as a table that can be edited, with its fills and text colors. LaTeX keeps the structure and leaves out styles and footnotes.
 
 ## Putting it all together
 
