@@ -15,6 +15,7 @@ import polars as pl
 
 ## Shaping the data
 
+A table's rows and columns are the DataFrame's rows and columns. When the data has one row for each pizza sold or one column for each census, and the table needs something else, the data has to change shape first.
 
 ### Long and wide
 
