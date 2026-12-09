@@ -105,7 +105,7 @@ Mississauga's −0.5% is gray, since it's below the domain. A value outside the 
 
 Some other arguments change what's colored and how:
 
-- **Missing values.** A missing value gets `na_color=`, which is a mid gray (`"#808080"`) by default. A light gray, like `na_color="#F2F2F2"`, is often a better choice, since a dark fill draws the eye to cells that have nothing in them.
+- **Missing values.** A missing value gets `na_color=`, which is a mid gray (`"#808080"`) by default. A light gray, like `na_color="#F2F2F2"`, is often a better choice, since a dark fill draws attention to cells that have nothing in them.
 - **Rows.** `rows=` takes the same values as it does in the formatters, so `rows=pl.col("population_2021") > 500_000` colors the larger cities only. The domain then comes from the chosen rows, and the other rows aren't colored.
 - **Transparency.** `alpha=` makes the fills partly transparent, from 0 (clear) to 1 (solid). The table's background shows through. The text color is chosen as if the fill were on white.
 
@@ -327,13 +327,13 @@ With `autocolor_text=False`, the text keeps the table's own text color, which ca
 
 ## Combining with other styles
 
-`data_color()` adds its colors as styles on the cells, in the same way as `tab_style()` (@sec-styling). The rule for overlapping styles is the same: when two styles set the same property on a cell, the later one wins.
+`data_color()` adds its colors as styles on the cells, in the same way as `tab_style()` (@sec-styling). The rule for overlapping styles is the same: when two styles set the same property on a cell, the later one is used.
 
 - A `tab_style()` fill before `data_color()` is covered by its colors. After `data_color()`, it replaces them.
 - `data_color()` sets the text color of each cell it fills. A `style.fill()` added later keeps that text color, which may not suit the new fill, so add a `style.text(color=)` with it.
 - Styles that set other properties, such as `style.text(weight="bold")` or a border, combine with the colors in either order.
 
-Since the colors are styles, they're kept in HTML and in images, and left out of LaTeX output, with the same warning that @sec-styling describes. A table meant for LaTeX shouldn't rely on its colors to carry meaning.
+Since the colors are styles, they're kept in HTML and in images, and left out of LaTeX output, with the same warning that @sec-styling describes. A table meant for LaTeX shouldn't depend on its colors for its meaning.
 
 ## Putting it all together
 
@@ -380,7 +380,7 @@ sza_40 = (
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The data has a row for each latitude, month, and time. `pivot()` puts the times in columns, so the table is a grid that `data_color()` can fill.
 - A low angle means a high sun, so the palette is reversed to give the low angles the darkest red. The darkest cells are the summer noons, when the sun is highest.
@@ -399,6 +399,6 @@ This chapter covered coloring cells by their values:
 - **Categories.** Text is colored by level, in the order of first appearance or the order of a Polars `Enum` or ordered pandas `Categorical`.
 - **Custom mapping.** `fn=` takes a function of the values. `col_numeric()`, `col_bin()`, and `col_factor()` make such functions, with stops, bins, and fixed levels.
 - **Text contrast.** `contrast_algo=` is `"apca"` or `"wcag"`, and `autocolor_text=False` keeps the table's text color.
-- **Other styles.** The colors are styles, so the later style wins, and they're left out of LaTeX output.
+- **Other styles.** The colors are styles, so where they overlap with other styles the later one is used, and they're left out of LaTeX output.
 
 @sec-options-themes covers the options that change the look of the whole table, and the themes that set many of them at once.
