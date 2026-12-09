@@ -308,7 +308,7 @@ italian = (
 )
 ```
 
-A bar that goes past its line shows a place that grew. The target column is hidden, and the charts replace the numbers of `pop_2021`. `keep_data_column=True` keeps the numbers and puts the charts in a new column. A table that should be read for its numbers, or read with a screen reader, needs them. The plots of gt-extras are SVG images, so like the bars above they only show in HTML output.
+A bar that goes past its line shows a place that grew. The target column is hidden, and the charts replace the numbers of `pop_2021`. `keep_data_column=True` keeps the numbers and puts the charts in a new column. A table that should be read for its numbers, or read with a screen reader, needs the numbers. The plots of gt-extras are SVG images, so, like the bars above, they only show in HTML output.
 
 ## Functions that make tables
 
