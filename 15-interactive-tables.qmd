@@ -404,7 +404,7 @@ When a table is interactive, a few practices help:
 - Keep the work that makes a static table readable: the title, the column labels, the formats, and the source notes. An interactive table is still read.
 - Choose a page size that fits a screen with the controls in view.
 
-Each interactive table carries the script that runs it, so a page with many interactive tables is larger than a page of static ones.
+Each interactive table includes the script that runs it, so a page with many interactive tables is larger than a page of static ones.
 
 ## Putting it all together
 
