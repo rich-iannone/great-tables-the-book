@@ -287,7 +287,7 @@ italian = (
 )
 ```
 
-`keep_columns=True` keeps the numbers of `hp` in their column, and puts the bars in a new column after it. Without it, the bars replace the numbers. The bars all use one scale, from zero to the largest value, unless `domain=` gives another.
+`keep_columns=True` keeps the numbers of `hp` in their column, and puts the bars in a new column after it. Without it, the bars replace the numbers. The bars of a column all use one scale, from zero to the column's largest value, unless `domain=` gives another.
 
 ### Stacked text and bullet charts
 
