@@ -123,6 +123,22 @@ cars_tbl
 
 The title states the finding, and it's computed from the first row of `by_power`, so it stays true if the data changes:
 
+```{python}
+top = by_power.row(0, named=True)
+
+cars_tbl = (
+    cars_tbl
+    .tab_header(
+        title=f"The {top['car']} has the most power "
+        "for under $100,000",
+        subtitle="Power, fuel economy, and base price of "
+        f"{by_power.height} cars",
+    )
+    .tab_source_note(md("Source: the `gtcars` dataset."))
+)
+```
+
+::: {.panel-tabset}
 
 #### After
 
