@@ -252,7 +252,7 @@ has the rest.
 |---|---|
 | `.pipe(func, *args, **kwargs)` | Provide a structured way to chain a function for a GT object |
 
-## Value Formatting Functions
+## Value formatting functions
 
 | API | Purpose |
 |---|---|
