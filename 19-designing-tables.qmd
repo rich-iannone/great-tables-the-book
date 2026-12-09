@@ -48,3 +48,5 @@ Before choosing anything else, decide what the reader will do with the table. Mo
 - **Comparing values.** The reader wants to know which values are larger and by how much. The rows go in the order of the value being compared, the values are rounded so that the differences show, and the values to compare go next to each other in a column.
 - **Showing a pattern.** The reader wants to see a trend over time or a difference between groups. The table can be smaller, with rows in groups, color for the values, or a small plot in each row.
 
+It also matters who reads the table and where. A table in a paper is read closely and can be long. A table on a slide is read from across a room in a few seconds, so it needs fewer rows and larger text. A table on a web page can be interactive (@sec-interactive-tables), so the reader can sort it for a comparison and search it for a lookup.
+
