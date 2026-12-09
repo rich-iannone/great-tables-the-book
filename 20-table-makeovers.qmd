@@ -229,6 +229,30 @@ pops_tbl
 
 ### Title and notes
 
+```{python}
+growth_all = pops["2025"].sum() / pops["1975"].sum() - 1
+fastest = pops.sort("growth").row(-1, named=True)
+slowest = pops.sort("growth").row(0, named=True)
+
+pops_tbl = (
+    pops_tbl
+    .tab_header(
+        title="South America's population grew by "
+        f"{growth_all:.0%} from 1975 to 2025",
+        subtitle=f"{fastest['country_name']} grew the "
+        f"fastest and {slowest['country_name']} the slowest",
+    )
+    .tab_footnote(
+        "Midyear estimates.",
+        locations=loc.spanner_labels(
+            ids=["Population (millions)"]
+        ),
+    )
+    .tab_source_note(md("Source: the `countrypops` dataset."))
+)
+```
+
+::: {.panel-tabset}
 
 #### After
 
