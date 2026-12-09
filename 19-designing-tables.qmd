@@ -316,6 +316,8 @@ Each part of the header and footer has its own job. The title gives the subject 
 
 Some data is better shown as a chart. A chart shows the shape of a trend, a distribution, or a relationship between two measures. A table gives exact values, which a reader can look up and compare, and Tufte (2001) observed that tables often work better than charts for small sets of numbers. The growth of the 17 municipalities is a small set, and the reader may want each value, so a table suits it. The populations of all of Ontario's municipalities in six censuses would make a better chart, since the reader would want the trends more than the values.
 
+A table can also do some of a chart's work. Color from `data_color()` (@sec-colorizing) shows the pattern of a column, and a nanoplot (@sec-nanoplots) puts a small chart in each row, next to the values. Both keep the values in the table, so the reader can see the pattern and read the numbers. Nanoplots are an experimental feature, so their options may change in later releases.
+
 ## A checklist
 
 The choices in this chapter come down to a few questions to ask of any table:
