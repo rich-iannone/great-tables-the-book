@@ -382,6 +382,48 @@ language_names = dict(Locale.parse("en").languages)
 language_names["nl"]
 ```
 
+```{python}
+languages = (
+    pl.col("languages")
+    .str.split(",")
+    .list.eval(pl.element().replace(language_names))
+    .list.join(", ")
+)
+
+GT(
+    festival.select("title", languages=languages).head(5)
+)
+```
+
+```{python}
+codes = (
+    data.pl.films["languages"]
+    .str.split(",")
+    .explode()
+    .drop_nulls()
+    .unique()
+)
+
+sorted(set(codes) - set(language_names))
+```
+(
+    GT(top_countries, rowname_col="country")
+    .tab_header(
+        title="Countries with the most films in competition",
+        subtitle="Cannes Film Festival, "
+        f"{data.pl.films['year'].min()} to "
+        f"{data.pl.films['year'].max()}",
+    )
+    .cols_hide(columns="code")
+    .cols_label(films="Films")
+    .tab_source_note(
+        "A film made by several countries is counted "
+        "for each of them."
+    )
+)
+```
+
+`validate="1:1"` makes the join raise an error if a code appears twice on either side, which would copy rows and change the counts.
 
 ### Values that mean "missing"
 
