@@ -402,3 +402,5 @@ This chapter covered the choices that go into the design of a table:
 
 ## References
 
+- Ehrenberg, A. S. C. "Rudiments of Numeracy". *Journal of the Royal Statistical Society, Series A* 140, no. 3 (1977): 277–297.
+- Tufte, Edward R. *The Visual Display of Quantitative Information*. 2nd ed. Cheshire, CT: Graphics Press, 2001.
