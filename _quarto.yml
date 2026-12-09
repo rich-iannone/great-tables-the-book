@@ -6,7 +6,8 @@ jupyter: great-tables-book
 
 book:
   twitter-card: true
-  title: "Creating Effective Display Tables with **Great Tables**"
+  title: "The **Great Tables** Book"
+  subtitle: "Building Publication-Quality Tables in Python"
   author: "Richard Iannone"
   search: true
   repo-url: https://github.com/posit-dev/great-tables-the-book
