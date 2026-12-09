@@ -178,7 +178,7 @@ Sorting, search, and paging are each set by one method:
 
 - `i_sorting()` turns sorting on or off. Sorting works as it does with `opt_interactive()`, and the info panel says how the table is sorted and can put it back in its own order.
 - `i_search()` turns the search on or off. The search matches the text shown in the cells, ignores case and accents, and highlights what it matches. Pressing Esc clears it.
-- `i_pagination()` turns paging on or off and sets `page_size=` (10 by default), `page_sizes=` (the choices in the info panel's menu), and `info=` (the line that says which rows are shown).
+- `i_pagination()` turns paging on or off and sets `page_size=` (10 by default), `page_sizes=` (the choices in the info panel's menu), and `info=` (whether the info panel says which rows are shown).
 - `i_resizing()` turns column resizing on or off. Double-clicking a column's edge resets its width.
 
 Every page is as tall as a full one, so the controls below the table don't move as the reader pages through it. The reader can also drag the foot of the rows to show more or fewer rows on a page.
