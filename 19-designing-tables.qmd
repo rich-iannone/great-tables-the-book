@@ -52,3 +52,7 @@ It also matters who reads the table and where. A table in a paper is read closel
 
 The table in this chapter is for a comparison: how fast the municipalities of York and Durham grew from 2001 to 2021, and which grew fastest. Each section below makes its choice for that purpose and says what would change for a table made for looking up values.
 
+## Rounding
+
+Exact values are hard to compare. Is Markham much larger than Vaughan? With the exact populations, the reader compares 338,503 and 323,103 digit by digit. With the populations in thousands, 339 and 323 can be compared, and subtracted, in the head. The table below shows the 2021 population and the growth both ways:
+
