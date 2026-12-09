@@ -204,7 +204,7 @@ There are `{python} n_names` color names. They're the CSS color names, a few mor
 
 The same forms work for `na_color=`, whose default is `"#808080"`.
 
-Four names have one color in CSS and another in X11. **Great Tables** uses three of the X11 colors and the CSS green:
+Four names have one color in CSS and another in X11. **Great Tables** uses the X11 color for three of them and the CSS color for green:
 
 ```{python}
 #| echo: false
