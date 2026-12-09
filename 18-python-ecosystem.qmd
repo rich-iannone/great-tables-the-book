@@ -415,7 +415,7 @@ This chapter covered how **Great Tables** works with other Python libraries and 
 - **Pandas.** The index isn't shown, column names have to be unique, and `MultiIndex` columns aren't supported.
 - **Selecting columns and rows.** Polars selectors and Polars expressions only work with Polars data. With Pandas, select rows with a function that returns a boolean Series. With PyArrow, use the functions of `pyarrow.compute`. Functions of column names work with every library.
 - **The `vals` module.** Its functions format values without a table and return lists of HTML strings.
-- **`pipe()`.** It calls a function with the table, so functions of your own can sit in a method chain.
+- **`pipe()`.** It calls a function with the table, so functions of your own can be part of a method chain.
 - **Functions that add to a table.** They can wrap a method, compose several, or extend the table with output such as SVG bars made with `fmt()`.
 - **gt-extras.** It has plots, themes, icons, and other functions of these kinds, called with `pipe()`.
 - **Functions that make tables.** A function that makes a whole table, with a `Theme` for its look, keeps the tables of a report alike. Using only column names keeps it working with every library.
