@@ -237,7 +237,7 @@ clashes = pl.DataFrame({
 
 ## Transparency
 
-`alpha=` gives every color of the palette the same transparency, from `0` (transparent) to `1` (opaque). An alpha in the colors of a palette, as in `"#4682B480"`, isn't kept: the cells are filled with the opaque color. Use `alpha=` for transparent fills.
+`alpha=` gives every color of the palette the same transparency, from `0` (transparent) to `1` (opaque). An alpha in the colors of a palette, as in `"#4682B480"`, isn't kept, and the cells are filled with the opaque color. Use `alpha=` for transparent fills.
 
 ## How colors are mixed
 
