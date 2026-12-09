@@ -227,6 +227,8 @@ pops_tbl = pops_tbl.data_color(
 pops_tbl
 ```
 
+The color shows that some of the smaller countries grew the fastest. Paraguay, Ecuador, and Bolivia have the darkest cells, and Uruguay and Guyana the lightest.
+
 ### Title and notes
 
 ```{python}
