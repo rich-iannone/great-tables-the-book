@@ -83,7 +83,7 @@ notation_table([
     ("m^2", "An exponent"),
     ("m s^-1", "A negative exponent, with a minus sign"),
     ("m^0.5", "Exponents can be decimals"),
-    ("m^1/2", "or fractions"),
+    ("m^1/2", "Exponents can be fractions"),
     ("E_h", "A subscript"),
     ("T_max", "Subscripts can be words"),
     ("t_i^2.5", "A subscript and then an exponent"),
