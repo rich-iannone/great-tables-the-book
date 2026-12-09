@@ -209,7 +209,7 @@ cars_tbl.gtsave("cars-small.png", zoom=1, expand=20)
 
 An interactive table is saved as it appears in a browser, so the image shows only the first page of rows, with the sort arrows. For an image of the whole table, save the static version with `opt_interactive(active=False)` or without the `opt_interactive()` call. A `GTI` table can't be saved as an image, and `gtsave()` raises an error that suggests `write_raw_html()` instead.
 
-The `save()` method from earlier versions of **Great Tables** still works, with a `FutureWarning`. It needed Selenium and a separate browser driver. It will be removed in a future release, so use `gtsave()` in new code.
+The `save()` method from earlier versions of **Great Tables** still works, but it gives a `FutureWarning`. It needs Selenium and a separate browser driver. It will be removed in a future release, so use `gtsave()` in new code.
 
 ## Word, Excel, PowerPoint, RTF, Typst, and SVG
 
