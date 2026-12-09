@@ -264,7 +264,7 @@ The functions are of the three kinds in the previous section. `gt_highlight_cols
 
 ### Bars and a theme
 
-This table shows the Italian cars of `gtcars`. `gt_plt_bar()` draws the horsepower as bars, and `gt_theme_538()` gives the table the look of the tables of the FiveThirtyEight website:
+This table shows the Italian cars of `gtcars`. `gt_plt_bar()` draws the horsepower as bars, and `gt_theme_538()` styles the table like the tables on the FiveThirtyEight website:
 
 ```{python}
 import gt_extras as gte
