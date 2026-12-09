@@ -118,9 +118,9 @@ The `B` styles suit tables that are read like text, such as itineraries, where "
 
 ### Time zones
 
-The styles that end in `v` (`"Hmv"`, `"hmv"`, `"Hmsv"`, `"hmsv"`) add the time zone. They're meant for datetimes that carry a time zone, such as a Polars column with type `Datetime(time_zone="America/New_York")`. A value without a time zone is treated as UTC, so `"14:35"` with `"hmv"` gives "2:35 PM UTC".
+The styles that end in `v` (`"Hmv"`, `"hmv"`, `"Hmsv"`, `"hmsv"`) add the time zone. They're meant for datetimes that have a time zone, such as a Polars column with type `Datetime(time_zone="America/New_York")`. A value without a time zone is treated as UTC, so `"14:35"` with `"hmv"` gives "2:35 PM UTC".
 
-A Polars column holds a single time zone, so to show one moment in several cities you convert it into one column per city. This table shows two meeting times for a team spread across three offices:
+A Polars column holds a single time zone, so to show one moment in several cities you convert it into one column per city. This table shows two meeting times for people in three offices:
 
 ```{python}
 import datetime as dt
