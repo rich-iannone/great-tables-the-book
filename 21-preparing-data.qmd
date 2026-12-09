@@ -4,3 +4,9 @@ jupyter: great-tables-book
 
 # Getting data ready for a table {#sec-preparing-data}
 
+```{python}
+#| echo: false
+from great_tables import GT, data, loc, md, style, vals
+import polars as pl
+```
+
