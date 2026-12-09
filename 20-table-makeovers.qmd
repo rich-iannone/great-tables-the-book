@@ -370,6 +370,23 @@ changes_tbl = (
 )
 ```
 
+::: {.panel-tabset}
+
+#### After
+
+```{python}
+#| echo: false
+changes_tbl
+```
+
+#### Before
+
+```{python}
+#| echo: false
+GT(changes_wide)
+```
+
+:::
 
 ## Pizza sales by day of the week
 
