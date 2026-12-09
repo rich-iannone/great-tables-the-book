@@ -300,7 +300,7 @@ Pinned columns can take up at most half the width of the container. If they woul
 
 `i_selection()` lets readers select rows. It adds a column of checkboxes. With `"multiple"` (the default), Shift-click selects a range of rows, and the checkbox in the column labels selects every row that matches the search. With `"single"`, selecting a row clears the one selected before.
 
-On a page by itself, a selection marks rows for the reader. It does more with other features. An export can be limited to the selected rows, and in a notebook or an app, Python can read the selection (@sec-interactive-apps covers this). `i_link()` connects tables on the same page, so that rows selected in one table filter the others. The tables share a group name and a column to link on. Here, selecting makes in the first table shows only their cars in the second:
+On its own, a selection only marks rows for the reader. With other features, it does more. An export can be limited to the selected rows, and in a notebook or an app, Python can read the selection (@sec-interactive-apps covers this). `i_link()` connects tables on the same page, so that rows selected in one table filter the others. The tables share a group name and a column to link on. Here, selecting makes in the first table shows only their cars in the second:
 
 ```{python}
 cars = data.pl.gtcars.select(
