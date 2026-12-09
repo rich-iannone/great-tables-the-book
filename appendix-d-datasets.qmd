@@ -463,7 +463,7 @@ columns_table("photolysis", [
 
 ## `pizzaplace` {#sec-data-pizzaplace}
 
-`pizzaplace` has the `{python} F["pz_pizzas"]` pizzas sold in `{python} F["pz_orders"]` orders by a made-up pizza place in `{python} F["pz_year"]`, with one row for each pizza. There are `{python} F["pz_kinds"]` kinds of pizza in four types. It's mostly a dataset to sum up: sales by pizza, size, or type, by month, or by hour. The sums and counts suit `fmt_currency()` and `fmt_integer()`, and the shares `fmt_percent()`.
+`pizzaplace` has the `{python} F["pz_pizzas"]` pizzas sold in `{python} F["pz_orders"]` orders by a made-up pizza place in `{python} F["pz_year"]`, with one row for each pizza. There are `{python} F["pz_kinds"]` kinds of pizza in four types. It's mostly used for summaries: sales by pizza, size, or type, by month, or by hour. The sums and counts suit `fmt_currency()` and `fmt_integer()`, and the shares `fmt_percent()`.
 
 ```{python}
 #| echo: false
