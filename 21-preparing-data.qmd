@@ -310,6 +310,7 @@ With the filter first, the quantile would be the top tenth of Durham's eight pla
 
 ## Cleaning the data
 
+The built-in datasets are tidy, but some of their values are stored as text (@sec-appendix-datasets), and data from files and other systems often has more problems. Formatters skip values of the wrong type without an error, so a column of numbers stored as text shows up as unformatted text. Cleaning the data before the table avoids that.
 
 ### Text to dates and times
 
