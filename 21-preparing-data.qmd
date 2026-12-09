@@ -308,6 +308,8 @@ With the filter first, the quantile would be the top tenth of Durham's eight pla
 )
 ```
 
+The column has to be in the data, because the methods only see the rows of the table. A `rows=` expression in `tab_style()` can't compute the quantile of all of Ontario from Durham's eight rows. The same goes for a column of colors for `from_column()` (@sec-styling) or a level of indentation (@sec-row-groups).
+
 ## Cleaning the data
 
 The built-in datasets are tidy, but some of their values are stored as text (@sec-appendix-datasets), and data from files and other systems often has more problems. Formatters skip values of the wrong type without an error, so a column of numbers stored as text shows up as unformatted text. Cleaning the data before the table avoids that.
