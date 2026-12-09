@@ -126,3 +126,11 @@ places_table(ranked)
 
 The order now answers the question before the reader looks at a number: Whitchurch-Stouffville grew the fastest and Brock the slowest. The division column shows that four of the five fastest-growing places are in York.
 
+When the rows belong to categories that the reader thinks in, row groups (@sec-row-groups) put each category together under a label. The sort still applies inside each group:
+
+```{python}
+places_table(ranked, groups="census_div")
+```
+
+The groups need an order too. By default they come in the order of their first rows, which here puts York first because its first row has the fastest growth. `row_group_order()` sets the order directly, which the last section of this chapter uses.
+
