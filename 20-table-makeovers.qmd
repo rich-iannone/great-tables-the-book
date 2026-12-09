@@ -256,6 +256,10 @@ pops_tbl = (
 
 #### After
 
+```{python}
+#| echo: false
+pops_tbl
+```
 
 #### Before
 
