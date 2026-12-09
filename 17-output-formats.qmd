@@ -110,7 +110,7 @@ When Quarto renders to a format other than HTML, such as Word, PDF, or Typst, it
 - **Word** gets a plain Word table, without the colors.
 - **PDF through LaTeX** doesn't work for every table. A table in a cell with `tbl-cap` is converted to a LaTeX `longtable`, and if the table has a spanner, the render stops with the error "Undefined control sequence" for `\multirow`.
 
-For a PDF made with LaTeX, a table can be given to Quarto as LaTeX instead. `as_latex()`, covered later in this chapter, writes it, and IPython's `Latex` class marks it as LaTeX output:
+For a PDF made with LaTeX, a table can be given to Quarto as LaTeX instead. `as_latex()`, covered later in this chapter, writes the LaTeX, and IPython's `Latex` class marks it as LaTeX output:
 
 ```{{python}}
 #| label: tbl-cars-pdf
