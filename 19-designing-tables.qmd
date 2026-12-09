@@ -89,3 +89,5 @@ Keep the precision when the reader needs it. That's when they look up a value to
 
 The rounded populations above are in thousands, but nothing in the table says so. The labels should say what each column holds and in what unit, as briefly as they can. The unit goes in the label, not in every cell, so the cells hold only digits. **Great Tables** reads units such as `{{km^2}}` in a label and sets them with superscripts and subscripts (@sec-modifying-columns, @sec-appendix-units).
 
+Where several labels share a word, a spanner can hold it once. "Population 2001" and "Population 2021" become "2001" and "2021" under a "Population (thousands)" spanner. The stubhead names what the rows are.
+
