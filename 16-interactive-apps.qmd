@@ -81,7 +81,7 @@ widget.sort = "msrp"
 widget.selection = []
 ```
 
-The browser applies a change made from Python after the cell has run. So `widget.rows` and `widget.view()` have the new rows in the next cell. In the same cell, they raise an error.
+Once the widget is shown, the browser applies a change made from Python after the cell has run. So `widget.rows` and `widget.view()` have the new rows in the next cell, and in the same cell they raise an error.
 
 To run code after each change the reader makes, pass a function to `on_change()`. The function is called with the widget. Here an ipywidgets `HTML` widget below the table shows the selected cars as a table of their own:
 
