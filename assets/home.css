@@ -105,6 +105,16 @@
   width: 240px;
 }
 
+/* (in dark mode, the author and Tabblen in the white of the title, not gray) */
+
+.gtb-home.quarto-dark .gtb-hero-author {
+  color: var(--gtb-strong);
+}
+
+.gtb-home.quarto-dark .gtb-tabblen {
+  --tabblen-ink: var(--gtb-strong);
+}
+
 /* The hero's animated backdrop (assets/backdrop.js): across the page, from the top to below the
    hero (fading out there), behind the page's content */
 
