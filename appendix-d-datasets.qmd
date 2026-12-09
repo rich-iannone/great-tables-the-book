@@ -442,7 +442,7 @@ columns_table("peeps", [
 
 ## `photolysis` {#sec-data-photolysis}
 
-`photolysis` has `{python} F["ph_rows"]` ways that sunlight breaks up `{python} F["ph_cmpds"]` compounds of importance in the chemistry of the air, with one row for each compound and product. The formulas suit `fmt_chem()`, and the products are written after `->`, which `fmt_chem()` turns into an arrow. `wavelength_nm` and `sigma_298_cm2` each hold a list of numbers as text, separated by commas. Split into lists, they make a spectrum with a nanoplot.
+`photolysis` has `{python} F["ph_rows"]` reactions in which sunlight breaks up one of `{python} F["ph_cmpds"]` compounds that matter in the chemistry of the air, with one row for each compound and set of products. The formulas suit `fmt_chem()`, and the products are written after `->`, which `fmt_chem()` turns into an arrow. `wavelength_nm` and `sigma_298_cm2` each hold a list of numbers as text, separated by commas. Once split into lists, they can be shown as a spectrum in a nanoplot.
 
 ```{python}
 #| echo: false
