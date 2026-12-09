@@ -1,0 +1,622 @@
+/* The book's home page (with assets/home.js, assets/backdrop.js and assets/tabblen.js) */
+
+.gtb-home {
+  --gtb-accent: #f900c3;
+  --gtb-accent-text: #b0008a;
+  --gtb-accent-button: #d600a8;
+  --gtb-accent-soft: rgba(249, 0, 195, 0.08);
+  --gtb-accent-line: rgba(249, 0, 195, 0.35);
+  --gtb-surface: #f7f7f9;
+  --gtb-border: #e3e3e8;
+  --gtb-muted: #6c6c78;
+  --gtb-radius: 12px;
+}
+
+/* The hero takes the place of the page's title block, and of the heading that names the page
+   (in the sidebar and the table of contents) */
+
+.gtb-home #title-block-header {
+  display: none;
+}
+
+.gtb-home #welcome > h2 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+.gtb-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 1.6rem;
+}
+
+.gtb-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding: 0.2rem 0.75rem 0.2rem 0.4rem;
+  border: 1px solid var(--gtb-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--gtb-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.gtb-hero-kicker img {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.gtb-home h1.gtb-hero-title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  border: none;
+}
+
+.gtb-hero-title .gtb-accent {
+  color: var(--gtb-accent);
+}
+
+.gtb-hero-subtitle {
+  margin-bottom: 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.gtb-hero-author {
+  margin-bottom: 0;
+  color: var(--gtb-muted);
+  font-size: 1rem;
+}
+
+.gtb-tabblen {
+  width: 240px;
+}
+
+/* The hero's animated backdrop (assets/backdrop.js): across the page, from the top to below the
+   hero (fading out there), behind the page's content */
+
+.gtb-hero > #gtb-backdrop {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.gtb-hero > #gtb-backdrop.gtb-on {
+  opacity: 1;
+}
+
+@media print {
+  .gtb-hero > #gtb-backdrop,
+  .gtb-tabblen {
+    display: none;
+  }
+}
+
+/* The lead and the calls to action */
+
+.gtb-home #quarto-document-content > p.gtb-lead,
+.gtb-lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.gtb-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.4rem 0 2.6rem;
+}
+
+.gtb-cta > p {
+  display: contents;
+}
+
+.gtb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--gtb-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+
+.gtb-btn:hover {
+  border-color: var(--gtb-accent);
+  color: inherit;
+  transform: translateY(-1px);
+}
+
+.gtb-btn-primary {
+  background: var(--gtb-accent-button);
+  border-color: var(--gtb-accent-button);
+  color: #fff;
+}
+
+.gtb-btn-primary:hover {
+  background: var(--gtb-accent-text);
+  border-color: var(--gtb-accent-text);
+  color: #fff;
+}
+
+.gtb-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px dashed var(--gtb-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.gtb-install code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+.gtb-install:hover,
+.gtb-install.gtb-copied {
+  border-color: var(--gtb-accent);
+}
+
+.gtb-install .bi,
+.gtb-prompt {
+  color: var(--gtb-muted);
+}
+
+.gtb-copied .bi {
+  color: var(--gtb-accent-text);
+}
+
+/* The section headings */
+
+.gtb-home h2 {
+  margin-top: 3.2rem;
+  border-bottom: none;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gtb-home h2::after {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 3px;
+  margin-top: 0.45rem;
+  border-radius: 3px;
+  background: var(--gtb-accent);
+}
+
+/* The fold with how `countries` is made */
+
+.gtb-prep {
+  margin-bottom: 0.9rem;
+}
+
+/* The stepper */
+
+.gtb-stepper {
+  margin: 1.2rem 0 1rem;
+}
+
+.gtb-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem;
+  border: 1px solid var(--gtb-border);
+  border-radius: 999px;
+  background: var(--gtb-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gtb-tab {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: max-content;
+  padding: 0.45rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gtb-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.gtb-tab:hover {
+  color: #222;
+}
+
+.gtb-tab:focus-visible {
+  outline: 2px solid var(--gtb-accent);
+  outline-offset: 1px;
+}
+
+.gtb-tab-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.gtb-tab.gtb-done .gtb-tab-num {
+  border-color: var(--gtb-accent-line);
+  color: var(--gtb-accent-text);
+}
+
+.gtb-tab[aria-selected="true"] {
+  background: #fff;
+  color: #222;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.gtb-tab[aria-selected="true"] .gtb-tab-num {
+  border-color: var(--gtb-accent-button);
+  background: var(--gtb-accent-button);
+  color: #fff;
+}
+
+.gtb-tab-progress {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gtb-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.gtb-playing .gtb-tab[aria-selected="true"] .gtb-tab-progress {
+  opacity: 0.7;
+  animation: gtb-progress var(--gtb-dwell, 5s) linear forwards;
+}
+
+@keyframes gtb-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The panels are stacked in one place, so that each (and the interactive table in one) is laid
+   out all along, and the stepper is as tall as the one shown. The others are see-through (and
+   inert), not hidden, since the tables' SVGs (the flags' masks, the plots' fills) can refer to
+   definitions in an earlier table, which a hidden table's would leave out */
+
+.gtb-panels {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+
+.gtb-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.gtb-stepper.gtb-ready .gtb-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gtb-stepper.gtb-ready .gtb-panel.gtb-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 1;
+}
+
+.gtb-panel > p {
+  margin-bottom: 0.8rem;
+  color: var(--gtb-muted);
+}
+
+.gtb-panel .cell {
+  border: 1px solid var(--gtb-border);
+  border-radius: var(--gtb-radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.gtb-panel .cell-output-display {
+  padding: 1rem 1rem 0.6rem;
+  overflow-x: auto;
+}
+
+.gtb-panel .cell-code {
+  position: relative;
+  margin: 0;
+  border-top: 1px solid var(--gtb-border);
+  border-radius: 0;
+}
+
+.gtb-panel .cell-code pre {
+  max-height: 15.5rem;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+.gtb-panel .cell-code pre code {
+  display: block;
+  min-width: max-content;
+}
+
+.gtb-panel .cell-code pre code > span {
+  display: block;
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid transparent;
+}
+
+.gtb-panel .cell-code pre code > span.gtb-new {
+  border-left-color: var(--gtb-accent);
+  background: var(--gtb-accent-soft);
+}
+
+.gtb-panel .cell-code pre code > span.gtb-folded {
+  display: none;
+}
+
+.gtb-panel .cell-code pre code > span.gtb-fold-mark {
+  height: 1.5em;
+  overflow: hidden;
+  color: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gtb-panel .cell-code pre code > span.gtb-fold-mark * {
+  color: transparent !important;
+}
+
+.gtb-panel .cell-code pre code > span.gtb-fold-mark::before {
+  content: "⋯ " attr(data-fold);
+  display: block;
+  color: var(--gtb-muted);
+  font-style: italic;
+}
+
+.gtb-panel .cell-code pre code > span.gtb-fold-mark:hover::before,
+.gtb-panel .cell-code pre code > span.gtb-fold-mark:focus-visible::before {
+  color: var(--gtb-accent-text);
+}
+
+.gtb-panel .cell-code pre code > span.gtb-fold-mark:focus-visible {
+  outline: 2px solid var(--gtb-accent);
+  outline-offset: -2px;
+}
+
+.gtb-new-count {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.9rem;
+  z-index: 2;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gtb-accent-button);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* The cells on one line, so that the rows don't grow tall, and the lists of populations (before
+   they are plots) cut short */
+
+.gtb-panel .cell-output-display td {
+  white-space: nowrap;
+}
+
+.gtb-panel .cell-output-display td[headers~="trend"]:not(:has(svg)) {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The data as it is, which is tall, in a box of its own */
+
+.gtb-step-raw .cell-output-display {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+/* The parts of the book */
+
+.gtb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1rem;
+}
+
+.gtb-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem 0.9rem;
+  border: 1px solid var(--gtb-border);
+  border-radius: var(--gtb-radius);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.gtb-card:hover {
+  border-color: var(--gtb-accent-line);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* (a card's heading starts a section, which holds the rest of the card) */
+
+.gtb-card > section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.gtb-card p {
+  margin-bottom: 0.6rem;
+  font-size: 0.93rem;
+}
+
+.gtb-card ul {
+  margin: auto 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.gtb-card ul li {
+  margin-bottom: 0.15rem;
+}
+
+/* (as a row, so that a long title wraps beside its number) */
+
+.gtb-card ul a {
+  display: inline-flex;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gtb-card ul a:hover {
+  text-decoration: underline;
+}
+
+.gtb-card-wide {
+  grid-column: 1 / -1;
+}
+
+.gtb-card-wide ul {
+  columns: 2 15rem;
+  column-gap: 1rem;
+}
+
+.gtb-ch-num {
+  display: inline-block;
+  min-width: 1.6em;
+  color: var(--gtb-muted);
+  font-weight: 500;
+}
+
+.gtb-home .gtb-card h5 {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.gtb-card-num {
+  color: var(--gtb-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gtb-card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: var(--gtb-accent-soft);
+  color: var(--gtb-accent-text);
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtb-panels,
+  .gtb-stepper.gtb-ready .gtb-panel,
+  .gtb-stepper.gtb-ready .gtb-panel.gtb-active,
+  .gtb-card,
+  .gtb-btn,
+  .gtb-hero > #gtb-backdrop {
+    transition: none;
+  }
+
+  .gtb-playing .gtb-tab[aria-selected="true"] .gtb-tab-progress {
+    animation: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gtb-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gtb-tabblen {
+    justify-self: center;
+    width: 160px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gtb-tab {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .gtb-tab-name {
+    display: none;
+  }
+
+  .gtb-tab[aria-selected="true"] .gtb-tab-name {
+    display: inline;
+  }
+
+  .gtb-panel .cell-output-display {
+    padding: 0.6rem 0.5rem 0.4rem;
+  }
+
+  .gtb-new-count {
+    display: none;
+  }
+}
