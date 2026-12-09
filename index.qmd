@@ -1,8 +1,11 @@
 ---
 jupyter: great-tables-book
+body-classes: gtb-home
+css: assets/home.css
+extensions:
+  code-window:
+    enabled: false
 ---
-
-## Welcome {.unnumbered}
 
 ```{python}
 #| echo: false
@@ -11,30 +14,409 @@ import great_tables
 version = great_tables.__version__
 ```
 
-This book is about making tables for publication in Python with the **Great Tables** library. It starts with basic table creation and works up to detailed customization.
+## Welcome {.unnumbered}
+
+```{=html}
+<script src="assets/home.js" defer></script>
+<script src="assets/backdrop.js" defer></script>
+<script src="assets/tabblen.js" defer></script>
+```
+
+:::: {.gtb-hero}
+
+::: {.gtb-hero-text}
+[![](assets/GT_mark.svg){fig-alt=""} For **Great Tables** `{python} version`]{.gtb-hero-kicker}
+
+```{=html}
+<h1 class="gtb-hero-title">The <span class="gtb-accent">Great Tables</span> Book</h1>
+```
+
+[Building Publication-Quality Tables in Python]{.gtb-hero-subtitle}
+
+[Richard Iannone]{.gtb-hero-author}
+:::
+
+```{=html}
+<gt-tabblen class="gtb-tabblen" bubble="top" follow cell-trick="shuffle"></gt-tabblen>
+```
+
+::::
+
+::: {.gtb-lead}
+This book is about making tables for publication in Python with the **Great Tables** library. It starts with a basic table and works up to formatting, structure, styling, interactive tables, and output formats.
+:::
+
+::: {.gtb-cta}
+[Start reading <i class="bi bi-arrow-right"></i>](01-introduction.qmd){.gtb-btn .gtb-btn-primary}
+[See what's inside](#whats-in-the-book){.gtb-btn}
+[API quick reference](appendix-e-api-reference.qmd){.gtb-btn}
+
+```{=html}
+<button type="button" class="gtb-install" data-copy="pip install great_tables polars" aria-label="Copy the install command">
+  <code><span class="gtb-prompt">$</span> pip install great_tables polars</code>
+  <i class="bi bi-clipboard" aria-hidden="true"></i>
+</button>
+```
+:::
+
+## Build a table, one layer at a time
 
 A table is often the last step of an analysis. Python has good tools for manipulating and modeling data, but turning the results into clear tables has been harder. **Great Tables** lets you build a table in layers: you start with the data, then add parts and styles one at a time until the table looks the way you want.
 
-This book covers how to do that and why. You'll learn how to structure data for a table, format values so they're easy to read, and arrange a table so readers can find what they need. The same methods apply whether the table is going into a paper, a business report, a web dashboard, or a slide deck.
+Step through the layers of this table to see what each one adds. The new lines of code in each step are highlighted.
 
-## What you'll learn
+```{python}
+#| code-fold: true
+#| code-summary: "How `countries` is made"
+#| classes: gtb-prep
+import polars as pl
+from great_tables import GT, GTI, data, loc, md, style
+from great_tables import nanoplot_options
 
-The book covers the whole **Great Tables** workflow:
+# The eight most populous countries of 2025
+regions = {
+    "IN": "Asia", "CN": "Asia", "ID": "Asia", "PK": "Asia",
+    "BD": "Asia", "US": "Americas", "BR": "Americas",
+    "NG": "Africa",
+}
 
-- the parts of a table (the header, column labels and spanners, the stub and row groups, summary rows, footnotes, and source notes) and how to build each one
-- formatting numbers, currencies, dates, times, durations, and text, and handling missing and special values
-- styling with fills, fonts, and borders, coloring cells by their values, and setting options and themes, including dark mode
-- putting nanoplots (small line, bar, and box plots) in table cells
-- making interactive tables for notebooks, web apps, and large data
-- saving tables as HTML, images, PDF, Word, LaTeX, and other formats
-- using **Great Tables** with Polars, Pandas, and PyArrow, and writing your own table functions
-- when to use each table feature so the table is clear and easy to read
+# Their populations in 1960 and 2025, and their populations
+# (in millions) every five years from 1960 to 2025
+countries = (
+    data.pl.countrypops
+    .filter(pl.col("country_code_2").is_in(list(regions)))
+    .sort("year")
+    .group_by(
+        "country_code_2", "country_name", maintain_order=True
+    )
+    .agg(
+        pop_1960=pl.col("population").first(),
+        pop_2025=pl.col("population").last(),
+        trend=(pl.col("population") / 1e6)
+        .round(1)
+        .filter(pl.col("year") % 5 == 0),
+    )
+    .with_columns(
+        region=pl.col("country_code_2").replace_strict(regions),
+        change=pl.col("pop_2025") / pl.col("pop_1960") - 1,
+    )
+    .sort("pop_2025", descending=True)
+    .select(
+        "country_code_2", "country_name", "region",
+        "pop_1960", "pop_2025", "change", "trend",
+    )
+)
+```
 
-The examples use real datasets and show when and why to use a method, as well as how. Along the way, you'll learn to make deliberate decisions about formatting, layout, and emphasis.
+::::: {.gtb-stepper}
 
-## How the book is organized
+:::: {.gtb-step .gtb-step-raw}
+[Data]{.gtb-step-name}
 
-The book has six parts: Getting Started, Formatting Data, Table Structure, Styling and Presentation, Interactive Tables, and Output and the Ecosystem. Five appendices follow for reference. The end of @sec-introduction describes what each chapter covers.
+It starts with a DataFrame: here, the eight most populous countries of 2025, from `data.pl.countrypops`. `GT()` takes Polars, Pandas, and PyArrow tables as they are. [Chapter 2](02-table-components.qmd) names the parts that a table can have.
+
+```{python}
+GT(countries)
+```
+::::
+
+:::: {.gtb-step}
+[Structure]{.gtb-step-name}
+
+Add a title, group the rows by region, put a spanner over the population columns, relabel the columns, and add a source note. [Chapters 7 to 10](07-modifying-columns.qmd) cover the structure of a table.
+
+```{python}
+(
+    GT(countries, groupname_col="region")
+    .tab_header(
+        title="The world's most populous countries",
+        subtitle="And how they've grown since 1960",
+    )
+    .tab_spanner(
+        label="Population", columns=["pop_1960", "pop_2025"]
+    )
+    .cols_label(
+        country_code_2="",
+        country_name="Country",
+        pop_1960="1960",
+        pop_2025="2025",
+        change="Change",
+        trend="1960–2025",
+    )
+    .tab_source_note(
+        md("Source: the `countrypops` dataset.")
+    )
+)
+```
+::::
+
+:::: {.gtb-step}
+[Format]{.gtb-step-name}
+
+Show the country codes as flags and the populations in millions and billions, show the change as a percentage, and draw each country's populations as a small plot. [Chapters 3 to 6](03-formatting-numbers.qmd) cover formatting, and [Chapter 14](14-nanoplots.qmd) covers the plots.
+
+```{python}
+(
+    GT(countries, groupname_col="region")
+    .tab_header(
+        title="The world's most populous countries",
+        subtitle="And how they've grown since 1960",
+    )
+    .tab_spanner(
+        label="Population", columns=["pop_1960", "pop_2025"]
+    )
+    .cols_label(
+        country_code_2="",
+        country_name="Country",
+        pop_1960="1960",
+        pop_2025="2025",
+        change="Change",
+        trend="1960–2025",
+    )
+    .tab_source_note(
+        md("Source: the `countrypops` dataset.")
+    )
+    .fmt_flag(columns="country_code_2")
+    .fmt_number(
+        columns=["pop_1960", "pop_2025"],
+        compact=True,
+        n_sigfig=3,
+    )
+    .fmt_percent(columns="change", decimals=0, force_sign=True)
+    .fmt_nanoplot(
+        columns="trend",
+        options=nanoplot_options(show_data_points=False),
+    )
+    .text_replace(
+        "United States", "USA",
+        locations=loc.body(columns="country_name"),
+    )
+)
+```
+::::
+
+:::: {.gtb-step}
+[Style]{.gtb-step-name}
+
+Color the changes by their size, set the countries and regions in bold, add a footnote, and align the header to the left. [Chapters 11 to 13](11-styling.qmd) cover styling.
+
+```{python}
+(
+    GT(countries, groupname_col="region")
+    .tab_header(
+        title="The world's most populous countries",
+        subtitle="And how they've grown since 1960",
+    )
+    .tab_spanner(
+        label="Population", columns=["pop_1960", "pop_2025"]
+    )
+    .cols_label(
+        country_code_2="",
+        country_name="Country",
+        pop_1960="1960",
+        pop_2025="2025",
+        change="Change",
+        trend="1960–2025",
+    )
+    .tab_source_note(
+        md("Source: the `countrypops` dataset.")
+    )
+    .fmt_flag(columns="country_code_2")
+    .fmt_number(
+        columns=["pop_1960", "pop_2025"],
+        compact=True,
+        n_sigfig=3,
+    )
+    .fmt_percent(columns="change", decimals=0, force_sign=True)
+    .fmt_nanoplot(
+        columns="trend",
+        options=nanoplot_options(show_data_points=False),
+    )
+    .text_replace(
+        "United States", "USA",
+        locations=loc.body(columns="country_name"),
+    )
+    .data_color(
+        columns="change", palette=["#FFF0FA", "#F900C3"]
+    )
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=[
+            loc.body(columns="country_name"),
+            loc.row_groups(),
+        ],
+    )
+    .tab_footnote(
+        "Midyear estimates.",
+        locations=loc.spanner_labels(ids=["Population"]),
+    )
+    .opt_align_table_header(align="left")
+)
+```
+::::
+
+:::: {.gtb-step}
+[Interact]{.gtb-step-name}
+
+Change `GT` to `GTI`, and readers can sort, search, and filter the table, with every format and style kept. Try sorting by a column or filtering by the change. [Chapters 15 and 16](15-interactive-tables.qmd) cover interactive tables.
+
+```{python}
+(
+    GTI(countries, groupname_col="region")
+    .tab_header(
+        title="The world's most populous countries",
+        subtitle="And how they've grown since 1960",
+    )
+    .tab_spanner(
+        label="Population", columns=["pop_1960", "pop_2025"]
+    )
+    .cols_label(
+        country_code_2="",
+        country_name="Country",
+        pop_1960="1960",
+        pop_2025="2025",
+        change="Change",
+        trend="1960–2025",
+    )
+    .tab_source_note(
+        md("Source: the `countrypops` dataset.")
+    )
+    .fmt_flag(columns="country_code_2")
+    .fmt_number(
+        columns=["pop_1960", "pop_2025"],
+        compact=True,
+        n_sigfig=3,
+    )
+    .fmt_percent(columns="change", decimals=0, force_sign=True)
+    .fmt_nanoplot(
+        columns="trend",
+        options=nanoplot_options(show_data_points=False),
+    )
+    .text_replace(
+        "United States", "USA",
+        locations=loc.body(columns="country_name"),
+    )
+    .data_color(
+        columns="change", palette=["#FFF0FA", "#F900C3"]
+    )
+    .tab_style(
+        style=style.text(weight="bold"),
+        locations=[
+            loc.body(columns="country_name"),
+            loc.row_groups(),
+        ],
+    )
+    .tab_footnote(
+        "Midyear estimates.",
+        locations=loc.spanner_labels(ids=["Population"]),
+    )
+    .opt_align_table_header(align="left")
+    .i_cols_filter(columns="change")
+    .i_cols_controls(columns="country_code_2", sortable=False)
+    .i_pagination(False)
+    .i_responsive("scroll")
+    .i_view(sort="-change")
+)
+```
+::::
+
+:::::
+
+## What's in the book
+
+This book covers how to build tables like that one and why each choice matters. You'll learn how to structure data for a table, format values so they're easy to read, and arrange a table so readers can find what they need. The same methods apply whether the table is going into a paper, a business report, a web dashboard, or a slide deck. The examples use real datasets and show when and why to use a method, as well as how.
+
+The book has six parts, and five appendices follow for reference. The end of [Chapter 1](01-introduction.qmd) describes what each chapter covers.
+
+::: {.gtb-cards}
+
+::: {.gtb-card}
+[<i class="bi bi-flag"></i>]{.gtb-card-icon}
+
+##### Getting Started
+
+What a display table is, how **Great Tables** builds one, and the names of its parts.
+
+- [[1]{.gtb-ch-num} Introduction](01-introduction.qmd)
+- [[2]{.gtb-ch-num} Table components](02-table-components.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-123"></i>]{.gtb-card-icon}
+
+##### Formatting Data
+
+Numbers, currencies, dates, times, durations, and text, and what to show in place of missing and special values.
+
+- [[3]{.gtb-ch-num} Formatting numeric values](03-formatting-numbers.qmd)
+- [[4]{.gtb-ch-num} Formatting dates, times, and durations](04-formatting-dates-times.qmd)
+- [[5]{.gtb-ch-num} Formatting text and special values](05-formatting-text.qmd)
+- [[6]{.gtb-ch-num} Substitution and text transformation](06-substitution-transformation.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-layout-text-window-reverse"></i>]{.gtb-card-icon}
+
+##### Table Structure
+
+Column labels and spanners, the stub and row groups, summary rows, footnotes, and source notes.
+
+- [[7]{.gtb-ch-num} Modifying columns](07-modifying-columns.qmd)
+- [[8]{.gtb-ch-num} The stub and row groups](08-stubs-row-groups.qmd)
+- [[9]{.gtb-ch-num} Summary rows](09-summary-rows.qmd)
+- [[10]{.gtb-ch-num} Footnotes and source notes](10-footnotes-source-notes.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-palette"></i>]{.gtb-card-icon}
+
+##### Styling and Presentation
+
+Fills, fonts, and borders, colors that follow the data, options and themes, and small plots in cells.
+
+- [[11]{.gtb-ch-num} Styling the table](11-styling.qmd)
+- [[12]{.gtb-ch-num} Colorizing with data](12-colorizing-with-data.qmd)
+- [[13]{.gtb-ch-num} Table options and themes](13-options-themes.qmd)
+- [[14]{.gtb-ch-num} Nanoplots](14-nanoplots.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-funnel"></i>]{.gtb-card-icon}
+
+##### Interactive Tables
+
+Tables that readers can sort, search, and filter, in web pages, notebooks, and apps, and with large data.
+
+- [[15]{.gtb-ch-num} Interactive tables](15-interactive-tables.qmd)
+- [[16]{.gtb-ch-num} Interactive tables in apps and with large data](16-interactive-apps.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-box-arrow-up-right"></i>]{.gtb-card-icon}
+
+##### Output and the Ecosystem
+
+Saving tables as HTML, images, PDF, Word, and LaTeX, and using **Great Tables** with Polars, Pandas, and PyArrow.
+
+- [[17]{.gtb-ch-num} Output formats](17-output-formats.qmd)
+- [[18]{.gtb-ch-num} Great Tables in the Python ecosystem](18-python-ecosystem.qmd)
+:::
+
+::: {.gtb-card .gtb-card-wide}
+[<i class="bi bi-journal-bookmark"></i>]{.gtb-card-icon}
+
+##### Appendices
+
+Reference tables for date and time styles, units, palettes, datasets, and the API.
+
+- [[A]{.gtb-ch-num} Date and time styles reference](appendix-a-datetime-styles.qmd)
+- [[B]{.gtb-ch-num} Units notation reference](appendix-b-units-notation.qmd)
+- [[C]{.gtb-ch-num} Color palettes reference](appendix-c-color-palettes.qmd)
+- [[D]{.gtb-ch-num} Built-in datasets](appendix-d-datasets.qmd)
+- [[E]{.gtb-ch-num} API quick reference](appendix-e-api-reference.qmd)
+:::
+
+:::
 
 ## Who this book is for
 
