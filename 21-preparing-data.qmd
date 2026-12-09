@@ -42,3 +42,6 @@ import polars as pl
 
 ### Text to dates and times
 
+
+### Text to durations
+
