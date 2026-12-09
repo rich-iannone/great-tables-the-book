@@ -739,3 +739,4 @@ Some details of this example:
 This chapter made over five tables, starting each from `GT()` with no other methods:
 
 - **Cars.** Sorted by the value being compared and grouped by a shared category, with the maker and model joined into the stub. Spanners for shared words, units in the labels, and one decimal place where whole numbers would round a price up to the limit. One column emphasized, and a footnote for a missing value.
+- **Populations.** A long table pivoted to a few years, with the growth computed and the rows sorted by the latest year. Flags merged with the names, populations in millions, and color for the growth, which the sort doesn't show.
