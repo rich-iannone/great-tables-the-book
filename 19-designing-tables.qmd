@@ -92,6 +92,10 @@ in_thousands = places["population_2021"] / 1000
 int(in_thousands.round(0).sum()), round(in_thousands.sum())
 ```
 
+The rounded populations, in thousands, add up to 1,872, but the total population rounds to 1,870 thousand. A table that shows the parts and their total should show the total rounded from the exact values, with a note that the parts may not add up to it because of rounding.
+
+The `compact=True` option of the number formatters (@sec-formatting-numbers) is another way to shorten numbers. It picks a suffix for each value on its own, so the values in one column can have different suffixes. York's total population and Markham's population come out like this:
+
 ## Labels and units
 
 The rounded populations above are in thousands, but nothing in the table says so. The labels should say what each column holds and in what unit, as briefly as they can. The unit goes in the label, not in every cell, so the cells hold only digits. **Great Tables** reads units such as `{{km^2}}` in a label and sets them with superscripts and subscripts (@sec-modifying-columns, @sec-appendix-units).
