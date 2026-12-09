@@ -1,0 +1,110 @@
+/*-- scss:defaults --*/
+
+// The Great Tables magenta, for accents. Text and links use darker shades of it, which have
+// enough contrast with the page (6.5:1 for links, 7.8:1 for inline code)
+$gtb-accent: #f900c3;
+$gtb-accent-soft: rgba(249, 0, 195, 0.08);
+
+$primary: #b0008a;
+$link-color: #b0008a;
+$code-color: #9c0079;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+
+::selection {
+  background: rgba(249, 0, 195, 0.18);
+}
+
+// The chapter titles, with a short bar of the accent color under them
+
+#title-block-header h1.title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#title-block-header h1.title::after {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  background: $gtb-accent;
+}
+
+h1.title .chapter-number {
+  color: $gtb-accent;
+}
+
+h2 {
+  letter-spacing: -0.01em;
+}
+
+// The sidebar: the parts in small capitals, and the chapter being read marked with the accent
+
+.sidebar-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .menu-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.sidebar-navigation .sidebar-section .sidebar-link {
+  border-left: 2px solid transparent;
+  padding-left: 0.5rem;
+}
+
+.sidebar-navigation .sidebar-section .sidebar-link.active {
+  border-left-color: $gtb-accent;
+  font-weight: 600;
+}
+
+.sidebar-navigation .chapter-number {
+  display: inline-block;
+  flex: none;
+  min-width: 1.4em;
+  opacity: 0.6;
+}
+
+// (as a row, so that a long title wraps beside its number)
+
+.sidebar-navigation .menu-text:has(> .chapter-number) {
+  display: flex;
+}
+
+// The colour marks in inline code (the preview-colour extension): kept on the line of the code,
+// and with an outline, so that a mark for white or a light gray shows on the code's background
+
+code:has(.preview-colour):not(.sourceCode) {
+  white-space: nowrap;
+}
+
+.preview-colour {
+  margin-left: 0.1em;
+}
+
+.preview-colour > span {
+  -webkit-text-stroke: 0.6px rgba(0, 0, 0, 0.35);
+}
+
+// The links to the previous and next chapters, as cards
+
+.page-navigation .nav-page a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.page-navigation .nav-page a:hover {
+  border-color: rgba(249, 0, 195, 0.45);
+  background: $gtb-accent-soft;
+}
