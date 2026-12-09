@@ -658,7 +658,23 @@ labs_tbl = (
 )
 ```
 
+::: {.panel-tabset}
+
 #### After
+
+```{python}
+#| echo: false
+labs_tbl
+```
+
+#### Before
+
+```{python}
+#| echo: false
+GT(labs)
+```
+
+:::
 
 ## Putting it all together
 
