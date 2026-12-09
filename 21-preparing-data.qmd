@@ -12,3 +12,6 @@ import polars as pl
 
 `GT()` shows the DataFrame it's given. It doesn't reshape the data, add up groups, or turn text into numbers, so the DataFrame needs the rows, columns, and types that the table will show before `GT()` is called. @sec-table-makeovers did some of this work in Polars without much comment. This chapter covers it in full.
 
+
+## Shaping the data
+
