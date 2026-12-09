@@ -209,6 +209,9 @@ with_subtotals = (
 )
 ```
 
+`how="diagonal"` matches the columns of the two DataFrames by name, so their order doesn't have to be the same. The subtotals are body rows, so each column keeps its own format: the counts are integers and the shares are percentages. @sec-summary-rows makes `summary_rows()` do this with a function that checks each value, and its section "Summarizing in the DataFrame instead" says when each way suits a table.
+
+`.over()` is the same as a `group_by()` of the totals joined back to the detail by the group. A join is needed when the total comes from other rows than the table shows, such as a total for all of a type's pizzas in a table of its five best sellers.
 
 ### Top N and the rest
 
