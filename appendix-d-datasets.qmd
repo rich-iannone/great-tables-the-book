@@ -528,7 +528,7 @@ columns_table("sp500", [
 
 ## `sza` {#sec-data-sza}
 
-`sza` has the solar zenith angle, the angle between the sun and the point straight overhead, at four latitudes in the northern hemisphere. The angles are for the first day of each month, every half hour from 4:00 to 12:00 in true solar time. The afternoon is the mirror of the morning. The data comes in a long form, so it's a dataset for pivoting: with the times as columns, `data_color()` shows the sun climbing through the day and the year. The latitudes, months, and times are text.
+`sza` has the solar zenith angle, the angle between the sun and the point straight overhead, at four latitudes in the northern hemisphere. The angles are for the first day of each month, every half hour from 4:00 to 12:00 in true solar time. The afternoon is the mirror of the morning. The data is in long form, so it's meant for pivoting: with the times as columns, `data_color()` shows the sun climbing through the day and the year. The latitudes, months, and times are text.
 
 ```{python}
 #| echo: false
