@@ -16,6 +16,19 @@ import polars as pl
 
 The `gtcars` dataset has 47 luxury and sports cars. This makeover uses the ones with a base price under $100,000, and their power, fuel economy, and price:
 
+```{python}
+cars = (
+    data.pl.gtcars
+    .filter(pl.col("msrp") < 100_000)
+    .select(
+        "mfr", "model", "ctry_origin",
+        "hp", "trq", "mpg_c", "mpg_h", "msrp",
+    )
+)
+
+GT(cars)
+```
+
 ### What the table is for
 
 ### Labels and units
