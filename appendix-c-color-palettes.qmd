@@ -87,7 +87,7 @@ def color_cells(gt, columns):
     return gt.data_color(columns=columns, fn=lambda x: x)
 ```
 
-This appendix shows every palette that `data_color()` knows by name, the forms of color it takes in a list of colors, and how it mixes the colors between those of a palette. @sec-colorizing explains how palettes are used. The swatches were made from the palettes of **Great Tables** when this book was built.
+This appendix shows every palette that `data_color()` knows by name, the forms of color it takes in a list of colors, and how it mixes the colors between those of a palette. @sec-colorizing explains how palettes are used. **Great Tables** made the swatches and hex values in these tables when the book was built.
 
 ## Naming a palette
 
