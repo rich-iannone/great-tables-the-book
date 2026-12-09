@@ -270,9 +270,9 @@ towny_pop = data.pl.towny.select("name", *pop_cols)
 )
 ```
 
-With `groupable=True`, a "Group rows" button lets the reader group the rows by that column. It can't be used in a table that already has row groups or summary rows.
+With `groupable=True`, a button in the control bar lets the reader group the rows by that column. It can't be used in a table that already has row groups or summary rows.
 
-A table wider than its container scrolls sideways, and its stub stays in view. `i_cols_pin()` keeps other columns in view too, on the left after the stub or on the right. A pinned column has to be next to its side of the table, so `cols_move_to_start()` or `cols_move_to_end()` may be needed first. This table has twelve columns of populations and densities, with each municipality's status pinned next to its name:
+A table wider than its container scrolls sideways, and its stub stays in view. `i_cols_pin()` keeps other columns in view too, on the left after the stub or on the right. Columns pinned on the left have to come right after the stub, and columns pinned on the right have to come last, so `cols_move_to_start()` or `cols_move_to_end()` may be needed first. This table has twelve columns of populations and densities, with each municipality's status pinned next to its name:
 
 ```{python}
 dens_cols = [f"density_{year}" for year in years]
