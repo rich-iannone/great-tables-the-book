@@ -555,6 +555,12 @@ rain = (
 )
 ```
 
+The 0 at Dunmore is a real reading of no rain, so it stays a zero. Each column gets its own text for missing values, as @sec-substitution-transformation suggests: "no reading" says what's missing, and an empty note needs nothing.
+
+A float column can also hold `NaN`, the result of a computation such as zero divided by zero. `sub_missing()` treats `NaN` as missing, but Polars doesn't. `mean()` skips nulls, but the mean of a column with a `NaN` is `NaN`. `fill_nan(None)` turns them into nulls before any summary.
+
+A null can also mean something other than "missing". The `original_title` column of `films` is null for 972 of its 1,895 films, the ones whose original title is the same as the English one. The table at the end of this chapter shows those cells as empty.
+
 ### Text that should be another type
 
 ```{python}
