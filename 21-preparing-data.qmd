@@ -1,0 +1,6 @@
+---
+jupyter: great-tables-book
+---
+
+# Getting data ready for a table {#sec-preparing-data}
+
