@@ -31,6 +31,8 @@ GT(cars)
 
 ### What the table is for
 
+Someone reading this table is comparing cars in one price range, and the question here is which cars have the most power for the money. That's a comparison, so the rows are sorted by horsepower. The maker and model together name the car, so they become one column in the stub. The country is shared by many rows, so the rows are grouped by it instead of repeating it on each one (@sec-row-groups):
+
 ### Labels and units
 
 Two pairs of columns measure one thing each: horsepower and torque are power, and the city and highway figures are fuel economy. A spanner over each pair holds the shared word (@sec-modifying-columns). The units go in the labels:
