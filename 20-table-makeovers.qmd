@@ -632,6 +632,32 @@ labs_tbl
 
 ### Title and notes
 
+
+```{python}
+results = labs.unpivot(
+    on=days, index=["norm_l", "norm_u"]
+).drop_nulls("value")
+
+outside = results.filter(
+    (pl.col("value") < pl.col("norm_l"))
+    | (pl.col("value") > pl.col("norm_u"))
+)
+
+labs_tbl = (
+    labs_tbl
+    .tab_header(
+        title="Lab results from day 3 to day 9 of illness",
+        subtitle=f"{outside.height} of {results.height} "
+        "results were outside the normal range",
+    )
+    .tab_footnote(
+        "↑ and ↓ mark results above and below the range.",
+        locations=loc.column_labels(columns="norm_l"),
+    )
+    .tab_source_note(md("Source: the `illness` dataset."))
+)
+```
+
 #### After
 
 ## Putting it all together
