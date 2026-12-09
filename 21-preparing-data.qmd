@@ -374,6 +374,15 @@ festival = festival.with_columns(
 ### Codes to labels
 
 
+```{python}
+from babel import Locale
+
+language_names = dict(Locale.parse("en").languages)
+
+language_names["nl"]
+```
+
+
 ### Values that mean "missing"
 
 
