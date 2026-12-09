@@ -477,6 +477,7 @@ unmatched = by_country.join(
 GT(unmatched.sort("films", descending=True))
 ```
 
+An anti join keeps the rows that have no match. Five codes have none, since `countrypops` covers the countries of today. SU is the Soviet Union, CS Czechoslovakia, YU Yugoslavia, and DD East Germany. TW is Taiwan, which isn't in the World Bank's data. The Soviet Union has enough films to be among the twelve countries with the most, so a left join alone would leave a gap in that table. A second, short lookup table fills in the names:
 
 ```{python}
 former = pl.DataFrame({
