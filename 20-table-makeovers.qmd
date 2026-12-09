@@ -14,3 +14,5 @@ import polars as pl
 
 ## Cars under $100,000
 
+The `gtcars` dataset has 47 luxury and sports cars. This makeover uses the ones with a base price under $100,000, and their power, fuel economy, and price:
+
