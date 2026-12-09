@@ -121,6 +121,8 @@ cars_tbl
 
 ### Title and notes
 
+The title states the finding, and it's computed from the first row of `by_power`, so it stays true if the data changes:
+
 
 #### After
 
