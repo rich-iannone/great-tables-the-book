@@ -144,7 +144,7 @@ A `GTI` table is always rendered as interactive HTML. It can't be saved as an im
 
 ### How the i_ methods work
 
-Each `i_` method sets all the settings of one feature, and any argument left out goes back to its default. In this chain, the second call to `i_pagination()` turns off the line that says which rows are shown, and it also sets the page size back to 10:
+Each `i_` method sets all the settings of one feature, and any argument left out goes back to its default. In this chain, the second call to `i_pagination()` stops the info panel from saying which rows are shown, and it also sets the page size back to 10:
 
 ```python
 GTI(towns).i_pagination(page_size=25).i_pagination(info=False)
