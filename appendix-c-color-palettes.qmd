@@ -132,7 +132,7 @@ ColorBrewer's 8 qualitative palettes have colors that don't follow an order. The
 palette_table(kinds["Qualitative"])
 ```
 
-ColorBrewer rates `"Dark2"` and `"Set2"` as safe for readers with color blindness with their first three colors only, and `"Paired"` with its first four. For a text column, `data_color()` spreads the levels along the whole palette, so three levels don't get the first three colors. To use the first colors of a palette, give them as a list, or use `col_factor()`, which gives the levels the colors in order.
+ColorBrewer rates `"Dark2"` and `"Set2"` as safe for readers with color blindness only for their first three colors, and `"Paired"` only for its first four. For a text column, `data_color()` spreads the levels along the whole palette, so three levels get the first color, a mix from the middle of the palette, and the last color. To use the first colors of a palette, give them as a list, or use `col_factor()`, which gives the levels the colors in order.
 
 A qualitative palette can be used for numbers, but the colors between its colors are mixes of unrelated colors, so they don't read as an order.
 
