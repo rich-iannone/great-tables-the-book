@@ -138,3 +138,39 @@ The groups need an order too. By default they come in the order of their first r
 
 Values that the reader compares should run down a column. The eye moves a short way from one value to the next, and right-aligned digits line up, so the reader sees the larger value from its length. Across a row, the values are further apart and separated by other text.
 
+This matters most when a table could be laid out either way. The populations of York's municipalities in the six censuses of `towny` make a table with the places as rows or the censuses as rows:
+
+```{python}
+york_censuses = (
+    data.pl.towny
+    .filter(pl.col("census_div") == "York")
+    .sort("population_2021", descending=True)
+    .select("name", cs.starts_with("population"))
+    .rename(lambda c: c.removeprefix("population_"))
+)
+
+(
+    GT(york_censuses, rowname_col="name")
+    .fmt_number(
+        columns=cs.numeric(), scale_by=1 / 1000, decimals=0
+    )
+)
+```
+
+Polars' `transpose()` turns the same data around, with the censuses as rows and a column for each place:
+
+```{python}
+by_census = york_censuses.transpose(
+    include_header=True,
+    header_name="census",
+    column_names="name",
+)
+
+(
+    GT(by_census, rowname_col="census")
+    .fmt_number(
+        columns=cs.numeric(), scale_by=1 / 1000, decimals=0
+    )
+)
+```
+
