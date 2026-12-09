@@ -406,6 +406,52 @@ codes = (
 
 sorted(set(codes) - set(language_names))
 ```
+```{python}
+country_names = (
+    data.pl.countrypops
+    .select(code="country_code_2", country="country_name")
+    .unique()
+)
+
+by_country = (
+    data.pl.films
+    .with_columns(
+        code=pl.col("countries_of_origin").str.split(",")
+    )
+    .explode("code")
+    .group_by("code")
+    .agg(films=pl.len())
+)
+
+unmatched = by_country.join(
+    country_names, on="code", how="anti"
+)
+
+GT(unmatched.sort("films", descending=True))
+```
+
+
+```{python}
+former = pl.DataFrame({
+    "code": ["SU", "CS", "YU", "DD", "TW"],
+    "country": [
+        "Soviet Union", "Czechoslovakia", "Yugoslavia",
+        "East Germany", "Taiwan",
+    ],
+})
+
+top_countries = (
+    by_country
+    .join(
+        pl.concat([country_names, former]),
+        on="code",
+        how="left",
+        validate="1:1",
+    )
+    .sort("films", descending=True)
+    .head(12)
+)
+
 (
     GT(top_countries, rowname_col="country")
     .tab_header(
