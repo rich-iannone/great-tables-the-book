@@ -469,6 +469,7 @@ week_tbl = (
 week_tbl
 ```
 
+The revenue per day changes one comparison. Monday's total is lower than Tuesday's or Wednesday's, but the shop was open on fewer Mondays, and per day the Mondays brought in more.
 
 ### Setting off the total
 
