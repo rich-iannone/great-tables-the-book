@@ -20,7 +20,7 @@ Formatting turns values into text, but some values shouldn't be shown as they ar
 2. **Substitution.** The `sub_*()` methods check each value and, if it matches, replace the cell's text.
 3. **Text transformation.** The `text_*()` methods take the text from the first two stages and change it.
 
-The stages always run in this order, no matter what order the methods are called in. A `sub_missing()` call before a `fmt_number()` call gives the same table as one after it. This means you can write a chain in whatever order reads best. Within one stage, the usual rule from @sec-formatting-numbers applies: if two formatters, or two substitutions, apply to the same cell, the last one called wins.
+The stages always run in this order, no matter what order the methods are called in. A `sub_missing()` call before a `fmt_number()` call gives the same table as one after it. This means you can write a chain in whatever order reads best. Within one stage, the usual rule from @sec-formatting-numbers applies: if two formatters, or two substitutions, apply to the same cell, the last one called is used.
 
 Substitution checks the original values, not the formatted text. That's why `sub_zero()` still finds a zero after `fmt_currency()` has turned it into "$0.00". Text transformation is the opposite: it only sees the text.
 
@@ -388,7 +388,7 @@ water = pl.DataFrame({
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The nitrate reading at OAK-02 shows "<0.05". The two *E. coli* results at the limit show ">2419.6", and the source note says what that means.
 - One `sub_missing()` call covers every column, since the reason is the same for all of them.
