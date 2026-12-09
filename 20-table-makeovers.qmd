@@ -571,6 +571,25 @@ labs_tbl
 
 ### Units and the normal range
 
+
+```{python}
+labs_tbl = (
+    labs_tbl
+    .tab_stubhead("Test")
+    .fmt_units(columns="units")
+    .cols_merge_range(col_begin="norm_l", col_end="norm_u")
+    .cols_move(columns="norm_l", after="units")
+    .tab_spanner("Day of illness", columns=days)
+    .cols_label(
+        cases={day: day.removeprefix("day_") for day in days},
+        units="Units",
+        norm_l="Normal range",
+    )
+)
+
+labs_tbl
+```
+
 ### Values
 
 ### Marking results outside the range
