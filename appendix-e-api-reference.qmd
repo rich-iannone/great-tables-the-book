@@ -278,7 +278,7 @@ has the rest.
 | `vals.fmt_markdown(x)` | Format Markdown text |
 | `vals.fmt_image(x, height, width, ...)` | Format image paths to generate images in cells |
 
-## Built-in Datasets
+## Built-in datasets
 
 | API | Purpose |
 |---|---|
