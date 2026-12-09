@@ -287,6 +287,8 @@ With the filter first, the quantile would be the top tenth of Durham's eight pla
 
 ### Columns for later use
 
+`top_tenth` is a column that the table needs but the reader doesn't. It chooses the rows to emphasize and to mark with a footnote, and then `cols_hide()` hides it (@sec-modifying-columns):
+
 ```{python}
 (
     GT(durham, rowname_col="name")
