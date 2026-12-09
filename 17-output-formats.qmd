@@ -16,7 +16,7 @@ from great_tables import GT, data
 os.chdir(tempfile.mkdtemp())
 ```
 
-Every table in this book so far has been shown as HTML in a notebook or a Quarto document. A table often has to go somewhere else. It might go in a web page, an email, a slide, a Word report, an Excel workbook, or a paper written in LaTeX. **Great Tables** makes HTML first, and the other formats are made from the same table.
+Every table in this book so far has been shown as HTML in a notebook or a Quarto document. A table often has to go somewhere else, such as a web page, an email, a slide, a Word report, an Excel workbook, or a paper written in LaTeX. **Great Tables** can write the same table in each of these formats.
 
 This chapter starts with how a table is shown in notebooks and in Quarto. It then covers the HTML itself, saving images and PDF files with `gtsave()`, the document formats that `gtsave()` writes through gridwell, and LaTeX. After that come static tables in web apps, the accessibility of each output, and advice on choosing a format.
 
