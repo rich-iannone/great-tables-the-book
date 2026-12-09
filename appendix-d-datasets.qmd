@@ -212,7 +212,7 @@ F = {
 
 ## `constants` {#sec-data-constants}
 
-`constants` has the values of `{python} F["constants"]` fundamental physical constants from the 2018 CODATA adjustment, as published by NIST. The values range over many orders of magnitude, which suits `fmt_scientific()`, and `cols_merge_uncert()` puts each value beside its uncertainty. The units are written in the units notation (@sec-appendix-units), for `fmt_units()`.
+`constants` has the values of `{python} F["constants"]` fundamental physical constants from the 2018 CODATA adjustment, as published by NIST. The values range over many orders of magnitude, which suits `fmt_scientific()`, and `cols_merge_uncert()` puts each value beside its uncertainty. The units are written in the units notation that `fmt_units()` reads (@sec-appendix-units).
 
 ```{python}
 #| echo: false
