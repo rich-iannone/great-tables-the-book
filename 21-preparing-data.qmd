@@ -410,6 +410,7 @@ festival = festival.with_columns(
 
 ### Codes to labels
 
+The `languages` column of `films` has two-letter codes, such as `"fr,nl"` for a film in French and Dutch. Readers need the names. Babel, which **Great Tables** uses for its locales, has the English names of more than 600 languages:
 
 ```{python}
 from babel import Locale
