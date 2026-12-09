@@ -257,7 +257,7 @@ Some notes on the fields:
 - An hour on a 12-hour clock (`h` or `K`) needs `a` or `B` beside it. Otherwise 2:35 in the morning can't be told from 2:35 in the afternoon.
 - The decimal point of a fraction of a second goes in the pattern, as in `"HH:mm:ss.SSS"`.
 - A specific zone name (`z`) says whether daylight saving time is in effect, "PST" in February and "PDT" in July. A generic name (`v`) doesn't, which suits a time that recurs through the year. A value without a time zone is taken to be in UTC. At UTC, `X` to `XXXXX` and `ZZZZZ` give "Z" rather than an offset.
-- `b` gives "midnight" and "noon" at exactly those times. At other times in English it gives a period of the day, such as "afternoon". In some locales it raises an error at midnight or noon, so `B` is the safer field for words about the time of day.
+- `b` gives "midnight" and "noon" at exactly those times. At other times in English it gives a period of the day, such as "afternoon". In some locales, such as French and Japanese, it raises an error at midnight or noon, and in Chinese it raises an error at every time. `B` works in these locales, so it's the safer field for words about the time of day.
 
 A few fields of the CLDR standard aren't available, and a pattern with one of them raises an error. These are `U` and `r`, which are for calendars other than the Gregorian, `l`, and `j`, `J`, and `C`, which only appear in the names of flexible styles.
 
