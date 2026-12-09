@@ -653,6 +653,10 @@ towny = data.pl.towny
 )
 ```
 
+One is a city of more than half a million people, and the other is a township in Northumberland. A table that shows both needs another column, such as the census division, to tell them apart.
+
+In `pizzaplace`, the `id` column looks like a key, but it identifies orders, and an order can have several pizzas:
+
 ```{python}
 pizzas = data.pl.pizzaplace
 
