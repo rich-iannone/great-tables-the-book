@@ -1,6 +1,9 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - assets/*.js
+    - assets/*.svg
 
 jupyter: great-tables-book
 
@@ -11,6 +14,7 @@ book:
   author: "Richard Iannone"
   search: true
   repo-url: https://github.com/posit-dev/great-tables-the-book
+  favicon: assets/GT_favicon.svg
   chapters:
     - index.qmd
     - part: "Getting Started"
@@ -52,11 +56,25 @@ book:
 
 format:
   html:
+    theme: [default, assets/theme.scss]
     toc: true
     toc-depth: 2
     code-link: true
     code-line-numbers: false
     code-annotations: below
+
+filters:
+  - code-window
+  - preview-colour
+  - remember
+  - mobile-toc
+
+extensions:
+  code-window:
+    style: macos
+  preview-colour:
+    code: true
+    text: false
 
 execute:
   collapse: true
