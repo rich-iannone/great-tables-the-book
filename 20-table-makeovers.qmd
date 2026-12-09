@@ -78,6 +78,8 @@ cars_tbl
 
 ### Rounding
 
+Horsepower, torque, and miles per gallon are whole numbers, so `fmt_integer()` drops the decimal place. The prices are in thousands of dollars, as the label says. Whole thousands would usually be enough, but they would round one car's price up to the limit of the table:
+
 ### Emphasis
 
 ### Title and notes
