@@ -555,6 +555,8 @@ labs = data.pl.illness.filter(
 GT(labs)
 ```
 
+The units are written in plain text, such as "x10^9 / L". The normal range is in two columns at the far end of the table from the test it belongs to, so a reader has to look across the table to tell whether a result is normal. Results with no decimal places show a ".0".
+
 ### Rows and columns
 
 A lab report is read for two things: which results are outside their normal range, and how each test changes from day to day. The days go across, as they do on most lab reports. That goes against the rule of @sec-designing-tables that values to compare run down a column, but here the values in a column aren't comparable. Each row has its own units, so a reader compares the values in a row, which are the same test on different days.
