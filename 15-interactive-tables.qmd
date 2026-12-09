@@ -12,7 +12,7 @@ import polars as pl
 
 Every table in the book so far has been static. The reader sees its rows in the order they were written, all at once. An interactive table lets the reader change what they see: they can sort the rows by a column, search for a value, filter the rows, and page through them. Great Tables can make a table interactive in HTML output. The work happens in the reader's browser, with a script that comes with the table, so no server or other library is needed. The table is in the page as an ordinary HTML table, so it can still be read if the script doesn't run.
 
-There are two ways to make an interactive table. The `opt_interactive()` method turns on interactive features for a `GT` table. The `GTI` class is a `GT` table built for interactivity. It has more features, and each one is set with a method whose name starts with `i_`. The two use the same code to render the table.
+There are two ways to make an interactive table. The `opt_interactive()` method turns on interactive features for a `GT` table. The `GTI` class makes a `GT` table built for interactivity. It has more features, and each one is set with a method whose name starts with `i_`. The two use the same code to render the table.
 
 This chapter starts with `opt_interactive()`. It then covers `GTI`: the parts of its table, its two presets, and a set of its `i_` methods for sorting, searching, paging, filtering, the table's first view, its columns, selection, narrow screens, and exports. It ends with advice on when a table should be interactive and a table that brings several of the features together.
 
