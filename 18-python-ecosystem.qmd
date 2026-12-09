@@ -206,7 +206,7 @@ def finish(gt, source):
     )
 ```
 
-A theme (@sec-options-themes) can also give tables a shared look, but it only sets options. A composing function can call any method, including the ones that add parts to a table or change its cells.
+A theme (@sec-options-themes) can also give tables a shared look, but it only changes the look. A composing function can call any method, including the ones that add parts to a table or change its cells.
 
 ### Extending the table
 
