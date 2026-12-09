@@ -233,7 +233,7 @@ clashes = pl.DataFrame({
 )
 ```
 
-`data_color()` turns a name into its hex value itself, but `style.fill()` and `style.text(color=)` pass the name on to the browser, which uses the CSS color. So `na_color="gray"` and `style.fill(color="gray")` give different grays. A hex value gives the same color everywhere.
+`data_color()` converts a name to a hex value itself, but `style.fill()` and `style.text(color=)` pass the name on to the browser, which uses the CSS color. So `na_color="gray"` and `style.fill(color="gray")` give different grays. A hex value gives the same color everywhere.
 
 ## Transparency
 
