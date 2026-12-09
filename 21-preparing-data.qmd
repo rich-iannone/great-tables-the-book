@@ -677,6 +677,8 @@ films_nulls = data.pl.films.null_count()
 }
 ```
 
+Checks like these can be `assert` statements in the code that makes the table, so that a change in the data stops the table from being made instead of making a wrong one:
+
 ```{python}
 assert top["population"].sum() == pop_2025["population"].sum()
 assert top.height == n_top + 1
