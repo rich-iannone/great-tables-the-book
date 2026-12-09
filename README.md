@@ -1,10 +1,11 @@
-# Creating Effective Display Tables with Great Tables
+# The Great Tables Book
 
-This is the source of *Creating Effective Display Tables with Great Tables*, a book about making
-tables for publication in Python with the [Great Tables](https://github.com/posit-dev/great-tables)
-package. It starts with a basic table and works up to formatting, structure, styling, interactive
-tables, and output formats. The book is written in [Quarto](https://quarto.org) and built with
-Great Tables 1.3.0.
+*Building Publication-Quality Tables in Python*
+
+This is the source of a book about making tables for publication in Python with the
+[Great Tables](https://github.com/posit-dev/great-tables) package. It starts with a basic table
+and works up to formatting, structure, styling, interactive tables, and output formats. The book
+is written in [Quarto](https://quarto.org) and built with Great Tables 1.3.0.
 
 ## Contents
 
