@@ -36,3 +36,9 @@ import polars as pl
 
 ### Columns for later use
 
+
+## Cleaning the data
+
+
+### Text to dates and times
+
