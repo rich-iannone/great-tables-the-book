@@ -116,7 +116,7 @@ palette_table(kinds["Sequential"])
 
 ## Diverging palettes
 
-The 9 diverging palettes of ColorBrewer have a light color in the middle and a dark color at each end. They suit values on either side of a middle value, which `midpoint=` sets:
+ColorBrewer's 9 diverging palettes have a light color in the middle and a dark color at each end. They suit values on either side of a middle value, which `midpoint=` sets:
 
 ```{python}
 #| echo: false
