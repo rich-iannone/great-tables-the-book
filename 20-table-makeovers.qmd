@@ -22,3 +22,5 @@ The `gtcars` dataset has 47 luxury and sports cars. This makeover uses the ones 
 
 Two pairs of columns measure one thing each: horsepower and torque are power, and the city and highway figures are fuel economy. A spanner over each pair holds the shared word (@sec-modifying-columns). The units go in the labels:
 
+### Rounding
+
