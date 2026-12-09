@@ -600,7 +600,7 @@ updated = pl.DataFrame({
 )
 ```
 
-In version 1.2.0, `countrypops` ended in 2022, `sp500` at the end of 2015, and `films` with the 2024 festival. `metro` also has corrected lines and connections for a few stations. The columns are the same as before, so code that uses these datasets still runs, but a table that takes the last year or the newest rows shows different values.
+In version 1.2.0, `countrypops` ended in 2022, `sp500` at the end of 2015, and `films` with the 2024 festival. `metro` also has corrected lines and connections for a few stations, and a corrected latitude for one station. The columns are the same as before, so code that uses these datasets still runs, but a table that takes the last year or the newest rows shows different values.
 
 ## Deprecated datasets
 
