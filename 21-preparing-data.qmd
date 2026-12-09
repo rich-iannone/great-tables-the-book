@@ -594,6 +594,54 @@ assert top.height == n_top + 1
 
 ## Putting it all together
 
+```{python}
+films_2026 = (
+    data.pl.films
+    .filter(pl.col("year") == 2026)
+    .with_columns(
+        run_time=pl.duration(
+            hours=run_time_part("h"),
+            minutes=run_time_part("m"),
+        ),
+        languages=languages,
+    )
+    .select(
+        "title", "original_title", "countries_of_origin",
+        "languages", "run_time",
+    )
+    .sort("run_time", descending=True)
+)
+
+assert films_2026["title"].is_unique().all()
+
+longest = films_2026.row(0, named=True)
+
+(
+    GT(films_2026, rowname_col="title")
+    .tab_header(
+        title=f"The {films_2026.height} films in competition "
+        "at Cannes in 2026",
+        subtitle=f"{longest['title']} was the longest, at "
+        + vals.fmt_duration(longest["run_time"])[0],
+    )
+    .tab_stubhead("Film")
+    .cols_merge(
+        columns=["title", "original_title"],
+        pattern="{0}<< <br><em>{1}</em> >>",
+    )
+    .fmt_flag(columns="countries_of_origin")
+    .fmt_duration(columns="run_time")
+    .cols_label(
+        countries_of_origin="Countries",
+        languages="Languages",
+        run_time="Length",
+    )
+    .tab_source_note(
+        md("Original titles in *italics* where they differ.")
+    )
+    .tab_source_note(md("Source: the `films` dataset."))
+)
+```
 
 ## Summary
 
