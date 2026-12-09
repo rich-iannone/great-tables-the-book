@@ -115,7 +115,7 @@ has the rest.
 | `.summary_rows(fns, fmt, columns, ...)` | Add group-wise summary rows to the table |
 | `.grand_summary_rows(fns, fmt, columns, ...)` | Add grand summary rows to the table |
 
-## Location Targeting and Styling Classes
+## Location targeting and styling classes
 
 | API | Purpose |
 |---|---|
