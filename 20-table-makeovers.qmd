@@ -28,6 +28,12 @@ Two pairs of columns measure one thing each: horsepower and torque are power, an
 
 ### Title and notes
 
+
+#### After
+
+
+#### Before
+
 ## The populations of South America
 
 ### Shape the data for the comparison
