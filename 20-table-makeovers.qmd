@@ -605,6 +605,31 @@ labs_tbl
 
 ### Marking results outside the range
 
+
+```{python}
+for day in days:
+    high = pl.col(day) > pl.col("norm_u")
+    low = pl.col(day) < pl.col("norm_l")
+
+    labs_tbl = (
+        labs_tbl
+        .fmt_number(
+            columns=day, rows=high, pattern="↑{x}", **lab_fmt
+        )
+        .fmt_number(
+            columns=day, rows=low, pattern="↓{x}", **lab_fmt
+        )
+        .tab_style(
+            style=style.fill("#FFF0FA"),
+            locations=loc.body(columns=day, rows=high | low),
+        )
+    )
+
+labs_tbl = labs_tbl.opt_horizontal_padding(scale=0.5)
+
+labs_tbl
+```
+
 ### Title and notes
 
 #### After
