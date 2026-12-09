@@ -738,3 +738,4 @@ Some details of this example:
 
 This chapter made over five tables, starting each from `GT()` with no other methods:
 
+- **Cars.** Sorted by the value being compared and grouped by a shared category, with the maker and model joined into the stub. Spanners for shared words, units in the labels, and one decimal place where whole numbers would round a price up to the limit. One column emphasized, and a footnote for a missing value.
