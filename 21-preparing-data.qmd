@@ -406,6 +406,7 @@ festival = festival.with_columns(
 )
 ```
 
+`fill_null(0)` is needed because some running times have no hours, such as `"59m"`, and some have no minutes, such as `"2h"`. @sec-nanoplots used the same function to convert the running times to minutes. `fmt_duration()` reads a `Duration` column without `input_units=` (@sec-formatting-dates-text), and its default style looks like the original text.
 
 ### Codes to labels
 
