@@ -66,7 +66,7 @@ towny_tbl.opt_interactive(
 )
 ```
 
-The search box above the table matches the text shown in the cells, so a search for `1,900` finds Ajax by its density. With `use_filters=True`, each column but the stub has a filter button next to its arrows. The filter suits the column's data. A column of numbers or dates gets a range, a column with only a few distinct values gets a list of them to choose from, a column of booleans gets a choice of true or false, and any other column gets a box for text to match.
+The search box above the table matches the text shown in the cells, so a search for `1,900` finds Ajax by its density. With `use_filters=True`, each column but the stub has a filter button next to its arrows. The kind of filter depends on the column's data. A column of numbers or dates gets a range, a column with only a few distinct values gets a list of them to choose from, a column of booleans gets a choice of true or false, and any other column gets a box for text to match.
 
 The other arguments are:
 
