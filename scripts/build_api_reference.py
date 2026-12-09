@@ -279,7 +279,11 @@ def main() -> None:
     for section in sections:
         names = entry_names(section)
         listed.update(names)
-        parts.append(f"## {section['title']}\n\n{table([resolve(n) for n in names])}\n")
+        entries = [resolve(n) for n in names]
+        for name, entry in zip(names, entries):
+            entry.summary = SUMMARIES.get(name, entry.summary)
+        title = sentence_case(section["title"])
+        parts.append(f"## {title}\n\n{table(entries)}\n")
     parts.append(FOOTER)
 
     OUTPUT.write_text("\n".join(parts))
