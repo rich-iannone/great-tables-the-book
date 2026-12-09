@@ -147,7 +147,7 @@ palette_table(list(VIRIDIS_NAME_TO_PALETTE))
 
 ## The default palette
 
-With `palette=None`, `data_color()` uses a palette of eight unrelated colors, made for categories:
+With `palette=None`, `data_color()` uses eight unrelated colors meant for categories:
 
 ```{python}
 #| echo: false
