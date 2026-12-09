@@ -531,6 +531,8 @@ GT(by_day)
 
 ## Lab results
 
+The `illness` dataset has the results of 39 lab tests of one patient, from day 3 to day 9 of an illness, with each test's units and normal range. This makeover uses 11 of the tests, from three panels: the blood count, the electrolytes, and the kidney tests.
+
 ```{python}
 panels = {
     "WBC": "Blood count",
