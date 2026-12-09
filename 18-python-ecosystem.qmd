@@ -60,7 +60,7 @@ Polars DataFrames also have a `style` property, which returns a `GT` table of th
 
 ### Data that `GT()` doesn't take
 
-The data has to be one of the three kinds above. A Polars LazyFrame, a Polars Series, a PyArrow RecordBatch, a DuckDB relation, a dictionary, and a Narwhals DataFrame each raise `NotImplementedError: Unsupported type`. Call `collect()` on a LazyFrame first, or make an interactive `GTI` table from it, which reads only the rows it shows (@sec-interactive-apps). For a Narwhals DataFrame, pass the DataFrame it wraps, which `to_native()` returns.
+The data has to be one of the three kinds above. Other kinds of data raise `NotImplementedError: Unsupported type`. These include a Polars LazyFrame, a Polars Series, a PyArrow RecordBatch, a DuckDB relation, a dictionary, and a Narwhals DataFrame. Call `collect()` on a LazyFrame first, or make an interactive `GTI` table from it, which reads only the rows it shows (@sec-interactive-apps). For a Narwhals DataFrame, pass the DataFrame it wraps, which `to_native()` returns.
 
 ### Pandas DataFrames
 
