@@ -54,7 +54,7 @@ has the rest.
 FOOTER = """\
 ## Common formatting parameters
 
-Most `fmt_*()` methods share these parameters:
+These parameters appear in many of the `fmt_*()` methods:
 
 | Parameter | Description |
 |---|---|
