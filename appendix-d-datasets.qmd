@@ -286,7 +286,7 @@ columns_table("films", [
 
 ## `gibraltar` {#sec-data-gibraltar}
 
-`gibraltar` has the weather observations of the station at Gibraltar Airport for each day of May 2023, with `{python} F["gb_min"]` to `{python} F["gb_max"]` observations a day. Tables made from it usually sum it up by day: the low and high temperatures, put together with `cols_merge_range()`, the humidity with `fmt_percent()`, and a day's readings as a nanoplot.
+`gibraltar` has the weather observations of the station at Gibraltar Airport for each day of May 2023, with `{python} F["gb_min"]` to `{python} F["gb_max"]` observations a day. Tables made from it usually summarize it by day: the low and high temperatures, put together with `cols_merge_range()`, the humidity with `fmt_percent()`, and a day's readings as a nanoplot.
 
 ```{python}
 #| echo: false
