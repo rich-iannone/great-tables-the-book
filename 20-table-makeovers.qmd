@@ -32,5 +32,7 @@ Two pairs of columns measure one thing each: horsepower and torque are power, an
 
 ### Shape the data for the comparison
 
+### Flags, labels, and rounding
+
 ### Title and notes
 
