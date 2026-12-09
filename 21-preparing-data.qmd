@@ -91,6 +91,10 @@ by_census = (
 )
 ```
 
+After `unpivot()`, each row is one place in one census. The sum gives one row for each division and census, and the pivot gives one row for each census. @sec-designing-tables turned the censuses of York into rows with `transpose()`, which works when nothing has to be added up first.
+
+In Pandas, the same steps are `melt()` and `pivot_table()`. `pivot_table()` puts the row keys in the index, which `GT()` doesn't show (@sec-python-ecosystem), so call `reset_index()` before passing the result to `GT()`. It also fills the missing pairs with `NaN`, which makes a column of counts into floats. `pivot()` in Polars keeps the counts as integers and uses nulls.
+
 ### Putting categories in order
 
 Sizes, days of the week, and ratings have an order that isn't alphabetical. Sorted as text, the sizes come out as L, M, S, XL, XXL. A Polars `Enum` holds the categories in their order, and earlier chapters showed where that order is used:
