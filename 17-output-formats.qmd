@@ -104,7 +104,7 @@ A `tbl-` label and a `tbl-cap` caption on a cell let the table be cross-referenc
 cars_tbl
 ```
 
-When Quarto renders to a format other than HTML, such as Word, PDF, or Typst, it reads the table's HTML and converts it. **Great Tables** finds out that it's running in Quarto and which format is being made. For a format that isn't HTML, the table's CSS is written as literal values, which Quarto's conversion can read. How much of the look survives depends on the format:
+When Quarto renders to a format other than HTML, such as Word, PDF, or Typst, its table processing reads the table's HTML and converts it. With the processing turned off, the table is left out of these formats. **Great Tables** detects that it's running in Quarto and which format is being made. For a format that isn't HTML, it writes the table's CSS as literal values, which Quarto's conversion can read. How much of the look survives depends on the format:
 
 - **Typst** keeps the fills and text colors.
 - **Word** gets a plain Word table, without the colors.
