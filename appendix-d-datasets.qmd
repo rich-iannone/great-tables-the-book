@@ -229,7 +229,7 @@ columns_table("constants", [
 
 ## `countrypops` {#sec-data-countrypops}
 
-`countrypops` has the population of `{python} F["cp_countries"]` countries and territories in each year from `{python} F["cp_first"]` to `{python} F["cp_last"]`, with one row for each country and year. Most tables take a slice of it first, such as a few countries over the years or every country in one year. The 2-letter codes suit `fmt_flag()`, and a country's populations over the years make a nanoplot (@sec-nanoplots). Namibia's 2-letter code is `"NA"`, which is read as text and not as a missing value.
+`countrypops` has the population of `{python} F["cp_countries"]` countries and territories in each year from `{python} F["cp_first"]` to `{python} F["cp_last"]`, with one row for each country and year. Most tables use a slice of it, such as a few countries over the years or every country in one year. The 2-letter codes suit `fmt_flag()`, and a country's populations over the years make a nanoplot (@sec-nanoplots). Namibia's 2-letter code is `"NA"`, which is read as text and not as a missing value.
 
 ```{python}
 #| echo: false
