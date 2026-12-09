@@ -221,3 +221,5 @@ The choices in this chapter come down to a few questions to ask of any table:
 
 This chapter covered the choices that go into the design of a table:
 
+## References
+
