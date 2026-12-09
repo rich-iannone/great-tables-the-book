@@ -473,6 +473,34 @@ top_countries = (
 
 ### Values that mean "missing"
 
+```{python}
+import io
+
+rain_csv = """station,rain_mm,note
+Alder,12.5,
+Birch,NA,gauge blocked
+Cedar,-999,
+Dunmore,0,
+"""
+
+rain = pl.read_csv(io.StringIO(rain_csv))
+
+rain.schema
+```
+```{python}
+rain = (
+    pl.read_csv(io.StringIO(rain_csv), null_values=["NA"])
+    .with_columns(pl.col("rain_mm").replace(-999, None))
+)
+
+(
+    GT(rain, rowname_col="station")
+    .fmt_number(columns="rain_mm", decimals=1)
+    .sub_missing(columns="rain_mm", missing_text="no reading")
+    .sub_missing(columns="note", missing_text="")
+    .cols_label(rain_mm="Rain (mm)", note="Note")
+)
+```
 
 ### Text that should be another type
 
