@@ -631,6 +631,15 @@ type_labels = {
 
 ### Checks before display
 
+A table shows whatever is in its data, and a mistake in the data becomes a mistake in the table. A few checks before `GT()` catch the common ones:
+
+- **Row counts.** Compare the number of rows with what the table should have. A join that copies rows or a filter that drops too many shows up here first.
+- **Keys.** The values that name the rows should be unique. In a stub, two rows with the same name can't be told apart, and a join on that column copies rows.
+- **Nulls.** Count the nulls in each column, so that the missing values in the table are the ones you expect.
+- **Totals.** Check that the rows add up to the total they should have, such as the 2025 populations of the top countries and the rest against the world's.
+
+Here are the first three on the built-in data. The names in `towny` aren't unique, since two of its municipalities are called Hamilton:
+
 ```{python}
 towny = data.pl.towny
 
