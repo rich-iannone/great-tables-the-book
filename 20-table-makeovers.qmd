@@ -158,6 +158,19 @@ GT(cars)
 
 ## The populations of South America
 
+```{python}
+codes = [
+    "AR", "BO", "BR", "CL", "CO", "EC",
+    "GY", "PE", "PY", "SR", "UY", "VE",
+]
+
+south_america = data.pl.countrypops.filter(
+    pl.col("country_code_2").is_in(codes)
+)
+
+GT(south_america.head(10))
+```
+
 ### Shape the data for the comparison
 
 ### Flags, labels, and rounding
