@@ -432,7 +432,7 @@ A site with a Content Security Policy that blocks inline scripts can serve the r
 
 ## Large data {#sec-interactive-apps-large}
 
-An interactive table normally sends all of its rows to the browser. How many rows that can be depends on whether the table has pages, where the rows are kept, and where the data comes from.
+An interactive table normally sends all of its rows to the browser. How many rows a table can hold depends on whether it has pages, where its rows are kept, and where the data comes from.
 
 ### Rows in the browser
 
