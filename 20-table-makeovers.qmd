@@ -337,6 +337,18 @@ changes_tbl = changes_tbl.data_color(
 changes_tbl
 ```
 
+```{python}
+changes_tbl = changes_tbl.tab_style(
+    style=style.borders(sides="left", weight="2px"),
+    locations=[
+        loc.body(columns="full_year"),
+        loc.column_labels(columns="full_year"),
+    ],
+)
+
+changes_tbl
+```
+
 ### Title and notes
 
 
