@@ -183,6 +183,57 @@ with_subtotals = (
 
 ### Top N and the rest
 
+```{python}
+n_top = 8
+
+pop_2025 = data.pl.countrypops.filter(pl.col("year") == 2025)
+rest = f"{pop_2025.height - n_top} other countries"
+rank = pl.col("population").rank("ordinal", descending=True)
+
+top = (
+    pop_2025
+    .with_columns(
+        country=pl.when(rank <= n_top)
+        .then("country_name")
+        .otherwise(pl.lit(rest))
+    )
+    .group_by("country")
+    .agg(pl.col("population").sum())
+    .with_columns(
+        share=pl.col("population") / pl.col("population").sum()
+    )
+    .sort(
+        pl.col("country") == rest, "population",
+        descending=[False, True],
+    )
+)
+
+top_share = top.filter(pl.col("country") != rest)["share"].sum()
+
+(
+    GT(top, rowname_col="country")
+    .tab_header(
+        title=f"The {n_top} most populous countries have "
+        f"{top_share:.0%} of the world's population"
+    )
+    .fmt_number(
+        columns="population", scale_by=1e-6, decimals=0
+    )
+    .fmt_percent(columns="share", decimals=1)
+    .cols_label(
+        population="Population (millions)",
+        share="Share",
+    )
+    .tab_style(
+        style=style.borders(sides="top", weight="2px"),
+        locations=[
+            loc.stub(rows=pl.col("country") == rest),
+            loc.body(rows=pl.col("country") == rest),
+        ],
+    )
+)
+```
+
 
 ### Computed columns, written once
 
