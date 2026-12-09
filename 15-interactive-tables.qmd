@@ -464,12 +464,14 @@ The table opens on the 52 cities, largest first. In a container as wide as this 
 
 ## Summary
 
-- `opt_interactive()` makes a `GT` table interactive in HTML output, with paging and sorting by default, and search, filters, page sizes, scrolling, and selection as options. Everything else about the table is kept.
-- `GTI` is a `GT` table with interactive features set by `i_` methods. `GTI.from_gt()` turns a finished `GT` table into one. A `GTI` table is only rendered as HTML.
-- Each `i_` method sets all of one feature's settings. The `i_cols_` methods set the settings of the columns they're given.
-- The `"report"` preset is for tables to read, and the `"explorer"` preset is for looking through data.
-- `i_cols_filter()` adds facet, range, date, boolean, and text filters. `i_view()` sets the first view with a query, a sort, hidden columns, and grouping. `i_view_state()` keeps the reader's view in the URL.
-- `i_cols_controls()`, `i_cols_pin()`, `i_selection()`, `i_link()`, `i_responsive()`, `i_cols_priority()`, and `i_export()` cover columns, selection, narrow screens, and exports.
-- A table is worth making interactive when readers bring their own questions to it. A table that makes one point is usually better static.
+This chapter covered interactive tables:
+
+- **`opt_interactive()`.** It makes a `GT` table interactive in HTML output, with paging and sorting by default, and search, filters, page sizes, scrolling, and selection as options. Everything else about the table is kept.
+- **The `GTI` class.** A `GTI` table is a `GT` table with interactive features set by `i_` methods. `GTI.from_gt()` turns a finished `GT` table into one. A `GTI` table is only rendered as HTML.
+- **How the `i_` methods work.** Each `i_` method sets all of one feature's settings. The `i_cols_` methods change only the settings they're given, for the columns they're given.
+- **Presets.** The `"report"` preset is for tables to read, and the `"explorer"` preset is for looking through data.
+- **Filters and views.** `i_cols_filter()` adds facet, range, date, boolean, and text filters. `i_view()` sets the first view with a query, a sort, hidden columns, and grouping. `i_view_state()` keeps the reader's view in the URL.
+- **Columns, selection, and exports.** `i_cols_controls()`, `i_cols_pin()`, `i_selection()`, `i_link()`, `i_responsive()`, `i_cols_priority()`, and `i_export()` cover columns, selection, narrow screens, and exports.
+- **When to use it.** A table is worth making interactive when readers bring their own questions to it. A table that makes one point is usually better static.
 
 @sec-interactive-apps covers interactive tables in notebooks and web apps, and tables with more rows than a browser can hold.
