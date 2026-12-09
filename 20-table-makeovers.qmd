@@ -734,6 +734,10 @@ top = by_power.row(0, named=True)
 
 Some details of this example:
 
+- The data work comes first and stays out of the chain. `by_power` already has the car names in one column and the rows in order of horsepower, so the chain only builds the table.
+- The comments mark the steps of the makeover. Each group of methods makes one of the choices of @sec-designing-tables, which makes the chain easier to change later.
+- The title and subtitle are computed from `by_power`, and the footnote finds its row with an expression, so the chain still works if the filter on price changes.
+
 ## Summary
 
 This chapter made over five tables, starting each from `GT()` with no other methods:
