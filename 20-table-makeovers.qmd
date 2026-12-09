@@ -33,6 +33,25 @@ GT(cars)
 
 Someone reading this table is comparing cars in one price range, and the question here is which cars have the most power for the money. That's a comparison, so the rows are sorted by horsepower. The maker and model together name the car, so they become one column in the stub. The country is shared by many rows, so the rows are grouped by it instead of repeating it on each one (@sec-row-groups):
 
+```{python}
+by_power = (
+    cars
+    .with_columns(
+        car=pl.concat_str("mfr", "model", separator=" ")
+    )
+    .drop("mfr", "model")
+    .sort("hp", descending=True)
+)
+
+cars_tbl = GT(
+    by_power, rowname_col="car", groupname_col="ctry_origin"
+)
+
+cars_tbl
+```
+
+The groups come in the order of their first rows, so the country of the car with the most horsepower comes first. The sort applies within each group.
+
 ### Labels and units
 
 Two pairs of columns measure one thing each: horsepower and torque are power, and the city and highway figures are fuel economy. A spanner over each pair holds the shared word (@sec-modifying-columns). The units go in the labels:
