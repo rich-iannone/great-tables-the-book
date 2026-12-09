@@ -311,7 +311,7 @@ The app is run with `panel serve app.py`, and the same code works in a notebook.
 
 ## In a Solara app {#sec-interactive-apps-solara}
 
-In Solara, the `GTITable` component from `great_tables.solara` shows an interactive table. It's installed with `pip install great_tables[solara]`. Its `query`, `search`, `sort`, and `selection` arguments work like the values of Solara's own components. Each can be a reactive variable, which the reader's changes set and which changes the table when the app sets it. Each can also be a plain value with a callback, such as `sort=` with `on_sort=`. The rows kept are passed to the `on_rows=` callback.
+In Solara, the `GTITable` component from `great_tables.solara` shows an interactive table. It's installed with `pip install great_tables[solara]`. Its `query`, `search`, `sort`, and `selection` arguments work like the values of Solara's own components. Each can be a reactive variable. The reader's changes set the variable, and setting it from the app changes the table. Each can also be a plain value with a callback, such as `sort=` with `on_sort=`. The rows kept are passed to the `on_rows=` callback.
 
 ```python
 import solara
