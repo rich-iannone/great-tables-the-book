@@ -268,6 +268,8 @@ growth = (
 
 The expression can go into `with_columns()`, `filter()`, `sort()`, or another expression, and it means the same thing in each. A function that returns an expression goes one step further. `growth_between(2001, 2021)` could build the same expression for any two censuses.
 
+Where an expression is used matters as much as what it says. An expression in a `with_columns()` before a `filter()` is computed from all the rows, and one after it is computed from the rows that are left. Here `top_tenth` marks the municipalities whose growth was in the top tenth of all of Ontario's, and then the table keeps only the places in Durham:
+
 ```{python}
 durham = (
     data.pl.towny
