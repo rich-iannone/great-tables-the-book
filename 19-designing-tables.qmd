@@ -96,6 +96,20 @@ The rounded populations, in thousands, add up to 1,872, but the total population
 
 The `compact=True` option of the number formatters (@sec-formatting-numbers) is another way to shorten numbers. It picks a suffix for each value on its own, so the values in one column can have different suffixes. York's total population and Markham's population come out like this:
 
+```{python}
+york_total = places.filter(
+    pl.col("census_div") == "York"
+)["population_2021"].sum()
+
+vals.fmt_number(
+    [places["population_2021"].max(), york_total],
+    compact=True,
+    n_sigfig=3,
+)
+```
+
+A reader comparing the two has to read the suffixes as well as the digits. Compact numbers suit a column whose values have very different sizes, or a single number in a title or a dashboard. For a column of values to compare, one unit for the whole column, given in the label, keeps the digits comparable.
+
 ## Labels and units
 
 The rounded populations above are in thousands, but nothing in the table says so. The labels should say what each column holds and in what unit, as briefly as they can. The unit goes in the label, not in every cell, so the cells hold only digits. **Great Tables** reads units such as `{{km^2}}` in a label and sets them with superscripts and subscripts (@sec-modifying-columns, @sec-appendix-units).
