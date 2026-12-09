@@ -103,7 +103,7 @@ In the tables below, the colors of each palette are numbered in order. `reverse=
 
 ## Sequential palettes
 
-The 18 sequential palettes of ColorBrewer run from a light color to a dark one. They suit values that go from low to high:
+ColorBrewer's 18 sequential palettes run from a light color to a dark one. They suit values that go from low to high:
 
 ```{python}
 #| echo: false
