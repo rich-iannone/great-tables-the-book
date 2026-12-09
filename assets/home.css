@@ -4,12 +4,30 @@
   --gtb-accent: #f900c3;
   --gtb-accent-text: #b0008a;
   --gtb-accent-button: #d600a8;
+  --gtb-accent-button-hover: #b0008a;
   --gtb-accent-soft: rgba(249, 0, 195, 0.08);
   --gtb-accent-line: rgba(249, 0, 195, 0.35);
   --gtb-surface: #f7f7f9;
+  --gtb-raised: #fff;
+  --gtb-glass: rgba(255, 255, 255, 0.85);
   --gtb-border: #e3e3e8;
   --gtb-muted: #6c6c78;
+  --gtb-strong: #222;
   --gtb-radius: 12px;
+}
+
+/* (in dark mode) */
+
+.gtb-home.quarto-dark {
+  --gtb-accent-text: #ff7ad9;
+  --gtb-accent-soft: rgba(249, 0, 195, 0.14);
+  --gtb-accent-line: rgba(249, 0, 195, 0.55);
+  --gtb-surface: #2a2b31;
+  --gtb-raised: #3a3b43;
+  --gtb-glass: rgba(30, 31, 36, 0.85);
+  --gtb-border: #3a3b43;
+  --gtb-muted: #a9a9b4;
+  --gtb-strong: #f0f0f4;
 }
 
 /* The hero takes the place of the page's title block, and of the heading that names the page
@@ -46,7 +64,7 @@
   padding: 0.2rem 0.75rem 0.2rem 0.4rem;
   border: 1px solid var(--gtb-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--gtb-glass);
   color: var(--gtb-muted);
   font-size: 0.82rem;
   font-weight: 600;
@@ -138,7 +156,7 @@
   padding: 0.5rem 1.05rem;
   border: 1px solid var(--gtb-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--gtb-glass);
   color: inherit;
   font-weight: 600;
   font-size: 0.95rem;
@@ -159,8 +177,8 @@
 }
 
 .gtb-btn-primary:hover {
-  background: var(--gtb-accent-text);
-  border-color: var(--gtb-accent-text);
+  background: var(--gtb-accent-button-hover);
+  border-color: var(--gtb-accent-button-hover);
   color: #fff;
 }
 
@@ -171,7 +189,7 @@
   padding: 0.45rem 0.85rem;
   border: 1px dashed var(--gtb-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--gtb-glass);
   color: inherit;
   cursor: pointer;
   font-size: 0.9rem;
@@ -262,7 +280,7 @@
 }
 
 .gtb-tab:hover {
-  color: #222;
+  color: var(--gtb-strong);
 }
 
 .gtb-tab:focus-visible {
@@ -287,8 +305,8 @@
 }
 
 .gtb-tab[aria-selected="true"] {
-  background: #fff;
-  color: #222;
+  background: var(--gtb-raised);
+  color: var(--gtb-strong);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
@@ -365,7 +383,7 @@
   border: 1px solid var(--gtb-border);
   border-radius: var(--gtb-radius);
   overflow: hidden;
-  background: #fff;
+  background: var(--bs-body-bg);
 }
 
 .gtb-panel .cell-output-display {
