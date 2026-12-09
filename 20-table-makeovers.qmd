@@ -47,6 +47,9 @@ Two pairs of columns measure one thing each: horsepower and torque are power, an
 ### Title and notes
 
 
+## Pizza sales by day of the week
+
+
 ### Order, rates, and a total
 
 
