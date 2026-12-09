@@ -88,7 +88,7 @@ With the default, `target="auto"`, a table in a notebook is shown in the noteboo
 
 ### In Quarto
 
-A Quarto document shows a table in the same way as a notebook. The last expression of a cell is shown, and the table's look is kept. Quarto's own processing of HTML tables would restyle a table, so **Great Tables** tells Quarto not to process them. A document can also turn the processing off for all of its tables with this option in its front matter:
+A Quarto document shows a table in the same way as a notebook, so the last expression of a cell is shown. Quarto then processes the HTML tables in the document. In HTML output, the processing adds Quarto's own table classes, which change the table's look. They stripe its rows, for example. The processing can also change column widths, as @sec-modifying-columns describes. A document can turn the processing off for all of its tables with this option in its front matter:
 
 ```yaml
 html-table-processing: none
