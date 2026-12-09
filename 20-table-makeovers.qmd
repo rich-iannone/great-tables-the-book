@@ -80,6 +80,10 @@ cars_tbl
 
 Horsepower, torque, and miles per gallon are whole numbers, so `fmt_integer()` drops the decimal place. The prices are in thousands of dollars, as the label says. Whole thousands would usually be enough, but they would round one car's price up to the limit of the table:
 
+```{python}
+vals.fmt_number(99_900, scale_by=1 / 1000, decimals=0)
+```
+
 ### Emphasis
 
 ### Title and notes
