@@ -144,9 +144,9 @@ page = cars_tbl.as_raw_html(make_page=True)
 print(page[:page.index("<div")])
 ```
 
-`all_important=True` adds `!important` to each CSS rule. This helps when a page's own CSS is changing the table's look.
+`all_important=True` adds `!important` to each CSS rule. This helps when the CSS of the page around the table changes its look.
 
-Each table has a random id, which its CSS uses. To give a table an id of your own, pass it to `GT()` with `id=`. A page that shows many tables can include their shared CSS once. @sec-options-themes covers `opt_shared_css()` and `shared_css()`.
+Each table has a random id, and its CSS rules apply only inside the element with that id. To choose the id, pass it to `GT()` with `id=`. A page that shows many tables can include the CSS they share only once. @sec-options-themes covers `opt_shared_css()` and `shared_css()`.
 
 ### HTML for email
 
