@@ -51,3 +51,9 @@ import polars as pl
 
 ### Values that mean "missing"
 
+
+### Text that should be another type
+
+
+### Names and labels
+
