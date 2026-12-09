@@ -10,3 +10,5 @@ from great_tables import GT, data, loc, md, style, vals
 import polars as pl
 ```
 
+@sec-designing-tables makes the choices of table design for one table. This chapter makes them for five more, each with a different dataset and a different purpose. Each makeover starts with the table that `GT()` makes from the data, with no other methods. Then it makes the table over in steps, and each step names the choice it makes and shows only the code for that step. At the end of each makeover, two tabs show the finished table and the table it started from.
+
