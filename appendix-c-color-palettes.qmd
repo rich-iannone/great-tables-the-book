@@ -125,7 +125,7 @@ palette_table(kinds["Diverging"])
 
 ## Qualitative palettes
 
-The 8 qualitative palettes of ColorBrewer have colors that don't follow an order. They suit categories:
+ColorBrewer's 8 qualitative palettes have colors that don't follow an order. They suit categories:
 
 ```{python}
 #| echo: false
