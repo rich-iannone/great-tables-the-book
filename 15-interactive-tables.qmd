@@ -241,12 +241,10 @@ The `sort=` argument takes a column name, or a list of them, with a `-` before a
 Parts are joined with `and` and `or`, and `not` reverses one. Parentheses group them. A column name with spaces or other characters goes in backticks. The same query can be written as a dictionary, with a list of clauses under `"and"` or `"or"`:
 
 ```python
-{
-    "and": [
-        {"col": "csd_type", "op": "in", "value": ["city"]},
-        {"col": "population_2021", "op": "gte", "value": 100000},
-    ]
-}
+{"and": [
+    {"col": "csd_type", "op": "in", "value": ["city"]},
+    {"col": "population_2021", "op": "gte", "value": 100000},
+]}
 ```
 
 A query can only use a filter that the column has. The query above needs filters on `csd_type` and `population_2021`, which is why `i_cols_filter()` comes before `i_view()`.
