@@ -158,6 +158,8 @@ GT(cars)
 
 ## The populations of South America
 
+The `countrypops` dataset has the population of each country in each year from 1960 to 2025. It's a long table, with one row for each country and year. Here are the first ten rows for the 12 countries of South America, out of 792:
+
 ```{python}
 codes = [
     "AR", "BO", "BR", "CL", "CO", "EC",
