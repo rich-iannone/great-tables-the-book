@@ -40,6 +40,8 @@ places = (
 GT(places)
 ```
 
+This is what `GT()` makes with no other methods. Everything in it is correct, and none of it has been chosen. The rows are in alphabetical order, so the two divisions are mixed together. The labels are the names of the columns. The populations are exact, and the growth has more digits than anyone will read.
+
 ## Start with what the table is for
 
 Before choosing anything else, decide what the reader will do with the table. Most tables are made for one of three things:
