@@ -194,8 +194,8 @@ GTI.from_gt(towny_tbl).i_pagination(False).i_scroll(height=350)
 `i_cols_filter()` gives columns a filter button in their labels. Its `type=` argument sets the kind of filter:
 
 - `"facet"`: a checklist of the column's values, each with the number of rows that have it.
-- `"range"`: a smallest and a largest number.
-- `"date"`: a first and a last date, for columns of dates or of datetimes without a time zone.
+- `"range"`: a minimum and a maximum.
+- `"date"`: a start and an end date, for columns of dates or of datetimes without a time zone.
 - `"bool"`: true, false, or missing.
 - `"text"`: rows whose cell contains the typed text, matched the way the search matches it.
 - `"auto"` (the default): a range for numbers, a date range for dates, a boolean filter for booleans, a facet for categories and for text columns with only a few repeated values, and text for anything else.
