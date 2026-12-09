@@ -387,5 +387,18 @@ Some details of this example:
 
 This chapter covered the choices that go into the design of a table:
 
+- **Purpose.** Decide whether the reader will look up a value, compare values, or see a pattern, and who reads the table and where. The other choices follow from these.
+- **Row order.** Alphabetical order suits a lookup, and the order of a value suits a comparison. Row groups put the rows of each category together, and `row_group_order()` sets the order of the groups.
+- **Direction.** Values to compare run down a column. Polars' `transpose()` turns a table around when the comparison runs the other way.
+- **Rounding.** Two or three digits that change from value to value are enough for most comparisons. Keep more for lookup and accounts. Rounded parts may not add up to the rounded total, and compact numbers can mix suffixes in one column.
+- **Alignment.** Numbers go right, or on the decimal mark with `cols_align_decimal()`, and text goes left. **Great Tables** asks for tabular figures in right-aligned cells.
+- **Labels and units.** Short labels, with the units in the label and shared words in a spanner.
+- **Lines.** Use few rules. White space separates columns, and groups separate categories. Stripes help in long and wide tables.
+- **Emphasis.** Emphasize one thing or a few. Color that encodes data is different from color that marks cells, and color shouldn't be the only way to show something.
+- **Titles and notes.** A title can state a finding, computed from the data. Footnotes explain parts of the table, and the source note says where the data came from.
+- **Table or chart.** Tables suit small sets of values that readers want to read. Color and nanoplots add some of what a chart shows.
+
+@sec-table-makeovers takes five tables from the plain `GT()` output to a finished design, one choice at a time.
+
 ## References
 
