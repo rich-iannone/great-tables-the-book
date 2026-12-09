@@ -449,6 +449,7 @@ week_tbl
 
 ### Formats, merging, and labels
 
+The counts are integers, and the revenue is in whole dollars. Each day's share goes in the same cell as its revenue, in parentheses, with `cols_merge()` (@sec-modifying-columns). With two numbers in one cell, the dollar sign shows which one is the revenue, so the revenue keeps it. A spanner groups the two revenue columns:
 
 ```{python}
 week_tbl = (
