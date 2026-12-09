@@ -531,6 +531,28 @@ GT(by_day)
 
 ## Lab results
 
+```{python}
+panels = {
+    "WBC": "Blood count",
+    "Neutrophils": "Blood count",
+    "RBC": "Blood count",
+    "Hb": "Blood count",
+    "PLT": "Blood count",
+    "CREA": "Kidney",
+    "BUN": "Kidney",
+    "K": "Electrolytes",
+    "Na": "Electrolytes",
+    "Cl": "Electrolytes",
+    "Ca": "Electrolytes",
+}
+
+labs = data.pl.illness.filter(
+    pl.col("test").is_in(list(panels))
+)
+
+GT(labs)
+```
+
 ### Rows and columns
 
 ### Units and the normal range
