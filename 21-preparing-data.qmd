@@ -534,6 +534,27 @@ most_stable = (
 
 ### Names and labels
 
+```{python}
+labels = {
+    "size": "Size",
+    "sold": "Pizzas",
+    "revenue": "Revenue",
+    "avg_price": "Average price",
+    "share": "Share",
+}
+
+type_labels = {
+    k: v for k, v in labels.items() if k in by_type.columns
+}
+
+(
+    GT(by_type, rowname_col="type")
+    .fmt_integer(columns="sold")
+    .fmt_currency(columns=["revenue", "avg_price"])
+    .fmt_percent(columns="share", decimals=1)
+    .cols_label(type_labels)
+)
+```
 
 ### Checks before display
 
