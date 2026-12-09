@@ -217,6 +217,16 @@ pops_tbl
 
 ### Color for the second comparison
 
+```{python}
+pops_tbl = pops_tbl.data_color(
+    columns="growth",
+    palette=["#FFF0FA", "#F900C3"],
+    domain=[0, pops["growth"].max()],
+)
+
+pops_tbl
+```
+
 ### Title and notes
 
 
