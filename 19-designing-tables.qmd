@@ -306,6 +306,17 @@ Some data is better shown as a chart. A chart shows the shape of a trend, a dist
 
 The choices in this chapter come down to a few questions to ask of any table:
 
+1. What will the reader do with it: look up a value, compare values, or see a pattern? Who reads it, and where?
+2. What order should the rows be in, and do they belong in groups?
+3. Do the values to compare run down a column?
+4. How many digits does the reader need?
+5. Are the numbers right-aligned, and the decimal marks lined up?
+6. Do the labels say what each column holds, with the units in the label and shared words in a spanner?
+7. Does each line separate something?
+8. Is only one thing, or a few, emphasized? Does color encode data or mark cells, and is it the only way something is shown?
+9. Does the title state the subject or the finding, and do the notes say how the values were measured and where they came from?
+10. Would a chart show this better, or a table with color or small plots?
+
 ## Putting it all together
 
 ## Summary
