@@ -48,7 +48,7 @@ gtcars_mini = (
 )
 ```
 
-The labels can also be given as a dictionary. That's necessary when a column name isn't a valid Python name, like `"2021 total"` or `"class"`, and it's handy when the labels come from somewhere else, like a file that describes the data:
+The labels can also be given as a dictionary. That's necessary when a column name isn't a valid Python name, like `"2021 total"` or `"class"`, and it's useful when the labels come from somewhere else, like a file that describes the data:
 
 ```python
 labels = {
@@ -60,7 +60,7 @@ labels = {
 GT(gtcars_mini).cols_label(labels)
 ```
 
-A label can use Markdown with `md()` or HTML with `html()`. A line break is a common use, since it lets a long label sit over a narrow column:
+A label can use Markdown with `md()` or HTML with `html()`. A line break is a common use, since it lets a long label fit over a narrow column:
 
 ```{python}
 mpg = data.pl.gtcars.select("model", "mpg_c", "mpg_h").head(4)
@@ -174,7 +174,7 @@ standings = pl.DataFrame({
 
 The labels take up much less width, and the table is narrower as a result. Rotated text is harder to read than level text, so use this when the labels are short and the table would otherwise be too wide. Each label stays on one line.
 
-`dir=` sets the direction. The default, `"sideways-lr"`, reads from bottom to top, and `"sideways-rl"` reads from top to bottom. When labels have different lengths, the row of labels is as tall as the longest one. By default the shorter ones sit at the bottom. `align=` moves them: `"left"` puts them where their text starts, `"center"` in the middle, and `"right"` where their text ends.
+`dir=` sets the direction. The default, `"sideways-lr"`, reads from bottom to top, and `"sideways-rl"` reads from top to bottom. When labels have different lengths, the row of labels is as tall as the longest one. By default the shorter ones line up at the bottom. `align=` moves them: `"left"` puts them where their text starts, `"center"` in the middle, and `"right"` where their text ends.
 
 ### `tab_spanner_label_with()`
 
@@ -577,7 +577,7 @@ pop_label = html("Population<br>(change since 2016)")
 )
 ```
 
-A few things are worth noting:
+Some details of this example:
 
 - The change is formatted as a percentage with a sign before the merge, so each cell reads like "2,794,356 (+2.3%)". Mississauga's population went down, and the minus sign shows it.
 - The pattern in `cols_merge()` has no `<< >>`, since no value is missing.
