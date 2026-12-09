@@ -225,7 +225,7 @@ def shown():
 
 ## In a Streamlit app {#sec-interactive-apps-streamlit}
 
-A Streamlit app runs its whole script again each time the reader changes something. The `st_gti()` function, from `great_tables.streamlit`, shows an interactive table and returns its state, with the attributes `query`, `search`, `sort`, `rows`, and `selection`. Each change the reader makes runs the script again with the new state. It's installed with `pip install great_tables[streamlit]`.
+A Streamlit app runs its whole script again each time the reader changes something. The `st_gti()` function, from `great_tables.streamlit`, shows an interactive table and returns its state, with the attributes `query`, `search`, `sort`, `rows`, and `selection`. After each change the reader makes to the table, the script runs again with the new state. It's installed with `pip install great_tables[streamlit]`.
 
 The `update_gti()` function from the same module sets the table's state. It's called in a widget's callback, with the table's key:
 
