@@ -213,7 +213,7 @@ With no `columns=`, every column but the stub gets a filter. This table filters 
 
 The type column has five values, so it gets a facet. The census division column has 49, so it gets a text filter, and the population column gets a range. Like sorting, the facets, ranges, and date ranges work on the values, not on the formatted text.
 
-A row is shown if it passes every filter and the search. The filters that are on appear in the bar below the table. Its `{ }` button shows them as a query in text, which the reader can edit. The next section describes that query.
+A row is shown if it passes every filter and the search. The filters in use are listed below the rows, each with a button that removes it. The `{ }` button in the control bar shows them as a text query that the reader can edit. The next section describes that query.
 
 ## The first view
 
