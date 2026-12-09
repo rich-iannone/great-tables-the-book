@@ -325,6 +325,18 @@ changes_tbl
 
 ### A diverging color scale
 
+```{python}
+largest = monthly["change"].abs().max()
+
+changes_tbl = changes_tbl.data_color(
+    columns=months,
+    palette=["#E66101", "#F7F7F7", "#5E3C99"],
+    domain=[-largest, largest],
+)
+
+changes_tbl
+```
+
 ### Title and notes
 
 
