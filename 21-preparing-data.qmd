@@ -435,6 +435,8 @@ GT(
 )
 ```
 
+`replace()` leaves a code that isn't in the dictionary as it is, so it shows as the code. `replace_strict()` raises an error instead, which finds such codes before the table does. A check over the whole dataset finds five codes that Babel doesn't name, all with three letters:
+
 ```{python}
 codes = (
     data.pl.films["languages"]
