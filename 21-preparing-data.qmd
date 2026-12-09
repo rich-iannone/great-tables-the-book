@@ -378,6 +378,8 @@ GT(
 )
 ```
 
+"2h 7m" sorts after "2h 47m", since the character `7` comes after `4`. A Polars `Duration` sorts by length. `str.extract()` takes out the hours and the minutes, and `pl.duration()` builds the duration from them:
+
 ```{python}
 def run_time_part(unit):
     return (
