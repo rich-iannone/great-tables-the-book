@@ -154,7 +154,7 @@ With `palette=None`, `data_color()` uses eight unrelated colors meant for catego
 palette_table([None])
 ```
 
-On numbers, it gives a scale from black through blue to gray, so give a palette for numbers.
+On numbers, the scale runs through all eight colors, from black at the lowest value to gray at the highest. The colors don't show which values are higher, so give a palette for numbers.
 
 ## Colors in a list
 
