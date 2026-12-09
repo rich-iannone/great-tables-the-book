@@ -390,6 +390,8 @@ GT(changes_wide)
 
 ## Pizza sales by day of the week
 
+The `pizzaplace` dataset has every pizza sold by a pizza shop in 2015. Here the sales are summed for each day of the week, with the number of days the shop was open, the number of orders and pizzas, and the revenue:
+
 ```{python}
 by_day = (
     data.pl.pizzaplace
