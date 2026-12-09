@@ -211,3 +211,7 @@ A table's title can say what the table shows, or what it shows about the data. "
 
 Some data is better shown as a chart. A chart shows the shape of a trend, a distribution, or a relationship between two measures. A table gives exact values, which a reader can look up and compare, and Tufte (2001) observed that tables often work better than charts for small sets of numbers. The growth of the 17 municipalities is a small set, and the reader may want each value, so a table suits it. The populations of all of Ontario's municipalities in six censuses would make a better chart, since the reader would want the trends more than the values.
 
+## A checklist
+
+The choices in this chapter come down to a few questions to ask of any table:
+
