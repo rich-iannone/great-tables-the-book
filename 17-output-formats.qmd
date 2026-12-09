@@ -285,7 +285,7 @@ LaTeX output is experimental, and it has fewer features than HTML:
 - Most table options and `opt_stylize()` are ignored. `table_width`, `table_font_size`, `stub_indent_length`, and `row_group_as_column` are used.
 - An interactive table is written as a static one. A `GTI` table raises an error.
 
-A table meant for LaTeX should carry its meaning in its text and structure, without colors or footnotes.
+A table meant for LaTeX should make sense from its text and structure alone, without colors or footnotes.
 
 ## Static tables in apps
 
@@ -420,7 +420,7 @@ The ids that the headers refer to come from the column names, the row groups, an
 
 The content of the cells needs care too:
 
-- Images from `fmt_image()` are skipped by screen readers unless `alt=` gives them text. Flags from `fmt_flag()` carry the country name. Icons from `fmt_icon()` carry their labels, unless `a11y="decorative"` hides them. A nanoplot is described by a summary of its values. @sec-formatting-text covers the first three.
+- Images from `fmt_image()` are skipped by screen readers unless `alt=` gives them text. Flags from `fmt_flag()` are labeled with the country name. Icons from `fmt_icon()` are labeled with their names, unless `a11y="decorative"` hides them. A nanoplot is described by a summary of its values. @sec-formatting-text covers the first three.
 - Colors from `data_color()` come with text in a color that contrasts with each fill. @sec-colorizing covers how the contrast is measured.
 - Color shouldn't be the only place a piece of information appears. Keep the values as text, as the `HP` column in `cars_tbl` does.
 
