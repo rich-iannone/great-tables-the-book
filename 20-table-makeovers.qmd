@@ -84,6 +84,8 @@ Horsepower, torque, and miles per gallon are whole numbers, so `fmt_integer()` d
 vals.fmt_number(99_900, scale_by=1 / 1000, decimals=0)
 ```
 
+A reader would see a price of 100 in a table of cars under $100,000. One decimal place keeps every price below 100. The Tesla Model S is electric, so it has no fuel economy in miles per gallon. `sub_missing()` shows a dash for its missing values (@sec-substitution-transformation), and a footnote on its name says why (@sec-source-notes). The footnote finds the row by its missing value, not by its name:
+
 ```{python}
 cars_tbl = (
     cars_tbl
