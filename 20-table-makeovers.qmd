@@ -351,6 +351,8 @@ changes_tbl
 
 ### Title and notes
 
+The title counts the months in which the index rose. The footnote says how the full-year change is measured:
+
 ```{python}
 rose = (monthly["change"] > 0).sum()
 
