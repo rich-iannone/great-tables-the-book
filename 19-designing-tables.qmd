@@ -20,3 +20,6 @@ warnings.filterwarnings(
 
 The earlier chapters show how to make each part of a table. This chapter is about deciding what the parts should be. @sec-introduction names the ideas behind **Great Tables**: round to the precision that matters, right-align numbers, and use color to encode data. Here those ideas become choices made for one table: what it's for, the order of its rows, the direction of its comparisons, how far to round, how to align and label the columns, which lines to draw, what to emphasize, and what the title says. Each section makes one choice for the same example, shows the methods that make it, and points to the chapter that covers them. @sec-table-makeovers then applies the same choices to five other tables.
 
+## The example
+
+The example is the 17 municipalities of two census divisions in Ontario, York and Durham, from the `towny` dataset. For each one, the table has the land area, the population in 2001 and in 2021, and the growth between those two censuses, which is computed here as a proportion:
