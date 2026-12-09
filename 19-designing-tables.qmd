@@ -217,3 +217,7 @@ The choices in this chapter come down to a few questions to ask of any table:
 
 ## Putting it all together
 
+## Summary
+
+This chapter covered the choices that go into the design of a table:
+
