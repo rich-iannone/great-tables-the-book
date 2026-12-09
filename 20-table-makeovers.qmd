@@ -613,6 +613,7 @@ labs_tbl
 
 ### Marking results outside the range
 
+Each result outside its normal range gets an arrow, which points up for a result above the range and down for one below it, and a light fill. The arrow comes from the `pattern=` of a second `fmt_number()` call for those rows, which replaces the first format for them. The rows are chosen with expressions that compare each day's result with the limits, so a loop goes over the days:
 
 ```{python}
 for day in days:
