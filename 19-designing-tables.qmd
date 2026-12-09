@@ -174,3 +174,19 @@ by_census = york_censuses.transpose(
 )
 ```
 
+## Lines and white space
+
+A table needs few lines. The rules below the column labels and around the body separate the parts of the table, and white space separates the columns. A spreadsheet's gridlines around every cell add lines that show no information, and the reader has to look past them. Here is the York part of the ranked table with lines between all the columns:
+
+```{python}
+york = ranked.filter(pl.col("census_div") == "York")
+
+(
+    places_table(york, groups="census_div")
+    .tab_options(
+        column_labels_vlines_style="solid",
+        table_body_vlines_style="solid",
+    )
+)
+```
+
