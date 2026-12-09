@@ -558,6 +558,39 @@ type_labels = {
 
 ### Checks before display
 
+```{python}
+towny = data.pl.towny
+
+(
+    GT(
+        towny.filter(pl.col("name").is_duplicated())
+        .select(
+            "name", "census_div", "csd_type", "population_2021"
+        )
+    )
+)
+```
+
+```{python}
+pizzas = data.pl.pizzaplace
+
+pizzas.height, pizzas["id"].n_unique()
+```
+
+```{python}
+films_nulls = data.pl.films.null_count()
+
+{
+    name: films_nulls[name].item()
+    for name in films_nulls.columns
+    if films_nulls[name].item() > 0
+}
+```
+
+```{python}
+assert top["population"].sum() == pop_2025["population"].sum()
+assert top.height == n_top + 1
+```
 
 ## Putting it all together
 
