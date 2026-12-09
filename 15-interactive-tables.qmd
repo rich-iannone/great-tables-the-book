@@ -253,7 +253,7 @@ A query can only use the filters the table has. Each part needs a filter of a ma
 
 ## Working with columns
 
-`i_cols_controls()` sets what readers can do with each column. Its `sortable=`, `searchable=`, and `resizable=` arguments can turn those features off for some columns. Its `hideable=` and `reorderable=` arguments add a "Columns" button to the control bar, where readers can show, hide, and move columns. With `i_view(hidden=)`, some columns can start hidden. This table shows the latest census, and the reader can add the earlier ones:
+`i_cols_controls()` sets what readers can do with each column. Its `sortable=`, `searchable=`, and `resizable=` arguments can turn those features off for some columns. Its `hideable=` and `reorderable=` arguments add a button to the control bar that opens a list of the columns, where readers can show, hide, and move them. With `i_view(hidden=)`, some columns can start hidden. This table shows the latest census, and the reader can add the earlier ones:
 
 ```{python}
 years = [1996, 2001, 2006, 2011, 2016, 2021]
