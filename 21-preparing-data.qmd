@@ -98,6 +98,36 @@ pizzas_pd = data.pd.pizzaplace.assign(
 
 ### Group summaries
 
+```{python}
+by_type = (
+    data.pl.pizzaplace
+    .group_by("type")
+    .agg(
+        sold=pl.len(),
+        revenue=pl.col("price").sum(),
+    )
+    .with_columns(
+        avg_price=pl.col("revenue") / pl.col("sold"),
+        share=pl.col("revenue") / pl.col("revenue").sum(),
+    )
+    .sort("revenue", descending=True)
+)
+
+(
+    GT(by_type, rowname_col="type")
+    .fmt_integer(columns="sold")
+    .fmt_currency(columns="revenue", decimals=0)
+    .fmt_currency(columns="avg_price")
+    .fmt_percent(columns="share", decimals=1)
+    .cols_label(
+        sold="Pizzas",
+        revenue="Revenue",
+        avg_price="Average price",
+        share="Share of revenue",
+    )
+)
+```
+
 
 ### Totals next to the detail
 
