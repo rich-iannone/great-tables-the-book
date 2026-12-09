@@ -10,7 +10,7 @@ from great_tables import GT, data, from_column, loc, nanoplot_options, style
 import polars as pl
 ```
 
-A nanoplot is a small chart drawn inside a table cell. It shows the shape of a series of values, such as a population that grew for twenty years or a stock index that fell for a year and then recovered, in the same row as the numbers it relates to. The method that makes them is `fmt_nanoplot()`. It draws three kinds of plot: line plots, bar plots, and box plots. Each one is an SVG graphic sized to sit in a line of text.
+A nanoplot is a small chart drawn inside a table cell. It shows the shape of a series of values, such as a population that grew for twenty years or a stock index that fell for a year and then recovered, in the same row as the numbers it relates to. The method that makes them is `fmt_nanoplot()`. It draws three kinds of plot: line plots, bar plots, and box plots. Each one is an SVG graphic sized to fit in a line of text.
 
 This chapter starts with a first nanoplot and the forms of data that `fmt_nanoplot()` accepts. It then covers each plot type, how the plots are scaled, how missing values are handled, reference lines and areas, how data values are shown, styling with `nanoplot_options()`, and the alternative text that describes each plot. It ends with a table that uses all three ways of showing a stock index's year.
 
@@ -549,7 +549,7 @@ The `plot_height=` argument of `fmt_nanoplot()` sets the height of the plots. It
 
 ## Alternative text
 
-Each nanoplot carries a text description for screen readers. By default it's a short summary of the data. The first plot in the `towny` table is described as "Line plot of 6 values from 2.39M to 2.79M, ending at 2.79M". A box plot gets its median, quartiles, whiskers, and number of outliers, and a series with missing values gets a note such as ", with 1 missing".
+Each nanoplot has a text description for screen readers. By default it's a short summary of the data. The first plot in the `towny` table is described as "Line plot of 6 values from 2.39M to 2.79M, ending at 2.79M". A box plot gets its median, quartiles, whiskers, and number of outliers, and a series with missing values gets a note such as ", with 1 missing".
 
 The `alt=` argument replaces the summary. A string applies to every plot in the column, and a `{x}` in the string is replaced by the default summary:
 
@@ -652,7 +652,7 @@ sp500_years = (
 
 The rows follow the financial crisis. The index rose in 2006 and 2007, fell through almost all of 2008, and lost 38.5% that year. Its lowest close came in March 2009, and it recovered for the rest of that year. In 2011 a sharp fall in August left the year almost exactly where it started, which is why its label reads `-0.0%`.
 
-A few things are worth noting:
+Some details of this example:
 
 - The daily closes use day-of-year x values with `expand_x=[1, 366]`, so every year is drawn on the same January to December axis.
 - `reference_line="first"` shows when the index was above or below where it started the year.
