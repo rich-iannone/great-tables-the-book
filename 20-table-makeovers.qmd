@@ -173,6 +173,29 @@ GT(south_america.head(10))
 
 ### Shape the data for the comparison
 
+```{python}
+years = ["1975", "2000", "2025"]
+
+pops = (
+    south_america
+    .filter(pl.col("year").is_in([int(y) for y in years]))
+    .pivot(
+        on="year",
+        index=["country_code_2", "country_name"],
+        values="population",
+    )
+    .with_columns(
+        pl.col("country_name").str.replace(", RB", ""),
+        growth=pl.col("2025") / pl.col("1975") - 1,
+    )
+    .sort("2025", descending=True)
+)
+
+pops_tbl = GT(pops)
+
+pops_tbl
+```
+
 ### Flags, labels, and rounding
 
 ### Color for the second comparison
