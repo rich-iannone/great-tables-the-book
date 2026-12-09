@@ -314,6 +314,8 @@ The built-in datasets are tidy, but some of their values are stored as text (@se
 
 ### Text to dates and times
 
+The `date` and `time` columns of `pizzaplace` are text, such as `"2015-01-01"` and `"11:38:36"`. `fmt_date()` and `fmt_time()` take ISO text like that (@sec-formatting-dates-text), so text dates can be shown as they are. Anything computed from them, such as the weekday, the month, the hour, or the time between two of them, needs a date or time type. `str.to_date()` and `str.to_time()` make them:
+
 ```{python}
 by_hour = (
     data.pl.pizzaplace
