@@ -512,7 +512,7 @@ columns_table("reactions", [
 
 ## `sp500` {#sec-data-sp500}
 
-`sp500` has the daily prices of the S&P 500 index for `{python} F["sp_days"]` trading days, from `{python} F["sp_first"]` to `{python} F["sp_last"]`. The rows run from the newest day to the oldest. Tables made from it usually take a span of days, or sum it up by month or by year. The prices suit `fmt_currency()`, the volumes read well with `fmt_number(compact=True)`, and a month of closing prices makes a nanoplot.
+`sp500` has the daily prices of the S&P 500 index for `{python} F["sp_days"]` trading days, from `{python} F["sp_first"]` to `{python} F["sp_last"]`. The rows run from the newest day to the oldest. Tables made from it usually take a span of days, or summarize it by month or by year. The prices suit `fmt_currency()`, the volumes read well with `fmt_number(compact=True)`, and a month of closing prices makes a nanoplot.
 
 ```{python}
 #| echo: false
