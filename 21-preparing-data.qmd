@@ -334,6 +334,16 @@ busiest = by_hour.sort("orders", descending=True).row(
 
 ### Text to durations
 
+```{python}
+festival = data.pl.films.filter(pl.col("year") == 2026)
+
+GT(
+    festival.sort("run_time")
+    .select("title", "run_time")
+    .tail(4)
+)
+```
+
 
 ### Codes to labels
 
