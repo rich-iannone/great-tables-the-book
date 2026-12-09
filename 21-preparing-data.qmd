@@ -283,6 +283,7 @@ durham = (
 )
 ```
 
+With the filter first, the quantile would be the top tenth of Durham's eight places, which is a different question. Three municipalities have no population for 2001, so their growth is null, and `quantile()` leaves them out. Cockburn Island had a population of 0 in 2001, so its growth is infinite, and it counts as one of the fastest.
 
 ### Columns for later use
 
