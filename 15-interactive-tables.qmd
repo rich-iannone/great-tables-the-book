@@ -140,7 +140,7 @@ A `GTI` table can also be made directly. This one has five rows to a page:
 
 Most of the examples that follow start from `towny_tbl` with `GTI.from_gt()`, so they keep its header, labels, and formats.
 
-A `GTI` table is always rendered as interactive HTML. It can't be saved as an image or a PDF, or rendered as LaTeX. `gtsave()` and `as_latex()` raise an error, and so does `opt_interactive()`, since a `GTI` table has its own methods. A table that's needed both ways can be built as a `GT` table and made into a `GTI` table for its HTML version with `GTI.from_gt()`.
+A `GTI` table is always rendered as interactive HTML. It can't be saved as an image or a PDF, or rendered as LaTeX. `gtsave()` and `as_latex()` raise an error, and so does `opt_interactive()`, since a `GTI` table has its own methods. A table that's needed in both static and interactive form can be built as a `GT` table and made into a `GTI` table for its HTML version with `GTI.from_gt()`.
 
 ### How the i_ methods work
 
