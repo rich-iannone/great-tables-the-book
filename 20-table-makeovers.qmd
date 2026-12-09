@@ -231,6 +231,8 @@ The color shows that some of the smaller countries grew the fastest. Paraguay, E
 
 ### Title and notes
 
+The title gives the growth of the whole continent, computed from the total populations, and the subtitle names the countries that grew the fastest and the slowest. The footnote says what the populations measure:
+
 ```{python}
 growth_all = pops["2025"].sum() / pops["1975"].sum() - 1
 fastest = pops.sort("growth").row(-1, named=True)
