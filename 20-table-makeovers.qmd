@@ -272,6 +272,38 @@ GT(south_america.head(10))
 
 ## Monthly changes in the S&P 500
 
+```{python}
+daily = (
+    data.pl.sp500
+    .with_columns(pl.col("date").str.to_date())
+    .sort("date")
+)
+
+def changes(every):
+    return (
+        daily
+        .group_by_dynamic("date", every=every)
+        .agg(pl.col("close").last())
+        .with_columns(change=pl.col("close").pct_change())
+        .filter(pl.col("date").dt.year() >= 2016)
+        .with_columns(year=pl.col("date").dt.year())
+    )
+
+monthly = changes("1mo")
+
+changes_wide = (
+    monthly
+    .with_columns(month=pl.col("date").dt.strftime("%b"))
+    .pivot(on="month", index="year", values="change")
+    .join(
+        changes("1y").select("year", full_year="change"),
+        on="year",
+    )
+)
+
+GT(changes_wide)
+```
+
 ### Signed changes in percent
 
 ### A diverging color scale
