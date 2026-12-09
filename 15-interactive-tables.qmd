@@ -294,7 +294,7 @@ towny_wide = data.pl.towny.select(
 )
 ```
 
-Pinned columns can take up at most half of the container. In a narrower one, only the stub stays pinned.
+Pinned columns can take up at most half the width of the container. If they would take more, only the stub stays pinned.
 
 ## Selecting rows
 
