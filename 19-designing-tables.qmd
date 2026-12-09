@@ -319,6 +319,54 @@ The choices in this chapter come down to a few questions to ask of any table:
 
 ## Putting it all together
 
+The final table groups the municipalities by division, with the division that grew faster first, and sorts them by growth within each division. The growth is colored by its value, the title is a finding computed from the totals of the divisions, and the notes explain the growth and give the source:
+
+```{python}
+divisions = (
+    places.group_by("census_div")
+    .agg(pl.col(pops).sum())
+    .with_columns(
+        growth=pl.col("population_2021")
+        / pl.col("population_2001") - 1,
+    )
+    .sort("growth", descending=True)
+)
+
+first, second = divisions.rows(named=True)
+
+(
+    places_table(ranked, groups="census_div")
+    .row_group_order(divisions["census_div"].to_list())
+    .data_color(
+        columns="growth",
+        palette=["#FFF0FA", "#F900C3"],
+        domain=[0, ranked["growth"].max()],
+    )
+    .tab_header(
+        title=f"{first['census_div']} grew faster "
+        f"than {second['census_div']}",
+        subtitle=f"Population growth from 2001 to 2021 was "
+        f"{first['growth']:.0%} in {first['census_div']} and "
+        f"{second['growth']:.0%} in {second['census_div']}",
+    )
+    .tab_footnote(
+        "Change in population from 2001 to 2021.",
+        locations=loc.column_labels(columns="growth"),
+    )
+    .tab_source_note(
+        "Source: Statistics Canada, 2001 and 2021 censuses."
+    )
+)
+```
+
+Some details of this example:
+
+- The table is for a comparison, so the rows are sorted by the value being compared. The groups let the reader compare the places within a division and the two divisions with each other.
+- `divisions` has the growth of each division from its total populations, not the average of its places' growth. Its order sets the order of the groups, and its first two rows give the title and the subtitle.
+- The populations are in thousands, the areas in square kilometers, and the growth in whole percentages. The units are in the labels.
+- The color encodes the growth, so it's applied to the whole column. Its domain starts at 0, so the lightest color means no growth rather than the slowest growth in the table.
+- The table has no lines beyond the defaults. The groups separate the divisions.
+
 ## Summary
 
 This chapter covered the choices that go into the design of a table:
