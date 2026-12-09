@@ -287,6 +287,50 @@ durham = (
 
 ### Text to dates and times
 
+```{python}
+by_hour = (
+    data.pl.pizzaplace
+    .with_columns(
+        pl.col("date").str.to_date(),
+        pl.col("time").str.to_time(),
+    )
+    .group_by(hour=pl.time(pl.col("time").dt.hour()))
+    .agg(
+        orders=pl.col("id").n_unique(),
+        pizzas=pl.len(),
+        days=pl.col("date").n_unique(),
+    )
+    .with_columns(
+        per_day=pl.col("orders") / pl.col("days"),
+        per_order=pl.col("pizzas") / pl.col("orders"),
+    )
+    .sort("hour")
+)
+
+busiest = by_hour.sort("orders", descending=True).row(
+    0, named=True
+)
+
+(
+    GT(by_hour, rowname_col="hour")
+    .tab_header(
+        title="Orders by the hour",
+        subtitle="The busiest hour starts at "
+        + vals.fmt_time(busiest["hour"], time_style="h_p")[0],
+    )
+    .fmt_time(columns="hour", time_style="h_p")
+    .fmt_integer(columns=["orders", "pizzas", "days"])
+    .fmt_number(columns=["per_day", "per_order"], decimals=1)
+    .cols_label(
+        orders="Orders",
+        pizzas="Pizzas",
+        days="Days",
+        per_day="Orders per day",
+        per_order="Pizzas per order",
+    )
+)
+```
+
 
 ### Text to durations
 
