@@ -23,3 +23,20 @@ The earlier chapters show how to make each part of a table. This chapter is abou
 ## The example
 
 The example is the 17 municipalities of two census divisions in Ontario, York and Durham, from the `towny` dataset. For each one, the table has the land area, the population in 2001 and in 2021, and the growth between those two censuses, which is computed here as a proportion:
+
+```{python}
+pops = ["population_2001", "population_2021"]
+
+places = (
+    data.pl.towny
+    .filter(pl.col("census_div").is_in(["York", "Durham"]))
+    .select("name", "census_div", "land_area_km2", *pops)
+    .with_columns(
+        growth=pl.col("population_2021")
+        / pl.col("population_2001") - 1,
+    )
+)
+
+GT(places)
+```
+
