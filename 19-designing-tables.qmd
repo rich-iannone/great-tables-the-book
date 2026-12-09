@@ -116,3 +116,13 @@ def places_table(df, groups=None):
 
 The order of the rows is the first thing a reader uses. Alphabetical order, as in the `towny` data, suits a lookup, since the reader knows the name they want. It does nothing for a comparison, because the largest and smallest values could be anywhere.
 
+For a comparison, sort the rows by the value being compared, usually from largest to smallest. Here that's the growth:
+
+```{python}
+ranked = places.sort("growth", descending=True)
+
+places_table(ranked)
+```
+
+The order now answers the question before the reader looks at a number: Whitchurch-Stouffville grew the fastest and Brock the slowest. The division column shows that four of the five fastest-growing places are in York.
+
