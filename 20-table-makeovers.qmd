@@ -491,6 +491,27 @@ week_tbl
 
 ### Title and notes
 
+```{python}
+best = week.filter(~is_total).sort("per_day").row(
+    -1, named=True
+)
+
+week_tbl = (
+    week_tbl
+    .tab_header(
+        title=f"{best['day']}s brought in the most, at "
+        f"${best['per_day']:,.0f} a day",
+        subtitle="Pizza sales in 2015, by day of the week",
+    )
+    .tab_footnote(
+        "Revenue divided by the number of days open.",
+        locations=loc.column_labels(columns="per_day"),
+    )
+    .tab_source_note(md("Source: the `pizzaplace` dataset."))
+)
+```
+
+::: {.panel-tabset}
 
 #### After
 
