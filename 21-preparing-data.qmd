@@ -116,6 +116,8 @@ pizzas_pd = data.pd.pizzaplace.assign(
 
 ### Group summaries
 
+`group_by().agg()` gives one row for each group, with a column for each expression in `agg()`. Expressions in a `with_columns()` after it see the whole summary, so `.sum()` there is the total of all the groups:
+
 ```{python}
 by_type = (
     data.pl.pizzaplace
