@@ -686,6 +686,8 @@ assert top.height == n_top + 1
 
 ## Putting it all together
 
+This table lists the 22 films in competition at the 2026 festival, longest first. It uses the running times as durations, the languages as names, the countries as flags, and the original titles where they differ from the English ones:
+
 ```{python}
 films_2026 = (
     data.pl.films
