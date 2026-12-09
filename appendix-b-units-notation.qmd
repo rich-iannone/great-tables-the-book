@@ -34,7 +34,7 @@ def notation_table(rows):
     )
 ```
 
-This appendix lists every part of the units notation, the short way of writing units of measure that **Great Tables** reads. @sec-formatting-text introduces it, and @sec-modifying-columns uses it in column labels. The outputs in the tables were made by **Great Tables** when this book was built, so they're what the installed version gives.
+This appendix lists every part of the units notation, the short way of writing units of measure that **Great Tables** reads. @sec-formatting-text introduces it, and @sec-modifying-columns uses it in column labels. **Great Tables** made the outputs in these tables when the book was built.
 
 ## Where the notation is read
 
