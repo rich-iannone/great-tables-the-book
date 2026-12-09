@@ -612,13 +612,15 @@ When the app starts, the text reads "49,574 pizzas sold for \$817,860.05". The b
 
 ## Summary
 
-- In a notebook or an app, Python can read a table's query, search, sort, rows, and selection, and set all of them but the rows. Rows are numbered by position in the data, from 0.
-- `i_as_widget()` shows a `GTI` table as a notebook widget. A change made from Python is in `rows` and `view()` in the next cell. `on_change()` runs a function after each change the reader makes.
-- `mo_gti()` makes a marimo UI element. The cells that read it run again when the table changes.
-- In Shiny, `render_gt()` gives the inputs `input.<id>_view()`, `input.<id>_rows()`, and `input.<id>_selection()`, and `update_gti()` changes the table. Streamlit has `st_gti()` and its own `update_gti()`, Panel has `GTIPane`, and Solara has `GTITable`.
-- In pages made by Flask, Django, or FastHTML, a table works in the browser. `runtime_tags()` and `as_raw_html(runtime="none")` include the runtime once per page, and `write_runtime()` writes it as files.
-- A paged table keeps large numbers of rows as data, and `i_scale(rows="asset")` moves them to a file beside the page.
-- `i_scale(engine="kernel")` keeps the rows in Python for a widget or an app, which sends the browser one page at a time. Some features need all the rows in the browser and aren't available.
-- `GTI()` accepts a Polars LazyFrame, a DuckDB relation, or an Ibis table, and collects only the page shown. Methods that need every row can't be used.
+This chapter covered interactive tables in notebooks, apps, and with large data:
+
+- **The shared state.** In a notebook or an app, Python can read a table's query, search, sort, rows, and selection, and set all of them but the rows. Rows are numbered by position in the data, from 0.
+- **The notebook widget.** `i_as_widget()` shows a `GTI` table as a notebook widget. Once it's shown, a change made from Python is in `rows` and `view()` in the next cell. `on_change()` runs a function after each change the reader makes.
+- **marimo.** `mo_gti()` makes a marimo UI element. The cells that read it run again when the table changes.
+- **App frameworks.** In Shiny, `render_gt()` gives the inputs `input.<id>_view()`, `input.<id>_rows()`, and `input.<id>_selection()`, and `update_gti()` changes the table. Streamlit has `st_gti()` and its own `update_gti()`, Panel has `GTIPane`, and Solara has `GTITable`.
+- **Pages an app makes.** In pages made by Flask, Django, or FastHTML, a table works in the browser. `runtime_tags()` and `as_raw_html(runtime="none")` include the runtime once per page, and `write_runtime()` writes it as files.
+- **Rows in the browser.** A paged table keeps large numbers of rows as data, and `i_scale(rows="asset")` moves them to a file beside the page.
+- **Rows in Python.** `i_scale(engine="kernel")` keeps the rows in Python for a widget or an app, which sends the browser one page at a time. Some features need all the rows in the browser and aren't available.
+- **Lazy frames.** `GTI()` accepts a Polars LazyFrame, a DuckDB relation, or an Ibis table, and collects only the page shown. Methods that need every row can't be used.
 
 @sec-output-formats covers the ways a table can be saved and shown, from HTML and images to Word, LaTeX, and static tables in apps.
