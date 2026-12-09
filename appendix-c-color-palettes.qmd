@@ -99,7 +99,7 @@ This appendix shows every palette that `data_color()` knows by name, the forms o
 
 A string that isn't a palette name is read as a single color. That raises an error, since a palette needs at least two colors. `col_numeric()`, `col_bin()`, and `col_factor()` take the same names and lists for their `palette=`.
 
-In the tables below, the colors of each palette are numbered in order. `reverse=True` runs them from the last to the first. The last column gives the rating of the palette for readers with the common forms of color blindness.
+In the tables below, the colors of each palette are numbered in order. `reverse=True` runs them from the last to the first. The last column says whether the palette is safe for readers with the common forms of color blindness.
 
 ## Sequential palettes
 
