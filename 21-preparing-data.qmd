@@ -237,6 +237,27 @@ top_share = top.filter(pl.col("country") != rest)["share"].sum()
 
 ### Computed columns, written once
 
+```{python}
+growth = (
+    pl.col("population_2021") / pl.col("population_2001") - 1
+)
+```
+
+The expression can go into `with_columns()`, `filter()`, `sort()`, or another expression, and it means the same thing in each. A function that returns an expression goes one step further. `growth_between(2001, 2021)` could build the same expression for any two censuses.
+
+```{python}
+durham = (
+    data.pl.towny
+    .with_columns(
+        growth=growth,
+        top_tenth=growth >= growth.quantile(0.9),
+    )
+    .filter(pl.col("census_div") == "Durham")
+    .select("name", "population_2021", "growth", "top_tenth")
+    .sort("growth", descending=True)
+)
+```
+
 
 ### Columns for later use
 
