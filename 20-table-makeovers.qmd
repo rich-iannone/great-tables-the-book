@@ -351,6 +351,25 @@ changes_tbl
 
 ### Title and notes
 
+```{python}
+rose = (monthly["change"] > 0).sum()
+
+changes_tbl = (
+    changes_tbl
+    .tab_header(
+        title=f"The S&P 500 rose in {rose} of the "
+        f"{monthly.height} months from 2016 to 2025",
+        subtitle="Change in the index (%) from the end of "
+        "the month before",
+    )
+    .tab_footnote(
+        "Change from the end of the year before.",
+        locations=loc.column_labels(columns="full_year"),
+    )
+    .tab_source_note(md("Source: the `sp500` dataset."))
+)
+```
+
 
 ## Pizza sales by day of the week
 
