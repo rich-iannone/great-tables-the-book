@@ -160,7 +160,7 @@ len(email), email.count("var(--"), "<style" in email
 
 The result is larger, and it works in email. It needs the css-inline package, which `pip install css-inline` installs. The string can be passed as the HTML body of a message, for example with `EmailMessage.add_alternative(email, subtype="html")` from Python's `email` package.
 
-Email HTML has one look, so it doesn't change with the reader's dark mode setting. It's light unless the table has `opt_theme(mode="dark")`. An interactive table can't have its CSS inlined either. `as_raw_html(inline_css=True)` on such a table gives a warning and returns the interactive HTML, so use `opt_interactive(active=False)` for the email version.
+Email HTML has one look, so it doesn't change with the reader's dark mode setting. It's light unless the table has `opt_theme(mode="dark")`. The CSS of an interactive table can't be inlined. `as_raw_html(inline_css=True)` on such a table gives a warning and returns the interactive HTML, so use `opt_interactive(active=False)` for the email version.
 
 ### `write_raw_html()`
 
