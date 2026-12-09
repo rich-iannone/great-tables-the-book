@@ -340,7 +340,7 @@ populations = (
 )
 ```
 
-Each flag carries the country's name. With the default `use_title=True`, the name appears when you hover over the flag, and screen readers announce it. With `use_title=False`, the flag is hidden from screen readers, so keep the country's name in the table as text, as this one does. `height=` sets the size of the flags, which is `"1em"` by default.
+Each flag is labeled with the country's name. With the default `use_title=True`, the name appears when you hover over the flag, and screen readers announce it. With `use_title=False`, the flag is hidden from screen readers, so keep the country's name in the table as text, as this one does. `height=` sets the size of the flags, which is `"1em"` by default.
 
 A cell can have several flags, with commas between the codes:
 
@@ -500,6 +500,6 @@ This chapter covered how **Great Tables** handles text and the formatters for va
 - `fmt_markdown()` renders Markdown, including lists, tables, and units notation in `{{ }}`. It keeps any HTML, so use it only on text you trust.
 - `fmt_url()` and `fmt_email()` make links, with labels from a string, a function, or Markdown link form, and an optional button style.
 - `fmt_units()` and `define_units()` typeset units of measure, and `fmt_chem()` formats chemical formulas and equations.
-- `fmt_image()`, `fmt_flag()`, and `fmt_icon()` put images, flags, and Font Awesome icons in cells. Images get alt text from `alt=`, flags carry the country name, and icons carry their labels unless `a11y="decorative"` hides them. Pair each graphic with text.
+- `fmt_image()`, `fmt_flag()`, and `fmt_icon()` put images, flags, and Font Awesome icons in cells. Images get alt text from `alt=`, flags are labeled with the country name, and icons with their own labels unless `a11y="decorative"` hides them. Pair each graphic with text.
 
 @sec-substitution-transformation covers how to replace missing values, zeros, and other special values, and how to change text after it's formatted.
