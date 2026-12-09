@@ -627,6 +627,8 @@ type_labels = {
 )
 ```
 
+`cols_label()` raises an error for a column that the table doesn't have, and `by_type` has no `size` column, so the dictionary comprehension keeps only the labels for the columns that it has. Labels that follow a rule, such as the years in `population_1996` to `population_2021`, can come from `cols_label_with()` instead (@sec-modifying-columns).
+
 ### Checks before display
 
 ```{python}
