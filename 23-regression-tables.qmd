@@ -548,6 +548,7 @@ rows = (
 )
 ```
 
+`replace_strict()` raises an error for a term that isn't in the dictionary, so a model with a new term can't put an unlabeled row in the table.
 
 ## Building the table
 
