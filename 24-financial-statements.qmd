@@ -526,6 +526,26 @@ income
 ### Labels
 
 
+```{python}
+income = (
+    income
+    .tab_stub_indent(rows=kind == "item", indent=2)
+    .cols_width({"label": "180px"})
+    .cols_label(
+        q1="Mar 31",
+        q2="Jun 30",
+        q3="Sep 30",
+        q4="Dec 31",
+        year="Amount",
+        share="% of revenue",
+    )
+    .tab_spanner("Three months ended", columns=quarter_cols)
+    .tab_spanner("Year ended Dec 31", columns=["year", "share"])
+)
+
+income
+```
+
 ### Lines and emphasis
 
 
