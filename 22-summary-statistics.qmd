@@ -231,6 +231,10 @@ finished
 
 ## Getting the data into shape
 
+The table shows statistics, not the data itself, so most of the work is done in Polars before `GT()` is called (@sec-preparing-data).
+
+### The people
+
 
 ### Choosing a summary
 
