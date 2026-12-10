@@ -791,3 +791,5 @@ This chapter made a table of physical constants with their uncertainties, in the
 - **Data.** The digits come from the dataset's count of significant figures, since a float doesn't keep them. Polars splits each value into its digits, the digits of its uncertainty, a power of ten, and a number of decimal places.
 - **Building the table.** A loop of `fmt_number()` with `rows=` sets the decimal places, `text_transform()` groups the digits after the point, and `cols_merge()` with `<<` and `>>` joins the parts and drops the ones that are missing. `fmt_markdown()`, `fmt_units()`, and `fmt_scientific()` set the symbols, units, and relative uncertainties, and `sub_missing()` marks the exact values.
 - **Variants.** `cols_merge_uncert()` writes the values with `±`, with the power of ten in the unit, and `fmt_scientific(n_sigfig=4)` rounds them for a textbook.
+- **Functions.** `concise_parts()` and `fmt_concise()` make a table of the most and least precise constants, and one of the isotopes of carbon, where the uncertainties set the digits and a footnote marks the exact mass of ^12^C.
+
