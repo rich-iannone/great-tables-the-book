@@ -405,6 +405,8 @@ items = quarters.select(
 )
 ```
 
+The totals come from the rounded items, one step at a time, since each one uses the one before. The tax is rounded too, since it's a rate times a total:
+
 ```{python}
 expenses = [
     "wages", "rent", "utilities",
