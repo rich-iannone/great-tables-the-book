@@ -178,6 +178,7 @@ finished = (
 
 A table of measurements gives each value with its uncertainty, the range in which the true value is likely to be. The two belong together: a value without its uncertainty doesn't say how far it can be trusted, and the uncertainty decides how many of the value's digits mean anything.
 
+This chapter makes a table of physical constants from the `constants` dataset, in the form that the tables of recommended values use. Seven of the constants are exact, and the table says so. Its variants write the uncertainties with `±` and round the values for a textbook. The functions at the end make two more tables: the most and least precisely known constants, and the isotopes of carbon from `nuclides`.
 
 ## The table and who reads it
 
