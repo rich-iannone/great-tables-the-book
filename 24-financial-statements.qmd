@@ -385,6 +385,8 @@ The shop was open on `{python} len(open_days)` days of the year. The fourth quar
 
 ### The lines
 
+Each line of the statement starts as a column, with a row for each quarter. The costs are negative, so that every total is a sum: gross profit is revenue plus the cost of sales, and so on down to net income. The accounting format will show the negative amounts in parentheses.
+
 
 ```{python}
 items = quarters.select(
