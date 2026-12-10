@@ -295,6 +295,7 @@ GT(people.head()).fmt_number(columns="age", decimals=1)
 
 ### Choosing a summary
 
+The choice between the mean and the median is made for each characteristic, from the shape of its values in each group. Skewness measures how lopsided the values are. It's 0 for symmetric values, and above 1 or below −1 for values with a long tail on one side. A rule of thumb is to use the median when the skewness is beyond ±1 in any group:
 
 ```{python}
 skew = (
