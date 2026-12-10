@@ -294,6 +294,9 @@ fit_of = {
 }
 ```
 
+Readers of a paper use this table in two ways. They look up one estimate, with its uncertainty: in model (1), each extra 100 hp goes with `{python} f"{-coef[('1', 'hp')]['estimate']:.2f}"` fewer miles per gallon on the highway. And they read along a row to see how an estimate changes as terms are added. The horsepower coefficient shrinks to `{python} f"{-coef[('3', 'hp')]['estimate']:.2f}"` mpg per 100 hp in model (3), once price and country are in the model, since the cars with the most horsepower are also expensive and mostly Italian. The fit statistics at the bottom say how much of the variation each model explains, and on how many cars.
+
+The stars beside an estimate say how strong the evidence is that it differs from zero, and the first note gives the levels that they stand for. A reader who wants more than a rough guide divides an estimate by its standard error, or reads its interval. The other notes say what the terms are measured in, which country the others are compared with, and which car was left out.
 
 ## The conventions
 
