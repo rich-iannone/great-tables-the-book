@@ -283,6 +283,24 @@ GT(people.head()).fmt_number(columns="age", decimals=1)
 ### Choosing a summary
 
 
+```{python}
+skew = (
+    people.group_by("gender")
+    .agg(pl.col("age", "height", "weight").skew())
+    .sort("gender")
+)
+
+GT(skew).fmt_number(decimals=2)
+```
+
+```{python}
+#| echo: false
+skew_of = {
+    row["gender"]: row for row in skew.iter_rows(named=True)
+}
+```
+
+
 ### One summary for each column
 
 
