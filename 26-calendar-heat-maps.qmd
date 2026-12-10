@@ -321,6 +321,7 @@ The `<br>` is HTML, so this table is for HTML output. For a Word document or LaT
 
 ### Labels and widths
 
+The merged columns are named for the sales, so `cols_label()` gives them the names of the weekdays, with a dictionary made by `zip()`. `cols_width()` gives every column the same width, so the grid is even and a week with a short value is as wide as the others. The cells are centered, as on a calendar (@sec-modifying-columns):
 
 ```{python}
 table = (
