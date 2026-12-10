@@ -423,8 +423,11 @@ age_kruskal = p_value("age", None)
 age_welch = stats.ttest_ind(*ages, equal_var=False).pvalue
 ```
 
+The tests are computed from `people`, not from `stacked`, since the Overall rows aren't a group. The counts for the chi-square test are the `x` columns of the summary, without Overall. The choice of test matters: for age, the Kruskal-Wallis test gives a p-value of `{python} f"{age_kruskal:.3f}"`, while Welch's t-test, which compares the means, gives `{python} f"{age_welch:.3f}"`.
 
 ### The rows of the table
+
+A categorical characteristic gets a row of its own above its levels, with its name and its p-value, and its levels have nothing in the p-value column. `variable_rows()` puts the p-value on the rows, and adds that row where it's needed:
 
 ```{python}
 def variable_rows(col):
@@ -456,6 +459,7 @@ female = summary.select(
 )
 ```
 
+The values are shown here with three decimal places, and the p-values in scientific notation so that the small ones can be read. `how="diagonal_relaxed"` lines the frames up by column name, fills the columns that a frame doesn't have with nulls, and lets a count and a mean share a column. The `stat` column says what each row is. It won't be shown, but the formats, merges, and footnotes use it to choose rows (@sec-preparing-data).
 
 ## Building the table
 
