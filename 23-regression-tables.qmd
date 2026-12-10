@@ -654,6 +654,8 @@ regression
 
 ### Alignment
 
+In the table so far, the estimates and the standard errors are right-aligned, so the closing parenthesis of each standard error pushes its decimal mark to the left of the estimate's. `cols_align_decimal()` lines the values up on their decimal marks, padding each one with figure spaces, which are as wide as a digit (@sec-modifying-columns). The integer number of observations is lined up as if it had a decimal mark.
+
 
 ```{python}
 unaligned = regression
