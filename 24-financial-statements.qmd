@@ -675,6 +675,37 @@ compare
 ### An Excel file
 
 
+```{python}
+#| output: false
+nbsp = "\u00a0"
+
+excel = unaligned.text_transform(
+    locations=loc.stub(rows=kind == "item"),
+    fn=lambda label: nbsp * 4 + label,
+)
+excel.gtsave("income-statement.xlsx")
+```
+
+```{python}
+#| echo: false
+with zipfile.ZipFile("income-statement.xlsx") as xlsx:
+    sheet = xlsx.read("xl/worksheets/sheet1.xml").decode()
+    styles = xlsx.read("xl/styles.xml").decode()
+    strings = xlsx.read("xl/sharedStrings.xml").decode()
+ingredients_q1 = int(
+    by_line.filter(c("line") == "ingredients")["q1"][0]
+)
+assert 'showGridLines="0"' in sheet
+assert f"<v>{ingredients_q1}</v>" in sheet
+assert "<v>0.269</v>" in sheet
+q = "&quot;"
+assert f'formatCode="#,##0;{q}({q}#,##0{q}){q}"' in styles
+assert f'formatCode="{q}${q}#,##0"' in styles
+assert 'style="double"' in styles
+assert f"{nbsp * 4}Classic" in strings
+```
+
+
 ## Putting it all together
 
 
