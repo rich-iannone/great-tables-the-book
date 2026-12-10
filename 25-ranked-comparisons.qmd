@@ -455,9 +455,11 @@ table = table.fmt_nanoplot(
 table
 ```
 
+The doubled braces in the f-string give a `{x}`, which `fmt_nanoplot()` replaces with its own description of the values (@sec-nanoplots).
 
 ### The title and notes
 
+The title says what's ranked and when, and the subtitle how many are ranked and what the second year is. The first note names the countries that were in the top `{python} TOP` in `{python} FIRST` and aren't now, with their ranks then and now, from `everyone`. Like the title, it's made from the data, so it stays true when the years or the cutoff change (@sec-source-notes):
 
 ```{python}
 left = everyone.filter(
