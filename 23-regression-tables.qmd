@@ -341,6 +341,9 @@ country_n = dict(
 
 The horsepower of the cars runs from `{python} f"{hp_range.min():.0f}"` to `{python} f"{hp_range.max():.0f}"`. A coefficient per horsepower would be a small number, so horsepower is measured in units of 100 hp. It's also centered at 500 hp, so that the constant is the predicted mileage of a car with 500 hp, rather than of a car with no engine.
 
+Prices are skewed. The median price is `{python} f"${msrp.median():,.0f}"`, and the `{python} priciest["mfr"][0]` `{python} priciest["model"][0]` costs `{python} f"${priciest['msrp'][0]:,.0f}"`, so a straight-line term in price would be decided mostly by a few cars. The skewness of the prices is `{python} f"{skew_msrp:.2f}"`, and the skewness of their logarithms is `{python} f"{skew_log:.2f}"`. The model uses the logarithm to base 2 of the price in units of $100,000, so its coefficient is the change in mileage when the price doubles, and a car that costs $100,000 has a value of 0.
+
+The country of origin is a category with five levels. Each level but one gets a column of ones and zeros, called a dummy variable. Germany is left out, as the reference level, since it has the most cars (`{python} country_n["Germany"]`). Japan has only `{python} country_n["Japan"]` cars, so its estimate will have a large standard error:
 
 ```{python}
 countries = [
