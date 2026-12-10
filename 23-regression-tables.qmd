@@ -273,3 +273,12 @@ finished = (
 
 ## The conventions
 
+
+## Getting the data into shape
+
+
+### The terms
+
+
+### Fitting a model
+
