@@ -359,6 +359,8 @@ closed_q4 = [d for d in closed if d.month >= 10]
 mondays = [d for d in closed_q4 if d.weekday() == 0]
 ```
 
+`pizzaplace` has a row for each pizza sold, with its date as text, its type, and its price. The quarter of each sale comes from the date, as `q1` to `q4`, which become the names of the columns later on. A group-by gives the revenue of each type in each quarter. It also gives the three numbers that some of the costs depend on: the cost of the ingredients at the rate for each type, the number of pizzas, and the number of days the shop was open:
+
 ```{python}
 c = pl.col
 
