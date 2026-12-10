@@ -345,6 +345,48 @@ assert rows.equals(top_rows)
 ### Ranks and change
 
 
+```{python}
+UP, DOWN = "#0072b2", "#d55e00"
+
+
+def movement(n):
+    if n is None:
+        return "new"
+    if n == 0:
+        return (
+            '<span role="img" aria-label="No change">–</span>'
+        )
+    if n > 0:
+        arrow, color, word = "▲", UP, "Up"
+    else:
+        arrow, color, word = "▼", DOWN, "Down"
+    mark = (
+        f'<span role="img" aria-label="{word}" '
+        f'style="color:{color}">{arrow}</span>'
+    )
+    return f"{mark}&nbsp;{abs(n)}"
+
+
+table = (
+    GT(rows)
+    .cols_move_to_start(["rank", "rank_then", "move"])
+    .fmt_integer(columns=["rank", "rank_then"])
+    .fmt_integer(columns="rank", rows=c("tied"), pattern="={x}")
+    .fmt_integer(
+        columns="rank_then", rows=c("tied_then"), pattern="={x}"
+    )
+    .fmt(movement, columns="move")
+    .sub_missing(columns="rank_then", missing_text="")
+    .cols_hide(["tied", "tied_then"])
+    .tab_spanner("Rank", columns=["rank", "rank_then", "move"])
+    .cols_label(
+        rank=str(LAST), rank_then=str(FIRST), move="Change"
+    )
+)
+
+table.cols_hide(["code", "trend"])
+```
+
 ### Countries and populations
 
 
