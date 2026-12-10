@@ -25,3 +25,245 @@ warnings.filterwarnings(
 )
 ```
 
+```{python}
+#| echo: false
+# The finished table, from the functions at the end.
+FOOD_COST = {
+    "classic": 0.30,
+    "chicken": 0.34,
+    "supreme": 0.33,
+    "veggie": 0.28,
+}
+BOX_COST = 0.60
+WAGES_PER_DAY = 800
+RENT_PER_MONTH = 5_500
+UTILITIES_PER_MONTH = 1_800
+CARD_FEE = 0.025
+MARKETING_PER_QUARTER = 2_500
+EQUIPMENT_COST = 90_000
+EQUIPMENT_YEARS = 10
+TAX_RATE = 0.25
+types = list(FOOD_COST)
+c = pl.col
+
+sales = data.pl.pizzaplace.with_columns(
+    quarter=pl.format(
+        "q{}", c("date").str.to_date().dt.quarter()
+    )
+)
+by_type = [
+    c("price").filter(c("type") == t).sum().alias(t)
+    for t in types
+]
+food_cost = c("type").replace_strict(FOOD_COST)
+quarters = (
+    sales.group_by("quarter")
+    .agg(
+        *by_type,
+        food=(c("price") * food_cost).sum(),
+        pizzas=pl.len(),
+        days=c("date").n_unique(),
+    )
+    .sort("quarter")
+)
+items = quarters.select(
+    "quarter",
+    *types,
+    ingredients=-c("food"),
+    boxes=-BOX_COST * c("pizzas"),
+    wages=-WAGES_PER_DAY * c("days"),
+    rent=-3 * RENT_PER_MONTH,
+    utilities=-3 * UTILITIES_PER_MONTH,
+    card_fees=-CARD_FEE * pl.sum_horizontal(types),
+    marketing=-MARKETING_PER_QUARTER,
+    depreciation=-EQUIPMENT_COST / EQUIPMENT_YEARS / 4,
+).with_columns(
+    cs.numeric().round(0, mode="half_away_from_zero")
+)
+expenses = [
+    "wages", "rent", "utilities",
+    "card_fees", "marketing", "depreciation",
+]
+lines = (
+    items.with_columns(
+        revenue=pl.sum_horizontal(types),
+        cost_of_sales=c("ingredients") + c("boxes"),
+        expenses=pl.sum_horizontal(expenses),
+    )
+    .with_columns(
+        gross_profit=c("revenue") + c("cost_of_sales")
+    )
+    .with_columns(
+        operating_income=c("gross_profit") + c("expenses")
+    )
+    .with_columns(
+        income_tax=(-TAX_RATE * c("operating_income"))
+        .round(0, mode="half_away_from_zero")
+    )
+    .with_columns(
+        net_income=c("operating_income") + c("income_tax")
+    )
+)
+layout = pl.DataFrame(
+    [
+        ("revenue_head", "Revenue", "header"),
+        ("classic", "Classic", "item"),
+        ("chicken", "Chicken", "item"),
+        ("supreme", "Supreme", "item"),
+        ("veggie", "Veggie", "item"),
+        ("revenue", "Total revenue", "subtotal"),
+        ("cost_head", "Cost of sales", "header"),
+        ("ingredients", "Ingredients", "item"),
+        ("boxes", "Boxes", "item"),
+        ("cost_of_sales", "Total cost of sales", "subtotal"),
+        ("gross_profit", "Gross profit", "total"),
+        ("expense_head", "Operating expenses", "header"),
+        ("wages", "Wages", "item"),
+        ("rent", "Rent", "item"),
+        ("utilities", "Utilities", "item"),
+        ("card_fees", "Card fees", "item"),
+        ("marketing", "Marketing", "item"),
+        ("depreciation", "Depreciation", "item"),
+        ("expenses", "Total operating expenses", "subtotal"),
+        ("operating_income", "Operating income", "total"),
+        ("income_tax", "Income tax", "line"),
+        ("net_income", "Net income", "grand"),
+    ],
+    schema=["line", "label", "kind"],
+    orient="row",
+)
+
+
+def statement_rows(lines, layout, period):
+    by_line = (
+        lines.unpivot(index=period, variable_name="line")
+        .pivot(on=period, index="line", values="value")
+    )
+    unknown = layout.filter(c("kind") != "header").join(
+        by_line, on="line", how="anti"
+    )
+    assert unknown.height == 0, unknown["line"].to_list()
+    return layout.join(
+        by_line, on="line", how="left", maintain_order="left"
+    )
+
+
+def statement_table(rows, amounts, percents=None, excel=False):
+    percents = percents or []
+    kind = c("kind")
+    groups = "group" if "group" in rows.columns else None
+    has_amount = c(amounts[0]).is_not_null()
+    count = has_amount.cum_sum()
+    if groups:
+        count = count.over(groups)
+    dollar = (has_amount & (count == 1)) | (kind == "grand")
+    rule = style.borders(sides="top", color="black")
+    double = style.borders(
+        sides="bottom",
+        color="black",
+        style="double",
+        weight="3px",
+    )
+    bold = style.text(weight="bold")
+
+    table = (
+        GT(rows, rowname_col="label", groupname_col=groups)
+        .fmt_number(
+            columns=amounts, decimals=0, accounting=True
+        )
+        .fmt_currency(
+            columns=amounts,
+            rows=dollar,
+            decimals=0,
+            accounting=True,
+        )
+        .fmt_percent(
+            columns=percents, decimals=1, accounting=True
+        )
+        .sub_missing(missing_text="")
+        .cols_hide(cs.exclude("label", *amounts, *percents))
+        .tab_stub_indent(rows=kind == "item", indent=2)
+        .cols_width({"label": "180px"})
+        .tab_options(
+            table_body_hlines_style="none",
+            table_font_size="14px",
+            data_row_padding="4px",
+        )
+        .tab_style(
+            bold,
+            loc.stub(
+                rows=kind.is_in(["header", "total", "grand"])
+            ),
+        )
+        .tab_style(
+            bold, loc.body(rows=kind.is_in(["total", "grand"]))
+        )
+        .tab_style(
+            rule,
+            loc.body(
+                rows=kind.is_in(["subtotal", "total", "grand"])
+            ),
+        )
+        .tab_style(double, loc.body(rows=kind == "grand"))
+    )
+    if excel:
+        return table.text_transform(
+            locations=loc.stub(rows=kind == "item"),
+            fn=lambda label: "\u00a0" * 4 + label,
+        )
+    return table.cols_align_decimal()
+
+
+quarter_cols = ["q1", "q2", "q3", "q4"]
+amounts = [*quarter_cols, "year"]
+total_revenue = lines["revenue"].sum()
+income_rows = (
+    statement_rows(lines, layout, "quarter")
+    .with_columns(
+        year=sum(c(q) for q in quarter_cols),
+        change=c("q4") - c("q3"),
+        change_pct=(c("q4") - c("q3")) / c("q3").abs(),
+    )
+    .with_columns(share=c("year") / total_revenue)
+)
+OWNER_CAPITAL = 100_000
+INVENTORY_DAYS = 4
+PAYABLE_DAYS = 14
+low, high = min(FOOD_COST.values()), max(FOOD_COST.values())
+cost_note = (
+    "The costs are assumptions: "
+    f"ingredients at {low:.0%} to {high:.0%} of the price, "
+    f"by type of pizza, boxes at ${BOX_COST:.2f}, "
+    f"wages of ${WAGES_PER_DAY:,} a day open, "
+    f"rent of ${RENT_PER_MONTH:,} and utilities of "
+    f"${UTILITIES_PER_MONTH:,} a month, "
+    f"card fees of {CARD_FEE:.1%} of revenue, "
+    f"marketing of ${MARKETING_PER_QUARTER:,} a quarter, "
+    f"${EQUIPMENT_COST:,} of equipment over "
+    f"{EQUIPMENT_YEARS} years, "
+    f"and income tax at {TAX_RATE:.0%}."
+)
+source_note = md(
+    "Source: the sales in the `pizzaplace` dataset."
+)
+finished = (
+    statement_table(income_rows, amounts, percents=["share"])
+    .cols_label(
+        q1="Mar 31",
+        q2="Jun 30",
+        q3="Sep 30",
+        q4="Dec 31",
+        year="Amount",
+        share="% of revenue",
+    )
+    .tab_spanner("Three months ended", columns=quarter_cols)
+    .tab_spanner("Year ended Dec 31", columns=["year", "share"])
+    .tab_header(
+        title="Pizza place income statement",
+        subtitle="2015, in dollars",
+    )
+    .tab_source_note(cost_note)
+    .tab_source_note(source_note)
+)
+```
+
