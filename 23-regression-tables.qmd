@@ -574,6 +574,30 @@ regression
 
 ### The title and notes
 
+```{python}
+car_notes = [
+    "Horsepower is centered at 500 hp and price at $100,000. "
+    "Countries are compared with Germany.",
+    "The Tesla Model S has no mileage and is left out.",
+    md("Source: the `gtcars` dataset."),
+]
+
+regression = (
+    regression
+    .tab_header(
+        title="Highway mileage of grand touring cars",
+        subtitle="Least squares regressions",
+    )
+    .tab_source_note(
+        "Standard errors in parentheses. "
+        "* p < 0.05, ** p < 0.01, *** p < 0.001."
+    )
+)
+for note in car_notes:
+    regression = regression.tab_source_note(note)
+
+regression
+```
 
 ### Alignment
 
