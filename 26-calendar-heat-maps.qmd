@@ -421,6 +421,8 @@ n_weeks = days["week"].n_unique()
 first_week = days["week"].min()
 ```
 
+A year of month calendars is twelve tables. A single table with a row for each week shows the whole year, and the patterns that only show over many weeks. It's the same pivot without the filter on the month. The weeks are labeled with their Mondays, in the stub, and the day numbers are hidden, since a reader finds a date from the Monday of its week (@sec-table-components).
+
 
 ```{python}
 whole_year = (
