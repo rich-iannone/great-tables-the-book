@@ -749,6 +749,7 @@ assert f"{nbsp * 4}Classic" in strings
 
 In the file, the first quarter's ingredients are the number `{python} f"{ingredients_q1}"` with the format `#,##0;"("#,##0")"`, which shows it in parentheses. The dollar signs come from a format as well, and a share is a number such as 0.269 with a percentage format. The cells hold the numbers as the table shows them, so a share has three decimal places, and `SUM()` of the items gives the totals of the statement, since the totals were made from the rounded items. The rules, the double rule, and the bold type are kept, the spanners are merged cells, and the sheet has no gridlines. The width of the labels column becomes the width of the first column of the sheet, and the other columns are 12 characters wide.
 
+Two things don't come through. The positive amounts end where the closing parentheses of the negative ones end, so their digits are one place out of line. A format such as `#,##0_);(#,##0)`, which leaves room for a parenthesis after a positive number, would fix this in Excel. And the font size of `tab_options()` isn't used, so the sheet has Excel's default size.
 
 ## Putting it all together
 
