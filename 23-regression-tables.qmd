@@ -316,3 +316,6 @@ finished = (
 
 ## Putting it all together
 
+
+Some details of this example:
+
