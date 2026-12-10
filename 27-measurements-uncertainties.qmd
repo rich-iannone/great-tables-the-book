@@ -703,6 +703,9 @@ best = ranked.row(0, named=True)
 worst = ranked.row(-1, named=True)
 ```
 
+The `{python} best["name"].lower()` has `{python} best["sf_value"]` significant figures, and the `{python} worst["name"].lower()` has `{python} worst["sf_value"]`. Several of the values are negative, and the minus sign stays in front of the digits. The ratios have no unit, so most of the unit cells are empty.
+
+The second table has the isotopes of carbon, from `nuclides` (@sec-data-nuclides). Their atomic masses are in micro atomic mass units in the dataset, so they're divided by a million to give unified atomic mass units, and the half-lives are in seconds. There's no column of significant figures, so the uncertainties decide the digits. The symbol of each isotope is made from its mass number in the notation of `fmt_chem()`:
 
 ```{python}
 carbon = data.pl.nuclides.filter(c("element") == "C").select(
