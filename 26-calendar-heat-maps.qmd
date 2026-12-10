@@ -235,6 +235,7 @@ The data doesn't say why there are no sales on these days, but a shop that sells
 
 ### A place for each day
 
+The `with_columns()` above gives each date the three things that place it on a calendar. `dt.day()` is the number in the cell. `dt.strftime("%a")` is the short name of the weekday, which becomes the name of a column. `dt.truncate("1w")` gives the Monday of the date's week, which is the same for the seven days of a week, so it says which row the day goes in. Here are the days at the end of September and the start of October:
 
 ```{python}
 GT(
