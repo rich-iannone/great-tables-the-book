@@ -526,6 +526,8 @@ assert year["net_income"] == (
 
 ### Numbers
 
+The amounts are whole dollars, with the negative ones in parentheses from `accounting=True` (@sec-formatting-numbers). The first line, Classic, and the last, Net income, get dollar signs from `fmt_currency()` on those rows, which takes the place of the first format for those cells. The share is a percentage with one decimal place, also in the accounting format. The empty amounts of the header rows are shown as nothing (@sec-substitution-transformation). The `line` and `kind` columns, and the change columns, are hidden:
+
 ```{python}
 amounts = [*quarter_cols, "year"]
 kind = c("kind")
