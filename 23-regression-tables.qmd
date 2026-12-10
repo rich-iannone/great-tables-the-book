@@ -311,6 +311,7 @@ Regression tables in most journals follow the same conventions:
 - **Stars.** One, two, or three stars mark estimates with p-values below 0.05, 0.01, and 0.001, and a note gives the levels. Some journals, among them those of the American Economic Association, ask authors to leave the stars out and let the standard errors speak.
 - **Fit statistics.** The number of observations, the R², and often the adjusted R² and the residual standard error go below the coefficients, set apart from them. The number of observations matters most when rows were dropped for missing values.
 - **The constant.** Economics journals usually put the constant last, and many other fields put it first. This table puts it last.
+- **Categories.** A categorical term has a row for each of its levels but one, the reference level, which the others are compared with. The table names the reference level.
 
 ## Getting the data into shape
 
