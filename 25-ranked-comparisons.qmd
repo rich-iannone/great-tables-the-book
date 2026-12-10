@@ -206,6 +206,7 @@ fall2 = by_move.row(-2, named=True)
 germany = row_of["Germany"]
 ```
 
+A ranking of countries by population is read by people with a general interest in the world, in a news story, a school report, or a reference book. They read it for two things. The first is who is biggest, which is in the order of the rows. India is first, with `{python} f"{row_of['India']['population'] / 1e6:,.0f}"` million people, and in this data it passed China in `{python} india_first`. The second is who is moving, which is in the change of rank. `{python} rise1["country"]` rose `{python} rise1["move"]` places and `{python} rise2["country"]` `{python} rise2["move"]`, while `{python} fall1["country"]` fell `{python} -fall1["move"]` and `{python} fall2["country"]` `{python} -fall2["move"]`.
 
 ## The conventions
 
