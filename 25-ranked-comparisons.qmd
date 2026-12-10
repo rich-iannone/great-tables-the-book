@@ -228,6 +228,7 @@ The table is made from a frame with a row for each country in `{python} LAST`, i
 
 ### Short names
 
+`countrypops` has a row for each country and year, with the country's name, its 2-letter and 3-letter codes, and its population. A few names are the formal ones, which are longer than the ones most readers know. A dictionary gives these three their short names, and `replace()` leaves every other name as it is (@sec-preparing-data). The 2-letter code is kept for the flags:
 
 ```{python}
 c = pl.col
