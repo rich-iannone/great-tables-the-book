@@ -676,6 +676,10 @@ cool = (
 
 Some details of this example:
 
+- The finished table at the start of the chapter is `calendar_table()` with the October rows of `calendar_rows()`, and the title and notes of the step-by-step table. An `assert` checks that `calendar_rows()` gives the same rows as the steps.
+- `calendar_rows()` makes its own dates from `start` to `end`, so it works for any range: a month, a quarter, or a year. A missing day in the data is a missing value in the calendar, whatever the reason.
+- May 2023 starts on a Monday, so its first row is full. `{python} day_list(cool)` had the lowest high of the month, `{python} f"{low_high:.1f}"` °C, and their cells are the lightest.
+- The readings at Gibraltar were taken in whole degrees Fahrenheit and converted to Celsius, so the highs come in steps of 5/9 of a degree Celsius. The one decimal place shows the differences between the days, but it doesn't make the readings more precise than they were.
 
 ## Summary
 
