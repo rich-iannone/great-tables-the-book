@@ -177,3 +177,49 @@ finished = (
 
 ## The conventions
 
+
+### Short names
+
+
+### The ranks in each year
+
+
+### Ties
+
+
+### The trend
+
+
+### The rows
+
+
+## Building the table
+
+### Ranks and change
+
+
+### Countries and populations
+
+
+### The trend
+
+
+### The title and notes
+
+
+## Variants
+
+### One country in focus
+
+
+### A narrower table
+
+
+## Putting it all together
+
+
+Some details of this example:
+
+
+## Summary
+
