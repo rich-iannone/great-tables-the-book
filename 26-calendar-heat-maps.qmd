@@ -680,6 +680,8 @@ Some details of this example:
 - `calendar_rows()` makes its own dates from `start` to `end`, so it works for any range: a month, a quarter, or a year. A missing day in the data is a missing value in the calendar, whatever the reason.
 - May 2023 starts on a Monday, so its first row is full. `{python} day_list(cool)` had the lowest high of the month, `{python} f"{low_high:.1f}"` °C, and their cells are the lightest.
 - The readings at Gibraltar were taken in whole degrees Fahrenheit and converted to Celsius, so the highs come in steps of 5/9 of a degree Celsius. The one decimal place shows the differences between the days, but it doesn't make the readings more precise than they were.
+- The weekday of each cell is in its column label, which a screen reader can announce with the cell, so the cell only needs the day number and the value. @sec-accessible-tables has more on how tables are read aloud.
+- @sec-house-style turns functions like these into a set that many tables share.
 
 ## Summary
 
