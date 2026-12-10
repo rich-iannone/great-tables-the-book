@@ -377,6 +377,33 @@ def summarize(col):
 ### The tests
 
 
+```{python}
+from scipy import stats
+
+tests = {
+    "mean": lambda s: stats.f_oneway(*s, equal_var=False),
+    "median": lambda s: stats.kruskal(*s),
+}
+
+
+def p_value(col, rows):
+    stat = variables[col][1]
+    if stat == "n":
+        counts = rows.select(cs.starts_with("x_"))
+        counts = counts.drop("x_Overall")
+        return stats.chi2_contingency(counts).pvalue
+    samples = people.group_by("gender").agg(col)[col]
+    return tests[stat](samples).pvalue
+```
+
+```{python}
+#| echo: false
+ages = people.group_by("gender").agg("age")["age"]
+age_kruskal = p_value("age", None)
+age_welch = stats.ttest_ind(*ages, equal_var=False).pvalue
+```
+
+
 ### The rows of the table
 
 
