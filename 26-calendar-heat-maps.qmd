@@ -147,6 +147,7 @@ finished = (
 
 A calendar heat map puts a value for each day on a calendar, with the weeks as rows and the days of the week as columns, and gives each cell a color for its value. A reader finds a date the way they would on any calendar, and the colors show the pattern of the weeks: the busy days, the quiet days, and the days that don't fit.
 
+This chapter makes one from the `pizzaplace` dataset, with the sales of each day in October 2015 and the days the shop was closed. Its variants show the whole year as one table and the temperature at Gibraltar Airport for each hour of May 2023, and the functions at the end make a calendar for any month.
 
 ## The table and who reads it
 
