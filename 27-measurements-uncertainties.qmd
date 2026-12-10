@@ -688,6 +688,10 @@ c14_spread = c14["half_life_uncert"] / JULIAN_YEAR
 
 Some details of this example:
 
+- The finished table at the start of the chapter is `fmt_concise()` on the parts that `concise_parts()` makes for the chosen constants, with the labels and notes of the step-by-step table. An `assert` checks that `concise_parts()` gives the same parts as the steps.
+- The half-lives of the radioactive isotopes run from that of carbon-`{python} shortest`, the shortest, to that of carbon-`{python} longest`, which is `{python} f"{c14_years:,.0f}"` ± `{python} f"{c14_spread:,.0f}"` years of 365.25 days. A table for readers who date samples would give it in years, which is a different column with its own uncertainty, worked out before `concise_parts()`.
+- The rule for the power of ten gives the half-life of ^11^C in full, with a group separator in a four-digit number. The SI Brochure allows a four-digit number without the space, and `sep_mark=` would then need a set of rows of its own.
+- The stable isotopes have no half-life, so their parts are missing, and `sub_missing()` puts the word "stable" in the column of digits, `half_life_m`. The merge counts that text as a value, so the merged cell shows it.
 
 ## Summary
 
