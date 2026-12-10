@@ -345,6 +345,7 @@ GT(
 )
 ```
 
+The exponent is missing for a value written in full, and the digits are missing for an exact value. The table uses both gaps.
 
 ## Building the table
 
