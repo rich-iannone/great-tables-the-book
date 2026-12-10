@@ -377,6 +377,9 @@ The dummy variables are cast to floats, since they go into a matrix of floats. C
 
 ### Fitting a model
 
+A linear model predicts the outcome y from a matrix X, which has a column of ones for the constant and a column for each term. The coefficients b are the values that make the sum of the squared residuals, y − Xb, as small as possible, and `np.linalg.lstsq()` finds them.
+
+The standard errors come from the residuals. With n rows and k columns in X, the variance of the residuals is estimated as s² = Σe² / (n − k), and the covariance matrix of the coefficients as s²(XᵀX)⁻¹. The standard errors are the square roots of its diagonal. A coefficient divided by its standard error is a t statistic with n − k degrees of freedom, which gives a two-sided p-value. The 95% confidence interval is the coefficient plus or minus its standard error times the 97.5th percentile of the same t distribution. SciPy has the t distribution.
 
 ```{python}
 def ols(df, y, terms):
