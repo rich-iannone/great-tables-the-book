@@ -678,6 +678,7 @@ pct_of = dict(
 )
 ```
 
+A quarterly report often compares the latest quarter with the one before it, or with the same quarter a year earlier. The data only covers 2015, so this one puts the fourth quarter beside the third. The change columns are already in the data. `cols_unhide()` shows them, `cols_hide()` hides the other amounts, and `cols_move()` puts the third quarter after the fourth, since the latest period usually comes first (@sec-modifying-columns). `rm_spanners()` removes both spanners, and new ones go over the quarters and the change (@sec-table-components). The new columns get the same formats as the others, and the alignment is applied last:
 
 ```{python}
 compare = (
