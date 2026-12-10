@@ -361,6 +361,8 @@ assert rows.equals(top_rows)
 
 ### Ranks and change
 
+The three rank columns go first, with `cols_move_to_start()` (@sec-modifying-columns). `fmt_integer()` formats the ranks, and a second `fmt_integer()` with `pattern="={x}"` on the tied rows puts an equals sign before a shared rank (@sec-formatting-numbers). The later format is the one used for those rows. No two of the top `{python} TOP` have the same population in either year, so the pattern isn't used here, but it is in the table at the end of the chapter. A missing rank is shown as nothing (@sec-substitution-transformation).
+
 
 ```{python}
 UP, DOWN = "#0072b2", "#d55e00"
