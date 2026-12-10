@@ -394,6 +394,7 @@ def summarize(col):
 
 ### The tests
 
+Each characteristic gets the test that goes with its summary. A median is used because the values are skewed, so its test is a rank test, the Kruskal-Wallis test, which doesn't assume a shape for the values. A mean gets Welch's analysis of variance, which doesn't assume that the groups have the same variance. The counts get Pearson's chi-square test. All three work for two groups or more, and SciPy has them all:
 
 ```{python}
 from scipy import stats
