@@ -585,6 +585,38 @@ income
 ### The title and notes
 
 
+```{python}
+low, high = min(FOOD_COST.values()), max(FOOD_COST.values())
+cost_note = (
+    "The costs are assumptions: "
+    f"ingredients at {low:.0%} to {high:.0%} of the price, "
+    f"by type of pizza, boxes at ${BOX_COST:.2f}, "
+    f"wages of ${WAGES_PER_DAY:,} a day open, "
+    f"rent of ${RENT_PER_MONTH:,} and utilities of "
+    f"${UTILITIES_PER_MONTH:,} a month, "
+    f"card fees of {CARD_FEE:.1%} of revenue, "
+    f"marketing of ${MARKETING_PER_QUARTER:,} a quarter, "
+    f"${EQUIPMENT_COST:,} of equipment over "
+    f"{EQUIPMENT_YEARS} years, "
+    f"and income tax at {TAX_RATE:.0%}."
+)
+source_note = md(
+    "Source: the sales in the `pizzaplace` dataset."
+)
+
+income = (
+    income
+    .tab_header(
+        title="Pizza place income statement",
+        subtitle="2015, in dollars",
+    )
+    .tab_source_note(cost_note)
+    .tab_source_note(source_note)
+)
+
+income
+```
+
 ### Alignment
 
 
