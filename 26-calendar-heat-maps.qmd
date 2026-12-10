@@ -319,6 +319,46 @@ table
 ### The title and notes
 
 
+```{python}
+def day_list(dates):
+    nums = [str(d.day) for d in dates]
+    if len(nums) > 2:
+        nums = [", ".join(nums[:-1]) + ",", nums[-1]]
+    return f"{' and '.join(nums)} {dates[0]:%B}"
+
+
+def on_day(row):
+    date = row["date"]
+    return f"${row['sales']:,.0f} on {date.day} {date:%B}"
+
+
+slowest = daily.sort("sales").row(0, named=True)
+busiest = daily.sort("sales").row(-1, named=True)
+scale_note = (
+    f"The colors run from the slowest day of 2015, "
+    f"{on_day(slowest)}, to the busiest, {on_day(busiest)}."
+)
+
+oct_closed = [d for d in closed if d.month == 10]
+
+table = (
+    table
+    .tab_header(
+        title="October 2015",
+        subtitle="Daily sales at the pizza place, in dollars",
+    )
+    .tab_source_note(
+        f"No sales were recorded on {day_list(oct_closed)}, "
+        "so the shop is shown as closed."
+    )
+    .tab_source_note(scale_note)
+    .tab_source_note(md("Source: the `pizzaplace` dataset."))
+)
+
+table
+```
+
+
 ## Variants
 
 ### The whole year
