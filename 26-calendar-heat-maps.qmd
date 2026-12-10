@@ -262,6 +262,7 @@ GT(october.select("week", "sales_Mon", "day_Mon", "sales_Thu"))
 assert october.equals(oct_rows)
 ```
 
+A cell for a day of another month, like the Monday of the first week, has no day and no sales. A closed day, like the Monday of the second week, has a day and no sales. The table treats the two differently, and the day column is what tells them apart.
 
 ## Building the table
 
