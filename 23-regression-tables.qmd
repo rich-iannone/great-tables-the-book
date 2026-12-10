@@ -554,6 +554,8 @@ rows = (
 
 ### Numbers
 
+The labels go in the stub, and the two groups become row groups. Every number has two decimal places, apart from the fit statistics: the number of observations is an integer, and the R² values get three decimal places, which is usual for them. The standard errors are put in parentheses with the `pattern=` of `fmt_number()` (@sec-formatting-numbers). The `term` and `stat` columns, and the bounds, are hidden.
+
 ```{python}
 estimates = pl.col("stat") == "estimate"
 errors = pl.col("stat") == "se"
