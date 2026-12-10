@@ -663,6 +663,9 @@ regression
 
 ### Confidence intervals
 
+Many medical journals ask for 95% confidence intervals in place of standard errors. The bounds are already in the data, in the hidden `low_` and `high_` columns of the standard error rows. `cols_merge()` with `rows=` writes them into the value columns of those rows, in brackets. The merged text goes into the first column of the merge, here the value column, and the pattern leaves the standard error out. The section in `<<` and `>>` is dropped for a term that the model leaves out, whose bounds are missing (@sec-modifying-columns).
+
+An interval has two decimal marks, so there's no single mark to line the values up on. The columns are centered instead, which is usual for tables like this. The stars are merged into the estimates, since a column of stars beside a centered column would be far from some of the numbers. The intervals make the columns wider, so the horizontal padding is doubled to keep them apart (@sec-options-themes). Last, the first note is replaced. `rm_source_notes()` removes all of the notes, so they're added again in order:
 
 ```{python}
 ci_table = unaligned.fmt_number(
