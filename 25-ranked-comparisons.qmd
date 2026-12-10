@@ -220,6 +220,7 @@ Rankings of all kinds follow much the same conventions:
 - **The change has a direction that doesn't depend on color.** A rise of five places is a smaller rank number, so the change is the earlier rank less the later one, and a rise is positive. An arrow pointing up or down shows the direction, and the color repeats it. A dash means no change, and "new" means no earlier rank.
 - **The ranks are among all entries.** A country's rank is its place among all the countries, not among the rows in the table. The 20th country in a list of the top 20 is 20th in the world.
 - **The table says what's ranked, when, and out of how many.** "20th" means more out of 215 than out of 30.
+- **The cutoff can give more rows.** A top 20 with two countries tied for 20th has 21 rows, since there's no fair way to leave one of them out.
 - **The values are shown with the ranks.** The ranks give the order and the values give the sizes, and a reader needs both.
 
 ## Getting the data into shape
