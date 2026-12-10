@@ -4,3 +4,18 @@ jupyter: great-tables-book
 
 # A calendar heat map {#sec-calendar-heat-maps}
 
+```{python}
+#| echo: false
+import datetime
+import warnings
+
+import polars as pl
+
+from great_tables import GT, data, md, vals
+
+# See "Column widths in Quarto" in the chapter on columns
+warnings.filterwarnings(
+    "ignore", message=r"Rendering table with \.cols_width\(\)"
+)
+```
+
