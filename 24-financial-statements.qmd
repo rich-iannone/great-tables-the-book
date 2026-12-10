@@ -386,6 +386,39 @@ items = quarters.select(
 )
 ```
 
+```{python}
+expenses = [
+    "wages", "rent", "utilities",
+    "card_fees", "marketing", "depreciation",
+]
+
+lines = (
+    items.with_columns(
+        revenue=pl.sum_horizontal(types),
+        cost_of_sales=c("ingredients") + c("boxes"),
+        expenses=pl.sum_horizontal(expenses),
+    )
+    .with_columns(
+        gross_profit=c("revenue") + c("cost_of_sales")
+    )
+    .with_columns(
+        operating_income=c("gross_profit") + c("expenses")
+    )
+    .with_columns(
+        income_tax=(-TAX_RATE * c("operating_income"))
+        .round(0, mode="half_away_from_zero")
+    )
+    .with_columns(
+        net_income=c("operating_income") + c("income_tax")
+    )
+)
+
+results = lines.select(
+    "quarter", "revenue", cs.ends_with("_income")
+)
+GT(results).fmt_number(decimals=0)
+```
+
 
 ### The rows of the statement
 
