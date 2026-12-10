@@ -269,6 +269,7 @@ finished = (
 
 Most papers that fit a model show its results in a table. A table of regression results has a column for each model, a row for each term, and the estimated coefficients in the cells, with their standard errors under them. The models are usually fitted one after another, with terms added at each step, so that the reader can see how the estimates change.
 
+This chapter makes one from the `gtcars` dataset. Three linear models predict the highway fuel economy of each car, in miles per gallon, from its horsepower, its price, and the country it comes from. The models are fitted with NumPy, and the standard errors are worked out in the chapter, so that every number in the table has a visible source. A later section makes the same table from a model fitted with statsmodels.
 
 ## The table and who reads it
 
