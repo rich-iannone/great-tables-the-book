@@ -663,6 +663,7 @@ regression
 
 In the table so far, the estimates and the standard errors are right-aligned, so the closing parenthesis of each standard error pushes its decimal mark to the left of the estimate's. `cols_align_decimal()` lines the values up on their decimal marks, padding each one with figure spaces, which are as wide as a digit (@sec-modifying-columns). The integer number of observations is lined up as if it had a decimal mark.
 
+The stars are in columns of their own so that they don't take part in this. An asterisk is narrower than a figure space, so in a merged cell such as "−2.24\*\*\*", the padding would put the decimal marks of the estimates and the standard errors in different places. In their own left-aligned columns, the stars follow the numbers without moving them. The table without the alignment is kept as `unaligned`, for the next section:
 
 ```{python}
 unaligned = regression
