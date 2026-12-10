@@ -416,6 +416,8 @@ table
 
 ### Symbols, units, and the relative uncertainty
 
+`fmt_markdown()` turns the symbols into italics with upright subscripts, and `fmt_units()` sets the units from their notation (@sec-formatting-text). The fine-structure constant has no unit, so `sub_missing()` leaves its cell empty. The relative uncertainty has two significant figures in scientific notation, and the exact constants get the word "exact" in its place:
+
 ```{python}
 table = (
     table
