@@ -218,6 +218,8 @@ The `constants` dataset has `{python} data.pl.constants.height` constants from t
 
 ### Choosing the constants
 
+The table has the seven defining constants of the SI and six measured constants that many calculations use. A dictionary gives each name its symbol, written in Markdown with HTML subscripts, and its keys give the order of the rows. `pl.Enum()` sorts the rows in that order (@sec-preparing-data). An exact constant has no uncertainty, which puts it in the first group. The names in the dataset are in lowercase, so the first letter of each is made uppercase:
+
 ```{python}
 c = pl.col
 
