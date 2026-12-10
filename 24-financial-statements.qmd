@@ -298,6 +298,26 @@ quarter_name = {
 
 ### The assumed costs
 
+```{python}
+FOOD_COST = {
+    "classic": 0.30,
+    "chicken": 0.34,
+    "supreme": 0.33,
+    "veggie": 0.28,
+}
+BOX_COST = 0.60
+WAGES_PER_DAY = 800
+RENT_PER_MONTH = 5_500
+UTILITIES_PER_MONTH = 1_800
+CARD_FEE = 0.025
+MARKETING_PER_QUARTER = 2_500
+EQUIPMENT_COST = 90_000
+EQUIPMENT_YEARS = 10
+TAX_RATE = 0.25
+
+types = list(FOOD_COST)
+```
+
 
 ### The sales by quarter
 
