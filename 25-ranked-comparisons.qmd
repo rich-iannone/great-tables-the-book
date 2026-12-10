@@ -268,6 +268,9 @@ GT(
 )
 ```
 
+Greenland and the US Virgin Islands have the same population in 1960 and in 1962, so their ranks are shared in those years and not in the others.
+
+The ranks are cast to `Int64`, since `rank()` gives unsigned integers, which can't be negative. The change in rank is one rank less another, and for a country that fell, a subtraction of unsigned integers would wrap around to a number in the billions, not give a negative number. The `is_not_null()` keeps the missing ranks from counting as tied with each other.
 
 ### Ties
 
