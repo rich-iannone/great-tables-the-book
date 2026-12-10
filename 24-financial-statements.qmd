@@ -279,3 +279,38 @@ finished = (
 
 ### The assumed costs
 
+
+### The sales by quarter
+
+
+### The lines
+
+
+### The rows of the statement
+
+
+## Building the table
+
+### Numbers
+
+
+### Labels
+
+
+### Lines and emphasis
+
+
+### The title and notes
+
+
+### Alignment
+
+
+### An Excel file
+
+
+## Putting it all together
+
+
+Some details of this example:
+
