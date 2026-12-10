@@ -262,3 +262,6 @@ finished
 
 ### A Word document
 
+
+## Putting it all together
+
