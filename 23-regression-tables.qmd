@@ -590,6 +590,7 @@ regression
 
 ### Labels and lines
 
+The countries are indented under their header row (@sec-row-groups). The value columns are labeled with the model numbers, and the star columns get empty labels. A spanner over all of them names the outcome (@sec-table-components). The lines between the rows are removed with `tab_options()`, so that each standard error reads as part of the estimate above it (@sec-options-themes). The lines that remain set off the groups:
 
 ```{python}
 regression = (
