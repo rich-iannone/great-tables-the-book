@@ -582,6 +582,7 @@ income
 
 ### Lines and emphasis
 
+The lines between the rows are removed, so that the rules for the sums are the only lines in the body. With `{python} layout.height` rows and six columns of amounts, the table is long and wide, so the font is 14px and the rows have less padding (@sec-options-themes). Then `tab_style()` makes the headers and totals bold and adds the rules (@sec-styling). The rules are on the amounts only, not on the labels, as in a printed statement. A double border of 3px gives the double rule, since a double line needs room for two lines and a gap:
 
 ```{python}
 rule = style.borders(sides="top", color="black")
