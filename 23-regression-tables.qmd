@@ -702,6 +702,7 @@ for note in car_notes:
 ci_table
 ```
 
+`cols_merge()` hides every column of a merge but the first, so the star columns are hidden. That's right here, since the stars are only on the estimate rows. An interval says what a standard error says, in the units of the estimate, and it's easier to see from an interval whether an estimate could be zero: the interval for price in model (3) runs from below zero to above it. A table with many models may not fit a page with intervals.
 
 ### LaTeX
 
