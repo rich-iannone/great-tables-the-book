@@ -1,0 +1,6 @@
+---
+jupyter: great-tables-book
+---
+
+# A summary statistics table {#sec-summary-statistics}
+
