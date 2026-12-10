@@ -210,6 +210,12 @@ A ranking of countries by population is read by people with a general interest i
 
 ## The conventions
 
+Rankings of all kinds follow much the same conventions:
+
+- **The rank comes first.** The rows are in order of rank, and the rank is the first column, so the reader goes down the list and then across to the name.
+- **Ties share a rank.** Two entries with the same value get the same rank, and the rank after them is skipped. If two are tied for 9th, the next is 11th. Many rankings mark a shared rank with an equals sign, as "=9", and some with a T, as "T9".
+- **The earlier rank is shown.** A column for the earlier rank lets the reader check the change. Music charts put this week's and last week's positions side by side for this reason.
+- **The change has a direction that doesn't depend on color.** A rise of five places is a smaller rank number, so the change is the earlier rank less the later one, and a rise is positive. An arrow pointing up or down shows the direction, and the color repeats it. A dash means no change, and "new" means no earlier rank.
 
 ### Short names
 
