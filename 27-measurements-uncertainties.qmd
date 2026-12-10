@@ -501,6 +501,190 @@ c_exp = int(c_exp)
 
 ## Putting it all together
 
+```{python}
+def concise_parts(frame, value, uncert, sf=None):
+    u = pl.when(c(uncert) > 0).then(c(uncert))
+    power = c(value).abs().log10().floor().cast(pl.Int64)
+    if sf is None:
+        last = u.log10().floor().cast(pl.Int64)
+        figures = (power - last + 2).fill_null(power + 1)
+    else:
+        figures = c(sf)
+    shown = (
+        pl.when(power.is_between(-1, figures - 1))
+        .then(0)
+        .otherwise(power)
+    )
+    decimals = figures - 1 - power + shown
+    scale = pl.lit(10.0).pow(shown)
+    return frame.with_columns(
+        (c(value) / scale).alias(f"{value}_m"),
+        (u / scale * pl.lit(10.0).pow(decimals))
+        .round()
+        .cast(pl.Int64)
+        .alias(f"{value}_u"),
+        pl.when(shown != 0).then(shown).alias(f"{value}_e"),
+        decimals.alias(f"{value}_d"),
+        (u / c(value).abs()).alias(f"{value}_r"),
+    )
+
+
+def fmt_concise(table, frame, value):
+    m, u, e, d = (f"{value}_{part}" for part in "mued")
+    for n in frame[d].drop_nulls().unique():
+        table = table.fmt_number(
+            columns=m,
+            rows=c(d) == n,
+            decimals=n,
+            sep_mark=NNBSP,
+        )
+    return (
+        table
+        .fmt_integer(columns=u, pattern="({x})")
+        .fmt_integer(columns=e, pattern=" × 10<sup>{x}</sup>")
+        .text_transform(loc.body(columns=m), group_digits)
+        .cols_merge(
+            columns=[m, u, e], pattern="{0}<<{1}>><<{2}>>"
+        )
+        .cols_hide(d)
+        .tab_style(
+            style.text(whitespace="nowrap"), loc.body(columns=m)
+        )
+    )
+```
+
+```{python}
+#| echo: false
+same = parts.select(
+    mantissa="value_m",
+    digits="value_u",
+    exponent="value_e",
+    decimals="value_d",
+    rel="value_r",
+)
+assert same.equals(
+    rows.select(
+        "mantissa", "digits", "exponent", "decimals", "rel"
+    )
+)
+```
+
+```{python}
+ranked = (
+    concise_parts(measured, "value", "uncert", "sf_value")
+    .sort("value_r")
+    .with_columns(name=sentence_case("name"))
+)
+extremes = pl.concat([
+    ranked.head(5).with_columns(group=pl.lit("Most precise")),
+    ranked.tail(5).with_columns(group=pl.lit("Least precise")),
+])
+
+(
+    fmt_concise(
+        GT(
+            extremes.select(
+                "group",
+                "name",
+                cs.matches("^value_[mued]$"),
+                "units",
+                "value_r",
+            ),
+            rowname_col="name",
+            groupname_col="group",
+        ),
+        extremes,
+        "value",
+    )
+    .fmt_units(columns="units")
+    .sub_missing(columns="units", missing_text="")
+    .fmt_scientific(columns="value_r", n_sigfig=2)
+    .cols_label(
+        value_m="Value",
+        units="Unit",
+        value_r="Relative standard uncertainty",
+    )
+    .cols_align("left", columns="value_m")
+    .tab_header(
+        title="The most and least precise constants",
+        subtitle=f"Of the {measured.height} measured constants "
+        "of CODATA 2018",
+    )
+    .tab_source_note(
+        "The number in parentheses is the standard uncertainty "
+        "in the last digits of the value."
+    )
+    .tab_source_note(md("Source: the `constants` dataset."))
+)
+```
+
+```{python}
+#| echo: false
+best = ranked.row(0, named=True)
+worst = ranked.row(-1, named=True)
+```
+
+
+```{python}
+carbon = data.pl.nuclides.filter(c("element") == "C").select(
+    isotope=pl.lit("^{")
+    + (c("z") + c("n")).cast(pl.String)
+    + pl.lit("}C"),
+    mass=c("atomic_mass") / 1e6,
+    mass_uncert=c("atomic_mass_uncert") / 1e6,
+    half_life=c("half_life"),
+    half_life_uncert=c("half_life_uncert"),
+)
+carbon = concise_parts(carbon, "mass", "mass_uncert")
+carbon = concise_parts(carbon, "half_life", "half_life_uncert")
+
+carbon_table = GT(
+    carbon.select("isotope", cs.matches("_[mued]$")),
+    rowname_col="isotope",
+)
+carbon_table = fmt_concise(carbon_table, carbon, "mass")
+carbon_table = fmt_concise(carbon_table, carbon, "half_life")
+
+(
+    carbon_table
+    .fmt_chem(columns="isotope")
+    .sub_missing(columns="half_life_m", missing_text="stable")
+    .cols_label(
+        mass_m="Atomic mass ({{u}})",
+        half_life_m="Half-life ({{s}})",
+    )
+    .cols_align("left", columns=["mass_m", "half_life_m"])
+    .tab_footnote(
+        "The unified atomic mass unit is defined as one "
+        "twelfth of the mass of carbon-12, so this mass is "
+        "exact.",
+        locations=loc.body(
+            columns="mass_m", rows=c("mass_u").is_null()
+        ),
+        placement="right",
+    )
+    .tab_header(
+        title="The isotopes of carbon",
+        subtitle="Atomic masses and half-lives",
+    )
+    .tab_source_note(
+        "The number in parentheses is the standard uncertainty "
+        "in the last digits of the value."
+    )
+    .tab_source_note(md("Source: the `nuclides` dataset."))
+)
+```
+
+```{python}
+#| echo: false
+lives = carbon.drop_nulls("half_life").sort("half_life")
+shortest = lives["isotope"][0].strip("^{}C")
+longest = lives["isotope"][-1].strip("^{}C")
+c14 = lives.row(-1, named=True)
+JULIAN_YEAR = 365.25 * 24 * 3600
+c14_years = c14["half_life"] / JULIAN_YEAR
+c14_spread = c14["half_life_uncert"] / JULIAN_YEAR
+```
 
 Some details of this example:
 
