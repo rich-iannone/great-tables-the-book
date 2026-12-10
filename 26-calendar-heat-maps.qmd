@@ -194,6 +194,26 @@ daily = (
 
 ### Every day of the year
 
+```{python}
+year = pl.DataFrame({
+    "date": pl.date_range(
+        datetime.date(2015, 1, 1),
+        datetime.date(2015, 12, 31),
+        eager=True,
+    )
+})
+
+days = year.join(daily, on="date", how="left").with_columns(
+    day=c("date").dt.day(),
+    weekday=c("date").dt.strftime("%a"),
+    week=c("date").dt.truncate("1w"),
+)
+
+closed = days.filter(c("sales").is_null())["date"].to_list()
+
+GT(days.filter(c("sales").is_null()))
+```
+
 
 ### A place for each day
 
