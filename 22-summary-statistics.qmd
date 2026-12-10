@@ -507,6 +507,24 @@ table_1
 ### Footnotes for the tests
 
 
+```{python}
+footnotes = {
+    "Kruskal-Wallis test.": medians,
+    "Welch's analysis of variance.": means,
+    "Pearson's chi-square test.": headers,
+}
+for text, rows in footnotes.items():
+    table_1 = table_1.tab_footnote(
+        text,
+        locations=loc.body(columns="p", rows=rows),
+        placement="right",
+    )
+
+table_1 = table_1.opt_footnote_marks("letters")
+
+table_1
+```
+
 ### The title and source notes
 
 The title says what the table shows, with the number of people taken from the data. The first source note gives the date that the ages are worked out on. `vals.fmt_date()` writes it from `as_of` (@sec-formatting-dates-text), so the note and the ages can't disagree:
