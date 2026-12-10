@@ -685,3 +685,8 @@ Some details of this example:
 
 ## Summary
 
+This chapter made a calendar of the pizza place's daily sales in October 2015, with the days it was closed:
+
+- **Readers.** They read it for the rhythm of the week, the days that stand out, and single dates. The colors show the pattern and the numbers give the values.
+- **Conventions.** The weeks are rows and the weekdays columns, each day has its number, and every month is on the same scale. A sequential palette goes from light to dark, a day without a value has no color, and a note gives the range of the scale.
+- **Data.** A group-by gives the sales of each day, and a left join onto every date of the year finds the days without sales. `dt.day()`, `dt.strftime("%a")`, and `dt.truncate("1w")` give each day its number, its column, and its row, and `pivot()` with two `values=` makes the grid.
