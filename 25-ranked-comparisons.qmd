@@ -213,6 +213,24 @@ germany = row_of["Germany"]
 ### Short names
 
 
+```{python}
+c = pl.col
+FIRST, LAST, TOP = 1975, 2025, 20
+
+SHORT = {
+    "Congo (Democratic Republic)": "DR Congo",
+    "Iran (Islamic Republic)": "Iran",
+    "Russian Federation": "Russia",
+}
+
+pops = data.pl.countrypops.select(
+    c("country_name").replace(SHORT).alias("country"),
+    c("country_code_2").alias("code"),
+    "year",
+    "population",
+)
+```
+
 ### The ranks in each year
 
 
