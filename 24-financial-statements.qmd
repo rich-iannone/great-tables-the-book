@@ -321,6 +321,22 @@ types = list(FOOD_COST)
 
 ### The sales by quarter
 
+```{python}
+#| echo: false
+open_days = set(
+    data.pl.pizzaplace["date"].str.to_date().unique().to_list()
+)
+closed = [
+    d for d in (
+        datetime.date(2015, 1, 1) + datetime.timedelta(days=i)
+        for i in range(365)
+    )
+    if d not in open_days
+]
+closed_q4 = [d for d in closed if d.month >= 10]
+mondays = [d for d in closed_q4 if d.weekday() == 0]
+```
+
 
 ### The lines
 
