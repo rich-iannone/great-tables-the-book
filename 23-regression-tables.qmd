@@ -461,6 +461,8 @@ All three models were fitted on the same `{python} fit_of["1"]["n"]` cars. When 
 p_price = coef[("2", "price")]["p"]
 ```
 
+The stars come from the p-values, with an expression that gives an empty string for p-values of 0.05 and more. The price term in model (2) has a p-value of `{python} f"{p_price:.3f}"`, so it gets no star:
+
 ```{python}
 def stars(p):
     return (
