@@ -526,6 +526,9 @@ in_focus = c("country") == focus
 
 ## Putting it all together
 
+The steps above work as two functions, for any ranking of a value over the years. `rank_rows()` takes a long frame with a row for each entry and year, the names of the name and value columns, and the two years. It gives a row for each entry in the later year, with the ranks, the change, the growth, and the trend. `rank_table()` formats the ranks, the change, the growth, and the trend, and puts in the flags if there's a column of codes. The parts that depend on what's ranked, such as the unit of the values, the spanner over them, and the title, are left to the caller. `rank_table()` uses `movement()` from above.
+
+Here they make two more tables. The first is the full list of countries, as an interactive table. A ranking of 20 countries makes one point, and its order is the point, so it's better static (@sec-interactive-tables). A list of `{python} everyone.height` countries is one that readers search for their own country or sort by the change, which suits an interactive table. The trend is dropped, which keeps the page small, and the populations are whole numbers, since the smallest countries would be 0.0 million:
 
 ```{python}
 def rank_rows(frame, name, value, first, last, every=5):
@@ -648,6 +651,8 @@ new = countries.filter(c("move").is_null())["country"].to_list()
 #| echo: false
 assert countries.equals(everyone)
 ```
+
+The second ranks the municipalities of one census division of Ontario, Timiskaming, from the `towny` dataset. A ranking within a region is one that a local reader might see in a local paper. `towny` has a column for the population at each census, from 1996 to 2021, so `unpivot()` turns these into a row for each municipality and census, with the year taken from the end of the column name (@sec-preparing-data). The censuses are five years apart, so every census is in the trend. There are no codes, so there are no flags, and the populations are whole numbers:
 
 ```{python}
 timiskaming = (
