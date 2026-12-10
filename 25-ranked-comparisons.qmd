@@ -468,6 +468,29 @@ table
 ### One country in focus
 
 
+```{python}
+focus = "Nigeria"
+nigeria = rows.filter(c("country") == focus).row(0, named=True)
+in_focus = c("country") == focus
+
+(
+    table
+    .tab_header(
+        title=f"{focus} has risen {nigeria['move']} places "
+        f"since {FIRST}",
+        subtitle=f"The {TOP} most populous countries in "
+        f"{LAST}, with their ranks in {FIRST}",
+    )
+    .tab_style(
+        [
+            style.fill("#fff3d6"),
+            style.text(color="#333333", weight="bold"),
+        ],
+        loc.body(rows=in_focus),
+    )
+)
+```
+
 ### A narrower table
 
 
