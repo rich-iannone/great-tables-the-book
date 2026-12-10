@@ -1,0 +1,6 @@
+---
+jupyter: great-tables-book
+---
+
+# A financial statement {#sec-financial-statements}
+
