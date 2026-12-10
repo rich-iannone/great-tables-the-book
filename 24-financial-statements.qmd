@@ -298,6 +298,14 @@ An owner, a lender, or an investor reads an income statement from the top down. 
 
 ## The conventions
 
+Income statements in annual reports follow much the same conventions everywhere:
+
+- **Parentheses for negatives.** A cost or a loss is in parentheses, as (7,472), rather than having a minus sign, which is easy to miss in a column of numbers. This is the accounting format.
+- **Whole dollars.** Amounts are rounded to the dollar, or to thousands or millions for a large company, and the heading says which. Cents would add digits that no reader uses.
+- **Dollar signs on the first and last amounts.** A dollar sign goes on the first amount of each column and on the final total, not on every line.
+- **Indented line items.** The items under a heading are indented, and the subtotals and totals are not.
+- **Rules for sums.** A single rule above an amount means that the amounts above it are added up. A double rule below the last amount marks the final total.
+- **Bold for the main totals.** Gross profit, operating income, and net income are in bold, so that they stand out from the lines that make them.
 
 ## Getting the data into shape
 
