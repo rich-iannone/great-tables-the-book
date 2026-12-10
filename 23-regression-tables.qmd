@@ -763,6 +763,7 @@ statsmodels isn't one of the packages used to build this book, so the code above
 
 ## Putting it all together
 
+A regression table is usually made many times, as the models change and as the data does. The steps above work as two functions. `regression_rows()` fits the models and makes the rows of the table, and `regression_table()` makes the table from them, with standard errors or confidence intervals. They use `ols()` and `stars()` from earlier. Here they make the table for city mileage, with the same models and labels:
 
 ```{python}
 def regression_rows(df, y, models, labels):
