@@ -510,6 +510,8 @@ The column names, the `stat` column, and the cells shown as `None` are dealt wit
 
 ### Labels and alignment
 
+The column labels give the size of each group on a second line. The sizes come from `value_counts()` of the stacked data, which counts the Overall rows too. The group columns are centered. Their cells mix formats, such as "162.6 (5.4)" and "35 (62%)", so no alignment would line their digits up, and centering puts each value under its label. The empty cells, in the header rows and in the p-values of the levels, are shown as nothing rather than as a dash, since no value is missing there:
+
 ```{python}
 sizes = stacked["gender"].value_counts()
 group_labels = {
@@ -530,6 +532,7 @@ table_1
 
 ### Footnotes for the tests
 
+Each test is named in a footnote on the p-values it gave. The marks are letters, since a number next to a p-value reads as an exponent. They're placed to the right of every value. With the default placement, a mark goes to the left of a number and to the right of text like "<0.001", so the marks in one column would be on different sides (@sec-source-notes):
 
 ```{python}
 footnotes = {
@@ -576,8 +579,15 @@ table_1
 
 ### Without p-values
 
+A table for a randomized trial leaves out the p-values. `cols_hide()` hides the column, and the footnotes on its cells go with it (@sec-modifying-columns):
+
+```{python}
+table_1.cols_hide("p")
+```
 
 ### A Word document
+
+Papers are often written in Word, and `gtsave()` writes a `.docx` file with a Word table in it (@sec-output-formats). Two things change for it. By default, each column of the Word table is 1.5 inches wide, so the five columns need 7.5 inches, which is wider than a page of Letter or A4 paper with 1-inch margins. Widths in percent fit the table to 6 inches, with the most room for the labels (@sec-modifying-columns). And the Word file doesn't keep the indentation of `tab_stub_indent()`, so the levels would look like characteristics. Four non-breaking spaces at the start of their labels indent them instead, added with `text_transform()` (@sec-substitution-transformation):
 
 ```{python}
 #| output: false
@@ -609,7 +619,11 @@ assert '<w:tblW w:w="864' in document
 assert f"{nbsp * 4}Europe" in document
 ```
 
+The title is a bold paragraph above the table, and the footnotes and source notes are paragraphs below it. The row of column labels repeats at the top of each page if the table runs onto a second one. The line breaks in the labels are kept, and the footnote marks are superscript. Word's table style gives every cell a border, which a journal may want replaced by rules above and below the column labels and at the end of the table. The Word file doesn't keep font sizes set with `tab_options()` either, so the table is in the document's font size.
+
 ## Putting it all together
+
+A table like this is usually made more than once: for each grouping, for each part of the data, and again when the data changes. The steps above work as two functions. `summary_rows()` makes the rows for any data, grouping column, and dictionary of characteristics, and `table_one()` makes the table from them. They use the `statistics`, `tests`, and `stat_names` dictionaries from earlier. Here they make the table with the people grouped by age, under 40 and 40 and over, and with gender as one of the characteristics:
 
 ```{python}
 def summary_rows(df, by, variables):
@@ -785,6 +799,24 @@ women_old = women["y_40 and over"][0]
 
 Some details of this example:
 
+- The groups come from the grouping column, sorted. `age_group` is an `Enum`, which sorts in the order of its categories, so "Under 40" comes before "40 and over" (@sec-preparing-data). The column labels and the Overall column are made from the data too, so the function doesn't need a list of groups.
+- Gender by age group is a 2 × 2 table of counts, and for those `chi2_contingency()` uses Yates' continuity correction unless it's given `correction=False`. Without the correction, the test is the Pearson's chi-square test that the footnote names.
+- With two groups, Welch's analysis of variance gives the same p-value as Welch's t-test, and the Kruskal-Wallis test gives the same p-value as the Mann-Whitney U test without its continuity correction. So the footnotes are right for two groups, though some readers will expect the names of the two-group tests.
+- The median merge is only made when the summary has a median, since otherwise there are no `z` columns, and `cols_merge()` raises an error for a column that isn't there. `fill_null(0)` in `summarize()` gives a level that a group doesn't have a count of zero, which the chi-square test needs.
+- The weights differ between the age groups (p = `{python} f"{weight_p:.3f}"`), and so does the mix of women and men: `{python} f"{women_young:.0%}"` of the people under 40 are women, against `{python} f"{women_old:.0%}"` of the people 40 and over. A table like this describes the groups. It doesn't say why they differ.
+- @sec-house-style turns functions like these into a set that many tables share.
 
 ## Summary
 
+This chapter made a summary statistics table, the "Table 1" of many papers:
+
+- **Readers.** They compare the groups along each row and look up single values, so the groups are columns, with an Overall column and each group's size in its label.
+- **Conventions.** Symmetric values are given as mean (SD), skewed values as median [Q1, Q3], and categories as n (%), with the statistic named in the row label. Continuous values have one decimal place, percentages of small groups are whole numbers, and p-values have three decimal places. Trials leave out the p-values.
+- **Data.** Ages are worked out at a fixed date, and categories with small counts are combined. Stacking the data on a copy of itself labeled "Overall" gives every column from one `group_by()`.
+- **Statistics.** The skewness of each characteristic decides between the mean and the median. The parts of every cell are computed as `x`, `y`, and `z`, and a `stat` column says what each row is.
+- **Tests.** Each statistic gets a matching test from SciPy: Kruskal-Wallis for medians, Welch's analysis of variance for means, and Pearson's chi-square for counts.
+- **Building the table.** The levels are indented two steps under a header row that holds the p-value. `cols_merge()` and `cols_merge_n_pct()` with `rows=` write each cell, the group columns are centered, and footnotes with letters name the tests.
+- **Variants.** `cols_hide("p")` removes the p-values with their footnotes. A Word file needs widths in percent, and non-breaking spaces in place of the indentation.
+- **A function.** `summary_rows()` and `table_one()` make the table for any grouping column and set of characteristics.
+
+@sec-regression-tables makes another table that papers depend on, a table of regression results with a column for each model.
