@@ -422,6 +422,80 @@ GT(results).fmt_number(decimals=0)
 
 ### The rows of the statement
 
+```{python}
+layout = pl.DataFrame(
+    [
+        ("revenue_head", "Revenue", "header"),
+        ("classic", "Classic", "item"),
+        ("chicken", "Chicken", "item"),
+        ("supreme", "Supreme", "item"),
+        ("veggie", "Veggie", "item"),
+        ("revenue", "Total revenue", "subtotal"),
+        ("cost_head", "Cost of sales", "header"),
+        ("ingredients", "Ingredients", "item"),
+        ("boxes", "Boxes", "item"),
+        ("cost_of_sales", "Total cost of sales", "subtotal"),
+        ("gross_profit", "Gross profit", "total"),
+        ("expense_head", "Operating expenses", "header"),
+        ("wages", "Wages", "item"),
+        ("rent", "Rent", "item"),
+        ("utilities", "Utilities", "item"),
+        ("card_fees", "Card fees", "item"),
+        ("marketing", "Marketing", "item"),
+        ("depreciation", "Depreciation", "item"),
+        ("expenses", "Total operating expenses", "subtotal"),
+        ("operating_income", "Operating income", "total"),
+        ("income_tax", "Income tax", "line"),
+        ("net_income", "Net income", "grand"),
+    ],
+    schema=["line", "label", "kind"],
+    orient="row",
+)
+```
+
+```{python}
+by_line = (
+    lines.unpivot(index="quarter", variable_name="line")
+    .pivot(on="quarter", index="line", values="value")
+)
+quarter_cols = ["q1", "q2", "q3", "q4"]
+total_revenue = lines["revenue"].sum()
+
+statement = (
+    layout.join(
+        by_line, on="line", how="left", maintain_order="left"
+    )
+    .with_columns(
+        year=sum(c(q) for q in quarter_cols),
+        change=c("q4") - c("q3"),
+        change_pct=(c("q4") - c("q3")) / c("q3").abs(),
+    )
+    .with_columns(share=c("year") / total_revenue)
+)
+
+(
+    GT(statement.head(8).select("line", "q1", "year", "share"))
+    .fmt_number(columns=["q1", "year"], decimals=0)
+    .fmt_number(columns="share", decimals=3)
+)
+```
+
+```{python}
+#| echo: false
+assert statement.equals(income_rows)
+```
+
+
+```{python}
+year = dict(statement.select("line", "year").iter_rows())
+assert year["revenue"] == sum(year[t] for t in types)
+assert year["net_income"] == (
+    year["revenue"]
+    + year["cost_of_sales"]
+    + year["expenses"]
+    + year["income_tax"]
+)
+```
 
 ## Building the table
 
