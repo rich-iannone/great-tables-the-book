@@ -770,6 +770,7 @@ def sm_ols(df, y, terms):
 
 statsmodels isn't one of the packages used to build this book, so the code above isn't run here. With statsmodels 0.15.0, `sm_ols()` gives the same estimates, standard errors, and fit statistics as `ols()` for all three models, to within 10⁻¹³. `sm.add_constant()` names the constant `const` and puts it first, which is why the terms are named in the frame rather than taken from the model. Used in place of `ols()` in the loop over the models, `sm_ols()` gives the same table.
 
+A model fitted with a formula, such as `"mpg_h ~ hp + price + C(country)"`, names its terms after the formula, as in `Intercept` and `C(country)[T.Italy]`. Those names would be the keys of the label dictionary.
 
 ## Putting it all together
 
