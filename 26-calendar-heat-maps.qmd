@@ -515,6 +515,134 @@ warmer = (by_day["afternoon"] > by_day["morning"]).sum()
 ## Putting it all together
 
 
+```{python}
+def calendar_rows(frame, value, start, end):
+    every = pl.DataFrame(
+        {"date": pl.date_range(start, end, eager=True)}
+    )
+    return (
+        every.join(frame, on="date", how="left")
+        .with_columns(
+            day=c("date").dt.day(),
+            weekday=c("date").dt.strftime("%a"),
+            week=c("date").dt.truncate("1w"),
+        )
+        .pivot(
+            on="weekday", index="week", values=[value, "day"]
+        )
+        .select(
+            "week",
+            *[f"{value}_{d}" for d in DAYS],
+            *[f"day_{d}" for d in DAYS],
+        )
+    )
+
+
+def calendar_table(
+    rows, value, domain, palette, decimals=0, missing="Closed"
+):
+    cells = [f"{value}_{d}" for d in DAYS]
+    nums = [f"day_{d}" for d in DAYS]
+    table = (
+        GT(rows)
+        .cols_hide("week")
+        .fmt_number(columns=cells, decimals=decimals)
+        .fmt_integer(columns=nums, pattern="<small>{x}</small>")
+    )
+    for cell, num in zip(cells, nums):
+        table = (
+            table
+            .data_color(
+                columns=cell,
+                rows=c(cell).is_not_null(),
+                palette=palette,
+                domain=domain,
+            )
+            .sub_missing(
+                columns=cell,
+                rows=c(num).is_not_null(),
+                missing_text=missing,
+            )
+            .cols_merge(
+                columns=[cell, num], pattern="<<{1}<br>{0}>>"
+            )
+        )
+    return (
+        table
+        .cols_label(cases=dict(zip(cells, DAYS)))
+        .cols_width({cell: "72px" for cell in cells})
+        .cols_align("center")
+    )
+```
+
+```{python}
+december = calendar_rows(
+    daily,
+    "sales",
+    datetime.date(2015, 12, 1),
+    datetime.date(2015, 12, 31),
+)
+dec_closed = [d for d in closed if d.month == 12]
+
+(
+    calendar_table(december, "sales", DOMAIN, "YlOrBr")
+    .tab_header(
+        title="December 2015",
+        subtitle="Daily sales at the pizza place, in dollars",
+    )
+    .tab_source_note(
+        f"No sales were recorded on {day_list(dec_closed)}, "
+        "so the shop is shown as closed."
+    )
+    .tab_source_note(scale_note)
+    .tab_source_note(md("Source: the `pizzaplace` dataset."))
+)
+```
+
+```{python}
+#| echo: false
+dec_days = daily.filter(c("date").dt.month() == 12)
+dec_slow = dec_days.sort("sales").head(5)["date"].sort()
+dec_best = dec_days.sort("sales").row(-1, named=True)
+```
+
+
+```{python}
+highs = (
+    data.pl.gibraltar
+    .group_by(date=c("date").str.to_date())
+    .agg(high=c("temp").max())
+)
+
+may = calendar_rows(
+    highs,
+    "high",
+    datetime.date(2023, 5, 1),
+    datetime.date(2023, 5, 31),
+)
+
+(
+    calendar_table(may, "high", TEMPS, "YlOrRd", decimals=1)
+    .tab_header(
+        title="Daily high temperatures at Gibraltar Airport",
+        subtitle="May 2023, in °C",
+    )
+    .tab_source_note(
+        f"The colors run from {TEMPS[0]:.1f} °C "
+        f"to {TEMPS[1]:.1f} °C, as in the hourly table."
+    )
+    .tab_source_note(md("Source: the `gibraltar` dataset."))
+)
+```
+
+```{python}
+#| echo: false
+low_high = highs["high"].min()
+cool = (
+    highs.filter(c("high") == low_high)["date"].sort().to_list()
+)
+```
+
 Some details of this example:
 
 
