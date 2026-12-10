@@ -572,6 +572,8 @@ assert same.equals(
 )
 ```
 
+The first table they make has the most and the least precisely known constants of the whole dataset. The measured constants are sorted by their relative uncertainties, and the first five and the last five are put in two groups:
+
 ```{python}
 ranked = (
     concise_parts(measured, "value", "uncert", "sf_value")
