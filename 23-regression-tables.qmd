@@ -322,6 +322,7 @@ no_mileage = data.pl.gtcars.filter(pl.col("mpg_h").is_null())
 GT(no_mileage.select("mfr", "model", "year", "mpg_c", "mpg_h"))
 ```
 
+A least squares fit can't use a row without an outcome. NumPy would give `nan` for every coefficient, so the row is dropped before the models are fitted. The table then says so in a note, and the number of observations shows that the models were fitted on `{python} cars.height` cars.
 
 ### The terms
 
