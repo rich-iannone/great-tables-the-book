@@ -300,6 +300,20 @@ skew_of = {
 }
 ```
 
+```{python}
+variables = {
+    "age": ("Age (years)", "median"),
+    "height": ("Height (cm)", "mean"),
+    "weight": ("Weight (kg)", "median"),
+    "region": ("Region", "n"),
+}
+
+stat_names = {
+    "mean": "mean (SD)",
+    "median": "median [Q1, Q3]",
+    "n": "n (%)",
+}
+```
 
 ### One summary for each column
 
