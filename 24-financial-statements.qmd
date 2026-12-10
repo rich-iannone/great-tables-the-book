@@ -317,6 +317,8 @@ The table is made from a frame with a row for each line of the statement, in ord
 
 ### The assumed costs
 
+The dataset has prices but no costs. The costs below are guesses at what a small pizza shop might pay. Each one is a named constant, so the code makes it clear which numbers are assumptions, and a rate can be changed in one place:
+
 ```{python}
 FOOD_COST = {
     "classic": 0.30,
