@@ -323,6 +323,7 @@ The sort comes before the group-by, so each list is in order of year.
 
 ### The rows
 
+The ranks of `{python} LAST` and `{python} FIRST` are taken from `ranked` and joined by country. A left join keeps a country that has no row for `{python} FIRST`, with a missing rank. The change is the earlier rank less the later one, and the growth comes from the two populations. The earlier population is dropped once the growth is made, and the trend is joined on:
 
 ```{python}
 now = ranked.filter(c("year") == LAST).drop("year")
