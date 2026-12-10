@@ -449,6 +449,7 @@ results = lines.select(
 GT(results).fmt_number(decimals=0)
 ```
 
+A quarter with an operating loss would get a negative tax, a credit, which is a simplification of how tax works.
 
 ### The rows of the statement
 
