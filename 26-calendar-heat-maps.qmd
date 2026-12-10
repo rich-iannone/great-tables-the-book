@@ -145,3 +145,55 @@ finished = (
 )
 ```
 
+
+## The table and who reads it
+
+
+## The conventions
+
+
+## Getting the data into shape
+
+
+### Sales by day
+
+
+### Every day of the year
+
+
+### A place for each day
+
+
+### One row for each week
+
+
+## Building the table
+
+### The values and their colors
+
+
+### The day numbers and the closed days
+
+
+### Labels and widths
+
+
+### The title and notes
+
+
+## Variants
+
+### The whole year
+
+
+### Days by hours
+
+
+## Putting it all together
+
+
+Some details of this example:
+
+
+## Summary
+
