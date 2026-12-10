@@ -982,3 +982,6 @@ This chapter made a table of regression results, with a column for each model:
 - **Fitting.** `np.linalg.lstsq()` gives the coefficients, and the standard errors, p-values, and confidence intervals come from the residuals and the t distribution.
 - **Rows.** Every number is put in one long frame with a `stat` column, and `pivot()` gives each model its columns. A dictionary of labels sets the order of the rows, and a header row goes above the categories.
 - **Building the table.** `fmt_number()` with `pattern=` puts the standard errors in parentheses. The stars are in columns of their own, so that `cols_align_decimal()` lines up the numbers. The lines between the rows go, and the notes are source notes.
+- **Variants.** `cols_merge()` with `rows=` puts confidence intervals in place of the standard errors, in centered columns with the stars merged in. `as_latex()` gives the table for a LaTeX paper, and a statsmodels model gives the same rows through a small function.
+- **Functions.** `regression_rows()` and `regression_table()` make the table for any outcome and set of models.
+
