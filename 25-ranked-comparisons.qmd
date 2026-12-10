@@ -714,6 +714,14 @@ second_place = places.row(1, named=True)
 
 Some details of this example:
 
+- The finished table at the start of the chapter is `rank_table()` with the top `{python} TOP` rows of `rank_rows()`, the populations in millions, and the spanner, labels, title, and notes of the step-by-step table. An `assert` checks that `rank_rows()` gives the same rows as the steps.
+- `rank_rows()` ranks the entries of the frame it's given. Timiskaming is filtered before the call, so the ranks are within the census division. Filtered after, they'd be ranks among all of Ontario's municipalities.
+- `{python} shared_names[0]` and `{python} shared_names[1]` both had `{python} f"{shared['population'][0]:,}"` people in 2021, so both are `{python} f"={shared['rank'][0]}"`, and the next municipality is `{python} shared['rank'][0] + 2`th. Their changes come from their ranks in 1996, when they weren't tied.
+- `{python} first_place["name"]` is first, but it's marked as new. Its trend starts at its first count, since a missing value leaves a gap in a nanoplot (@sec-nanoplots).
+- A rank depends on which entries are ranked. `{python} first_place["name"]` wasn't ranked in 1996, so every municipality below it is one place lower in 2021 for that reason alone. `{python} second_place["name"]` was first in 1996 and is second now, and it's still the largest of the municipalities ranked in both years. A table could instead compute the change among only the entries ranked in both years. Which is right depends on whether a new entry should count as passing the others.
+- `rank_table()` adds the trend only if the rows have a `trend` column, so the full list of countries leaves it out by dropping the column.
+- The interactive table sorts by the values in the data, not by the text of the cells, so a sort by the change puts the largest rises at one end and the largest falls at the other, and a sort by the population puts 900,000 before 2,000,000, which a sort of the text wouldn't (@sec-interactive-tables). The search finds a country by its name.
+- @sec-house-style turns functions like these into a set that many tables share.
 
 ## Summary
 
