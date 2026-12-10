@@ -498,6 +498,7 @@ c_mant, c_exp = f"{c_rounded:.3e}".split("e")
 c_exp = int(c_exp)
 ```
 
+With four figures, every value gets a power of ten, even the speed of light, which is `{python} f"{c_rounded:,.0f}"` m/s exactly and `{python} c_mant` × 10^`{python} c_exp`^ m/s here.
 
 ## Putting it all together
 
