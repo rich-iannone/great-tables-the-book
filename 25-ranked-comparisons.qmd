@@ -308,6 +308,38 @@ The sort comes before the group-by, so each list is in order of year.
 ### The rows
 
 
+```{python}
+now = ranked.filter(c("year") == LAST).drop("year")
+then = ranked.filter(c("year") == FIRST).select(
+    "country",
+    rank_then="rank",
+    tied_then="tied",
+    value_then="population",
+)
+
+everyone = (
+    now.join(then, on="country", how="left")
+    .with_columns(
+        move=c("rank_then") - c("rank"),
+        growth=c("population") / c("value_then") - 1,
+    )
+    .drop("value_then")
+    .join(trend, on="country", how="left")
+    .sort("rank")
+)
+
+rows = everyone.filter(c("rank") <= TOP)
+
+GT(rows.drop("trend").head(5))
+```
+
+```{python}
+#| echo: false
+assert everyone.equals(all_rows)
+assert rows.equals(top_rows)
+```
+
+
 ## Building the table
 
 ### Ranks and change
