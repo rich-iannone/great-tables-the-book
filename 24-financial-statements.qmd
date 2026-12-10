@@ -4,3 +4,24 @@ jupyter: great-tables-book
 
 # A financial statement {#sec-financial-statements}
 
+```{python}
+#| echo: false
+import datetime
+import os
+import tempfile
+import warnings
+import zipfile
+
+import polars as pl
+import polars.selectors as cs
+
+from great_tables import GT, data, loc, md, style
+
+os.chdir(tempfile.mkdtemp())
+
+# See "Column widths in Quarto" in the chapter on columns
+warnings.filterwarnings(
+    "ignore", message=r"Rendering table with \.cols_width\(\)"
+)
+```
+
