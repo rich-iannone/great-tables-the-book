@@ -509,6 +509,8 @@ labels = {
 }
 ```
 
+The header row is added, and the rows are sorted by the position of their term in the dictionary, then by `stat`, which puts each estimate above its standard error. A standard error row has an empty label, so the term is named once. The rows go into two groups, the coefficients and the fit statistics. Last, the columns are put in the order they'll have in the table, with each model's stars after its values:
+
 ```{python}
 headers = pl.DataFrame(
     {"term": ["country"], "stat": ["header"]}
