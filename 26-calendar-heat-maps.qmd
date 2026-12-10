@@ -722,3 +722,4 @@ This chapter made a calendar of the pizza place's daily sales in October 2015, w
 - **Variants.** The whole year is the same pivot without the filter, with the Monday of each week in the stub and a row of weekday means. The days by hours of the Gibraltar weather are a grid of the same kind.
 - **Functions.** `calendar_rows()` and `calendar_table()` make a calendar for December and one for the daily high temperatures at Gibraltar, on the scale of the hourly table.
 
+@sec-measurements makes tables of measured values with their uncertainties, from the physical constants of `constants` and the isotopes of `nuclides`.
