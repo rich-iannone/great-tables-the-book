@@ -349,6 +349,24 @@ table.cols_hide(["digits", "exponent", "decimals"])
 
 ### The uncertainty and the power of ten
 
+`fmt_integer()` with a pattern puts the digits of the uncertainty in parentheses, and the power of ten after a multiplication sign, with the exponent in a superscript. Its minus sign is a true minus, not a hyphen. `cols_merge()` joins the three columns (@sec-modifying-columns). The `<<` and `>>` around the second and third parts drop them when they're missing, so an exact value has no parentheses and a value written in full has no power of ten:
+
+```{python}
+table = (
+    table
+    .fmt_integer(columns="digits", pattern="({x})")
+    .fmt_integer(
+        columns="exponent", pattern=" × 10<sup>{x}</sup>"
+    )
+    .cols_merge(
+        columns=["mantissa", "digits", "exponent"],
+        pattern="{0}<<{1}>><<{2}>>",
+    )
+    .cols_hide("decimals")
+)
+
+table
+```
 
 ### Symbols, units, and the relative uncertainty
 
