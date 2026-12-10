@@ -709,6 +709,195 @@ assert f"{nbsp * 4}Classic" in strings
 ## Putting it all together
 
 
+```{python}
+def statement_rows(lines, layout, period):
+    by_line = (
+        lines.unpivot(index=period, variable_name="line")
+        .pivot(on=period, index="line", values="value")
+    )
+    unknown = layout.filter(c("kind") != "header").join(
+        by_line, on="line", how="anti"
+    )
+    assert unknown.height == 0, unknown["line"].to_list()
+    return layout.join(
+        by_line, on="line", how="left", maintain_order="left"
+    )
+
+
+def statement_table(rows, amounts, percents=None, excel=False):
+    percents = percents or []
+    kind = c("kind")
+    groups = "group" if "group" in rows.columns else None
+    has_amount = c(amounts[0]).is_not_null()
+    count = has_amount.cum_sum()
+    if groups:
+        count = count.over(groups)
+    dollar = (has_amount & (count == 1)) | (kind == "grand")
+    rule = style.borders(sides="top", color="black")
+    double = style.borders(
+        sides="bottom",
+        color="black",
+        style="double",
+        weight="3px",
+    )
+    bold = style.text(weight="bold")
+
+    table = (
+        GT(rows, rowname_col="label", groupname_col=groups)
+        .fmt_number(
+            columns=amounts, decimals=0, accounting=True
+        )
+        .fmt_currency(
+            columns=amounts,
+            rows=dollar,
+            decimals=0,
+            accounting=True,
+        )
+        .fmt_percent(
+            columns=percents, decimals=1, accounting=True
+        )
+        .sub_missing(missing_text="")
+        .cols_hide(cs.exclude("label", *amounts, *percents))
+        .tab_stub_indent(rows=kind == "item", indent=2)
+        .cols_width({"label": "180px"})
+        .tab_options(
+            table_body_hlines_style="none",
+            table_font_size="14px",
+            data_row_padding="4px",
+        )
+        .tab_style(
+            bold,
+            loc.stub(
+                rows=kind.is_in(["header", "total", "grand"])
+            ),
+        )
+        .tab_style(
+            bold, loc.body(rows=kind.is_in(["total", "grand"]))
+        )
+        .tab_style(
+            rule,
+            loc.body(
+                rows=kind.is_in(["subtotal", "total", "grand"])
+            ),
+        )
+        .tab_style(double, loc.body(rows=kind == "grand"))
+    )
+    if excel:
+        return table.text_transform(
+            locations=loc.stub(rows=kind == "item"),
+            fn=lambda label: "\u00a0" * 4 + label,
+        )
+    return table.cols_align_decimal()
+
+
+OWNER_CAPITAL = 100_000
+INVENTORY_DAYS = 4
+PAYABLE_DAYS = 14
+
+totals = lines.select(cs.numeric().sum())
+q4_tax = lines.filter(c("quarter") == "q4")["income_tax"][0]
+per_day = -c("ingredients") / 365
+
+position = (
+    totals.select(
+        date=pl.lit("dec31"),
+        inventory=INVENTORY_DAYS * per_day,
+        payables=PAYABLE_DAYS * per_day,
+        tax_payable=-q4_tax,
+        equipment=EQUIPMENT_COST,
+        depreciation="depreciation",
+        capital=OWNER_CAPITAL,
+        retained="net_income",
+    )
+    .with_columns(
+        cs.numeric().round(0, mode="half_away_from_zero")
+    )
+    .with_columns(
+        cash=c("capital") + c("retained") - c("depreciation")
+        - c("equipment") - c("inventory")
+        + c("payables") + c("tax_payable")
+    )
+    .with_columns(
+        current=c("cash") + c("inventory"),
+        net_equipment=c("equipment") + c("depreciation"),
+        liabilities=c("payables") + c("tax_payable"),
+        equity=c("capital") + c("retained"),
+    )
+    .with_columns(
+        assets=c("current") + c("net_equipment"),
+        claims=c("liabilities") + c("equity"),
+    )
+)
+assert position["assets"][0] == position["claims"][0]
+
+owned = "Assets"
+owed = "Liabilities and equity"
+balance_layout = pl.DataFrame(
+    [
+        ("current_head", "Current assets", "header", owned),
+        ("cash", "Cash", "item", owned),
+        ("inventory", "Inventory", "item", owned),
+        ("current", "Total current assets", "subtotal", owned),
+        ("equipment_head", "Equipment", "header", owned),
+        ("equipment", "At cost", "item", owned),
+        ("depreciation", "Less depreciation", "item", owned),
+        ("net_equipment", "Net equipment", "subtotal", owned),
+        ("assets", "Total assets", "grand", owned),
+        ("owe_head", "Liabilities", "header", owed),
+        ("payables", "Accounts payable", "item", owed),
+        ("tax_payable", "Income tax payable", "item", owed),
+        ("liabilities", "Total liabilities", "subtotal", owed),
+        ("equity_head", "Equity", "header", owed),
+        ("capital", "Owner's capital", "item", owed),
+        ("retained", "Retained earnings", "item", owed),
+        ("equity", "Total equity", "subtotal", owed),
+        (
+            "claims",
+            "Total liabilities and equity",
+            "grand",
+            owed,
+        ),
+    ],
+    schema=["line", "label", "kind", "group"],
+    orient="row",
+)
+
+(
+    statement_table(
+        statement_rows(position, balance_layout, "date"),
+        amounts=["dec31"],
+    )
+    .cols_label(dec31="Dec 31, 2015")
+    .cols_width({"label": "220px", "dec31": "120px"})
+    .tab_header(
+        title="Pizza place balance sheet",
+        subtitle="In dollars",
+    )
+    .tab_source_note(
+        "Cash is what the capital, the year's income, and the "
+        "unpaid bills leave after the equipment and the stock."
+    )
+    .tab_source_note(
+        f"Assumed: capital of ${OWNER_CAPITAL:,} and equipment "
+        "bought on Jan 1, ingredients for "
+        f"{INVENTORY_DAYS} days in stock and for "
+        f"{PAYABLE_DAYS} days unpaid, and the fourth "
+        "quarter's tax unpaid."
+    )
+)
+```
+
+```{python}
+#| echo: false
+assert statement_rows(lines, layout, "quarter").equals(
+    income_rows.drop("year", "share", "change", "change_pct")
+)
+bal = dict(
+    statement_rows(position, balance_layout, "date")
+    .select("line", "dec31").iter_rows()
+)
+```
+
 Some details of this example:
 
 
