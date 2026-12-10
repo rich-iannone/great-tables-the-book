@@ -602,6 +602,8 @@ def calendar_table(
     )
 ```
 
+Here they make two more calendars. The first is December 2015, on the same scale as October:
+
 ```{python}
 december = calendar_rows(
     daily,
