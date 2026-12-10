@@ -270,6 +270,28 @@ finished = (
 
 ## The table and who reads it
 
+```{python}
+#| echo: false
+finished
+```
+
+```{python}
+#| echo: false
+coef = {
+    (row["model"], row["term"]): row
+    for row in pl.concat([
+        ols(cars, "mpg_h", terms)[0].with_columns(
+            model=pl.lit(name)
+        )
+        for name, terms in models.items()
+    ]).iter_rows(named=True)
+}
+fit_of = {
+    name: ols(cars, "mpg_h", terms)[1]
+    for name, terms in models.items()
+}
+```
+
 
 ## The conventions
 
