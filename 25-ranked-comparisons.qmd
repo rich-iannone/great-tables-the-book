@@ -390,6 +390,27 @@ table.cols_hide(["code", "trend"])
 ### Countries and populations
 
 
+```{python}
+table = (
+    table
+    .fmt_flag(columns="code")
+    .cols_merge(columns=["country", "code"], pattern="{1} {0}")
+    .fmt_number(columns="population", scale_by=1e-6, decimals=1)
+    .fmt_percent(columns="growth", decimals=0, force_sign=True)
+    .sub_missing(columns="growth", missing_text="")
+    .tab_spanner(
+        "Population", columns=["population", "growth", "trend"]
+    )
+    .cols_label(
+        country="Country",
+        population="Millions",
+        growth=f"Since {FIRST}",
+    )
+)
+
+table.cols_hide("trend")
+```
+
 ### The trend
 
 
