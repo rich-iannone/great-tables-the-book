@@ -356,6 +356,7 @@ assert everyone.equals(all_rows)
 assert rows.equals(top_rows)
 ```
 
+`everyone` has all `{python} everyone.height` countries, and `rows` the ones ranked `{python} TOP` or better. The ranks were made before the filter, so they're ranks among all the countries. A filter on the rank, rather than `head()`, keeps every country tied for `{python} TOP`th. The countries in the top `{python} TOP` in `{python} FIRST` that aren't in it now are in `everyone`, for the note below the table.
 
 ## Building the table
 
