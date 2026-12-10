@@ -558,6 +558,7 @@ income
 
 ### Labels
 
+The items are indented under their headings with `tab_stub_indent()` (@sec-row-groups). The columns are labeled with the last day of each quarter, under a spanner that says what the amounts cover, and the year gets a spanner of its own (@sec-table-components). The labels column is given a width of 180px (@sec-modifying-columns). The source notes added later make the table as wide as the page, and without a width the labels column would get too little of it, with a long label such as "Total operating expenses" on two lines:
 
 ```{python}
 income = (
