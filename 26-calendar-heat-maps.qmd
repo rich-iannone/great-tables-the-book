@@ -533,6 +533,10 @@ by_day = hourly.group_by("date").agg(
 warmer = (by_day["afternoon"] > by_day["morning"]).sum()
 ```
 
+Every hour of the month has at least one reading, so there are no missing cells. The `"YlOrRd"` palette is another sequential one, so the temperature table doesn't look like the sales tables. The values are whole degrees, which is as much as 24 columns have room for, and the colors are from the means before rounding.
+
+The rows show the days, and the columns the time of day. On `{python} warmer` of the `{python} by_day.height` days, the hours from 12:00 to 17:00 are warmer than the hours before 10:00. The hottest hour was `{python} hottest["hour"]`:00 on `{python} hottest["date"].day` May, at `{python} f"{hottest['temp']:.1f}"` °C, and the evening that followed stayed hot into the night of the 10th. Most of the coldest hours of the month were from `{python} cold_hours.min()`:00 to `{python} cold_hours.max()`:00 on `{python} cold_day.day` May, at `{python} f"{TEMPS[0]:.1f}"` °C.
+
 
 ## Putting it all together
 
