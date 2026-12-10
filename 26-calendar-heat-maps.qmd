@@ -186,6 +186,7 @@ Calendar heat maps follow a few conventions:
 
 ## Getting the data into shape
 
+The table is made from a frame with a row for each week and two columns for each day of the week: the sales, and the day of the month (@sec-preparing-data).
 
 ### Sales by day
 
