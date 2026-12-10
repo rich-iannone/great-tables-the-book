@@ -695,3 +695,8 @@ Some details of this example:
 
 ## Summary
 
+This chapter made a table of physical constants with their uncertainties, in the concise form of the tables of recommended values:
+
+- **Readers.** They copy values into calculations, so they need every significant digit, the unit, the uncertainty, and which values are exact.
+- **Conventions.** The uncertainty is in parentheses in units of the last digits, and `±` is kept for intervals. The uncertainty decides the digits, exact values say so, and a power of ten is used only when it's needed. Long numbers are in groups of three, symbols are italic, and the source is named with its year.
+- **Data.** The digits come from the dataset's count of significant figures, since a float doesn't keep them. Polars splits each value into its digits, the digits of its uncertainty, a power of ten, and a number of decimal places.
