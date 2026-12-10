@@ -413,6 +413,24 @@ table.cols_hide("trend")
 
 ### The trend
 
+```{python}
+#| echo: false
+drc = row_of["DR Congo"]
+```
+
+The nanoplot draws each list as a line (@sec-nanoplots). Each plot has its own scale, and `expand_y=[0]` starts it at zero, so the height of the line at the left shows the population of `{python} FIRST` as a share of the largest. `{python} germany["country"]`'s line is level near the top, and DR Congo's starts at about `{python} f"{1 / (1 + drc['growth']):.0%}"` of its height, since it grew by `{python} f"{drc['growth']:.0%}"`. Without the zero, every line would fill the height of its plot, and a growth of `{python} f"{germany['growth']:.0%}"` would look like a growth of `{python} f"{drc['growth']:.0%}"`. The points aren't drawn, since 11 dots on a small line would hide its shape. The alternative text says what the points are, before the summary of their values:
+
+```{python}
+table = table.fmt_nanoplot(
+    columns="trend",
+    expand_y=[0],
+    options=nanoplot_options(show_data_points=False),
+    alt=f"Every five years from {FIRST} to {LAST}. {{x}}",
+).cols_label(trend=f"{FIRST} to {LAST}")
+
+table
+```
+
 
 ### The title and notes
 
