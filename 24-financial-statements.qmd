@@ -501,6 +501,27 @@ assert year["net_income"] == (
 
 ### Numbers
 
+```{python}
+amounts = [*quarter_cols, "year"]
+kind = c("kind")
+dollar = c("line").is_in(["classic", "net_income"])
+
+income = (
+    GT(statement, rowname_col="label")
+    .fmt_number(columns=amounts, decimals=0, accounting=True)
+    .fmt_currency(
+        columns=amounts,
+        rows=dollar,
+        decimals=0,
+        accounting=True,
+    )
+    .fmt_percent(columns="share", decimals=1, accounting=True)
+    .sub_missing(missing_text="")
+    .cols_hide(["line", "kind", "change", "change_pct"])
+)
+
+income
+```
 
 ### Labels
 
