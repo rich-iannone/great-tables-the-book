@@ -318,6 +318,15 @@ stat_names = {
 ### One summary for each column
 
 
+```{python}
+stacked = pl.concat([
+    people,
+    people.with_columns(gender=pl.lit("Overall")),
+])
+groups = ["Female", "Male", "Overall"]
+```
+
+
 ### The tests
 
 
