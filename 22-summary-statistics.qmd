@@ -314,6 +314,8 @@ skew_of = {
 }
 ```
 
+Age and weight are skewed among the women (`{python} f"{skew_of['Female']['age']:.2f}"` and `{python} f"{skew_of['Female']['weight']:.2f}"`), with a tail of older and heavier people, so both get the median. Height is close to symmetric in both groups, so it gets the mean. The choices go in a dictionary, with the label of each characteristic. A second dictionary has the names of the statistics, which go in the row labels, so that a reader doesn't need a note to know what the numbers are:
+
 ```{python}
 variables = {
     "age": ("Age (years)", "median"),
