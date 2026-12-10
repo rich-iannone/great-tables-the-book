@@ -307,3 +307,12 @@ finished = (
 
 ### Confidence intervals
 
+
+### LaTeX
+
+
+### A model from statsmodels
+
+
+## Putting it all together
+
