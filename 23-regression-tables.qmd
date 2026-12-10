@@ -298,6 +298,12 @@ fit_of = {
 
 ## Getting the data into shape
 
+```{python}
+no_mileage = data.pl.gtcars.filter(pl.col("mpg_h").is_null())
+
+GT(no_mileage.select("mfr", "model", "year", "mpg_c", "mpg_h"))
+```
+
 
 ### The terms
 
