@@ -502,6 +502,8 @@ With four figures, every value gets a power of ten, even the speed of light, whi
 
 ## Putting it all together
 
+The steps of the concise form work as two functions. `concise_parts()` takes a frame, the names of a value column and its uncertainty column, and, if there is one, a column of significant figures. It adds the parts of the value as five columns named after it, such as `value_m` for the digits and `value_r` for the relative uncertainty. Without a column of figures, it gives each uncertainty two significant figures, as CODATA does. An uncertainty of zero counts as none, and an exact value without a count of figures is shown as a whole number. `fmt_concise()` formats and merges the parts in a table, and needs the frame to find the numbers of decimal places:
+
 ```{python}
 def concise_parts(frame, value, uncert, sf=None):
     u = pl.when(c(uncert) > 0).then(c(uncert))
