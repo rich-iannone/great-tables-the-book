@@ -516,6 +516,8 @@ wide = long.pivot(
 )
 ```
 
+The labels are a dictionary, in the order of the rows. It also has a label for a row that isn't a term, "Country of origin", which goes above the countries as a header row, like the header rows of @sec-summary-statistics:
+
 ```{python}
 labels = {
     "hp": "Horsepower (per 100 hp)",
