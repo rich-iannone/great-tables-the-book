@@ -290,6 +290,8 @@ no_rank = ranked.filter(
 )["country"].to_list()
 ```
 
+Polars has six methods for ranking tied values. Here are five of them for the countries ranked 196 to 200 in 1960, where Greenland and the US Virgin Islands are tied. The sixth, `"random"`, breaks ties at random:
+
 ```{python}
 methods = ["ordinal", "min", "max", "dense", "average"]
 
