@@ -774,6 +774,8 @@ Some details of this example:
 - The half-lives of the radioactive isotopes run from that of carbon-`{python} shortest`, the shortest, to that of carbon-`{python} longest`, which is `{python} f"{c14_years:,.0f}"` ± `{python} f"{c14_spread:,.0f}"` years of 365.25 days. A table for readers who date samples would give it in years, which is a different column with its own uncertainty, worked out before `concise_parts()`.
 - The rule for the power of ten gives the half-life of ^11^C in full, with a group separator in a four-digit number. The SI Brochure allows a four-digit number without the space, and `sep_mark=` would then need a set of rows of its own.
 - The stable isotopes have no half-life, so their parts are missing, and `sub_missing()` puts the word "stable" in the column of digits, `half_life_m`. The merge counts that text as a value, so the merged cell shows it.
+- `tab_footnote()` finds the exact mass with `rows=`, as the one with no digits for its uncertainty. The footnote explains a single cell, where a note below the table would have to say which one it means. By default, a mark goes to the left of a number, so that right-aligned numbers stay in line, and `placement="right"` keeps the first digits of this left-aligned column in line instead (@sec-source-notes).
+- The symbols of `fmt_chem()` set the mass number as a superscript before the element, as chemists write it. `nuclides` has a symbol of its own, but it ends with the number of neutrons, so the symbol is built from `z` and `n`.
 
 ## Summary
 
