@@ -654,6 +654,8 @@ income
 
 ### Alignment
 
+The amounts are right-aligned, so the closing parenthesis of a negative amount puts its digits one place to the left of the digits of a positive amount. It's clearest where a total follows a line in parentheses, as Gross profit follows Total cost of sales. `cols_align_decimal()` pads the positive amounts with a space as wide as the parenthesis, so the digits line up (@sec-modifying-columns). The amounts have no decimal marks, so they're lined up on their last digits. The table without the alignment is kept as `unaligned`, for the variants:
+
 ```{python}
 unaligned = income
 income = unaligned.cols_align_decimal()
