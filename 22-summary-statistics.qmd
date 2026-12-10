@@ -358,6 +358,7 @@ statistics = {
 }
 ```
 
+`summarize()` makes the rows of one characteristic. A categorical characteristic has a row for each level, with a count and its share of the group, from `.over()`. `pivot()` then spreads the groups into columns, with names like `x_Female` and `y_Overall`. `on_columns=` keeps the groups in order (@sec-preparing-data), and a level that a group doesn't have gets a count of zero:
 
 ```{python}
 def summarize(col):
