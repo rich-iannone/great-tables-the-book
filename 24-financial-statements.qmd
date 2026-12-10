@@ -333,6 +333,7 @@ TAX_RATE = 0.25
 types = list(FOOD_COST)
 ```
 
+The ingredients are a share of the price that depends on the type of pizza, since chicken costs more than vegetables. Boxes are paid for each pizza and wages for each day the shop is open, so these costs follow the sales. Rent, utilities, and marketing are the same in every quarter. Card fees are a share of all the revenue, as if every pizza were paid for by card. The equipment is depreciated in equal parts over its life, which is `{python} f"${EQUIPMENT_COST / EQUIPMENT_YEARS / 4:,.0f}"` a quarter. Income tax is a flat rate on the operating income, with no interest or other items between them.
 
 ### The sales by quarter
 
