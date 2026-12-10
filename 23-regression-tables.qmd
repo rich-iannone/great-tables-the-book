@@ -307,6 +307,19 @@ GT(no_mileage.select("mfr", "model", "year", "mpg_c", "mpg_h"))
 
 ### The terms
 
+```{python}
+#| echo: false
+msrp = data.pl.gtcars["msrp"]
+priciest = data.pl.gtcars.sort("msrp").tail(1)
+hp_range = data.pl.gtcars["hp"]
+skew_msrp = msrp.skew()
+skew_log = msrp.log(2).skew()
+country_n = dict(
+    data.pl.gtcars.drop_nulls("mpg_h")["ctry_origin"]
+    .value_counts().iter_rows()
+)
+```
+
 
 ### Fitting a model
 
