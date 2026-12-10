@@ -293,6 +293,8 @@ quarter_name = {
 }
 ```
 
+An owner, a lender, or an investor reads an income statement from the top down. Revenue comes first, then the cost of what was sold, which leaves the gross profit. The costs of running the business come next, which leave the operating income, and then the tax, which leaves the net income. Each total is the one above it less the costs between them, so a reader can follow the money from revenue to net income.
+
 
 ## The conventions
 
