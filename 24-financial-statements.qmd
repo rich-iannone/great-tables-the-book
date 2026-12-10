@@ -619,6 +619,58 @@ income
 
 ### Alignment
 
+```{python}
+unaligned = income
+income = unaligned.cols_align_decimal()
+
+income
+```
+
+## Variants
+
+### This quarter against the last
+
+```{python}
+#| echo: false
+change_of = dict(
+    income_rows.select("line", "change").iter_rows()
+)
+pct_of = dict(
+    income_rows.select("line", "change_pct").iter_rows()
+)
+```
+
+
+```{python}
+compare = (
+    unaligned
+    .cols_hide(["q1", "q2", "year", "share"])
+    .cols_unhide(["change", "change_pct"])
+    .cols_move("q3", after="q4")
+    .fmt_number(columns="change", decimals=0, accounting=True)
+    .fmt_currency(
+        columns="change",
+        rows=dollar,
+        decimals=0,
+        accounting=True,
+    )
+    .fmt_percent(
+        columns="change_pct", decimals=1, accounting=True
+    )
+    .sub_missing(missing_text="")
+    .rm_spanners()
+    .tab_spanner("Three months ended", columns=["q4", "q3"])
+    .tab_spanner("Change", columns=["change", "change_pct"])
+    .cols_label(change="Amount", change_pct="%")
+    .tab_header(
+        title="Pizza place income statement",
+        subtitle="The fourth quarter of 2015 against the third",
+    )
+    .cols_align_decimal()
+)
+
+compare
+```
 
 ### An Excel file
 
