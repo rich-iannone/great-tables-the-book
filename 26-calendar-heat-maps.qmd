@@ -317,6 +317,7 @@ for cell, num in zip(CELLS, NUMS):
 table
 ```
 
+The `<br>` is HTML, so this table is for HTML output. For a Word document or LaTeX, the merge could put the number and the value on one line, with a space between them.
 
 ### Labels and widths
 
