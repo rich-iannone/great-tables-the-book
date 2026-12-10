@@ -461,6 +461,8 @@ for cell, num in zip(CELLS, NUMS):
 )
 ```
 
+The columns show the week's rhythm through the whole year. `{python} high_weekday["weekday"]` is the darkest column, with a mean of `{python} f"${high_weekday['sales']:,.0f}"`, and `{python} low_weekday["weekday"]` the lightest, at `{python} f"${low_weekday['sales']:,.0f}"`, as in the weekday table of @sec-table-makeovers. The darkest cells are `{python} runner_up["date"].day` and `{python} busiest["date"].day` November, the Thursday and Friday of Thanksgiving in the United States in 2015, and the two darkest of the summer are `{python} day_list(summer_top)`. The closed days of September and October are easy to find, and so is the quiet week after Christmas.
+
 
 ### Days by hours
 
