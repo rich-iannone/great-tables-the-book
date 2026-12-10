@@ -276,6 +276,8 @@ charge = chosen.filter(c("name") == "Elementary charge").row(
 
 A float doesn't know how many of its digits are significant. The elementary charge is exact, but it's stored as `{python} repr(charge["value"])`, since its value has no exact binary form. The digits have to come from somewhere other than the float.
 
+The dataset gives them in `sf_value`. For a measured constant, they follow from the uncertainty: the place of the uncertainty's first digit, less one for its second digit, is the last place of the value. A check over the whole dataset shows how closely CODATA follows the rule:
+
 ```{python}
 measured = data.pl.constants.filter(c("uncert").is_not_null())
 figures = (
