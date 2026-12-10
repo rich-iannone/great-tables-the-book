@@ -443,6 +443,8 @@ GT(results).fmt_number(decimals=0)
 
 ### The rows of the statement
 
+A layout frame gives the order of the lines, their labels, and their kind. The kind decides how a line is formatted later. Header rows have a label and no amounts, items are indented, subtotals and totals get a rule above them, totals are bold, and the grand total, net income, gets the double rule. The `line` column holds the names of the columns of `lines`, and the header rows get names of their own:
+
 ```{python}
 layout = pl.DataFrame(
     [
