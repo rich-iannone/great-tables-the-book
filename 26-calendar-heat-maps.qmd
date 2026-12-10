@@ -231,6 +231,7 @@ closed = days.filter(c("sales").is_null())["date"].to_list()
 GT(days.filter(c("sales").is_null()))
 ```
 
+The data doesn't say why there are no sales on these days, but a shop that sells `{python} f"{daily['sales'].mean():,.0f}"` dollars of pizza on an average day and nothing at all on these was closed. The table says that the shop is shown as closed because there are no sales, so a reader knows where the word comes from. @sec-financial-statements counted the same days to find the wages of each quarter.
 
 ### A place for each day
 
