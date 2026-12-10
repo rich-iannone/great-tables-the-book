@@ -987,3 +987,4 @@ This chapter made a quarterly income statement, with the year beside it:
 - **Variants.** `cols_unhide()`, `cols_move()`, and `rm_spanners()` turn the statement into the fourth quarter against the third. An Excel file has numbers with accounting formats, with spaces for the indentation and no decimal alignment.
 - **Functions.** `statement_rows()` and `statement_table()` make any statement from a layout, here a balance sheet with two row groups, built from more assumptions.
 
+@sec-ranked-comparisons makes a table in which the order of the rows is the point, a ranking of countries by population with the change in rank.
