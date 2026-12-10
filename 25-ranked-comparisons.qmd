@@ -234,6 +234,28 @@ pops = data.pl.countrypops.select(
 ### The ranks in each year
 
 
+```{python}
+rank = (
+    c("population")
+    .rank("min", descending=True)
+    .over("year")
+    .cast(pl.Int64)
+)
+tied = rank.is_duplicated().over("year") & rank.is_not_null()
+
+ranked = pops.with_columns(rank=rank, tied=tied)
+
+pair = ["Greenland", "Virgin Islands (U.S.)"]
+
+GT(
+    ranked.filter(
+        c("country").is_in(pair),
+        c("year").is_between(1960, 1963),
+    ).sort("year", "country")
+)
+```
+
+
 ### Ties
 
 
