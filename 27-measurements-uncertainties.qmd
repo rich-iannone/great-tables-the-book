@@ -433,6 +433,10 @@ table
 
 ### Labels, spacing, and notes
 
+The labels name the columns, and the relative uncertainty is called standard so a reader knows which kind it is. The values are left-aligned, so their first digits line up, since the decimal points can't be lined up across values with different powers of ten. A value or a unit broken across two lines is hard to read, so `style.text(whitespace="nowrap")` keeps each on one line (@sec-styling).
+
+The first note says how to read the parentheses, with the gravitational constant as the example. It's made from the first measured row, so it can't disagree with the table (@sec-source-notes):
+
 ```{python}
 g_row = rows.drop_nulls("digits").row(0, named=True)
 g_dec = g_row["decimals"]
