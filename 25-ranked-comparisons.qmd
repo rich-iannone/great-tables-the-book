@@ -739,3 +739,8 @@ Some details of this example:
 
 ## Summary
 
+This chapter made a ranking of the `{python} TOP` most populous countries in `{python} LAST`, with their ranks in `{python} FIRST`:
+
+- **Readers.** They read it for who is biggest and who is moving. The values beside the ranks show how far apart the countries are, which the ranks don't.
+- **Conventions.** The rank comes first, ties share a rank and skip the next, and the earlier rank and the change are shown. The direction of the change is in the shape of an arrow as well as its color. The table says what's ranked, when, and among how many.
+- **Ranks.** `rank("min", descending=True)` with `over("year")` ranks every year at once and gives ties the same rank. The ranks are cast to `Int64` before they're subtracted. The ranks are made before the top rows are chosen, so they're among all the countries.
