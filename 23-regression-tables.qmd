@@ -484,6 +484,8 @@ long = pl.concat(
 )
 ```
 
+`how="diagonal_relaxed"` lines the frames up by column name, fills in nulls for the columns that a frame doesn't have, and lets the integer number of observations share a column with floats (@sec-preparing-data). `pivot()` then gives each model its own columns, with names like `value_1` and `stars_3`. A term that a model leaves out gets nulls in that model's columns:
+
 ```{python}
 wide = long.pivot(
     on="model",
