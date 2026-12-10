@@ -743,6 +743,15 @@ assert f"{nbsp * 4}Classic" in strings
 
 ## Putting it all together
 
+A statement like this is made every quarter, and other statements are made in the same way. The steps above work as two functions. `statement_rows()` takes a frame with a row for each period and a column for each line, and makes the rows of a statement in the order of a layout. `statement_table()` formats and styles the rows by their kinds. With `excel=True`, it makes the version for an Excel file.
+
+Here they make a balance sheet. A balance sheet lists what a business owns on one day, its assets, and the claims on them: what it owes, its liabilities, and what belongs to the owner, its equity. The two sides are equal, since everything the business owns was paid for by a lender or by the owner. The data has no balances, so this one comes from more assumptions:
+
+- The owner put in `{python} f"${OWNER_CAPITAL:,}"` when the shop opened at the start of 2015, and the equipment was bought then.
+- Ingredients for `{python} INVENTORY_DAYS` days are in stock at the end of the year, and the bills for `{python} PAYABLE_DAYS` days of ingredients and the fourth quarter's income tax aren't paid yet.
+- The owner took nothing out, so the year's net income is all kept in the business, as retained earnings.
+
+Cash is what's left. Every pizza was paid for when it was sold, so the cash at the end of the year is the owner's capital and the net income, less what went into the equipment and the stock, plus the bills not yet paid. Depreciation is added back, since it's a cost that used no cash. The two sides then balance, and an `assert` checks this, as a test that the assumptions agree with each other.
 
 ```{python}
 def statement_rows(lines, layout, period):
