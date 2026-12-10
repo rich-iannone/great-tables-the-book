@@ -512,6 +512,7 @@ in_focus = c("country") == focus
 
 ### A narrower table
 
+On a narrow page, such as a phone or a column of a report, the table can lose two of its columns. The earlier rank can go, since the change says how far each country moved, and the trend can go, since the growth says how much it grew. The change is then labeled with its year, like the growth. The note about the countries that left the top 20 is removed with `rm_source_notes()` (@sec-table-components). A note longer than the table makes the table as wide as the page, as in the tables above, and without it the table is only as wide as its columns:
 
 ```{python}
 (
