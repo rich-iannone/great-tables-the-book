@@ -763,6 +763,8 @@ Here they make a balance sheet. A balance sheet lists what a business owns on on
 
 Cash is what's left. Every pizza was paid for when it was sold, so the cash at the end of the year is the owner's capital and the net income, less what went into the equipment and the stock, plus the bills not yet paid. Depreciation is added back, since it's a cost that used no cash. The two sides then balance, and an `assert` checks this, as a test that the assumptions agree with each other.
 
+The balance sheet has two row groups, so `statement_table()` uses a `group` column when the rows have one:
+
 ```{python}
 def statement_rows(lines, layout, period):
     by_line = (
