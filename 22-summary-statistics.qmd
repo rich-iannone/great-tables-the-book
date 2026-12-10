@@ -327,6 +327,20 @@ groups = ["Female", "Male", "Overall"]
 ```
 
 
+```{python}
+def quartile(x, q):
+    return x.quantile(q, interpolation="linear")
+
+
+statistics = {
+    "mean": lambda x: dict(x=x.mean(), y=x.std()),
+    "median": lambda x: dict(
+        x=x.median(), y=quartile(x, 0.25), z=quartile(x, 0.75)
+    ),
+}
+```
+
+
 ### The tests
 
 
