@@ -148,6 +148,29 @@ finished = (
 
 ## The table and who reads it
 
+This is the finished table:
+
+```{python}
+#| echo: false
+finished
+```
+
+```{python}
+#| echo: false
+october_days = daily.filter(c("date").dt.month() == 10)
+top_two = october_days.sort("sales", descending=True)
+oct_best = top_two.row(0, named=True)
+oct_next = top_two.row(1, named=True)
+oct_mean = october_days["sales"].mean()
+by_weekday = (
+    october_days
+    .group_by(weekday=c("date").dt.strftime("%A"))
+    .agg(c("sales").mean())
+    .sort("sales")
+)
+quiet_day = by_weekday["weekday"][0]
+```
+
 
 ## The conventions
 
