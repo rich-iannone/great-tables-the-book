@@ -986,3 +986,4 @@ This chapter made a table of regression results, with a column for each model:
 - **Variants.** `cols_merge()` with `rows=` puts confidence intervals in place of the standard errors, in centered columns with the stars merged in. `as_latex()` gives the table for a LaTeX paper, and a statsmodels model gives the same rows through a small function.
 - **Functions.** `regression_rows()` and `regression_table()` make the table for any outcome and set of models.
 
+@sec-financial-statements makes a table with a different set of conventions, a financial statement.
