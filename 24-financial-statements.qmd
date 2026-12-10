@@ -715,6 +715,7 @@ The costs are negative, so each change reads as its effect on income. Wages fell
 
 ### An Excel file
 
+An accountant who checks a statement or adds to it often wants it as a spreadsheet. `gtsave()` writes an Excel file in which each amount is a number with a number format (@sec-output-formats). Two things change for it. The Excel file doesn't keep the indentation of `tab_stub_indent()`, so four non-breaking spaces go before the labels of the items, with `text_transform()`, as for the Word file of @sec-summary-statistics. And it's made from `unaligned`. In Great Tables 1.3.0, the padding of `cols_align_decimal()` stays in the text that the Excel writer reads, and an amount in parentheses with padding is written as text rather than as a number:
 
 ```{python}
 #| output: false
