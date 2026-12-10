@@ -528,6 +528,21 @@ rows = (
 ### Labels and lines
 
 
+```{python}
+regression = (
+    regression
+    .tab_stub_indent(rows=term.is_in(countries), indent=2)
+    .cols_label(
+        {f"value_{m}": f"({m})" for m in models}
+        | {f"stars_{m}": "" for m in models}
+    )
+    .tab_spanner("Highway mpg", columns=model_cols)
+    .tab_options(table_body_hlines_style="none")
+)
+
+regression
+```
+
 ### The title and notes
 
 
