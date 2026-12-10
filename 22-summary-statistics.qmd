@@ -231,3 +231,6 @@ finished
 
 ### Choosing a summary
 
+
+### One summary for each column
+
