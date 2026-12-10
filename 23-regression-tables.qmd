@@ -971,6 +971,7 @@ Some details of this example:
 - The models are given as a dictionary, so a model can be dropped or added without changing the functions. The models are named by number in the column labels, since the spanner already names the outcome, and the table has room for more of them.
 - The two kinds of interval differ only at the end. With `interval="se"`, the stars get left-aligned columns and the values are lined up on their decimal marks. With `interval="ci"`, the stars and the bounds are merged into the value columns, and the columns are centered. The first note comes from the `below` dictionary, so it says parentheses or brackets to match. The bounds are formatted in either case, since they're hidden when they aren't used.
 - City mileage follows the same pattern as highway mileage, with a horsepower coefficient of `{python} f"{city[('1', 'hp')]['estimate']:.2f}"` in model (1) and an R² that rises from `{python} f"{city_fit['1']['r2']:.3f}"` to `{python} f"{city_fit['3']['r2']:.3f}"`. These are associations in `{python} cars.height` cars. The table doesn't show that more horsepower causes lower mileage.
+- @sec-house-style turns functions like these into a set that many tables share.
 
 ## Summary
 
