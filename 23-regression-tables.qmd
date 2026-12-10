@@ -356,6 +356,47 @@ cars = (
 ### Fitting a model
 
 
+```{python}
+def ols(df, y, terms):
+    X = df.select(pl.lit(1.0).alias("Constant"), *terms)
+    X = X.to_numpy()
+    y = df[y].to_numpy()
+    n, k = X.shape
+    coef, *_ = np.linalg.lstsq(X, y, rcond=None)
+    resid = y - X @ coef
+    sigma2 = resid @ resid / (n - k)
+    cov = sigma2 * np.linalg.inv(X.T @ X)
+    se = np.sqrt(np.diag(cov))
+    p = 2 * stats.t.sf(np.abs(coef / se), n - k)
+    half = stats.t.ppf(0.975, n - k) * se
+    r2 = 1 - resid @ resid / ((y - y.mean()) ** 2).sum()
+    est = pl.DataFrame({
+        "term": ["Constant", *terms],
+        "estimate": coef,
+        "se": se,
+        "p": p,
+        "low": coef - half,
+        "high": coef + half,
+    })
+    fit = {
+        "n": n,
+        "r2": r2,
+        "adj_r2": 1 - (1 - r2) * (n - 1) / (n - k),
+        "sigma": np.sqrt(sigma2),
+    }
+    return est, fit
+
+
+est, fit = ols(cars, "mpg_h", ["hp", "price"])
+
+(
+    GT(est)
+    .fmt_number(decimals=3)
+    .fmt_scientific(columns="p", decimals=1)
+)
+```
+
+
 ### Several models
 
 
