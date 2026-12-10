@@ -540,6 +540,7 @@ The rows show the days, and the columns the time of day. On `{python} warmer` of
 
 ## Putting it all together
 
+The steps of the month calendar work as two functions. `calendar_rows()` takes a frame with a `date` column and a column of values, the name of the value column, and the first and last dates. It gives a row for each week, with the value and the day number of each day. `calendar_table()` formats, colors, and merges them, with the domain and palette given by the caller, and the number of decimals and the text for a missing day as arguments. The title and notes are left to the caller:
 
 ```{python}
 def calendar_rows(frame, value, start, end):
