@@ -486,6 +486,23 @@ The column names, the `stat` column, and the cells shown as `None` are dealt wit
 
 ### Labels and alignment
 
+```{python}
+sizes = stacked["gender"].value_counts()
+group_labels = {
+    f"x_{group}": html(f"{group}<br>N = {n}")
+    for group, n in sizes.iter_rows()
+}
+
+table_1 = (
+    table_1
+    .cols_hide("stat")
+    .cols_label(group_labels, p="p-value")
+    .cols_align("center", columns=cs.starts_with("x_"))
+    .sub_missing(missing_text="")
+)
+
+table_1
+```
 
 ### Footnotes for the tests
 
