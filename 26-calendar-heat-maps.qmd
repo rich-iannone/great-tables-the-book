@@ -635,6 +635,8 @@ dec_slow = dec_days.sort("sales").head(5)["date"].sort()
 dec_best = dec_days.sort("sales").row(-1, named=True)
 ```
 
+The five slowest days of December are `{python} dec_slow[0].day` to `{python} dec_slow[-1].day` December, after the shop was closed for Christmas, and the busiest is the `{python} dec_best["date"].day`st, at `{python} f"${dec_best['sales']:,.0f}"`.
+
 
 ```{python}
 highs = (
