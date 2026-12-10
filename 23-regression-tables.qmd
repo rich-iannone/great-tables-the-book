@@ -300,6 +300,13 @@ The stars beside an estimate say how strong the evidence is that it differs from
 
 ## The conventions
 
+Regression tables in most journals follow the same conventions:
+
+- **Models as columns.** Each model has a column, numbered (1), (2), (3), with the outcome named in a spanner above the numbers. The models go from the simplest to the fullest, and a term keeps its row in every model.
+- **Estimates and their uncertainty.** Each term has its coefficient on one line and its standard error in parentheses on the line below. Some fields put a confidence interval or a t statistic there instead, and a note says which it is.
+- **Blank cells.** A term that a model leaves out has an empty cell in that model's column. A zero or a dash would read as an estimate.
+- **Precision.** Two or three decimal places are usual. Further digits are smaller than the standard error, so they say nothing about the true value.
+- **Stars.** One, two, or three stars mark estimates with p-values below 0.05, 0.01, and 0.001, and a note gives the levels. Some journals, among them those of the American Economic Association, ask authors to leave the stars out and let the standard errors speak.
 
 ## Getting the data into shape
 
