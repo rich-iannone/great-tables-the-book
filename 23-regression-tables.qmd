@@ -307,6 +307,8 @@ Regression tables in most journals follow the same conventions:
 - **Blank cells.** A term that a model leaves out has an empty cell in that model's column. A zero or a dash would read as an estimate.
 - **Precision.** Two or three decimal places are usual. Further digits are smaller than the standard error, so they say nothing about the true value.
 - **Stars.** One, two, or three stars mark estimates with p-values below 0.05, 0.01, and 0.001, and a note gives the levels. Some journals, among them those of the American Economic Association, ask authors to leave the stars out and let the standard errors speak.
+- **Fit statistics.** The number of observations, the R², and often the adjusted R² and the residual standard error go below the coefficients, set apart from them. The number of observations matters most when rows were dropped for missing values.
+- **The constant.** Economics journals usually put the constant last, and many other fields put it first. This table puts it last.
 
 ## Getting the data into shape
 
