@@ -404,6 +404,59 @@ example = f"{g_value}({g_u}) means {g_value} ± {g_plus}"
 
 ### Value ± uncertainty
 
+```{python}
+plus_minus = rows.with_columns(
+    uncert=c("digits") / pl.lit(10.0).pow(c("decimals")),
+    units=pl.when(c("exponent").is_not_null())
+    .then(
+        pl.format(
+            "10^{} {}", c("exponent"), c("units").fill_null("")
+        ).str.strip_chars()
+    )
+    .otherwise(c("units")),
+)
+
+pm_table = GT(
+    plus_minus, rowname_col="name", groupname_col="group"
+)
+for n in plus_minus["decimals"].unique():
+    pm_table = pm_table.fmt_number(
+        columns=["mantissa", "uncert"],
+        rows=c("decimals") == n,
+        decimals=n,
+        sep_mark=NNBSP,
+    )
+
+(
+    pm_table
+    .text_transform(
+        loc.body(columns=["mantissa", "uncert"]), group_digits
+    )
+    .cols_merge_uncert(col_val="mantissa", col_uncert="uncert")
+    .cols_hide(["digits", "exponent", "decimals", "rel"])
+    .fmt_markdown(columns="symbol")
+    .fmt_units(columns="units")
+    .sub_missing(columns="units", missing_text="")
+    .cols_label(
+        symbol="Symbol", mantissa="Value", units="Unit"
+    )
+    .cols_align("left", columns="mantissa")
+    .tab_style(
+        style.text(whitespace="nowrap"),
+        loc.body(columns=["mantissa", "units"]),
+    )
+    .tab_header(
+        title="Physical constants",
+        subtitle="CODATA 2018 recommended values",
+    )
+    .tab_source_note(
+        "Each uncertainty is one standard uncertainty. The "
+        "defining constants of the SI are exact."
+    )
+    .tab_source_note(md("Source: the `constants` dataset."))
+)
+```
+
 
 ### Rounded values for a textbook
 
