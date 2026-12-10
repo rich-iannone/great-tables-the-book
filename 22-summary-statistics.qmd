@@ -255,6 +255,31 @@ per_country = data.pl.peeps["country"].value_counts()["count"]
 ```
 
 
+```{python}
+from datetime import date
+
+as_of = date(2025, 7, 1)
+regions = {
+    "BEL": "Europe", "DEU": "Europe", "DNK": "Europe",
+    "GBR": "Europe", "POL": "Europe", "SVN": "Europe",
+    "CAN": "North America", "USA": "North America",
+    "AUS": "Oceania", "NZL": "Oceania",
+}
+
+people = data.pl.peeps.select(
+    gender=pl.col("gender").str.to_titlecase(),
+    age=(
+        (pl.lit(as_of) - pl.col("dob").str.to_date())
+        .dt.total_days() / 365.25
+    ),
+    height="height_cm",
+    weight="weight_kg",
+    region=pl.col("country").replace_strict(regions),
+)
+
+GT(people.head()).fmt_number(columns="age", decimals=1)
+```
+
 ### Choosing a summary
 
 
