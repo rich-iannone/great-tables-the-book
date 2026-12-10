@@ -549,6 +549,39 @@ income
 ### Lines and emphasis
 
 
+```{python}
+rule = style.borders(sides="top", color="black")
+double = style.borders(
+    sides="bottom", color="black", style="double", weight="3px"
+)
+bold = style.text(weight="bold")
+
+income = (
+    income
+    .tab_options(
+        table_body_hlines_style="none",
+        table_font_size="14px",
+        data_row_padding="4px",
+    )
+    .tab_style(
+        bold,
+        loc.stub(rows=kind.is_in(["header", "total", "grand"])),
+    )
+    .tab_style(
+        bold, loc.body(rows=kind.is_in(["total", "grand"]))
+    )
+    .tab_style(
+        rule,
+        loc.body(
+            rows=kind.is_in(["subtotal", "total", "grand"])
+        ),
+    )
+    .tab_style(double, loc.body(rows=kind == "grand"))
+)
+
+income
+```
+
 ### The title and notes
 
 
