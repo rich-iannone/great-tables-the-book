@@ -602,6 +602,17 @@ regression
 ### Alignment
 
 
+```{python}
+unaligned = regression
+regression = (
+    unaligned
+    .cols_align("left", columns=cs.starts_with("stars_"))
+    .cols_align_decimal(columns=values)
+)
+
+regression
+```
+
 ## Variants
 
 ### Confidence intervals
