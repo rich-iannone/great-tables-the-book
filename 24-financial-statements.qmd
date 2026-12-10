@@ -619,6 +619,7 @@ income
 
 ### The title and notes
 
+The title names the business and the statement, and the subtitle the year and the unit. The first source note lists the assumed costs. It's made from the constants, so it can't disagree with them. The second names the data, with `md()` for the code formatting (@sec-source-notes):
 
 ```{python}
 low, high = min(FOOD_COST.values()), max(FOOD_COST.values())
