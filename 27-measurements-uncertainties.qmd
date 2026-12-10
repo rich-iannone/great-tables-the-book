@@ -182,6 +182,7 @@ This chapter makes a table of physical constants from the `constants` dataset, i
 
 ## The table and who reads it
 
+This is the finished table:
 
 ```{python}
 #| echo: false
