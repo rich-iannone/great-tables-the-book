@@ -373,6 +373,7 @@ cars = (
 )
 ```
 
+The dummy variables are cast to floats, since they go into a matrix of floats. City mileage, `mpg_c`, is kept for a second table at the end of the chapter.
 
 ### Fitting a model
 
