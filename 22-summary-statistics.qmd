@@ -236,6 +236,25 @@ The table shows statistics, not the data itself, so most of the work is done in 
 ### The people
 
 
+```{python}
+#| echo: false
+by_country = (
+    data.pl.peeps
+    .pivot(
+        on="gender",
+        index="country",
+        values="gender",
+        aggregate_function="len",
+    )
+    .fill_null(0)
+)
+country_test = stats.chi2_contingency(
+    by_country.drop("country"), correction=False
+)
+per_country = data.pl.peeps["country"].value_counts()["count"]
+```
+
+
 ### Choosing a summary
 
 
