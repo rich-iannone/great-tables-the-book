@@ -274,6 +274,8 @@ charge = chosen.filter(c("name") == "Elementary charge").row(
 )
 ```
 
+A float doesn't know how many of its digits are significant. The elementary charge is exact, but it's stored as `{python} repr(charge["value"])`, since its value has no exact binary form. The digits have to come from somewhere other than the float.
+
 ```{python}
 measured = data.pl.constants.filter(c("uncert").is_not_null())
 figures = (
