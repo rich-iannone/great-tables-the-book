@@ -270,6 +270,8 @@ finished = (
 
 ## The table and who reads it
 
+This is the finished table:
+
 ```{python}
 #| echo: false
 finished
