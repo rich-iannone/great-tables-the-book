@@ -412,6 +412,7 @@ table.cols_hide(["code", "trend"])
 
 ### Countries and populations
 
+`fmt_flag()` turns the codes into flags, and `cols_merge()` puts each flag before the name of its country, as in @sec-table-makeovers. The name is listed first in `cols_merge()`, so the merged cell takes the place of the name column, and `pattern="{1} {0}"` puts the flag, the second column, first. The populations are in millions with one decimal place, and the growth is a whole percentage with a sign (@sec-formatting-numbers). A spanner groups the three columns about population:
 
 ```{python}
 table = (
