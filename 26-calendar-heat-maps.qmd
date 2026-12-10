@@ -145,6 +145,8 @@ finished = (
 )
 ```
 
+A calendar heat map puts a value for each day on a calendar, with the weeks as rows and the days of the week as columns, and gives each cell a color for its value. A reader finds a date the way they would on any calendar, and the colors show the pattern of the weeks: the busy days, the quiet days, and the days that don't fit.
+
 
 ## The table and who reads it
 
