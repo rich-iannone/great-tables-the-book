@@ -180,6 +180,17 @@ quiet_day = by_weekday["weekday"][0]
 
 ### Sales by day
 
+```{python}
+c = pl.col
+
+daily = (
+    data.pl.pizzaplace
+    .group_by(date=c("date").str.to_date())
+    .agg(sales=c("price").sum())
+    .sort("date")
+)
+```
+
 
 ### Every day of the year
 
