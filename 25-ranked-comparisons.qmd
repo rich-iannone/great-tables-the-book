@@ -245,6 +245,7 @@ pops = data.pl.countrypops.select(
 
 ### The ranks in each year
 
+`rank()` gives each value its place in a column, and `descending=True` makes the largest population 1. With `over("year")`, the countries are ranked within each year, so a single expression ranks every year at once. A missing population gets no rank. The `"min"` method decides how ties are ranked, which the next section covers. A second column says whether a rank is shared, since the table will mark those ranks:
 
 ```{python}
 rank = (
