@@ -301,6 +301,8 @@ by_method = (
 GT(by_method).fmt_integer(columns="population")
 ```
 
+`"ordinal"` gives the tied countries different ranks, in the order they come in the data, so the order of the rows decides which one is 197th. @sec-preparing-data used it to keep exactly eight countries, but in a ranking it says that one country is ahead of another when it isn't. `"max"` gives both the lower rank, 198. `"dense"` gives both 197 and Gibraltar 198, so Gibraltar's rank no longer says that 198 countries are larger. `"average"` gives both 197.5, which is what statistical tests on ranks use but isn't a place in a list.
+
 
 ### The trend
 
