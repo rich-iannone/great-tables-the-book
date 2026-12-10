@@ -171,6 +171,8 @@ finished = (
 )
 ```
 
+Some tables exist to put things in order. A league table, a list of the best-selling books, and a ranking of universities all make the order of the rows the main thing that they say. A reader looks for who is first, where one entry is, and who has moved up or down since the last list.
+
 
 ## The table and who reads it
 
