@@ -399,8 +399,125 @@ est, fit = ols(cars, "mpg_h", ["hp", "price"])
 
 ### Several models
 
+```{python}
+models = {
+    "1": ["hp"],
+    "2": ["hp", "price"],
+    "3": ["hp", "price", *countries],
+}
+
+results, fits = [], []
+for name, terms in models.items():
+    est, fit = ols(cars, "mpg_h", terms)
+    results.append(est.with_columns(model=pl.lit(name)))
+    fits.append({"model": name, **fit})
+results = pl.concat(results)
+fits = pl.DataFrame(fits)
+
+GT(fits).fmt_number(columns=cs.float(), decimals=3)
+```
 
 ### The rows of the table
+
+```{python}
+#| echo: false
+p_price = coef[("2", "price")]["p"]
+```
+
+```{python}
+def stars(p):
+    return (
+        pl.when(p < 0.001).then(pl.lit("***"))
+        .when(p < 0.01).then(pl.lit("**"))
+        .when(p < 0.05).then(pl.lit("*"))
+        .otherwise(pl.lit(""))
+    )
+```
+
+```{python}
+long = pl.concat(
+    [
+        results.select(
+            "model",
+            "term",
+            stat=pl.lit("estimate"),
+            value="estimate",
+            stars=stars(pl.col("p")),
+        ),
+        results.select(
+            "model",
+            "term",
+            "low",
+            "high",
+            stat=pl.lit("se"),
+            value="se",
+        ),
+        fits.unpivot(index="model", variable_name="term")
+        .with_columns(stat=pl.lit("fit")),
+    ],
+    how="diagonal_relaxed",
+)
+```
+
+```{python}
+wide = long.pivot(
+    on="model",
+    on_columns=list(models),
+    index=["term", "stat"],
+    values=["value", "stars", "low", "high"],
+)
+```
+
+```{python}
+labels = {
+    "hp": "Horsepower (per 100 hp)",
+    "price": "Price (per doubling)",
+    "country": "Country of origin",
+    **{c: c for c in countries},
+    "Constant": "Constant",
+    "n": "Observations",
+    "r2": "R²",
+    "adj_r2": "Adjusted R²",
+    "sigma": "Residual standard error",
+}
+```
+
+```{python}
+headers = pl.DataFrame(
+    {"term": ["country"], "stat": ["header"]}
+)
+position = {term: i for i, term in enumerate(labels)}
+shown = [
+    f"{kind}_{m}" for m in models for kind in ("value", "stars")
+]
+
+rows = (
+    pl.concat([wide, headers], how="diagonal_relaxed")
+    .with_columns(
+        label=pl.when(pl.col("stat") == "se")
+        .then(pl.lit(""))
+        .otherwise(pl.col("term").replace_strict(labels)),
+        group=pl.when(pl.col("stat") == "fit")
+        .then(pl.lit("Model fit"))
+        .otherwise(pl.lit("Coefficients")),
+        position=pl.col("term").replace_strict(position),
+    )
+    .sort("position", "stat")
+    .select(
+        "label",
+        "group",
+        "term",
+        "stat",
+        *shown,
+        cs.starts_with("low_", "high_"),
+    )
+)
+
+(
+    GT(rows.select("label", "stat", cs.ends_with("_3")))
+    .fmt_number(columns="value_3", decimals=3)
+)
+```
 
 
 ## Building the table
