@@ -14,3 +14,160 @@ from great_tables import (
 )
 ```
 
+```{python}
+#| echo: false
+# The finished table, from the functions at the end.
+c = pl.col
+FIRST, LAST, TOP = 1975, 2025, 20
+SHORT = {
+    "Congo (Democratic Republic)": "DR Congo",
+    "Iran (Islamic Republic)": "Iran",
+    "Russian Federation": "Russia",
+}
+pops = data.pl.countrypops.select(
+    c("country_name").replace(SHORT).alias("country"),
+    c("country_code_2").alias("code"),
+    "year",
+    "population",
+)
+UP, DOWN = "#0072b2", "#d55e00"
+
+
+def movement(n):
+    if n is None:
+        return "new"
+    if n == 0:
+        return (
+            '<span role="img" aria-label="No change">–</span>'
+        )
+    if n > 0:
+        arrow, color, word = "▲", UP, "Up"
+    else:
+        arrow, color, word = "▼", DOWN, "Down"
+    mark = (
+        f'<span role="img" aria-label="{word}" '
+        f'style="color:{color}">{arrow}</span>'
+    )
+    return f"{mark}&nbsp;{abs(n)}"
+
+
+def rank_rows(frame, name, value, first, last, every=5):
+    rank = (
+        c(value)
+        .rank("min", descending=True)
+        .over("year")
+        .cast(pl.Int64)
+    )
+    tied = (
+        rank.is_duplicated().over("year") & rank.is_not_null()
+    )
+    ranked = frame.with_columns(rank=rank, tied=tied)
+    in_trend = c("year").is_between(first, last) & (
+        (c("year") - first) % every == 0
+    )
+    trend = (
+        frame.filter(in_trend)
+        .sort("year")
+        .group_by(name)
+        .agg(trend=value)
+    )
+    now = ranked.filter(c("year") == last).drop("year")
+    then = ranked.filter(c("year") == first).select(
+        name,
+        rank_then="rank",
+        tied_then="tied",
+        value_then=value,
+    )
+    return (
+        now.join(then, on=name, how="left")
+        .with_columns(
+            move=c("rank_then") - c("rank"),
+            growth=c(value) / c("value_then") - 1,
+        )
+        .drop("value_then")
+        .join(trend, on=name, how="left")
+        .sort("rank")
+    )
+
+
+def rank_table(rows, name, value, first, last, flag=None):
+    table = (
+        GT(rows)
+        .cols_move_to_start(["rank", "rank_then", "move"])
+        .fmt_integer(columns=["rank", "rank_then", value])
+        .fmt_integer(
+            columns="rank", rows=c("tied"), pattern="={x}"
+        )
+        .fmt_integer(
+            columns="rank_then",
+            rows=c("tied_then"),
+            pattern="={x}",
+        )
+        .fmt(movement, columns="move")
+        .fmt_percent(
+            columns="growth", decimals=0, force_sign=True
+        )
+        .sub_missing(
+            columns=["rank_then", "growth"], missing_text=""
+        )
+        .cols_hide(["tied", "tied_then"])
+        .tab_spanner(
+            "Rank", columns=["rank", "rank_then", "move"]
+        )
+        .cols_label(
+            rank=str(last),
+            rank_then=str(first),
+            move="Change",
+            growth=f"Since {first}",
+        )
+    )
+    if flag:
+        table = (
+            table
+            .fmt_flag(columns=flag)
+            .cols_merge(columns=[name, flag], pattern="{1} {0}")
+        )
+    if "trend" in rows.columns:
+        alt = f"Every five years from {first} to {last}. {{x}}"
+        table = table.fmt_nanoplot(
+            columns="trend",
+            expand_y=[0],
+            options=nanoplot_options(show_data_points=False),
+            alt=alt,
+        ).cols_label(trend=f"{first} to {last}")
+    return table
+
+
+all_rows = rank_rows(pops, "country", "population", FIRST, LAST)
+top_rows = all_rows.filter(c("rank") <= TOP)
+left = all_rows.filter(
+    (c("rank_then") <= TOP) & (c("rank") > TOP)
+).sort("rank_then")
+gone = [
+    f"{r['country']} ({r['rank_then']}, {r['rank']})"
+    for r in left.iter_rows(named=True)
+]
+left_note = (
+    f"Out of the top {TOP} since {FIRST}, with their ranks "
+    f"then and now: {', '.join(gone[:-1])}, and {gone[-1]}."
+)
+n_last = all_rows.height
+finished = (
+    rank_table(
+        top_rows, "country", "population", FIRST, LAST, "code"
+    )
+    .fmt_number(columns="population", scale_by=1e-6, decimals=1)
+    .tab_spanner(
+        "Population", columns=["population", "growth", "trend"]
+    )
+    .cols_label(country="Country", population="Millions")
+    .tab_header(
+        title=f"The {TOP} most populous countries in {LAST}",
+        subtitle=f"Ranked among {n_last} countries and "
+        f"territories, with their ranks in {FIRST}",
+    )
+    .tab_source_note(left_note)
+    .tab_source_note(md("Source: the `countrypops` dataset."))
+)
+```
+
