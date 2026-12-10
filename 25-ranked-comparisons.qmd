@@ -364,6 +364,9 @@ assert rows.equals(top_rows)
 
 The three rank columns go first, with `cols_move_to_start()` (@sec-modifying-columns). `fmt_integer()` formats the ranks, and a second `fmt_integer()` with `pattern="={x}"` on the tied rows puts an equals sign before a shared rank (@sec-formatting-numbers). The later format is the one used for those rows. No two of the top `{python} TOP` have the same population in either year, so the pattern isn't used here, but it is in the table at the end of the chapter. A missing rank is shown as nothing (@sec-substitution-transformation).
 
+The change is made by a function, with `fmt()`. It gets each value of the column, or `None` for a missing one, and returns the text of the cell. An arrow pointing up or down shows the direction, and the number after it the places. The arrow is in a `<span>` with `role="img"` and an `aria-label`, so that a screen reader says "Up 5" rather than the name of the character. `&nbsp;` keeps the arrow and the number together. A dash means no change, and a missing change means "new". The text that `fmt()` returns goes into the HTML as it is, so this function only suits a table for HTML.
+
+The two colors are from the Okabe and Ito palette, which was made to be told apart by readers who don't see all colors. Each has a contrast of at least 3:1 against both the white background and the dark one of @sec-options-themes, which is what a mark that isn't text needs. The number stays in the color of the text. Text and fill colors set by a table keep their colors in dark mode, so a color for a mark has to work against both backgrounds:
 
 ```{python}
 UP, DOWN = "#0072b2", "#d55e00"
