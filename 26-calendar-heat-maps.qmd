@@ -218,6 +218,19 @@ GT(days.filter(c("sales").is_null()))
 ### A place for each day
 
 
+```{python}
+GT(
+    days.filter(
+        c("date").is_between(
+            datetime.date(2015, 9, 27),
+            datetime.date(2015, 10, 5),
+        )
+    )
+)
+```
+
+The first four days of October are in the week of 28 September, so on a calendar of October they share a row with three days of September.
+
 ### One row for each week
 
 
