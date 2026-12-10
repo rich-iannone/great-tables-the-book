@@ -369,6 +369,24 @@ GT(quarters).fmt_number(columns=[*types, "food"], decimals=2)
 ### The lines
 
 
+```{python}
+items = quarters.select(
+    "quarter",
+    *types,
+    ingredients=-c("food"),
+    boxes=-BOX_COST * c("pizzas"),
+    wages=-WAGES_PER_DAY * c("days"),
+    rent=-3 * RENT_PER_MONTH,
+    utilities=-3 * UTILITIES_PER_MONTH,
+    card_fees=-CARD_FEE * pl.sum_horizontal(types),
+    marketing=-MARKETING_PER_QUARTER,
+    depreciation=-EQUIPMENT_COST / EQUIPMENT_YEARS / 4,
+).with_columns(
+    cs.numeric().round(0, mode="half_away_from_zero")
+)
+```
+
+
 ### The rows of the statement
 
 
