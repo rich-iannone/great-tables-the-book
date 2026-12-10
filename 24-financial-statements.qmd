@@ -308,6 +308,7 @@ Income statements in annual reports follow much the same conventions everywhere:
 - **Rules for sums.** A single rule above an amount means that the amounts above it are added up. A double rule below the last amount marks the final total.
 - **Bold for the main totals.** Gross profit, operating income, and net income are in bold, so that they stand out from the lines that make them.
 - **The period in the heading.** Each column says the period it covers, as in "Three months ended Mar 31", and the title names the business and the statement.
+- **The statement foots.** The amounts in a column add up to its totals, as they're shown, and the quarters add up to the year. A total rounded on its own could be a dollar away from the sum of its rounded lines.
 
 ## Getting the data into shape
 
