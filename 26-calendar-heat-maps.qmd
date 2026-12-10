@@ -207,6 +207,7 @@ daily = (
 )
 ```
 
+`daily` has `{python} daily.height` rows, so `{python} 365 - daily.height` days of 2015 have no sales.
 
 ### Every day of the year
 
