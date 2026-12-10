@@ -524,6 +524,35 @@ rows = (
 
 ### Numbers
 
+```{python}
+estimates = pl.col("stat") == "estimate"
+errors = pl.col("stat") == "se"
+term = pl.col("term")
+values = cs.starts_with("value_")
+model_cols = cs.starts_with("value_", "stars_")
+
+regression = (
+    GT(rows, rowname_col="label", groupname_col="group")
+    .fmt_number(columns=values, rows=estimates, decimals=2)
+    .fmt_number(
+        columns=values, rows=errors, decimals=2, pattern="({x})"
+    )
+    .fmt_integer(columns=values, rows=term == "n")
+    .fmt_number(
+        columns=values,
+        rows=term.is_in(["r2", "adj_r2"]),
+        decimals=3,
+    )
+    .fmt_number(
+        columns=values, rows=term == "sigma", decimals=2
+    )
+    .sub_missing(columns=model_cols, missing_text="")
+    .cols_hide(["term", "stat"])
+    .cols_hide(cs.starts_with("low_", "high_"))
+)
+
+regression
+```
 
 ### Labels and lines
 
