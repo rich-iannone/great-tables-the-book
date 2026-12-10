@@ -258,6 +258,33 @@ GT(
 
 ### Ties
 
+```{python}
+#| echo: false
+n_then = ranked.filter(
+    (c("year") == FIRST) & c("rank").is_not_null()
+).height
+no_rank = ranked.filter(
+    (c("year") == FIRST) & c("rank").is_null()
+)["country"].to_list()
+```
+
+```{python}
+methods = ["ordinal", "min", "max", "dense", "average"]
+
+by_method = (
+    pops.filter(c("year") == 1960)
+    .with_columns(
+        c("population").rank(m, descending=True).alias(m)
+        for m in methods
+    )
+    .filter(c("min").is_between(196, 200))
+    .sort("ordinal")
+    .select("country", "population", *methods)
+)
+
+GT(by_method).fmt_integer(columns="population")
+```
+
 
 ### The trend
 
