@@ -279,6 +279,11 @@ A cell for a day of another month, like the Monday of the first week, has no day
 
 ### The values and their colors
 
+The sales are whole dollars, with no dollar sign in the cells, since the subtitle gives the unit (@sec-formatting-numbers). `data_color()` colors the cells, with the `"YlOrBr"` palette, which runs from a light yellow through orange to a dark brown (@sec-colorizing). A palette that changes in hue as well as lightness has more colors that can be told apart than one that only gets darker.
+
+The domain is the range of the whole year, from the slowest day to the busiest, so each month's table is on the same scale. Without it, each column would get its own range, and the darkest Monday would look like the darkest Friday.
+
+Each column is colored in a call of its own, since `rows=` picks out the cells that have sales, and those are different in each column. A cell with no sales isn't colored, so it gets neither the gray of `na_color=` nor a place on the scale:
 
 ```{python}
 DOMAIN = [daily["sales"].min(), daily["sales"].max()]
