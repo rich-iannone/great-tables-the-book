@@ -341,6 +341,39 @@ statistics = {
 ```
 
 
+```{python}
+def summarize(col):
+    label, stat = variables[col]
+    if stat == "n":
+        rows = (
+            stacked.group_by("gender", label=col)
+            .agg(x=pl.len())
+            .with_columns(
+                y=pl.col("x") / pl.col("x").sum().over("gender")
+            )
+        )
+    else:
+        rows = (
+            stacked.group_by("gender")
+            .agg(**statistics[stat](pl.col(col)))
+            .with_columns(
+                label=pl.lit(f"{label}, {stat_names[stat]}")
+            )
+        )
+    wide = rows.pivot(
+        on="gender", on_columns=groups, index="label"
+    )
+    if stat == "n":
+        wide = wide.fill_null(0)
+    return wide.with_columns(stat=pl.lit(stat)).sort("label")
+
+
+(
+    GT(summarize("region"))
+    .fmt_number(columns=cs.starts_with("y_"), decimals=3)
+)
+```
+
 ### The tests
 
 
