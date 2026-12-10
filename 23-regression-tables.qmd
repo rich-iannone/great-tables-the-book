@@ -293,3 +293,17 @@ finished = (
 
 ### Numbers
 
+
+### Labels and lines
+
+
+### The title and notes
+
+
+### Alignment
+
+
+## Variants
+
+### Confidence intervals
+
