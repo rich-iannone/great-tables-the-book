@@ -961,6 +961,9 @@ Some details of this example:
 - `statement_table()` finds the dollar signs itself. A row gets one if it has the first amount of its group, or of the table when there are no groups, or if it's a grand total. In the income statement these are Classic and Net income. In the balance sheet they're Cash, Accounts payable, and the two totals. `cum_sum()` counts the rows with amounts, and `over()` starts the count again in each group.
 - The rows that the table doesn't show are hidden with `cs.exclude()`, so the function works for any set of extra columns, such as the change columns of the income statement or the `group` column of the balance sheet, which becomes the row groups.
 - The cash is `{python} f"${bal['cash']:,.0f}"`, `{python} f"{bal['cash'] / bal['assets']:.0%}"` of the total assets of `{python} f"${bal['assets']:,.0f}"`. The equity, `{python} f"${bal['equity']:,.0f}"`, is most of the other side, since the shop owes little.
+- The balance sheet's `cols_width()` replaces the label width from `statement_table()` and adds one for the amounts. With every column given a width, the table is as wide as the two together, and the notes wrap below it. Without the second width, the long notes would make the table as wide as the page, with the one column of amounts far from its labels (@sec-modifying-columns).
+- A balance sheet usually has a column for the year before, so that a reader can see what changed. The data has only one year, so this one has one column. With two, `statement_rows()` would get a frame with two rows, one for each date.
+- @sec-house-style turns functions like these into a set that many tables share.
 
 ## Summary
 
