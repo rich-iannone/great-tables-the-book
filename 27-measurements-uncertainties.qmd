@@ -182,3 +182,49 @@ finished = (
 
 ## The conventions
 
+
+## Getting the data into shape
+
+
+### Choosing the constants
+
+
+### How many digits
+
+
+### Plain or a power of ten
+
+
+### The parts of each value
+
+
+## Building the table
+
+### The digits
+
+
+### The uncertainty and the power of ten
+
+
+### Symbols, units, and the relative uncertainty
+
+
+### Labels, spacing, and notes
+
+
+## Variants
+
+### Value ± uncertainty
+
+
+### Rounded values for a textbook
+
+
+## Putting it all together
+
+
+Some details of this example:
+
+
+## Summary
+
