@@ -333,6 +333,7 @@ stat_names = {
 
 ### One summary for each column
 
+Each statistic is needed for the women, for the men, and for everyone. Stacking the data on a copy of itself, with the gender of the copy set to "Overall", turns the three into one `group_by()`:
 
 ```{python}
 stacked = pl.concat([
@@ -342,6 +343,7 @@ stacked = pl.concat([
 groups = ["Female", "Male", "Overall"]
 ```
 
+Each cell of the table holds two or three numbers: a mean and its SD, a median and two quartiles, or a count and a percentage. They're computed as `x`, `y`, and `z` whatever the statistic, so the `x` of one row is a mean and the `x` of another is a median. The later steps choose rows by the kind of statistic, and since the column names are the same for every kind, they don't need to know which columns a row uses. The quartiles use linear interpolation, the default of NumPy and R. Polars' `quantile()` uses `"nearest"` unless it's told otherwise:
 
 ```{python}
 def quartile(x, q):
