@@ -231,6 +231,10 @@ Each continuous characteristic has one row, with the statistic named in its labe
 
 ## The conventions
 
+Most journals and reports follow the same conventions for this kind of table:
+
+- **Groups as columns.** There's one column for each group and an "Overall" column, which is usually last. Each column label gives the group's size, as in "N = `{python} n_by_gender["Female"]`", so that a percentage below it can be read as a number of people.
+- **Continuous values.** Values that are roughly symmetric are given as the mean and the standard deviation, written "mean (SD)". Skewed values are given as the median with the first and third quartiles, written "median [Q1, Q3]". The table says which is which, in the row label or in a note.
 
 ## Getting the data into shape
 
