@@ -211,6 +211,8 @@ Tables of measured values follow a few conventions:
 - **An exact value says it's exact.** A blank or a zero could be read as a missing uncertainty or a perfect measurement, so the word "exact" goes where the uncertainty would be.
 - **A power of ten only when it's needed.** A value is written in full when all of its digits are significant, and with a power of ten when it would need zeros that only hold places. The value and its uncertainty share the power of ten.
 - **Long numbers are in groups of three.** The SI Brochure separates groups of three digits with a thin space, on both sides of the decimal point, and never with a comma or a point, since many countries use a comma as the decimal marker.
+- **Symbols are italic and units are upright.** A symbol for a quantity, such as *G*, is in italics, and a subscript that is a label, such as the "e" in *m*~e~, is upright. Units follow the SI notation, with superscripts for powers (@sec-appendix-units).
+- **The source and its date are named.** Recommended values change a little with each adjustment, so the table says which one it has.
 
 ## Getting the data into shape
 
