@@ -520,6 +520,35 @@ table_1
 
 ### A Word document
 
+```{python}
+#| output: false
+nbsp = "\u00a0"
+
+word = (
+    table_1
+    .text_transform(
+        locations=loc.stub(rows=levels),
+        fn=lambda label: nbsp * 4 + label,
+    )
+    .cols_width({
+        "label": "27%",
+        "x_Female": "20%",
+        "x_Male": "20%",
+        "x_Overall": "20%",
+        "p": "13%",
+    })
+)
+word.gtsave("table-1.docx")
+```
+
+```{python}
+#| echo: false
+with zipfile.ZipFile("table-1.docx") as docx:
+    document = docx.read("word/document.xml").decode()
+assert "<w:tblHeader/>" in document
+assert '<w:tblW w:w="864' in document
+assert f"{nbsp * 4}Europe" in document
+```
 
 ## Putting it all together
 
