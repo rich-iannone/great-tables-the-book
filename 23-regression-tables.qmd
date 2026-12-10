@@ -618,6 +618,42 @@ regression
 ### Confidence intervals
 
 
+```{python}
+ci_table = unaligned.fmt_number(
+    columns=cs.starts_with("low_", "high_"), decimals=2
+)
+for m in models:
+    ci_table = (
+        ci_table
+        .cols_merge(
+            [f"value_{m}", f"stars_{m}"],
+            rows=estimates,
+            pattern="{0}{1}",
+        )
+        .cols_merge(
+            [f"value_{m}", f"low_{m}", f"high_{m}"],
+            rows=errors,
+            pattern="<<[{1}, {2}]>>",
+        )
+    )
+
+ci_table = (
+    ci_table
+    .cols_align("center", columns=values)
+    .opt_horizontal_padding(scale=2)
+    .rm_source_notes()
+    .tab_source_note(
+        "95% confidence intervals in brackets. "
+        "* p < 0.05, ** p < 0.01, *** p < 0.001."
+    )
+)
+for note in car_notes:
+    ci_table = ci_table.tab_source_note(note)
+
+ci_table
+```
+
+
 ### LaTeX
 
 
