@@ -441,6 +441,48 @@ female = summary.select(
 
 ### Numbers and merges
 
+The labels go in the stub, with the levels of a characteristic indented two steps under it. One step of `tab_stub_indent()` is 5 pixels, which is hard to see (@sec-row-groups). Row groups could also put the levels under their characteristic, but a row group heading can't hold a p-value.
+
+The continuous values get one decimal place, the counts are integers, and the percentages are whole numbers. The p-values get three decimal places, and the ones below 0.001 are shown as "<0.001" (@sec-substitution-transformation). They're formatted in this first step, since their raw values are long enough to make the table much wider.
+
+The parts of each cell are then merged into one. `cols_merge()` with `rows=` takes a pattern for the means and another for the medians, and `cols_merge_n_pct()` writes the counts and percentages of the levels (@sec-modifying-columns). The merges are made in a loop over the groups, since each group has its own `x`, `y`, and `z` columns:
+
+```{python}
+levels = pl.col("stat") == "n"
+means = pl.col("stat") == "mean"
+medians = pl.col("stat") == "median"
+headers = pl.col("stat") == "header"
+
+table_1 = (
+    GT(summary, rowname_col="label")
+    .tab_stub_indent(rows=levels, indent=2)
+    .fmt_number(
+        columns=cs.matches("^[xyz]_"),
+        rows=means | medians,
+        decimals=1,
+    )
+    .fmt_integer(columns=cs.starts_with("x_"), rows=levels)
+    .fmt_percent(
+        columns=cs.starts_with("y_"), rows=levels, decimals=0
+    )
+    .fmt_number(columns="p", decimals=3)
+    .sub_small_vals(columns="p", threshold=0.001)
+)
+for group in groups:
+    x, y, z = f"x_{group}", f"y_{group}", f"z_{group}"
+    table_1 = (
+        table_1
+        .cols_merge([x, y], rows=means, pattern="{0} ({1})")
+        .cols_merge(
+            [x, y, z], rows=medians, pattern="{0} [{1}, {2}]"
+        )
+        .cols_merge_n_pct(col_n=x, col_pct=y, rows=levels)
+    )
+
+table_1
+```
+
+The column names, the `stat` column, and the cells shown as `None` are dealt with in the next step.
 
 ### Labels and alignment
 
