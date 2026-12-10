@@ -426,6 +426,7 @@ est, fit = ols(cars, "mpg_h", ["hp", "price"])
 )
 ```
 
+The constant is named in the `select()`, with `alias()`. A keyword argument such as `Constant=pl.lit(1.0)` would put it after the terms, since `select()` adds the named expressions after the positional ones. The inverse of XᵀX is accurate enough for a model with a few terms that aren't close to being copies of each other. For a model where they are, a library like statsmodels, which uses a pseudoinverse, is the safer choice.
 
 ### Several models
 
