@@ -267,6 +267,8 @@ finished = (
 )
 ```
 
+Most papers that fit a model show its results in a table. A table of regression results has a column for each model, a row for each term, and the estimated coefficients in the cells, with their standard errors under them. The models are usually fitted one after another, with terms added at each step, so that the reader can see how the estimates change.
+
 
 ## The table and who reads it
 
