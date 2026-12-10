@@ -270,6 +270,25 @@ finished = (
 
 ## The table and who reads it
 
+```{python}
+#| echo: false
+finished
+```
+
+```{python}
+#| echo: false
+year_of = dict(income_rows.select("line", "year").iter_rows())
+share_of = dict(income_rows.select("line", "share").iter_rows())
+revenue_of = dict(
+    lines.select("quarter", "revenue").iter_rows()
+)
+best = max(revenue_of, key=revenue_of.get)
+worst = min(revenue_of, key=revenue_of.get)
+quarter_name = {
+    "q1": "first", "q2": "second", "q3": "third", "q4": "fourth"
+}
+```
+
 
 ## The conventions
 
