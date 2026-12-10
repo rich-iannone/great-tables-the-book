@@ -508,6 +508,8 @@ statement = (
 assert statement.equals(income_rows)
 ```
 
+The year is added up with Python's `sum()` over the column expressions, so a header row's missing quarters give a missing year, shown as `None` above. `pl.sum_horizontal()` would give 0, since it skips missing values, and the header rows would show zeros.
+
 
 ```{python}
 year = dict(statement.select("line", "year").iter_rows())
