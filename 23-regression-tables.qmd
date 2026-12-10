@@ -656,6 +656,18 @@ ci_table
 
 ### LaTeX
 
+```{python}
+#| echo: false
+latex = regression.as_latex()
+assert r"\multicolumn{7}{l}{Coefficients}" in latex
+assert "-2.24" in latex
+```
+
+A paper written in LaTeX takes the table as LaTeX from `as_latex()` (@sec-output-formats). This table needs no changes for it, since it has no styles and no footnotes, which LaTeX output leaves out or doesn't support:
+
+```{python}
+print(regression.as_latex())
+```
 
 ### A model from statsmodels
 
