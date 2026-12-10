@@ -209,6 +209,8 @@ Tables of measured values follow a few conventions:
 - **`±` is kept for intervals.** The Guide to the Expression of Uncertainty in Measurement (the GUM) advises against `±` for a standard uncertainty, since `±` is often used for an interval with a high level of confidence, such as two standard uncertainties. A table that uses `±` says what the interval is.
 - **The uncertainty decides the digits.** It's given to one or two significant figures, and the value is given to the same decimal place. Digits beyond that place aren't known, and fewer digits would throw away what is known (@sec-designing-tables).
 - **An exact value says it's exact.** A blank or a zero could be read as a missing uncertainty or a perfect measurement, so the word "exact" goes where the uncertainty would be.
+- **A power of ten only when it's needed.** A value is written in full when all of its digits are significant, and with a power of ten when it would need zeros that only hold places. The value and its uncertainty share the power of ten.
+- **Long numbers are in groups of three.** The SI Brochure separates groups of three digits with a thin space, on both sides of the decimal point, and never with a comma or a point, since many countries use a comma as the decimal marker.
 
 ## Getting the data into shape
 
