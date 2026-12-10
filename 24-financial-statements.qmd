@@ -927,6 +927,11 @@ bal = dict(
 
 Some details of this example:
 
+- The finished table at the start of the chapter is `statement_table()` with the rows of the income statement, the amounts and the share, and the labels, spanners, title, and notes of the step-by-step table. `statement_rows()` gives the rows of the layout with their amounts, and the year, share, and change columns are added to them as before.
+- `statement_rows()` checks that every line of the layout but the headers has amounts. A name in the layout that isn't a column of `lines`, such as a misspelling, raises an error that names it, where it would otherwise give a row without amounts.
+- `statement_table()` finds the dollar signs itself. A row gets one if it has the first amount of its group, or of the table when there are no groups, or if it's a grand total. In the income statement these are Classic and Net income. In the balance sheet they're Cash, Accounts payable, and the two totals. `cum_sum()` counts the rows with amounts, and `over()` starts the count again in each group.
+- The rows that the table doesn't show are hidden with `cs.exclude()`, so the function works for any set of extra columns, such as the change columns of the income statement or the `group` column of the balance sheet, which becomes the row groups.
+- The cash is `{python} f"${bal['cash']:,.0f}"`, `{python} f"{bal['cash'] / bal['assets']:.0%}"` of the total assets of `{python} f"${bal['assets']:,.0f}"`. The equity, `{python} f"${bal['equity']:,.0f}"`, is most of the other side, since the shop owes little.
 
 ## Summary
 
