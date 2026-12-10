@@ -177,6 +177,11 @@ The numbers in the cells give the sales, and the colors make the pattern visible
 
 ## The conventions
 
+Calendar heat maps follow a few conventions:
+
+- **The weeks are rows and the days of the week are columns.** That's the layout of a wall calendar. This chapter starts the week on Monday, as ISO 8601 and most of Europe do, so the weekend is together at the end. Calendars in the United States usually start on Sunday, and the readers' custom decides.
+- **Each day has its number.** The reader finds a date by its column and its number, as on any calendar.
+- **The value is in the cell, and the color repeats it.** The color shows the pattern and the number gives the value, so a reader who can't tell the colors apart, or who has a printout in gray, still has the values.
 
 ## Getting the data into shape
 
