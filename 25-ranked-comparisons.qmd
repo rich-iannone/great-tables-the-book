@@ -216,6 +216,8 @@ Rankings of all kinds follow much the same conventions:
 - **Ties share a rank.** Two entries with the same value get the same rank, and the rank after them is skipped. If two are tied for 9th, the next is 11th. Many rankings mark a shared rank with an equals sign, as "=9", and some with a T, as "T9".
 - **The earlier rank is shown.** A column for the earlier rank lets the reader check the change. Music charts put this week's and last week's positions side by side for this reason.
 - **The change has a direction that doesn't depend on color.** A rise of five places is a smaller rank number, so the change is the earlier rank less the later one, and a rise is positive. An arrow pointing up or down shows the direction, and the color repeats it. A dash means no change, and "new" means no earlier rank.
+- **The values are shown with the ranks.** The ranks give the order and the values give the sizes, and a reader needs both.
+
 ## Getting the data into shape
 
 The table is made from a frame with a row for each country in `{python} LAST`, in order of rank, with its ranks in both years, the change, the growth, and a list of its populations for the trend (@sec-preparing-data).
