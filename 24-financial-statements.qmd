@@ -516,6 +516,7 @@ The year is added up with Python's `sum()` over the column expressions, so a hea
 
 The subtotals are ordinary rows of the data, not rows made by `summary_rows()` (@sec-summary-rows). Summary rows summarize the rows of one group or of the whole table, and a gross profit row comes between two groups and uses both of them. The percentages also need every total divided by the same revenue, which is simpler in Polars.
 
+Before the table is made, two checks confirm that the statement foots in the year column, as it does in each quarter by construction (@sec-preparing-data):
 
 ```{python}
 year = dict(statement.select("line", "year").iter_rows())
