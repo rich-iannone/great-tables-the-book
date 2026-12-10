@@ -293,6 +293,8 @@ table.cols_hide(NUMS)
 
 ### The day numbers and the closed days
 
+`cols_merge()` puts the day number above the sales in each cell (@sec-modifying-columns). The sales column is listed first, so the merged cell takes its place and its colors. The day number is formatted with a pattern that makes it smaller, so it doesn't read as part of the value.
+
 
 ```{python}
 table = table.fmt_integer(
