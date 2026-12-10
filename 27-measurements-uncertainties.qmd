@@ -214,6 +214,7 @@ Tables of measured values follow a few conventions:
 
 ## Getting the data into shape
 
+The `constants` dataset has `{python} data.pl.constants.height` constants from the 2018 CODATA adjustment, with a value, an uncertainty, a count of significant figures for each, and a unit (@sec-data-constants). A table in the concise form needs each value in four parts: the digits of the value, the digits of the uncertainty, the power of ten, and the number of decimal places.
 
 ### Choosing the constants
 
