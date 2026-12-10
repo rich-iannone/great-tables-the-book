@@ -267,6 +267,8 @@ finished = (
 )
 ```
 
+An income statement says how much a business sold in a period, what it spent, and what was left. It's one of the tables whose form is set by long practice, and the readers of financial reports expect that form. Negative amounts are in parentheses, the line items are indented under their headings, the totals have rules above them, and the last line has a double rule below it.
+
 
 ## The table and who reads it
 
