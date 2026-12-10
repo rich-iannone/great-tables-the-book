@@ -197,6 +197,9 @@ ratio = loosest["value_r"] / tightest["value_r"]
 n_exact = parts.filter(c("value_r").is_null()).height
 ```
 
+A table of constants is read by physicists, chemists, engineers, and students, and most of them come to it to copy a value into a calculation. They need all of the value's digits, its unit, and its uncertainty, which they propagate through the calculation to the uncertainty of the result. They also need to know which values have no uncertainty at all. Since 2019, the SI has defined its units by fixing the values of `{python} n_exact` constants, so the Planck constant and the elementary charge are now exact numbers.
+
+The relative uncertainties show how well each value is known. The `{python} loosest["name"]` has the largest in the table, `{python} f"{loosest['value_r'] * 1e6:.0f}"` parts per million, and the `{python} tightest["name"]` the smallest, about `{python} f"{ratio / 1e6:.0f}"` million times smaller. A reader who uses the gravitational constant knows that its uncertainty is likely to set the uncertainty of the result.
 
 ## The conventions
 
