@@ -243,6 +243,8 @@ The first four days of October are in the week of 28 September, so on a calendar
 
 ### One row for each week
 
+`pivot()` turns the long frame into the calendar (@sec-preparing-data). The weeks are the rows, and the weekdays the columns. With two `values=`, there are two columns for each weekday, named for the value and the day, such as `sales_Mon` and `day_Mon`. A weekday's columns come in the order that it first appears in the data, which for October starts on a Thursday, so a `select()` puts them in the order of the week:
+
 ```{python}
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 CELLS = [f"sales_{d}" for d in DAYS]
