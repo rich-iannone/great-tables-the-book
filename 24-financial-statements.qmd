@@ -309,6 +309,7 @@ Income statements in annual reports follow much the same conventions everywhere:
 
 ## Getting the data into shape
 
+The table is made from a frame with a row for each line of the statement, in order, and a column for each quarter (@sec-preparing-data). The lines come from the sales and the assumed costs.
 
 ### The assumed costs
 
