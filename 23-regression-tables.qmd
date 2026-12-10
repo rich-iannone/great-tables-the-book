@@ -310,6 +310,12 @@ Regression tables in most journals follow the same conventions:
 
 ## Getting the data into shape
 
+The numbers in the table come from the models, so most of the work is fitting the models and putting their results into rows (@sec-preparing-data).
+
+### The cars
+
+The `gtcars` dataset has `{python} data.pl.gtcars.height` cars. One of them has no highway mileage, since it's electric:
+
 ```{python}
 no_mileage = data.pl.gtcars.filter(pl.col("mpg_h").is_null())
 
