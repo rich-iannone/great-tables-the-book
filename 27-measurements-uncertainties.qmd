@@ -252,6 +252,24 @@ GT(chosen)
 
 ### How many digits
 
+```{python}
+#| echo: false
+charge = chosen.filter(c("name") == "Elementary charge").row(
+    0, named=True
+)
+```
+
+```{python}
+measured = data.pl.constants.filter(c("uncert").is_not_null())
+figures = (
+    c("value").abs().log10().floor()
+    - c("uncert").log10().floor()
+    + 2
+).cast(pl.Int64)
+
+exceptions = measured.filter(c("sf_value") != figures)
+GT(exceptions.select("name", "value", "uncert", "sf_uncert"))
+```
 
 ### Plain or a power of ten
 
