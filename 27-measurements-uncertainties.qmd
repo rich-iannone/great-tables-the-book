@@ -308,6 +308,7 @@ na_sf, na_p, _ = figures_and_power("Avogadro constant")
 na_zeros = na_p - na_sf + 1
 ```
 
+The rule for the power of ten is the one from the conventions: a value is written in full when every digit it shows is significant, apart from a single zero before the decimal point. That's the case when the power of ten of the value's first digit is between −1 and one less than the number of significant figures. The speed of light, with `{python} light_sf` figures and its first digit at 10^`{python} light_p`^, is written as `{python} light_text`. The Avogadro constant, with `{python} na_sf` figures and its first digit at 10^`{python} na_p`^, would need `{python} na_zeros` zeros, so it gets a power of ten.
 
 ### The parts of each value
 
