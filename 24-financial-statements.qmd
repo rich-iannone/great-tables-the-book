@@ -985,3 +985,5 @@ This chapter made a quarterly income statement, with the year beside it:
 - **Rows.** A layout frame gives the order, labels, and kinds of the lines. `unpivot()` and `pivot()` turn the lines into rows, and a left join puts them in the layout's order. The totals are ordinary rows rather than summary rows.
 - **Building the table.** `accounting=True` gives the parentheses, and `fmt_currency()` on two rows gives the dollar signs. The styles come from the kinds: bold totals, rules above the sums on the amounts only, and a double border below net income. `cols_align_decimal()` lines up the digits of positive and negative amounts.
 - **Variants.** `cols_unhide()`, `cols_move()`, and `rm_spanners()` turn the statement into the fourth quarter against the third. An Excel file has numbers with accounting formats, with spaces for the indentation and no decimal alignment.
+- **Functions.** `statement_rows()` and `statement_table()` make any statement from a layout, here a balance sheet with two row groups, built from more assumptions.
+
