@@ -274,6 +274,37 @@ na_zeros = na_p - na_sf + 1
 
 ### The parts of each value
 
+```{python}
+power = c("value").abs().log10().floor().cast(pl.Int64)
+shown = (
+    pl.when(power.is_between(-1, c("sf_value") - 1))
+    .then(0)
+    .otherwise(power)
+)
+decimals = c("sf_value") - 1 - power + shown
+scale = pl.lit(10.0).pow(shown)
+
+rows = chosen.select(
+    "group",
+    "name",
+    "symbol",
+    mantissa=c("value") / scale,
+    digits=(c("uncert") / scale * pl.lit(10.0).pow(decimals))
+    .round()
+    .cast(pl.Int64),
+    exponent=pl.when(shown != 0).then(shown),
+    decimals=decimals,
+    units=c("units"),
+    rel=c("uncert") / c("value").abs(),
+)
+
+GT(
+    rows.select(
+        "name", "mantissa", "digits", "exponent", "decimals"
+    )
+)
+```
+
 
 ## Building the table
 
