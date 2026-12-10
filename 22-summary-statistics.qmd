@@ -246,6 +246,7 @@ The table shows statistics, not the data itself, so most of the work is done in 
 
 ### The people
 
+The `peeps` dataset has `{python} people.height` made-up people, with a date of birth, a height, a weight, and a country for each, and it has no missing values. The table needs ages, so they're worked out at a fixed date, here `{python} as_of_text`. A fixed date keeps the table the same each time it's made, and the source note says which date it is. `dob` is text in the dataset, and `str.to_date()` turns it into dates (@sec-preparing-data). Age is kept as a decimal number of years, so the medians and quartiles aren't computed from ages rounded down to whole years.
 
 ```{python}
 #| echo: false
@@ -265,6 +266,7 @@ country_test = stats.chi2_contingency(
 per_country = data.pl.peeps["country"].value_counts()["count"]
 ```
 
+The `{python} by_country.height` countries have `{python} per_country.min()` people each. That's too few to test the counts. Split by gender, the smallest expected count in a country is `{python} f"{country_test.expected_freq.min():.1f}"`, and the chi-square test that the table uses needs expected counts of about 5 or more. So the countries are put into three regions, with a dictionary and `replace_strict()`, which raises an error for a country that isn't in the dictionary:
 
 ```{python}
 from datetime import date
