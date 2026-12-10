@@ -205,6 +205,50 @@ n_exact = parts.filter(c("value_r").is_null()).height
 
 ### Choosing the constants
 
+```{python}
+c = pl.col
+
+SYMBOLS = {
+    "hyperfine transition frequency of Cs-133": (
+        "Δ*ν*<sub>Cs</sub>"
+    ),
+    "speed of light in vacuum": "*c*",
+    "Planck constant": "*h*",
+    "elementary charge": "*e*",
+    "Boltzmann constant": "*k*",
+    "Avogadro constant": "*N*<sub>A</sub>",
+    "luminous efficacy": "*K*<sub>cd</sub>",
+    "Newtonian constant of gravitation": "*G*",
+    "fine-structure constant": "*α*",
+    "Rydberg constant": "*R*<sub>∞</sub>",
+    "electron mass": "*m*<sub>e</sub>",
+    "proton mass": "*m*<sub>p</sub>",
+    "neutron mass": "*m*<sub>n</sub>",
+}
+NAMES = list(SYMBOLS)
+
+
+def sentence_case(name):
+    return c(name).str.head(1).str.to_uppercase() + c(
+        name
+    ).str.slice(1)
+
+
+chosen = (
+    data.pl.constants
+    .filter(c("name").is_in(NAMES))
+    .sort(c("name").cast(pl.Enum(NAMES)))
+    .with_columns(
+        symbol=c("name").replace_strict(SYMBOLS),
+        group=pl.when(c("uncert").is_null())
+        .then(pl.lit("Defining constants of the SI"))
+        .otherwise(pl.lit("Measured constants")),
+        name=sentence_case("name"),
+    )
+)
+
+GT(chosen)
+```
 
 ### How many digits
 
