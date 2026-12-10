@@ -389,6 +389,10 @@ A linear model predicts the outcome y from a matrix X, which has a column of one
 
 The standard errors come from the residuals. With n rows and k columns in X, the variance of the residuals is estimated as s² = Σe² / (n − k), and the covariance matrix of the coefficients as s²(XᵀX)⁻¹. The standard errors are the square roots of its diagonal. A coefficient divided by its standard error is a t statistic with n − k degrees of freedom, which gives a two-sided p-value. The 95% confidence interval is the coefficient plus or minus its standard error times the 97.5th percentile of the same t distribution. SciPy has the t distribution.
 
+R² is the share of the variation in y that the model explains. The adjusted R² takes the number of terms into account, so it only rises when a new term explains more than a term made of noise would. The residual standard error, s, is the typical size of a residual, in miles per gallon.
+
+`ols()` fits one model and returns two things: a frame with a row for each term, and a dictionary of fit statistics:
+
 ```{python}
 def ols(df, y, terms):
     X = df.select(pl.lit(1.0).alias("Constant"), *terms)
