@@ -424,6 +424,8 @@ est, fit = ols(cars, "mpg_h", ["hp", "price"])
 
 ### Several models
 
+The models are a dictionary of their names and terms, with each model adding terms to the one before. `ols()` fits each one, and the results go into one frame, with a `model` column, and the fit statistics into another:
+
 ```{python}
 models = {
     "1": ["hp"],
