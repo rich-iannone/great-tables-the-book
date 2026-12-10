@@ -510,6 +510,186 @@ in_focus = c("country") == focus
 ## Putting it all together
 
 
+```{python}
+def rank_rows(frame, name, value, first, last, every=5):
+    rank = (
+        c(value)
+        .rank("min", descending=True)
+        .over("year")
+        .cast(pl.Int64)
+    )
+    tied = (
+        rank.is_duplicated().over("year") & rank.is_not_null()
+    )
+    ranked = frame.with_columns(rank=rank, tied=tied)
+    in_trend = c("year").is_between(first, last) & (
+        (c("year") - first) % every == 0
+    )
+    trend = (
+        frame.filter(in_trend)
+        .sort("year")
+        .group_by(name)
+        .agg(trend=value)
+    )
+    now = ranked.filter(c("year") == last).drop("year")
+    then = ranked.filter(c("year") == first).select(
+        name,
+        rank_then="rank",
+        tied_then="tied",
+        value_then=value,
+    )
+    return (
+        now.join(then, on=name, how="left")
+        .with_columns(
+            move=c("rank_then") - c("rank"),
+            growth=c(value) / c("value_then") - 1,
+        )
+        .drop("value_then")
+        .join(trend, on=name, how="left")
+        .sort("rank")
+    )
+
+
+def rank_table(rows, name, value, first, last, flag=None):
+    table = (
+        GT(rows)
+        .cols_move_to_start(["rank", "rank_then", "move"])
+        .fmt_integer(columns=["rank", "rank_then", value])
+        .fmt_integer(
+            columns="rank", rows=c("tied"), pattern="={x}"
+        )
+        .fmt_integer(
+            columns="rank_then",
+            rows=c("tied_then"),
+            pattern="={x}",
+        )
+        .fmt(movement, columns="move")
+        .fmt_percent(
+            columns="growth", decimals=0, force_sign=True
+        )
+        .sub_missing(
+            columns=["rank_then", "growth"], missing_text=""
+        )
+        .cols_hide(["tied", "tied_then"])
+        .tab_spanner(
+            "Rank", columns=["rank", "rank_then", "move"]
+        )
+        .cols_label(
+            rank=str(last),
+            rank_then=str(first),
+            move="Change",
+            growth=f"Since {first}",
+        )
+    )
+    if flag:
+        table = (
+            table
+            .fmt_flag(columns=flag)
+            .cols_merge(columns=[name, flag], pattern="{1} {0}")
+        )
+    if "trend" in rows.columns:
+        alt = f"Every five years from {first} to {last}. {{x}}"
+        table = table.fmt_nanoplot(
+            columns="trend",
+            expand_y=[0],
+            options=nanoplot_options(show_data_points=False),
+            alt=alt,
+        ).cols_label(trend=f"{first} to {last}")
+    return table
+
+
+countries = rank_rows(
+    pops, "country", "population", FIRST, LAST
+)
+new = countries.filter(c("move").is_null())["country"].to_list()
+
+(
+    rank_table(
+        countries.drop("trend"),
+        "country",
+        "population",
+        FIRST,
+        LAST,
+        flag="code",
+    )
+    .tab_spanner("Population", columns=["population", "growth"])
+    .cols_label(country="Country", population=str(LAST))
+    .tab_header(
+        title=f"The countries by population in {LAST}",
+        subtitle=f"With their ranks in {FIRST}",
+    )
+    .tab_source_note(
+        f"{', '.join(new)} has no population in the data "
+        f"for {FIRST}, so it's marked as new."
+    )
+    .tab_source_note(md("Source: the `countrypops` dataset."))
+    .opt_interactive(use_search=True, page_size_default=20)
+)
+```
+
+```{python}
+#| echo: false
+assert countries.equals(everyone)
+```
+
+```{python}
+timiskaming = (
+    data.pl.towny
+    .filter(c("census_div") == "Timiskaming")
+    .unpivot(
+        on=cs.starts_with("population_"),
+        index="name",
+        variable_name="year",
+        value_name="population",
+    )
+    .with_columns(
+        c("year").str.strip_prefix("population_").cast(pl.Int64)
+    )
+)
+places = rank_rows(
+    timiskaming, "name", "population", 1996, 2021
+)
+counted = (
+    timiskaming.filter(c("population").is_not_null())
+    .group_by("name")
+    .agg(since=c("year").min())
+)
+late = places.filter(c("move").is_null()).join(
+    counted, on="name"
+)
+late_notes = [
+    f"{r['name']} has no population in the data before "
+    f"{r['since']}, so it has no rank for 1996."
+    for r in late.iter_rows(named=True)
+]
+
+table = (
+    rank_table(places, "name", "population", 1996, 2021)
+    .tab_spanner(
+        "Population", columns=["population", "growth", "trend"]
+    )
+    .cols_label(name="Municipality", population="2021")
+    .tab_header(
+        title="The municipalities of Timiskaming by population",
+        subtitle=f"All {places.height}, ranked at the 2021 "
+        "census, with their ranks in 1996",
+    )
+    .tab_source_note("An = marks a shared rank.")
+)
+for note in late_notes:
+    table = table.tab_source_note(note)
+
+table.tab_source_note(md("Source: the `towny` dataset."))
+```
+
+```{python}
+#| echo: false
+shared = places.filter(c("tied"))
+shared_names = shared["name"].to_list()
+first_place = places.row(0, named=True)
+second_place = places.row(1, named=True)
+```
+
 Some details of this example:
 
 
