@@ -194,6 +194,8 @@ The table is made from a frame with a row for each week and two columns for each
 
 ### Sales by day
 
+`pizzaplace` has a row for each pizza sold, with its date as text and its price. A group-by on the date, made into a real date with `str.to_date()`, gives the sales of each day:
+
 ```{python}
 c = pl.col
 
