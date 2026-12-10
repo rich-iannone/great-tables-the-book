@@ -461,6 +461,44 @@ for n in plus_minus["decimals"].unique():
 ### Rounded values for a textbook
 
 
+```{python}
+(
+    GT(
+        chosen.select(
+            "group", "name", "symbol", "value", "units"
+        ),
+        rowname_col="name",
+        groupname_col="group",
+    )
+    .fmt_scientific(columns="value", n_sigfig=4)
+    .fmt_markdown(columns="symbol")
+    .fmt_units(columns="units")
+    .sub_missing(columns="units", missing_text="")
+    .cols_label(symbol="Symbol", value="Value", units="Unit")
+    .tab_header(
+        title="Physical constants",
+        subtitle="Rounded to four significant figures",
+    )
+    .tab_source_note(
+        "The defining constants of the SI are exact. The "
+        "values here are rounded."
+    )
+    .tab_source_note(
+        md("Source: CODATA 2018, in the `constants` dataset.")
+    )
+)
+```
+
+```{python}
+#| echo: false
+c_rounded = chosen.filter(
+    c("name") == "Speed of light in vacuum"
+)["value"][0]
+c_mant, c_exp = f"{c_rounded:.3e}".split("e")
+c_exp = int(c_exp)
+```
+
+
 ## Putting it all together
 
 
