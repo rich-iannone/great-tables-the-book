@@ -351,6 +351,7 @@ table
 
 ### The title and notes
 
+The title is the month, since that's what a reader looks for in a set of calendars, and the subtitle says what the values are. The first note says which days are shown as closed and why. The second gives the range of the scale, with the dates of its ends, since a table has no legend for its colors (@sec-source-notes). A short function makes a list of days in one month for the first note, and another the amount and date for the second:
 
 ```{python}
 def day_list(dates):
