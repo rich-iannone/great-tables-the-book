@@ -295,6 +295,7 @@ quarter_name = {
 
 An owner, a lender, or an investor reads an income statement from the top down. Revenue comes first, then the cost of what was sold, which leaves the gross profit. The costs of running the business come next, which leave the operating income, and then the tax, which leaves the net income. Each total is the one above it less the costs between them, so a reader can follow the money from revenue to net income.
 
+They also read across. The four quarters show whether the business is growing or shrinking: revenue was highest in the `{python} quarter_name[best]` quarter, at `{python} f"${revenue_of[best]:,.0f}"`, and lowest in the `{python} quarter_name[worst]`, at `{python} f"${revenue_of[worst]:,.0f}"`. The column of percentages turns each line into a share of revenue, which can be compared with a business of another size. The pizza place kept `{python} f"{share_of['gross_profit']:.1%}"` of its revenue after the cost of sales and `{python} f"{share_of['net_income']:.1%}"` after everything else. The note below the table names every assumed cost, so a reader knows which numbers come from the data and which don't.
 
 ## The conventions
 
