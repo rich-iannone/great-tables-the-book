@@ -321,6 +321,38 @@ country_n = dict(
 ```
 
 
+```{python}
+countries = [
+    "Italy", "United Kingdom", "United States", "Japan"
+]
+dummies = [
+    pl.col("country").eq(c).cast(pl.Float64).alias(c)
+    for c in countries
+]
+
+cars = (
+    data.pl.gtcars
+    .drop_nulls("mpg_h")
+    .select(
+        "mfr",
+        "model",
+        "mpg_h",
+        "mpg_c",
+        hp=(pl.col("hp") - 500) / 100,
+        price=(pl.col("msrp") / 100_000).log(2),
+        country="ctry_origin",
+    )
+    .with_columns(dummies)
+)
+
+(
+    GT(cars.head().drop("mpg_c", "country"))
+    .fmt_number(columns=["hp", "price"], decimals=2)
+    .fmt_integer(columns=countries)
+)
+```
+
+
 ### Fitting a model
 
 
