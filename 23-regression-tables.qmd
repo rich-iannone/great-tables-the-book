@@ -471,6 +471,8 @@ def stars(p):
     )
 ```
 
+Each term needs two rows in the table, one for its estimate and one for its standard error, and the fit statistics need a row each. All of them are made in the same long shape, with a `stat` column that says what each row is, and a `value` column that holds the number. The estimate rows also get the stars, and the standard error rows keep the bounds of the confidence interval for a variant later on. The fit statistics are turned from columns into rows with `unpivot()`:
+
 ```{python}
 long = pl.concat(
     [
