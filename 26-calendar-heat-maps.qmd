@@ -475,6 +475,8 @@ per_hour = gib_hours.group_by("date", "hour").len()
 two_readings = (per_hour["len"] == 2).mean()
 ```
 
+The same grid works for any two parts of a date or time. The `gibraltar` dataset has the weather at Gibraltar Airport in May 2023, with a reading about every half hour. A table with the days as rows and the hours as columns shows how the temperature changes through each day and over the month. Each cell is the mean of the readings in its hour. `{python} f"{two_readings:.0%}"` of the hours have two readings, at 20 and 50 minutes past the hour, and the rest have one or more than two:
+
 ```{python}
 hourly = (
     data.pl.gibraltar
