@@ -273,3 +273,9 @@ finished = (
 
 ## The conventions
 
+
+## Getting the data into shape
+
+
+### The assumed costs
+
