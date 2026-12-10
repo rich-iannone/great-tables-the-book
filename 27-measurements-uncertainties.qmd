@@ -288,6 +288,8 @@ exceptions = measured.filter(c("sf_value") != figures)
 GT(exceptions.select("name", "value", "uncert", "sf_uncert"))
 ```
 
+All but `{python} exceptions.height` of the `{python} measured.height` measured constants have an uncertainty with two significant figures, and their values end in the same place as their uncertainties. The `{python} exceptions["name"][0]` has an uncertainty with one. The table uses `sf_value`, so it shows the digits that CODATA gives in both cases. For an exact constant, `sf_value` is the only source of the digits.
+
 ### Plain or a power of ten
 
 ```{python}
