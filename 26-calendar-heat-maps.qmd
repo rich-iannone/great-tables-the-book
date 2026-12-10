@@ -295,6 +295,7 @@ table.cols_hide(NUMS)
 
 `cols_merge()` puts the day number above the sales in each cell (@sec-modifying-columns). The sales column is listed first, so the merged cell takes its place and its colors. The day number is formatted with a pattern that makes it smaller, so it doesn't read as part of the value.
 
+The pattern is in `<<` and `>>`, which drop the whole text when one of its values is missing. That empties the cells of the other months. For a closed day, `sub_missing()` gives the sales the text "Closed" (@sec-substitution-transformation), with `rows=` limited to the cells that have a day number. A merge treats that text as a value, so the cell keeps its number and says "Closed":
 
 ```{python}
 table = table.fmt_integer(
