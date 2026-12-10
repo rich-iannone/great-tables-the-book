@@ -281,6 +281,27 @@ table.cols_hide(NUMS)
 ### The day numbers and the closed days
 
 
+```{python}
+table = table.fmt_integer(
+    columns=NUMS, pattern="<small>{x}</small>"
+)
+for cell, num in zip(CELLS, NUMS):
+    table = (
+        table
+        .sub_missing(
+            columns=cell,
+            rows=c(num).is_not_null(),
+            missing_text="Closed",
+        )
+        .cols_merge(
+            columns=[cell, num], pattern="<<{1}<br>{0}>>"
+        )
+    )
+
+table
+```
+
+
 ### Labels and widths
 
 
