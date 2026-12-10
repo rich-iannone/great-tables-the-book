@@ -305,6 +305,17 @@ table
 ### Labels and widths
 
 
+```{python}
+table = (
+    table
+    .cols_label(cases=dict(zip(CELLS, DAYS)))
+    .cols_width({cell: "72px" for cell in CELLS})
+    .cols_align("center")
+)
+
+table
+```
+
 ### The title and notes
 
 
