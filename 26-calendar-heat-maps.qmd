@@ -363,6 +363,86 @@ table
 
 ### The whole year
 
+```{python}
+#| echo: false
+weekday_means = (
+    daily
+    .group_by(weekday=c("date").dt.strftime("%A"))
+    .agg(c("sales").mean())
+    .sort("sales")
+)
+low_weekday = weekday_means.row(0, named=True)
+high_weekday = weekday_means.row(-1, named=True)
+runner_up = daily.sort("sales").row(-2, named=True)
+summer_top = (
+    daily
+    .filter(c("date").dt.month().is_between(6, 8))
+    .sort("sales", descending=True)["date"]
+    .head(2)
+    .sort()
+    .to_list()
+)
+n_weeks = days["week"].n_unique()
+first_week = days["week"].min()
+```
+
+
+```{python}
+whole_year = (
+    days
+    .pivot(on="weekday", index="week", values=["sales", "day"])
+    .select("week", *CELLS, *NUMS)
+)
+
+year_table = (
+    GT(whole_year, rowname_col="week")
+    .fmt_date(columns="week", date_style="day_m")
+    .fmt_number(columns=CELLS, decimals=0)
+    .cols_hide(NUMS)
+)
+for cell, num in zip(CELLS, NUMS):
+    year_table = (
+        year_table
+        .data_color(
+            columns=cell,
+            rows=c(cell).is_not_null(),
+            palette="YlOrBr",
+            domain=DOMAIN,
+        )
+        .sub_missing(
+            columns=cell,
+            rows=c(num).is_not_null(),
+            missing_text="Closed",
+        )
+        .sub_missing(
+            columns=cell, rows=c(num).is_null(), missing_text=""
+        )
+    )
+
+(
+    year_table
+    .grand_summary_rows(
+        fns={"Mean": c(CELLS).mean()},
+        fmt=lambda x: vals.fmt_number(x, decimals=0),
+    )
+    .cols_label(cases=dict(zip(CELLS, DAYS)))
+    .cols_width({cell: "56px" for cell in CELLS})
+    .tab_stubhead("Week of")
+    .tab_header(
+        title="Daily sales in 2015",
+        subtitle="In dollars, with a row for each week",
+    )
+    .tab_source_note(
+        f"The shop is shown as closed on the {len(closed)} "
+        "days with no sales. The means are over the days it "
+        "was open."
+    )
+    .tab_source_note(scale_note)
+    .tab_source_note(md("Source: the `pizzaplace` dataset."))
+    .tab_options(table_font_size="13px", data_row_padding="3px")
+)
+```
+
 
 ### Days by hours
 
