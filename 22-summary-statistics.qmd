@@ -4,3 +4,16 @@ jupyter: great-tables-book
 
 # A summary statistics table {#sec-summary-statistics}
 
+```{python}
+#| echo: false
+import os
+import tempfile
+import zipfile
+
+import polars as pl
+import polars.selectors as cs
+from great_tables import GT, data, html, loc, md, vals
+
+os.chdir(tempfile.mkdtemp())
+```
+
