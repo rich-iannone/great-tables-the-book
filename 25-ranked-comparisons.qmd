@@ -288,6 +288,22 @@ GT(by_method).fmt_integer(columns="population")
 
 ### The trend
 
+The trend is a list of each country's populations, for a nanoplot (@sec-nanoplots). It takes every fifth year from `{python} FIRST` to `{python} LAST`, which gives `{python} (LAST - FIRST) // 5 + 1` points. In the HTML, each point of a nanoplot has the text that shows on hover, so a plot of all `{python} LAST - FIRST + 1` years makes more than three times as much HTML, and a line this small looks the same with fewer points:
+
+```{python}
+in_trend = c("year").is_between(FIRST, LAST) & (
+    (c("year") - FIRST) % 5 == 0
+)
+
+trend = (
+    pops.filter(in_trend)
+    .sort("year")
+    .group_by("country")
+    .agg(trend="population")
+)
+```
+
+The sort comes before the group-by, so each list is in order of year.
 
 ### The rows
 
