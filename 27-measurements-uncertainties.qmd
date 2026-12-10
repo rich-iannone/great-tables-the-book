@@ -532,6 +532,7 @@ for n in plus_minus["decimals"].unique():
 
 ### Rounded values for a textbook
 
+A table inside the cover of a textbook is for calculations by hand, and four significant figures are enough for most of them. `fmt_scientific()` with `n_sigfig=4` rounds every value, and the uncertainties are left out, since they're far smaller than the rounding. The rounded values aren't exact, so the group label and a note say that the defining constants are exact before rounding:
 
 ```{python}
 (
