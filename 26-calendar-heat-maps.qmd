@@ -258,6 +258,26 @@ assert october.equals(oct_rows)
 ### The values and their colors
 
 
+```{python}
+DOMAIN = [daily["sales"].min(), daily["sales"].max()]
+
+table = (
+    GT(october)
+    .cols_hide("week")
+    .fmt_number(columns=CELLS, decimals=0)
+)
+for cell in CELLS:
+    table = table.data_color(
+        columns=cell,
+        rows=c(cell).is_not_null(),
+        palette="YlOrBr",
+        domain=DOMAIN,
+    )
+
+table.cols_hide(NUMS)
+```
+
+
 ### The day numbers and the closed days
 
 
