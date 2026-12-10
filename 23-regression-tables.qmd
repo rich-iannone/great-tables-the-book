@@ -339,6 +339,8 @@ country_n = dict(
 )
 ```
 
+The horsepower of the cars runs from `{python} f"{hp_range.min():.0f}"` to `{python} f"{hp_range.max():.0f}"`. A coefficient per horsepower would be a small number, so horsepower is measured in units of 100 hp. It's also centered at 500 hp, so that the constant is the predicted mileage of a car with 500 hp, rather than of a car with no engine.
+
 
 ```{python}
 countries = [
