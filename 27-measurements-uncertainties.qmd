@@ -529,6 +529,7 @@ for n in plus_minus["decimals"].unique():
 )
 ```
 
+The first note says what the `±` means, as the conventions ask, and the second says why the first group has none. The power of ten in the unit is read as part of it: the gravitational constant is `{python} g_value` times 10^`{python} g_exp`^ m^3^ kg^−1^ s^−2^.
 
 ### Rounded values for a textbook
 
