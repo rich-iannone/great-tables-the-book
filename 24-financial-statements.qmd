@@ -337,6 +337,34 @@ closed_q4 = [d for d in closed if d.month >= 10]
 mondays = [d for d in closed_q4 if d.weekday() == 0]
 ```
 
+```{python}
+c = pl.col
+
+sales = data.pl.pizzaplace.with_columns(
+    quarter=pl.format(
+        "q{}", c("date").str.to_date().dt.quarter()
+    )
+)
+by_type = [
+    c("price").filter(c("type") == t).sum().alias(t)
+    for t in types
+]
+food_cost = c("type").replace_strict(FOOD_COST)
+
+quarters = (
+    sales.group_by("quarter")
+    .agg(
+        *by_type,
+        food=(c("price") * food_cost).sum(),
+        pizzas=pl.len(),
+        days=c("date").n_unique(),
+    )
+    .sort("quarter")
+)
+
+GT(quarters).fmt_number(columns=[*types, "food"], decimals=2)
+```
+
 
 ### The lines
 
