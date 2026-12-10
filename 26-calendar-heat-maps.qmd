@@ -171,6 +171,9 @@ by_weekday = (
 quiet_day = by_weekday["weekday"][0]
 ```
 
+A calendar of a shop's sales is read by the people who run it. They look back at a month to see how it went, and ahead to plan the staff and the stock for the next one. They read it for three things. The first is the rhythm of the week, which is in the columns. In October, the `{python} quiet_day`s are the lightest, and the shop was closed on every Monday. The second is the days that stand out, which are the darkest cells. The `{python} oct_best["date"].day`th, a `{python} f"{oct_best['date']:%A}"`, had sales of `{python} f"${oct_best['sales']:,.0f}"`, `{python} f"{oct_best['sales'] / oct_mean:.1f}"` times the month's mean, and the next best was the `{python} oct_next["date"].day`st, also a `{python} f"{oct_next['date']:%A}"`. The third is a single date, such as a day with a promotion, which the reader finds by its weekday and its number.
+
+The numbers in the cells give the sales, and the colors make the pattern visible without reading them. Because the colors are on one scale for the whole year, an October day and a day in any other month with the same color had about the same sales.
 
 ## The conventions
 
