@@ -389,6 +389,7 @@ The shop was open on `{python} len(open_days)` days of the year. The fourth quar
 
 Each line of the statement starts as a column, with a row for each quarter. The costs are negative, so that every total is a sum: gross profit is revenue plus the cost of sales, and so on down to net income. The accounting format will show the negative amounts in parentheses.
 
+Each line is rounded to whole dollars before the totals are made from it. The other way around, a total could be a dollar away from the sum of the rounded lines above it, and the statement wouldn't foot. Polars rounds halves to the even digit by default, as Python does, so `mode="half_away_from_zero"` gives the rounding that most people expect of money. The fixed costs are plain numbers, which `select()` makes into columns with the same value in every row:
 
 ```{python}
 items = quarters.select(
