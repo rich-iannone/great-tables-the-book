@@ -288,3 +288,8 @@ finished = (
 
 ### The rows of the table
 
+
+## Building the table
+
+### Numbers
+
