@@ -212,3 +212,6 @@ finished = (
 n_by_gender = dict(people["gender"].value_counts().iter_rows())
 ```
 
+
+## The table and who reads it
+
