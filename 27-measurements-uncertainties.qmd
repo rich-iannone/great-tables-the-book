@@ -360,6 +360,9 @@ me = parts.filter(c("name") == "Electron mass").row(
 )
 me_text = group_digits(f"{me['value_m']:.{me['value_d']}f}")
 ```
+
+`fmt_number()` doesn't group the digits after the decimal point. `text_transform()` does that with a function that takes the formatted text (@sec-substitution-transformation). The function splits the digits after the point into groups of three. A last group of one digit is joined to the group before it, as in CODATA's tables, so `{python} me_text` doesn't end in a lone digit:
+
 ```{python}
 NNBSP = "\u202f"
 
