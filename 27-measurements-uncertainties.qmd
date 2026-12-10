@@ -203,6 +203,12 @@ The relative uncertainties show how well each value is known. The `{python} loos
 
 ## The conventions
 
+Tables of measured values follow a few conventions:
+
+- **The uncertainty is with the value.** In the concise form, the uncertainty is written in parentheses after the value, in units of its last digits, so `{python} example`. CODATA and NIST use this form for their tables of constants.
+- **`±` is kept for intervals.** The Guide to the Expression of Uncertainty in Measurement (the GUM) advises against `±` for a standard uncertainty, since `±` is often used for an interval with a high level of confidence, such as two standard uncertainties. A table that uses `±` says what the interval is.
+- **The uncertainty decides the digits.** It's given to one or two significant figures, and the value is given to the same decimal place. Digits beyond that place aren't known, and fewer digits would throw away what is known (@sec-designing-tables).
+- **An exact value says it's exact.** A blank or a zero could be read as a missing uncertainty or a perfect measurement, so the word "exact" goes where the uncertainty would be.
 
 ## Getting the data into shape
 
