@@ -701,6 +701,194 @@ def sm_ols(df, y, terms):
 ## Putting it all together
 
 
+```{python}
+def regression_rows(df, y, models, labels):
+    results, fits = [], []
+    for name, terms in models.items():
+        est, fit = ols(df, y, terms)
+        results.append(est.with_columns(model=pl.lit(name)))
+        fits.append({"model": name, **fit})
+    results = pl.concat(results)
+    long = pl.concat(
+        [
+            results.select(
+                "model",
+                "term",
+                stat=pl.lit("estimate"),
+                value="estimate",
+                stars=stars(pl.col("p")),
+            ),
+            results.select(
+                "model",
+                "term",
+                "low",
+                "high",
+                stat=pl.lit("se"),
+                value="se",
+            ),
+            pl.DataFrame(fits)
+            .unpivot(index="model", variable_name="term")
+            .with_columns(stat=pl.lit("fit")),
+        ],
+        how="diagonal_relaxed",
+    )
+    wide = long.pivot(
+        on="model",
+        on_columns=list(models),
+        index=["term", "stat"],
+        values=["value", "stars", "low", "high"],
+    )
+    present = set(wide["term"])
+    headers = pl.DataFrame({
+        "term": [t for t in labels if t not in present],
+        "stat": "header",
+    })
+    position = {term: i for i, term in enumerate(labels)}
+    shown = [
+        f"{kind}_{m}"
+        for m in models
+        for kind in ("value", "stars")
+    ]
+    return (
+        pl.concat([wide, headers], how="diagonal_relaxed")
+        .with_columns(
+            label=pl.when(pl.col("stat") == "se")
+            .then(pl.lit(""))
+            .otherwise(pl.col("term").replace_strict(labels)),
+            group=pl.when(pl.col("stat") == "fit")
+            .then(pl.lit("Model fit"))
+            .otherwise(pl.lit("Coefficients")),
+            position=pl.col("term").replace_strict(position),
+        )
+        .sort("position", "stat")
+        .select(
+            "label",
+            "group",
+            "term",
+            "stat",
+            *shown,
+            cs.starts_with("low_", "high_"),
+        )
+    )
+
+
+def regression_table(
+    rows, outcome, levels, notes, interval="se"
+):
+    estimates = pl.col("stat") == "estimate"
+    errors = pl.col("stat") == "se"
+    term = pl.col("term")
+    values = cs.starts_with("value_")
+    marks = cs.starts_with("stars_")
+    model_cols = cs.starts_with("value_", "stars_")
+    bounds = cs.starts_with("low_", "high_")
+    models = rows.select(values).columns
+    models = [c.removeprefix("value_") for c in models]
+    below = {
+        "se": "Standard errors in parentheses.",
+        "ci": "95% confidence intervals in brackets.",
+    }
+
+    table = (
+        GT(rows, rowname_col="label", groupname_col="group")
+        .fmt_number(columns=values, rows=estimates, decimals=2)
+        .fmt_number(
+            columns=values,
+            rows=errors,
+            decimals=2,
+            pattern="({x})",
+        )
+        .fmt_number(columns=bounds, decimals=2)
+        .fmt_integer(columns=values, rows=term == "n")
+        .fmt_number(
+            columns=values,
+            rows=term.is_in(["r2", "adj_r2"]),
+            decimals=3,
+        )
+        .fmt_number(
+            columns=values, rows=term == "sigma", decimals=2
+        )
+        .sub_missing(columns=model_cols, missing_text="")
+        .cols_hide(["term", "stat"])
+        .cols_hide(bounds)
+        .tab_stub_indent(rows=term.is_in(levels), indent=2)
+        .cols_label(
+            {f"value_{m}": f"({m})" for m in models}
+            | {f"stars_{m}": "" for m in models}
+        )
+        .tab_spanner(outcome, columns=model_cols)
+        .tab_options(table_body_hlines_style="none")
+        .tab_source_note(
+            f"{below[interval]} "
+            "* p < 0.05, ** p < 0.01, *** p < 0.001."
+        )
+    )
+    for note in notes:
+        table = table.tab_source_note(note)
+
+    if interval == "se":
+        return (
+            table
+            .cols_align("left", columns=marks)
+            .cols_align_decimal(columns=values)
+        )
+    for m in models:
+        table = (
+            table
+            .cols_merge(
+                [f"value_{m}", f"stars_{m}"],
+                rows=estimates,
+                pattern="{0}{1}",
+            )
+            .cols_merge(
+                [f"value_{m}", f"low_{m}", f"high_{m}"],
+                rows=errors,
+                pattern="<<[{1}, {2}]>>",
+            )
+        )
+    return (
+        table
+        .cols_align("center", columns=values)
+        .opt_horizontal_padding(scale=2)
+    )
+
+
+city_rows = regression_rows(cars, "mpg_c", models, labels)
+
+(
+    regression_table(
+        city_rows,
+        outcome="City mpg",
+        levels=countries,
+        notes=car_notes,
+    )
+    .tab_header(
+        title="City mileage of grand touring cars",
+        subtitle="Least squares regressions",
+    )
+)
+```
+
+```{python}
+#| echo: false
+assert regression_rows(
+    cars, "mpg_h", models, labels
+).equals(rows)
+city = {
+    (row["model"], row["term"]): row
+    for row in pl.concat([
+        ols(cars, "mpg_c", terms)[0].with_columns(
+            model=pl.lit(name)
+        )
+        for name, terms in models.items()
+    ]).iter_rows(named=True)
+}
+city_fit = {
+    name: ols(cars, "mpg_c", terms)[1]
+    for name, terms in models.items()
+}
+```
+
 Some details of this example:
 
 
