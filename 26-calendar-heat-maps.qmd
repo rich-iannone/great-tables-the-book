@@ -392,6 +392,7 @@ table = (
 table
 ```
 
+`day_list()` gives "25 December" for one day, "24 and 25 September" for two, and a list with commas for more. It assumes the days are in one month, which they are in a calendar of a month.
 
 ## Variants
 
