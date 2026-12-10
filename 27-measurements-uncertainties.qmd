@@ -352,6 +352,18 @@ table.cols_hide(["digits", "exponent", "decimals"])
 
 ### Symbols, units, and the relative uncertainty
 
+```{python}
+table = (
+    table
+    .fmt_markdown(columns="symbol")
+    .fmt_units(columns="units")
+    .sub_missing(columns="units", missing_text="")
+    .fmt_scientific(columns="rel", n_sigfig=2)
+    .sub_missing(columns="rel", missing_text="exact")
+)
+
+table
+```
 
 ### Labels, spacing, and notes
 
