@@ -233,6 +233,25 @@ The first four days of October are in the week of 28 September, so on a calendar
 
 ### One row for each week
 
+```{python}
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+CELLS = [f"sales_{d}" for d in DAYS]
+NUMS = [f"day_{d}" for d in DAYS]
+
+october = (
+    days.filter(c("date").dt.month() == 10)
+    .pivot(on="weekday", index="week", values=["sales", "day"])
+    .select("week", *CELLS, *NUMS)
+)
+
+GT(october.select("week", "sales_Mon", "day_Mon", "sales_Thu"))
+```
+
+```{python}
+#| echo: false
+assert october.equals(oct_rows)
+```
+
 
 ## Building the table
 
