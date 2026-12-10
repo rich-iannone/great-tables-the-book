@@ -444,6 +444,8 @@ fits = pl.DataFrame(fits)
 GT(fits).fmt_number(columns=cs.float(), decimals=3)
 ```
 
+All three models were fitted on the same `{python} fit_of["1"]["n"]` cars. When terms have missing values of their own, each model can lose different rows, and the Observations row is where a reader would see it.
+
 ### The rows of the table
 
 ```{python}
