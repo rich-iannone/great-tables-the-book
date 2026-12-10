@@ -17,3 +17,198 @@ from great_tables import GT, data, html, loc, md, vals
 os.chdir(tempfile.mkdtemp())
 ```
 
+```{python}
+#| echo: false
+# The finished table, from the functions at the end.
+from datetime import date
+
+from scipy import stats
+
+as_of = date(2025, 7, 1)
+regions = {
+    "BEL": "Europe", "DEU": "Europe", "DNK": "Europe",
+    "GBR": "Europe", "POL": "Europe", "SVN": "Europe",
+    "CAN": "North America", "USA": "North America",
+    "AUS": "Oceania", "NZL": "Oceania",
+}
+people = data.pl.peeps.select(
+    gender=pl.col("gender").str.to_titlecase(),
+    age=(
+        (pl.lit(as_of) - pl.col("dob").str.to_date())
+        .dt.total_days() / 365.25
+    ),
+    height="height_cm",
+    weight="weight_kg",
+    region=pl.col("country").replace_strict(regions),
+)
+variables = {
+    "age": ("Age (years)", "median"),
+    "height": ("Height (cm)", "mean"),
+    "weight": ("Weight (kg)", "median"),
+    "region": ("Region", "n"),
+}
+stat_names = {
+    "mean": "mean (SD)",
+    "median": "median [Q1, Q3]",
+    "n": "n (%)",
+}
+
+
+def quartile(x, q):
+    return x.quantile(q, interpolation="linear")
+
+
+statistics = {
+    "mean": lambda x: dict(x=x.mean(), y=x.std()),
+    "median": lambda x: dict(
+        x=x.median(), y=quartile(x, 0.25), z=quartile(x, 0.75)
+    ),
+}
+tests = {
+    "mean": lambda s: stats.f_oneway(*s, equal_var=False),
+    "median": lambda s: stats.kruskal(*s),
+}
+
+
+def summary_rows(df, by, variables):
+    groups = df[by].unique().sort().to_list()
+    columns = [*groups, "Overall"]
+    stacked = pl.concat([
+        df.with_columns(pl.col(by).cast(pl.String)),
+        df.with_columns(pl.lit("Overall").alias(by)),
+    ])
+
+    def summarize(col, label, stat):
+        if stat == "n":
+            rows = (
+                stacked.group_by(by, label=col)
+                .agg(x=pl.len())
+                .with_columns(
+                    y=pl.col("x") / pl.col("x").sum().over(by)
+                )
+            )
+        else:
+            rows = (
+                stacked.group_by(by)
+                .agg(**statistics[stat](pl.col(col)))
+                .with_columns(
+                    label=pl.lit(f"{label}, {stat_names[stat]}")
+                )
+            )
+        wide = rows.pivot(
+            on=by, on_columns=columns, index="label"
+        )
+        if stat == "n":
+            wide = wide.fill_null(0)
+        wide = wide.with_columns(stat=pl.lit(stat))
+        return wide.sort("label")
+
+    def p_value(col, stat, rows):
+        if stat == "n":
+            counts = rows.select(cs.starts_with("x_"))
+            counts = counts.drop("x_Overall")
+            test = stats.chi2_contingency(
+                counts, correction=False
+            )
+            return test.pvalue
+        samples = df.group_by(by).agg(col)[col]
+        return tests[stat](samples).pvalue
+
+    parts = []
+    for col, (label, stat) in variables.items():
+        rows = summarize(col, label, stat)
+        p = p_value(col, stat, rows)
+        if stat == "n":
+            parts.append(pl.DataFrame({
+                "label": f"{label}, {stat_names['n']}",
+                "stat": "header",
+                "p": p,
+            }))
+            parts.append(rows)
+        else:
+            parts.append(rows.with_columns(p=p))
+    summary = pl.concat(parts, how="diagonal_relaxed")
+    return summary.select(pl.exclude("p"), "p")
+
+
+def table_one(df, by, variables, title):
+    summary = summary_rows(df, by, variables)
+    levels = pl.col("stat") == "n"
+    means = pl.col("stat") == "mean"
+    medians = pl.col("stat") == "median"
+    headers = pl.col("stat") == "header"
+
+    table = (
+        GT(summary, rowname_col="label")
+        .tab_header(title=title)
+        .tab_stub_indent(rows=levels, indent=2)
+        .fmt_number(
+            columns=cs.matches("^[xyz]_"),
+            rows=means | medians,
+            decimals=1,
+        )
+        .fmt_integer(columns=cs.starts_with("x_"), rows=levels)
+        .fmt_percent(
+            columns=cs.starts_with("y_"),
+            rows=levels,
+            decimals=0,
+        )
+        .fmt_number(columns="p", decimals=3)
+        .sub_small_vals(columns="p", threshold=0.001)
+        .sub_missing(missing_text="")
+    )
+    for x in summary.select(cs.starts_with("x_")).columns:
+        y, z = "y" + x[1:], "z" + x[1:]
+        table = (
+            table
+            .cols_merge([x, y], rows=means, pattern="{0} ({1})")
+            .cols_merge_n_pct(col_n=x, col_pct=y, rows=levels)
+        )
+        if z in summary.columns:
+            table = table.cols_merge(
+                [x, y, z],
+                rows=medians,
+                pattern="{0} [{1}, {2}]",
+            )
+
+    sizes = df[by].cast(pl.String).value_counts()
+    labels = {
+        f"x_{group}": html(f"{group}<br>N = {n}")
+        for group, n in sizes.iter_rows()
+    }
+    labels["x_Overall"] = html(f"Overall<br>N = {df.height}")
+    footnotes = {
+        "Kruskal-Wallis test.": medians,
+        "Welch's analysis of variance.": means,
+        "Pearson's chi-square test.": headers,
+    }
+    for text, rows in footnotes.items():
+        table = table.tab_footnote(
+            text,
+            locations=loc.body(columns="p", rows=rows),
+            placement="right",
+        )
+    return (
+        table
+        .cols_hide("stat")
+        .cols_label(labels, p="p-value")
+        .cols_align("center", columns=cs.starts_with("x_"))
+        .opt_footnote_marks("letters")
+    )
+
+
+as_of_text = vals.fmt_date(
+    str(as_of), date_style="day_month_year"
+)[0]
+title = (
+    f"Characteristics of the {people.height} people, "
+    "by gender"
+)
+finished = (
+    table_one(people, "gender", variables, title)
+    .tab_source_note(f"Ages on {as_of_text}.")
+    .tab_source_note(md("Source: the `peeps` dataset."))
+)
+n_by_gender = dict(people["gender"].value_counts().iter_rows())
+```
+
