@@ -1,0 +1,16 @@
+---
+jupyter: great-tables-book
+---
+
+# A ranked comparison {#sec-ranked-comparisons}
+
+```{python}
+#| echo: false
+import polars as pl
+import polars.selectors as cs
+
+from great_tables import (
+    GT, data, loc, md, nanoplot_options, style
+)
+```
+
