@@ -312,6 +312,8 @@ The rule for the power of ten is the one from the conventions: a value is writte
 
 ### The parts of each value
 
+These expressions make the parts. `power` is the place of the value's first digit, and `shown` is the power of ten the table shows, which is 0 for a value written in full. The number of decimal places follows from the two and the significant figures. The digits of the uncertainty are the uncertainty in units of the value's last place, as a whole number. The relative uncertainty is the uncertainty over the size of the value:
+
 ```{python}
 power = c("value").abs().log10().floor().cast(pl.Int64)
 shown = (
