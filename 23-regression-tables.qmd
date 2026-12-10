@@ -736,6 +736,8 @@ A paper written in LaTeX takes the table as LaTeX from `as_latex()` (@sec-output
 print(regression.as_latex())
 ```
 
+The title and subtitle are in a `\caption*`, the row groups are `\multicolumn` rows, and the notes are in a `minipage` below the table. The decimal alignment is written with `\hphantom{0}`, which takes up the space of a digit. The negative numbers start with a hyphen, which is narrower than a digit, so in the PDF they're slightly out of line with the positive ones.
+
 ### A model from statsmodels
 
 Most regression models in Python are fitted with statsmodels, which gives the same estimates and many more models. The table only needs a frame with a row for each term, with the same columns as the one from `ols()`, and a dictionary of fit statistics. This function makes them from a fitted statsmodels model:
