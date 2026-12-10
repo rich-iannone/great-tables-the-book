@@ -282,3 +282,9 @@ finished = (
 
 ### Fitting a model
 
+
+### Several models
+
+
+### The rows of the table
+
