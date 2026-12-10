@@ -367,6 +367,38 @@ table
 
 ### Labels, spacing, and notes
 
+```{python}
+g_row = rows.drop_nulls("digits").row(0, named=True)
+g_dec = g_row["decimals"]
+g_u = g_row["digits"]
+g_value = group_digits(f"{g_row['mantissa']:.{g_dec}f}")
+g_plus = group_digits(f"{g_u / 10**g_dec:.{g_dec}f}")
+example = f"{g_value}({g_u}) means {g_value} ± {g_plus}"
+
+(
+    table
+    .cols_label(
+        symbol="Symbol",
+        mantissa="Value",
+        units="Unit",
+        rel="Relative standard uncertainty",
+    )
+    .cols_align("left", columns="mantissa")
+    .tab_style(
+        style.text(whitespace="nowrap"),
+        loc.body(columns=["mantissa", "units"]),
+    )
+    .tab_header(
+        title="Physical constants",
+        subtitle="CODATA 2018 recommended values",
+    )
+    .tab_source_note(
+        "The number in parentheses is the standard uncertainty "
+        f"in the last digits of the value: {example}."
+    )
+    .tab_source_note(md("Source: the `constants` dataset."))
+)
+```
 
 ## Variants
 
