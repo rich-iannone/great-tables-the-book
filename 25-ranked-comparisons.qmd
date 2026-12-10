@@ -173,6 +173,7 @@ finished = (
 
 Some tables exist to put things in order. A league table, a list of the best-selling books, and a ranking of universities all make the order of the rows the main thing that they say. A reader looks for who is first, where one entry is, and who has moved up or down since the last list.
 
+This chapter ranks the countries of the `countrypops` dataset by population. The table shows the 20 most populous countries in `{python} LAST`, with their ranks `{python} LAST - FIRST` years earlier, in `{python} FIRST`, and the change between the two. Ranks bring a few problems of their own: two countries with the same population, a country with no rank in the earlier year, and the difference between a country's rank among the 20 shown and its rank among all of them.
 
 ## The table and who reads it
 
