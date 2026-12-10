@@ -19,3 +19,129 @@ warnings.filterwarnings(
 )
 ```
 
+```{python}
+#| echo: false
+# The finished table, from the functions at the end.
+c = pl.col
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+CELLS = [f"sales_{d}" for d in DAYS]
+NUMS = [f"day_{d}" for d in DAYS]
+
+daily = (
+    data.pl.pizzaplace
+    .group_by(date=c("date").str.to_date())
+    .agg(sales=c("price").sum())
+    .sort("date")
+)
+year = pl.DataFrame({
+    "date": pl.date_range(
+        datetime.date(2015, 1, 1),
+        datetime.date(2015, 12, 31),
+        eager=True,
+    )
+})
+closed = (
+    year.join(daily, on="date", how="anti")["date"].to_list()
+)
+DOMAIN = [daily["sales"].min(), daily["sales"].max()]
+slowest = daily.sort("sales").row(0, named=True)
+busiest = daily.sort("sales").row(-1, named=True)
+
+
+def calendar_rows(frame, value, start, end):
+    every = pl.DataFrame(
+        {"date": pl.date_range(start, end, eager=True)}
+    )
+    return (
+        every.join(frame, on="date", how="left")
+        .with_columns(
+            day=c("date").dt.day(),
+            weekday=c("date").dt.strftime("%a"),
+            week=c("date").dt.truncate("1w"),
+        )
+        .pivot(
+            on="weekday", index="week", values=[value, "day"]
+        )
+        .select(
+            "week",
+            *[f"{value}_{d}" for d in DAYS],
+            *[f"day_{d}" for d in DAYS],
+        )
+    )
+
+
+def calendar_table(
+    rows, value, domain, palette, decimals=0, missing="Closed"
+):
+    cells = [f"{value}_{d}" for d in DAYS]
+    nums = [f"day_{d}" for d in DAYS]
+    table = (
+        GT(rows)
+        .cols_hide("week")
+        .fmt_number(columns=cells, decimals=decimals)
+        .fmt_integer(columns=nums, pattern="<small>{x}</small>")
+    )
+    for cell, num in zip(cells, nums):
+        table = (
+            table
+            .data_color(
+                columns=cell,
+                rows=c(cell).is_not_null(),
+                palette=palette,
+                domain=domain,
+            )
+            .sub_missing(
+                columns=cell,
+                rows=c(num).is_not_null(),
+                missing_text=missing,
+            )
+            .cols_merge(
+                columns=[cell, num], pattern="<<{1}<br>{0}>>"
+            )
+        )
+    return (
+        table
+        .cols_label(cases=dict(zip(cells, DAYS)))
+        .cols_width({cell: "72px" for cell in cells})
+        .cols_align("center")
+    )
+
+
+def day_list(dates):
+    nums = [str(d.day) for d in dates]
+    if len(nums) > 2:
+        nums = [", ".join(nums[:-1]) + ",", nums[-1]]
+    return f"{' and '.join(nums)} {dates[0]:%B}"
+
+
+def on_day(row):
+    date = row["date"]
+    return f"${row['sales']:,.0f} on {date.day} {date:%B}"
+
+
+scale_note = (
+    f"The colors run from the slowest day of 2015, "
+    f"{on_day(slowest)}, to the busiest, {on_day(busiest)}."
+)
+oct_rows = calendar_rows(
+    daily,
+    "sales",
+    datetime.date(2015, 10, 1),
+    datetime.date(2015, 10, 31),
+)
+oct_closed = [d for d in closed if d.month == 10]
+finished = (
+    calendar_table(oct_rows, "sales", DOMAIN, "YlOrBr")
+    .tab_header(
+        title="October 2015",
+        subtitle="Daily sales at the pizza place, in dollars",
+    )
+    .tab_source_note(
+        f"No sales were recorded on {day_list(oct_closed)}, "
+        "so the shop is shown as closed."
+    )
+    .tab_source_note(scale_note)
+    .tab_source_note(md("Source: the `pizzaplace` dataset."))
+)
+```
+
