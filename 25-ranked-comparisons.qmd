@@ -176,6 +176,36 @@ Some tables exist to put things in order. A league table, a list of the best-sel
 
 ## The table and who reads it
 
+This is the finished table:
+
+```{python}
+#| echo: false
+finished
+```
+
+```{python}
+#| echo: false
+row_of = {
+    r["country"]: r for r in top_rows.iter_rows(named=True)
+}
+yearly = pops.with_columns(
+    rank=c("population")
+    .rank("min", descending=True)
+    .over("year")
+)
+india_first = yearly.filter(
+    (c("country") == "India") & (c("rank") == 1)
+)["year"].min()
+china, usa = row_of["China"], row_of["United States"]
+china_usa = china["population"] / usa["population"]
+by_move = top_rows.sort("move", descending=True)
+rise1 = by_move.row(0, named=True)
+rise2 = by_move.row(1, named=True)
+fall1 = by_move.row(-1, named=True)
+fall2 = by_move.row(-2, named=True)
+germany = row_of["Germany"]
+```
+
 
 ## The conventions
 
