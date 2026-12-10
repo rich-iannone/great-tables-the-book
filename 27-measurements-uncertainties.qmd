@@ -255,6 +255,22 @@ GT(chosen)
 
 ### Plain or a power of ten
 
+```{python}
+#| echo: false
+def figures_and_power(name):
+    row = parts.filter(c("name") == name).row(0, named=True)
+    power = math.floor(math.log10(abs(row["value"])))
+    return row["sf_value"], power, row["value"]
+
+
+light_sf, light_p, light = figures_and_power(
+    "Speed of light in vacuum"
+)
+light_text = f"{light:,.0f}".replace(",", NNBSP)
+na_sf, na_p, _ = figures_and_power("Avogadro constant")
+na_zeros = na_p - na_sf + 1
+```
+
 
 ### The parts of each value
 
