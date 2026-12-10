@@ -351,6 +351,8 @@ The exponent is missing for a value written in full, and the digits are missing 
 
 ### The digits
 
+The values have from `{python} rows["decimals"].min()` to `{python} rows["decimals"].max()` decimal places, and `fmt_number()` takes one number for `decimals=`. A loop gives each set of rows with the same number of places its own call, with `rows=` (@sec-formatting-numbers). `sep_mark=` puts a narrow no-break space between the groups of three digits before the decimal point, so a number is never broken across two lines.
+
 ```{python}
 #| echo: false
 me = parts.filter(c("name") == "Electron mass").row(
