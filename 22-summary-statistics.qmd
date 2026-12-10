@@ -225,6 +225,9 @@ This is the finished table:
 finished
 ```
 
+Readers of a study use this table to learn who was studied before they read the results. They compare the groups along a row (are the men older than the women?), and they look up single values (how many of the people live in Oceania?). They also use it to judge whether the results apply to other people, so the overall column matters as much as the group columns.
+
+Each continuous characteristic has one row, with the statistic named in its label. Region is categorical, so it has a row of its own for its name and its p-value, and its levels are indented under it. The column labels give the size of each group. The last column has the p-value of a test of whether the groups differ, with a footnote that names the test.
 
 ## The conventions
 
