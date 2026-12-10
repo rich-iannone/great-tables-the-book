@@ -309,6 +309,9 @@ GT(by_method).fmt_integer(columns="population")
 
 `"ordinal"` gives the tied countries different ranks, in the order they come in the data, so the order of the rows decides which one is 197th. @sec-preparing-data used it to keep exactly eight countries, but in a ranking it says that one country is ahead of another when it isn't. `"max"` gives both the lower rank, 198. `"dense"` gives both 197 and Gibraltar 198, so Gibraltar's rank no longer says that 198 countries are larger. `"average"` gives both 197.5, which is what statistical tests on ranks use but isn't a place in a list.
 
+`"min"` gives both 197 and Gibraltar 199, the way that sports tables and most published rankings do it. A rank then means one more than the number of entries that are larger. That's the rank the table uses.
+
+In `{python} FIRST`, `{python} n_then` countries have a population, and `{python} no_rank[0]` has none, since its data starts later. It has no rank in `{python} FIRST`, and the table would mark it as new.
 
 ### The trend
 
