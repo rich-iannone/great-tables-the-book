@@ -186,6 +186,7 @@ Calendar heat maps follow a few conventions:
 - **The value is in the cell, and the color repeats it.** The color shows the pattern and the number gives the value, so a reader who can't tell the colors apart, or who has a printout in gray, still has the values.
 - **The scale is the same for every month.** The same color then means the same sales in each month's table, and the months can be compared.
 - **The palette goes from light to dark.** More is darker, on a sequential palette. A diverging palette suits values with a meaningful middle, such as a change from a target (@sec-colorizing).
+- **A day without a value isn't on the scale.** A closed day isn't a slow day, so it has no color and the cell says why. The days of the other months are empty.
 - **A note says what the colors mean.** A table has no legend, so a note gives the range of the scale.
 
 ## Getting the data into shape
