@@ -212,6 +212,8 @@ finished = (
 n_by_gender = dict(people["gender"].value_counts().iter_rows())
 ```
 
+Many papers and reports open with a table that describes the people or things in the data, before any results are shown. It has a column for each group being compared, often a column for everyone together, and a row for each characteristic, such as age, height, or where people live. In medical research it's called "Table 1", since it's usually the first table in a paper.
+
 
 ## The table and who reads it
 
