@@ -381,6 +381,7 @@ quarters = (
 GT(quarters).fmt_number(columns=[*types, "food"], decimals=2)
 ```
 
+The shop was open on `{python} len(open_days)` days of the year. The fourth quarter has `{python} quarters["days"][3]` of them, since it was closed on `{python} len(mondays)` Mondays in October and on Christmas Day, so its wages are lower. `replace_strict()` raises an error for a type that isn't in `FOOD_COST`, so a new type of pizza can't be given no cost by mistake.
 
 ### The lines
 
