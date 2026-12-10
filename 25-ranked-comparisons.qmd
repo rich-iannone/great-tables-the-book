@@ -484,6 +484,7 @@ table
 
 ### One country in focus
 
+A report about one country often shows the whole ranking, so that the reader sees where the country is among the others, and marks its row. Here the row of Nigeria gets a fill and bold text, as in @sec-designing-tables, and the title says what happened to it. The fill keeps its color in dark mode, so the text of the row is given a dark color too, or it would be light text on a light fill (@sec-options-themes):
 
 ```{python}
 focus = "Nigeria"
