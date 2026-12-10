@@ -494,6 +494,19 @@ in_focus = c("country") == focus
 ### A narrower table
 
 
+```{python}
+(
+    table
+    .cols_hide(["rank_then", "trend"])
+    .cols_label(move=f"Since {FIRST}")
+    .rm_source_notes(source_notes=0)
+    .tab_header(
+        title=f"The {TOP} most populous countries in {LAST}",
+        subtitle=f"With the change in rank since {FIRST}",
+    )
+)
+```
+
 ## Putting it all together
 
 
