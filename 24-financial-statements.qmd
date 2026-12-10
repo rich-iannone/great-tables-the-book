@@ -707,6 +707,8 @@ compare = (
 compare
 ```
 
+The costs are negative, so each change reads as its effect on income. Wages fell by `{python} f"${change_of['wages']:,.0f}"` in the fourth quarter, since the shop was closed on more days, and that shows as a positive change of `{python} f"{change_of['wages']:,.0f}"`. The percentage divides the change by the size of the third quarter's amount, without its sign, so it has the same sign as the change. Revenue fell by `{python} f"{-pct_of['revenue']:.1%}"`, and net income by `{python} f"{-pct_of['net_income']:.1%}"`. A line with nothing in the third quarter would need a dash in place of a percentage.
+
 ### An Excel file
 
 
