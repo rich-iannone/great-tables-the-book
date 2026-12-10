@@ -476,6 +476,8 @@ layout = pl.DataFrame(
 )
 ```
 
+`unpivot()` turns `lines` into a long frame with a row for each quarter and line, and `pivot()` turns that into a row for each line and a column for each quarter. A left join onto the layout puts the rows in its order, with `maintain_order="left"`, and gives the header rows missing amounts. The year is the sum of the quarters, and its share divides each line by the total revenue. Two more columns, the change from the third quarter to the fourth and its percentage, are for a variant later on:
+
 ```{python}
 by_line = (
     lines.unpivot(index="quarter", variable_name="line")
