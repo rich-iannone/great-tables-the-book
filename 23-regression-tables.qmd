@@ -609,6 +609,8 @@ regression
 
 ### The title and notes
 
+The notes are source notes, below the table, rather than footnotes. They're about the whole table, not about single cells, so they don't need marks. And LaTeX output, one of the variants, doesn't support footnotes (@sec-output-formats). The first note explains the parentheses and the stars. It's plain text, since in Markdown the asterisks would start emphasis. The last note names the data, and it uses `md()` for the code formatting of `gtcars`:
+
 ```{python}
 car_notes = [
     "Horsepower is centered at 500 hp and price at $100,000. "
