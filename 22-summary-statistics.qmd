@@ -492,6 +492,26 @@ The column names, the `stat` column, and the cells shown as `None` are dealt wit
 
 ### The title and source notes
 
+The title says what the table shows, with the number of people taken from the data. The first source note gives the date that the ages are worked out on. `vals.fmt_date()` writes it from `as_of` (@sec-formatting-dates-text), so the note and the ages can't disagree:
+
+```{python}
+as_of_text = vals.fmt_date(
+    str(as_of), date_style="day_month_year"
+)[0]
+title = (
+    f"Characteristics of the {people.height} people, "
+    "by gender"
+)
+
+table_1 = (
+    table_1
+    .tab_header(title=title)
+    .tab_source_note(f"Ages on {as_of_text}.")
+    .tab_source_note(md("Source: the `peeps` dataset."))
+)
+
+table_1
+```
 
 ## Variants
 
