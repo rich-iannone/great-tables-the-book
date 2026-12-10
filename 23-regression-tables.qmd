@@ -671,6 +671,32 @@ print(regression.as_latex())
 
 ### A model from statsmodels
 
+```{python}
+#| eval: false
+import statsmodels.api as sm
+
+
+def sm_ols(df, y, terms):
+    X = sm.add_constant(df.select(terms).to_pandas())
+    model = sm.OLS(df[y].to_pandas(), X).fit()
+    ci = model.conf_int()
+    est = pl.DataFrame({
+        "term": ["Constant", *terms],
+        "estimate": model.params.to_numpy(),
+        "se": model.bse.to_numpy(),
+        "p": model.pvalues.to_numpy(),
+        "low": ci[0].to_numpy(),
+        "high": ci[1].to_numpy(),
+    })
+    fit = {
+        "n": int(model.nobs),
+        "r2": model.rsquared,
+        "adj_r2": model.rsquared_adj,
+        "sigma": np.sqrt(model.scale),
+    }
+    return est, fit
+```
+
 
 ## Putting it all together
 
