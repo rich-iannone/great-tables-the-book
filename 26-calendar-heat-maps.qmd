@@ -423,6 +423,7 @@ first_week = days["week"].min()
 
 A year of month calendars is twelve tables. A single table with a row for each week shows the whole year, and the patterns that only show over many weeks. It's the same pivot without the filter on the month. The weeks are labeled with their Mondays, in the stub, and the day numbers are hidden, since a reader finds a date from the Monday of its week (@sec-table-components).
 
+The first row is the week that starts on Monday `{python} f"{first_week.day} {first_week:%B %Y}"`, so its cells before 1 January are empty, and the closed days say so. A grand summary row gives the mean of each weekday over the days the shop was open (@sec-summary-rows). With `{python} n_weeks` rows, the table uses a smaller font and less padding (@sec-options-themes):
 
 ```{python}
 whole_year = (
