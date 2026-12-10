@@ -761,3 +761,4 @@ This chapter made a ranking of the `{python} TOP` most populous countries in `{p
 - **Variants.** A fill and bold text mark one country's row, and a narrower table drops the earlier rank and the trend.
 - **Functions.** `rank_rows()` and `rank_table()` make the full list of countries as an interactive table, and a ranking of the municipalities of Timiskaming, with a shared rank and a municipality that's new.
 
+@sec-calendar-heat-maps arranges the pizza place's daily sales for 2015 as a calendar, with the days it was closed, and Gibraltar's weather by day and hour.
