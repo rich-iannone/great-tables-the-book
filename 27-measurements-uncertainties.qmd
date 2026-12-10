@@ -474,6 +474,8 @@ example = f"{g_value}({g_u}) means {g_value} ± {g_plus}"
 
 ### Value ± uncertainty
 
+Some readers know `±` better than the concise form, such as students in a teaching lab. `cols_merge_uncert()` writes a value and its uncertainty with a `±` between them (@sec-modifying-columns). Both need the same decimal places and the same power of ten, so the uncertainty is put back on the scale of the value, and the power of ten goes into the unit. "10^-11 m^3 kg^-1 s^-2" in the units notation becomes 10^−11^ m^3^ kg^−1^ s^−2^. An exact value has no uncertainty, so `cols_merge_uncert()` leaves it on its own:
+
 ```{python}
 plus_minus = rows.with_columns(
     uncert=c("digits") / pl.lit(10.0).pow(c("decimals")),
