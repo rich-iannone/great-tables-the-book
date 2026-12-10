@@ -1,0 +1,269 @@
+---
+jupyter: great-tables-book
+---
+
+# A regression table {#sec-regression-tables}
+
+```{python}
+#| echo: false
+import numpy as np
+import polars as pl
+import polars.selectors as cs
+from scipy import stats
+
+from great_tables import GT, data, md
+```
+
+```{python}
+#| echo: false
+# The finished table, from the functions at the end.
+countries = [
+    "Italy", "United Kingdom", "United States", "Japan"
+]
+dummies = [
+    pl.col("country").eq(c).cast(pl.Float64).alias(c)
+    for c in countries
+]
+cars = (
+    data.pl.gtcars
+    .drop_nulls("mpg_h")
+    .select(
+        "mfr",
+        "model",
+        "mpg_h",
+        "mpg_c",
+        hp=(pl.col("hp") - 500) / 100,
+        price=(pl.col("msrp") / 100_000).log(2),
+        country="ctry_origin",
+    )
+    .with_columns(dummies)
+)
+models = {
+    "1": ["hp"],
+    "2": ["hp", "price"],
+    "3": ["hp", "price", *countries],
+}
+labels = {
+    "hp": "Horsepower (per 100 hp)",
+    "price": "Price (per doubling)",
+    "country": "Country of origin",
+    **{c: c for c in countries},
+    "Constant": "Constant",
+    "n": "Observations",
+    "r2": "R²",
+    "adj_r2": "Adjusted R²",
+    "sigma": "Residual standard error",
+}
+
+
+def ols(df, y, terms):
+    X = df.select(pl.lit(1.0).alias("Constant"), *terms)
+    X = X.to_numpy()
+    y = df[y].to_numpy()
+    n, k = X.shape
+    coef, *_ = np.linalg.lstsq(X, y, rcond=None)
+    resid = y - X @ coef
+    sigma2 = resid @ resid / (n - k)
+    cov = sigma2 * np.linalg.inv(X.T @ X)
+    se = np.sqrt(np.diag(cov))
+    p = 2 * stats.t.sf(np.abs(coef / se), n - k)
+    half = stats.t.ppf(0.975, n - k) * se
+    r2 = 1 - resid @ resid / ((y - y.mean()) ** 2).sum()
+    est = pl.DataFrame({
+        "term": ["Constant", *terms],
+        "estimate": coef,
+        "se": se,
+        "p": p,
+        "low": coef - half,
+        "high": coef + half,
+    })
+    fit = {
+        "n": n,
+        "r2": r2,
+        "adj_r2": 1 - (1 - r2) * (n - 1) / (n - k),
+        "sigma": np.sqrt(sigma2),
+    }
+    return est, fit
+
+
+def stars(p):
+    return (
+        pl.when(p < 0.001).then(pl.lit("***"))
+        .when(p < 0.01).then(pl.lit("**"))
+        .when(p < 0.05).then(pl.lit("*"))
+        .otherwise(pl.lit(""))
+    )
+
+
+def regression_rows(df, y, models, labels):
+    results, fits = [], []
+    for name, terms in models.items():
+        est, fit = ols(df, y, terms)
+        results.append(est.with_columns(model=pl.lit(name)))
+        fits.append({"model": name, **fit})
+    results = pl.concat(results)
+    long = pl.concat(
+        [
+            results.select(
+                "model",
+                "term",
+                stat=pl.lit("estimate"),
+                value="estimate",
+                stars=stars(pl.col("p")),
+            ),
+            results.select(
+                "model",
+                "term",
+                "low",
+                "high",
+                stat=pl.lit("se"),
+                value="se",
+            ),
+            pl.DataFrame(fits)
+            .unpivot(index="model", variable_name="term")
+            .with_columns(stat=pl.lit("fit")),
+        ],
+        how="diagonal_relaxed",
+    )
+    wide = long.pivot(
+        on="model",
+        on_columns=list(models),
+        index=["term", "stat"],
+        values=["value", "stars", "low", "high"],
+    )
+    present = set(wide["term"])
+    headers = pl.DataFrame({
+        "term": [t for t in labels if t not in present],
+        "stat": "header",
+    })
+    position = {term: i for i, term in enumerate(labels)}
+    shown = [
+        f"{kind}_{m}"
+        for m in models
+        for kind in ("value", "stars")
+    ]
+    return (
+        pl.concat([wide, headers], how="diagonal_relaxed")
+        .with_columns(
+            label=pl.when(pl.col("stat") == "se")
+            .then(pl.lit(""))
+            .otherwise(pl.col("term").replace_strict(labels)),
+            group=pl.when(pl.col("stat") == "fit")
+            .then(pl.lit("Model fit"))
+            .otherwise(pl.lit("Coefficients")),
+            position=pl.col("term").replace_strict(position),
+        )
+        .sort("position", "stat")
+        .select(
+            "label",
+            "group",
+            "term",
+            "stat",
+            *shown,
+            cs.starts_with("low_", "high_"),
+        )
+    )
+
+
+def regression_table(
+    rows, outcome, levels, notes, interval="se"
+):
+    estimates = pl.col("stat") == "estimate"
+    errors = pl.col("stat") == "se"
+    term = pl.col("term")
+    values = cs.starts_with("value_")
+    marks = cs.starts_with("stars_")
+    model_cols = cs.starts_with("value_", "stars_")
+    bounds = cs.starts_with("low_", "high_")
+    models = rows.select(values).columns
+    models = [c.removeprefix("value_") for c in models]
+    below = {
+        "se": "Standard errors in parentheses.",
+        "ci": "95% confidence intervals in brackets.",
+    }
+
+    table = (
+        GT(rows, rowname_col="label", groupname_col="group")
+        .fmt_number(columns=values, rows=estimates, decimals=2)
+        .fmt_number(
+            columns=values,
+            rows=errors,
+            decimals=2,
+            pattern="({x})",
+        )
+        .fmt_number(columns=bounds, decimals=2)
+        .fmt_integer(columns=values, rows=term == "n")
+        .fmt_number(
+            columns=values,
+            rows=term.is_in(["r2", "adj_r2"]),
+            decimals=3,
+        )
+        .fmt_number(
+            columns=values, rows=term == "sigma", decimals=2
+        )
+        .sub_missing(columns=model_cols, missing_text="")
+        .cols_hide(["term", "stat"])
+        .cols_hide(bounds)
+        .tab_stub_indent(rows=term.is_in(levels), indent=2)
+        .cols_label(
+            {f"value_{m}": f"({m})" for m in models}
+            | {f"stars_{m}": "" for m in models}
+        )
+        .tab_spanner(outcome, columns=model_cols)
+        .tab_options(table_body_hlines_style="none")
+        .tab_source_note(
+            f"{below[interval]} "
+            "* p < 0.05, ** p < 0.01, *** p < 0.001."
+        )
+    )
+    for note in notes:
+        table = table.tab_source_note(note)
+
+    if interval == "se":
+        return (
+            table
+            .cols_align("left", columns=marks)
+            .cols_align_decimal(columns=values)
+        )
+    for m in models:
+        table = (
+            table
+            .cols_merge(
+                [f"value_{m}", f"stars_{m}"],
+                rows=estimates,
+                pattern="{0}{1}",
+            )
+            .cols_merge(
+                [f"value_{m}", f"low_{m}", f"high_{m}"],
+                rows=errors,
+                pattern="<<[{1}, {2}]>>",
+            )
+        )
+    return (
+        table
+        .cols_align("center", columns=values)
+        .opt_horizontal_padding(scale=2)
+    )
+
+
+highway_rows = regression_rows(cars, "mpg_h", models, labels)
+car_notes = [
+    "Horsepower is centered at 500 hp and price at $100,000. "
+    "Countries are compared with Germany.",
+    "The Tesla Model S has no mileage and is left out.",
+    md("Source: the `gtcars` dataset."),
+]
+finished = (
+    regression_table(
+        highway_rows,
+        outcome="Highway mpg",
+        levels=countries,
+        notes=car_notes,
+    )
+    .tab_header(
+        title="Highway mileage of grand touring cars",
+        subtitle="Least squares regressions",
+    )
+)
+```
+
