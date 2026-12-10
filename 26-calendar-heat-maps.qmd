@@ -720,3 +720,5 @@ This chapter made a calendar of the pizza place's daily sales in October 2015, w
 - **Data.** A group-by gives the sales of each day, and a left join onto every date of the year finds the days without sales. `dt.day()`, `dt.strftime("%a")`, and `dt.truncate("1w")` give each day its number, its column, and its row, and `pivot()` with two `values=` makes the grid.
 - **Building the table.** `data_color()` with a fixed domain colors each column, with `rows=` leaving out the cells without sales. `cols_merge()` with `<<` and `>>` puts the day numbers above the values and empties the days of other months, and `sub_missing()` with `rows=` marks the closed days.
 - **Variants.** The whole year is the same pivot without the filter, with the Monday of each week in the stub and a row of weekday means. The days by hours of the Gibraltar weather are a grid of the same kind.
+- **Functions.** `calendar_rows()` and `calendar_table()` make a calendar for December and one for the daily high temperatures at Gibraltar, on the scale of the hourly table.
+
