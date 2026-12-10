@@ -304,6 +304,7 @@ for cell in CELLS:
 table.cols_hide(NUMS)
 ```
 
+The text in each cell is black or white, whichever contrasts more with its fill (@sec-colorizing). The fills keep their colors in dark mode, with their text colors, and the cells without a fill take the colors of the page.
 
 ### The day numbers and the closed days
 
