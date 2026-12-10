@@ -1,0 +1,6 @@
+---
+jupyter: great-tables-book
+---
+
+# A calendar heat map {#sec-calendar-heat-maps}
+
