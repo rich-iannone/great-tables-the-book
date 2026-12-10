@@ -182,6 +182,21 @@ A table of measurements gives each value with its uncertainty, the range in whic
 ## The table and who reads it
 
 
+```{python}
+#| echo: false
+finished
+```
+
+```{python}
+#| echo: false
+measured_rows = parts.filter(c("value_r").is_not_null())
+loosest = measured_rows.sort("value_r").row(-1, named=True)
+tightest = measured_rows.sort("value_r").row(0, named=True)
+ratio = loosest["value_r"] / tightest["value_r"]
+n_exact = parts.filter(c("value_r").is_null()).height
+```
+
+
 ## The conventions
 
 
