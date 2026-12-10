@@ -446,6 +446,71 @@ for cell, num in zip(CELLS, NUMS):
 
 ### Days by hours
 
+```{python}
+#| echo: false
+gib_hours = data.pl.gibraltar.with_columns(
+    hour=c("time").str.head(2).cast(pl.Int64)
+)
+per_hour = gib_hours.group_by("date", "hour").len()
+two_readings = (per_hour["len"] == 2).mean()
+```
+
+```{python}
+hourly = (
+    data.pl.gibraltar
+    .group_by(
+        date=c("date").str.to_date(),
+        hour=c("time").str.head(2).cast(pl.Int64),
+    )
+    .agg(temp=c("temp").mean())
+)
+
+HOURS = [str(h) for h in range(24)]
+TEMPS = [hourly["temp"].min(), hourly["temp"].max()]
+
+by_hour = (
+    hourly
+    .pivot(on="hour", index="date", values="temp")
+    .select("date", *HOURS)
+    .sort("date")
+)
+
+(
+    GT(by_hour, rowname_col="date")
+    .fmt_date(columns="date", date_style="day_m")
+    .fmt_number(columns=HOURS, decimals=0)
+    .data_color(columns=HOURS, palette="YlOrRd", domain=TEMPS)
+    .tab_spanner("Hour", columns=HOURS)
+    .cols_width({h: "26px" for h in HOURS})
+    .cols_align("center", columns=HOURS)
+    .tab_header(
+        title="Hourly temperatures at Gibraltar Airport",
+        subtitle="May 2023, the mean of each hour, in °C",
+    )
+    .tab_source_note(
+        f"The colors run from {TEMPS[0]:.1f} °C "
+        f"to {TEMPS[1]:.1f} °C."
+    )
+    .tab_source_note(md("Source: the `gibraltar` dataset."))
+    .tab_options(table_font_size="12px", data_row_padding="2px")
+    .opt_horizontal_padding(scale=0.25)
+)
+```
+
+```{python}
+#| echo: false
+hottest = hourly.sort("temp").row(-1, named=True)
+cold = hourly.filter(c("temp") == TEMPS[0])
+cold_day = cold["date"].mode()[0]
+cold_hours = cold.filter(c("date") == cold_day)["hour"]
+hour = c("hour")
+by_day = hourly.group_by("date").agg(
+    morning=c("temp").filter(hour < 10).mean(),
+    afternoon=c("temp").filter(hour.is_between(12, 17)).mean(),
+)
+warmer = (by_day["afternoon"] > by_day["morning"]).sum()
+```
+
 
 ## Putting it all together
 
