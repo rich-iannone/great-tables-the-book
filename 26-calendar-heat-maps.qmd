@@ -211,6 +211,8 @@ daily = (
 
 ### Every day of the year
 
+A calendar needs every day, with or without sales. `pl.date_range()` makes the 365 dates of the year, and a left join puts the sales on them. A day with no sales gets a missing value:
+
 ```{python}
 year = pl.DataFrame({
     "date": pl.date_range(
