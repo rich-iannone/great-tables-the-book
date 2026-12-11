@@ -425,6 +425,10 @@ slide_table = (
 
 At this size a slide holds a short table. A table of more than about ten rows, or with many columns, is better split across slides or kept for a handout.
 
+An interactive table on a slide needs two more settings:
+
+- **Column widths.** The table measures its columns on the scaled slide, and in a window larger than the slide, the table becomes wider than the slide, with its last column cut off. Widths in percent from `cols_width()` keep it inside the slide.
+- **The size of the pager.** The page numbers and the buttons below the table are sized from the slide's text, not from `table_font_size`, so they are larger than the table's text. Quarto's `.smaller` class on the slide, as in `## All municipalities {.smaller}`, makes the slide's text smaller, and the pager with it.
 
 ```{python}
 slide_interactive = (
