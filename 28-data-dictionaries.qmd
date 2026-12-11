@@ -638,6 +638,169 @@ zeros = gaps.filter(
 
 ## Putting it all together
 
+```{python}
+def column_summary(df, years=r"\d{4}"):
+    numbers = df.select(cs.numeric().cast(pl.Float64))
+    extremes = pl.concat([numbers.min(), numbers.max()])
+    ranges = extremes.transpose(
+        include_header=True,
+        header_name="column",
+        column_names=["lowest", "highest"],
+    )
+    values = {
+        name: text_values(df[name])
+        for name in df.select(cs.string()).columns
+    }
+    return (
+        pl.DataFrame({
+            "column": df.columns,
+            "type": [str(dtype) for dtype in df.dtypes],
+            "missing": df.null_count().row(0),
+            "values": [values.get(name) for name in df.columns],
+        })
+        .join(
+            ranges,
+            on="column",
+            how="left",
+            maintain_order="left",
+        )
+        .with_columns(
+            pattern=c("column").str.replace_all(years, "YYYY"),
+            years=c("column").str.extract(
+                f"{years}(_{years})*", 0
+            ),
+        )
+    )
+
+
+def dictionary_rows(summary, descriptions):
+    rows = summary.group_by("pattern", maintain_order=True).agg(
+        type=c("type")
+        .unique(maintain_order=True)
+        .str.join(", "),
+        missing=c("missing").sum(),
+        values=c("values").first(),
+        lowest=c("lowest").min(),
+        highest=c("highest").max(),
+        count=pl.len(),
+        first=c("years").first(),
+        last=c("years").last(),
+    )
+    assert set(descriptions) == set(rows["pattern"])
+    detail = (
+        pl.when(c("count") > 1)
+        .then(
+            pl.format(
+                "{}, {} columns, {} to {}",
+                "type", "count", "first", "last",
+            )
+        )
+        .otherwise(c("type"))
+    )
+    return rows.with_columns(
+        label=pl.format(
+            "`{}`<br><small>{}</small>", "pattern", detail
+        ),
+        description=c("pattern").replace_strict(descriptions),
+    )
+
+
+def dictionary_table(df, name, descriptions):
+    rows = dictionary_rows(column_summary(df), descriptions)
+    return (
+        GT(
+            rows.select(
+                "label", "values", "lowest", "highest",
+                "missing", "description",
+            ),
+            rowname_col="label",
+        )
+        .fmt_markdown(
+            columns=["label", "values", "description"]
+        )
+        .fmt_number(
+            columns=["lowest", "highest"],
+            decimals=6,
+            drop_trailing_zeros=True,
+        )
+        .cols_merge(
+            columns=["values", "lowest", "highest"],
+            pattern="<<{0}>><<{1} to {2}>>",
+        )
+        .fmt_integer(columns="missing")
+        .tab_stubhead(label="Column")
+        .cols_label(
+            values="Values",
+            missing="Missing",
+            description="Description",
+        )
+        .cols_width({
+            "label": "210px",
+            "values": "185px",
+            "missing": "70px",
+            "description": "275px",
+        })
+        .tab_style(
+            style.text(v_align="top"), [loc.body(), loc.stub()]
+        )
+        .tab_style(
+            style.css("overflow-wrap: anywhere;"),
+            loc.body(columns="values"),
+        )
+        .tab_options(table_font_size="14px")
+        .tab_header(
+            title=md(f"The columns of `{name}`"),
+            subtitle=f"{df.height:,} rows, {df.width} columns",
+        )
+        .tab_source_note(
+            "The values and the counts of missing values are "
+            "computed from the data. A pattern's missing "
+            "values are counted over all of its columns."
+        )
+    )
+```
+
+```{python}
+#| echo: false
+step_rows = dictionary_rows(column_summary(towny), DESCRIPTIONS)
+assert step_rows.equals(rows)
+```
+
+```{python}
+#| echo: false
+n_pizza_cols = data.pl.pizzaplace.width
+```
+
+```{python}
+pizzas = data.pl.pizzaplace
+orders = pizzas["id"].n_unique()
+
+PIZZA_DESCRIPTIONS = {
+    "id": (
+        "The order, as the year and a number. An order "
+        "can have more than one pizza, so the "
+        f"{orders:,} orders repeat."
+    ),
+    "date": "The date of the order, as text.",
+    "time": (
+        "The time of the order, as text, on a 24-hour "
+        "clock."
+    ),
+    "name": "The short name of the pizza.",
+    "size": "The size of the pizza.",
+    "type": "The type of pizza.",
+    "price": "The price of the pizza, in US dollars.",
+}
+
+dictionary_table(pizzas, "pizzaplace", PIZZA_DESCRIPTIONS)
+```
+
+```{python}
+#| echo: false
+pizza_summary = column_summary(pizzas)
+dates = pizzas["date"].n_unique()
+sizes = pizzas["size"].value_counts(sort=True)["size"].to_list()
+```
 
 Some details of this example:
 
