@@ -820,3 +820,6 @@ sizes = pizzas["size"].value_counts(sort=True)["size"].to_list()
 
 Some details of this example:
 
+- The finished table at the start of the chapter is `dictionary_table()` on `towny` with the descriptions from the step-by-step section. An `assert` checks that `dictionary_rows()` gives the same rows as the steps.
+- The dictionary shows `date` and `time` as text, with `{python} f"{dates:,}"` dates, and their examples show the form of the text. A reader learns from it that they need `str.to_date()` and `str.to_time()` before they can sort or filter by date (@sec-preparing-data). A dictionary for data that has been cleaned would show the types after cleaning.
+- The sizes are listed from the most common to the least, `{python} ", ".join(sizes)`. A column of the `pl.Enum` type has an order of its own, and a dictionary for it could list the values in that order, which for sizes would run from small to large.
