@@ -570,6 +570,8 @@ The descriptions are the longest text, so they get the widest column, and `cols_
 
 ### The census columns one by one
 
+A reader who needs one census, such as the first, wants to know about its columns alone. A second table can list every column of the patterns, grouped by pattern, with its own missing values and range. The frame of facts already has a row for each column, so the table only needs it filtered (@sec-row-groups):
+
 ```{python}
 MONO = style.text(font="monospace")
 census = summary.filter(c("years").is_not_null())
