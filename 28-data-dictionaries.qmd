@@ -379,6 +379,55 @@ assert checks["breaking"].sum() == 0
 
 ### The descriptions
 
+```{python}
+twice = towny.filter(c("name").is_duplicated())["name"]
+gap_years = [
+    y for y in years if towny[f"population_{y}"].null_count()
+]
+gap_towns = towny.filter(
+    pl.any_horizontal(cs.starts_with("population_").is_null())
+).height
+
+DESCRIPTIONS = {
+    "name": (
+        f"The name of the municipality. `{twice[0]}` is "
+        f"the name of {twice.len()}, so `name` and "
+        "`census_div` together identify a row."
+    ),
+    "website": "The website, if the source has one.",
+    "status": (
+        "Whether the municipality is part of an upper-tier "
+        "one, such as a county (`lower-tier`), or not "
+        "(`single-tier`)."
+    ),
+    "csd_type": "The census subdivision type.",
+    "census_div": "The census division, such as a county.",
+    "latitude": "The latitude, in decimal degrees north.",
+    "longitude": (
+        "The longitude, in decimal degrees. West of "
+        "Greenwich is negative."
+    ),
+    "land_area_km2": "The land area, in square kilometers.",
+    "population_YYYY": (
+        "The population in the census of the year YYYY. "
+        f"Missing for {gap_towns} municipalities in "
+        f"{' and '.join(map(str, gap_years))}."
+    ),
+    "density_YYYY": (
+        "People per square kilometer: `population_YYYY` "
+        "over `land_area_km2`, rounded to two decimals."
+    ),
+    "pop_change_YYYY_YYYY_pct": (
+        "The change in population from the first census "
+        "to the second, as a proportion of the first, "
+        "rounded to four decimals. A proportion despite "
+        "the name: 0.05 is 5%. Missing when either "
+        "population is missing or zero."
+    ),
+}
+
+assert set(DESCRIPTIONS) == set(rows["pattern"])
+```
 
 ## Building the table
 
