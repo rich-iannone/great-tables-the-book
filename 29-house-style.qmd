@@ -792,6 +792,7 @@ The rules are short enough to read before making a table, and each one says wher
 
 ## Putting it all together
 
+A project that uses the house style has the brand files, the module, the functions that make the report's tables, the snapshots, and the test:
 
 ```
 census-report/
