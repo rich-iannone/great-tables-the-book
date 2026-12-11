@@ -398,6 +398,8 @@ slugs = [slug(d) for d in all_divisions]
 assert len(set(slugs)) == n_divisions
 ```
 
+There are `{python} n_divisions` divisions, and each gets a file name of its own. `subprocess.run()` runs each render, and `env=` gives it a copy of the environment with the division in it. A name with spaces and commas is passed as it is, with no quotes. `check=True` stops at the first render that fails, and `shutil.move()` gives the file the division's name:
+
 ```python
 import os
 import shutil
