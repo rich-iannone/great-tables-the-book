@@ -131,6 +131,44 @@ growth_table
 ### Several tables under one caption
 
 
+```{python}
+def largest(division, n=3):
+    places = (
+        towny.filter(pl.col("census_div") == division)
+        .sort("population_2021", descending=True)
+        .head(n)
+        .select("name", "population_2021")
+    )
+    return (
+        GT(places)
+        .tab_header(division)
+        .cols_label(
+            name="Municipality", population_2021="Population"
+        )
+        .fmt_integer("population_2021")
+    )
+```
+
+The cell shows each table with `display()`:
+
+```{{python}}
+#| label: tbl-two-divisions
+#| tbl-cap: The largest municipalities of two divisions.
+#| layout-ncol: 2
+display(largest("York"))
+display(largest("Peel"))
+```
+
+```{python}
+#| label: tbl-two-divisions
+#| tbl-cap: The largest municipalities of two divisions.
+#| layout-ncol: 2
+#| echo: false
+display(largest("York"))
+display(largest("Peel"))
+```
+
+
 ### Where the caption goes, and a list of tables
 
 
