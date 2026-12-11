@@ -379,6 +379,7 @@ The largest municipalities of `{{python}} division`.
 
 `echo: false` hides the code. The `assert` stops the render when the division has no rows, which happens when its name is misspelled, so a report with an empty table isn't made.
 
+`daemon: false` is for Quarto 1. When a document is rendered from a terminal, Quarto 1 keeps its kernel running for the next render, and that kernel keeps the environment of the first render. Every report would then be about the first division. With `daemon: false`, each render starts a new kernel that reads the variable again. Quarto 2 accepts the option.
 
 ### Rendering one report
 
