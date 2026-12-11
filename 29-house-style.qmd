@@ -879,3 +879,7 @@ Some details of this example:
 
 ## Summary
 
+This chapter wrote a house style as a module that every report imports:
+
+- **The theme.** `Theme.from_brand()` gives the colors and the font of a brand.yml file, but not the lines or the stripes. A `Theme()` built from the values that brand_yml reads, with the palette's colors for the lines and stripes and a `dark=` theme from a second file, uses the same files as the Quarto site.
+- **The parts every table has.** A dictionary of formats by kind of value, required `title=` and `source=` arguments, a source note written one way, missing values as dashes, and notes and emphasis that change with the output.
