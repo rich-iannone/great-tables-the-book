@@ -365,6 +365,15 @@ format:
     html-table-processing: none
 ```
 
+```{python}
+slide_table = (
+    GT(towns.select("name", "census_div", "population_2021"))
+    .tab_header("The four largest municipalities")
+    .fmt_integer("population_2021")
+    .tab_options(table_font_size="24px")
+)
+```
+
 
 ### Dashboards
 
