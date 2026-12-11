@@ -256,6 +256,9 @@ def text_values(series, limit=6):
 
 text_values(towny["status"])
 ```
+
+The facts about all of the columns go in one frame, with a row for each column. `df.dtypes` gives the types and `null_count()` the missing values. The ranges of the numeric columns come from `min()` and `max()`, cast to floats so that the integer and float columns can share one column, and turned into rows with `transpose()`. A left join with `maintain_order="left"` keeps the columns in the order of the data (@sec-preparing-data):
+
 ```{python}
 numbers = towny.select(cs.numeric().cast(pl.Float64))
 extremes = pl.concat([numbers.min(), numbers.max()])
