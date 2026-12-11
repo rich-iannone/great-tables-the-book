@@ -656,6 +656,9 @@ def snapshot_diff(gt, path):
         )
     )
 ```
+
+The first run saves both tables:
+
 ```{python}
 snapshots = Path("snapshots")
 snapshots.mkdir(exist_ok=True)
