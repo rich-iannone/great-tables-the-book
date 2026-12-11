@@ -514,6 +514,10 @@ The file is about `{python} css_kb` KB, and the browser loads it once for the wh
 
 Some details of a site with many tables:
 
+- **A theme.** `shared_css(theme=)` puts a theme in the shared CSS, and each table is made with `opt_shared_css(theme=)` and the same theme. A house theme like the one of @sec-house-style then needs no CSS in each table.
+- **Light and dark pages.** A site with light and dark themes, or with a brand file for each mode as in @sec-house-style, has tables that follow the page's mode, as @sec-options-themes describes.
+- **IDs.** Give each table on a page an ID with `GT(id=)`, so that two tables don't share the IDs of their parts.
+- **Frozen pages.** In Quarto 1, `execute: freeze: auto` re-runs a page only when its source changes. A frozen page keeps the tables made by the version of **Great Tables** that last ran it, while the CSS file is written with the installed version. After an upgrade, delete the `_freeze` folder and render the whole site, so the tables and the CSS come from the same version. Quarto 2 doesn't freeze pages yet, so it runs every page at each render.
 
 ## Putting it all together
 
