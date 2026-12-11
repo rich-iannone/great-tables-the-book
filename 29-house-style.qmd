@@ -510,6 +510,23 @@ assert not keeps.select("LaTeX").to_series().any()
 
 ### LaTeX
 
+```{python}
+growth_latex = ranking_table(
+    towns,
+    "change",
+    n=3,
+    title="The three fastest-growing municipalities",
+    source="Statistics Canada, Census of Population",
+    labels=town_labels,
+    notes={"change": growth_note},
+    emphasis=in_simcoe,
+    count="population_2021",
+    change="change",
+    output="latex",
+)
+
+print(growth_latex.as_latex())
+```
 
 ## Checking that tables don't change by accident
 
