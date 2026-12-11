@@ -441,6 +441,7 @@ assert set(DESCRIPTIONS) == set(rows["pattern"])
 
 ### The column names
 
+The first column holds the names, with the type and, for a pattern, its columns on a second line in smaller text. `pl.format()` builds each label as Markdown with a little HTML, and `fmt_markdown()` turns it into the stub's text (@sec-formatting-text). The descriptions join the rows with `replace_strict()`, which would fail on a pattern without one:
 
 ```{python}
 detail = (
