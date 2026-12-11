@@ -52,6 +52,7 @@ gt_version = version("great_tables")
 
 An organization that publishes many tables wants them to look alike and to follow the same rules, whoever makes them. A written list of rules helps, but each person still has to apply it by hand, and the tables drift apart. A house style in code is a module that every report imports. It sets the look and the formats once, and a table made with it follows the rules without extra work.
 
+This chapter writes such a module for a made-up research office, Lakeshore Analytics. It has a theme made from the brand file that the office's Quarto site uses, functions for the parts that every table has, a function for each kind of table that the office often publishes, settings for each output, a check that tables don't change by accident, and a style guide for the people who use the module. It builds on the themes of @sec-options-themes and the functions that make tables in @sec-python-ecosystem.
 
 ## What a house style decides
 
