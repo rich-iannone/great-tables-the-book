@@ -886,3 +886,6 @@ This chapter wrote a house style as a module that every report imports:
 - **The parts every table has.** A dictionary of formats by kind of value, required `title=` and `source=` arguments, a source note written one way, missing values as dashes, and notes and emphasis that change with the output.
 - **Kinds of table.** A ranking and a breakdown each have a function that shapes the data and calls `house_table()`, so they have the same parts as every other table.
 - **Outputs.** Email HTML needs no change. Word keeps a font set on cells with `tab_style()`, and needs widths in percent to fit the page. LaTeX gets notes instead of footnotes and no styles.
+- **Snapshots.** `as_raw_html()` with a fixed ID gives the same HTML each time. A diff against a saved snapshot shows what a change did to each table, and pytest runs the check for every table of a report.
+- **The style guide.** A short table of rules, each with the part of the module that applies it, and the decisions left to the people who write the tables.
+
