@@ -4,3 +4,29 @@ jupyter: great-tables-book
 
 # Tables in Quarto documents and reports {#sec-quarto-reports}
 
+```{python}
+#| echo: false
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import polars as pl
+import polars.selectors as cs
+from great_tables import GT, data, loc, shared_css, style
+
+os.chdir(tempfile.mkdtemp())
+
+quarto = shutil.which(
+    "quarto", path=os.environ.get("QUARTO_BIN_PATH")
+) or shutil.which("quarto")
+quarto_version = subprocess.run(
+    [quarto, "--version"], capture_output=True, text=True
+).stdout.strip()
+q2_version = "2.0.52"
+
+towny = data.pl.towny
+```
+
