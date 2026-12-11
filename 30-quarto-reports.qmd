@@ -314,6 +314,8 @@ GT(towns.select("name", "census_div", "population_2021"))
 
 ### A parameter from the environment
 
+A report made once per census division needs the division as a parameter. Quarto 1 sets parameters with `-P`, in a cell tagged `parameters`, through the papermill package. Quarto 2 accepts `-P` but doesn't set the values yet, so every report gets the default value. An environment variable works in both versions. The report reads it with `os.environ.get()`, which gives a default value when the variable isn't set:
+
 ````markdown
 ---
 title: "Census report"
