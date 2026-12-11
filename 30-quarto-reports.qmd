@@ -282,6 +282,41 @@ The largest municipalities of `{{python}} division`.
 ### Rendering one report
 
 
+```bash
+DIVISION=York quarto render report.qmd --to html
+```
+
+```{python}
+def slug(name):
+    return re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
+
+
+all_divisions = towny["census_div"].unique().sort()
+slug("Stormont, Dundas and Glengarry")
+```
+
+```{python}
+#| echo: false
+n_divisions = len(all_divisions)
+slugs = [slug(d) for d in all_divisions]
+assert len(set(slugs)) == n_divisions
+```
+
+```python
+import os
+import shutil
+import subprocess
+
+for division in all_divisions:
+    subprocess.run(
+        ["quarto", "render", "report.qmd", "--to", "html"],
+        env={**os.environ, "DIVISION": division},
+        check=True,
+    )
+    shutil.move("report.html", f"{slug(division)}.html")
+```
+
+
 ## Slides and dashboards
 
 ### Slides
