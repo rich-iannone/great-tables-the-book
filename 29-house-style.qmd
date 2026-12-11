@@ -360,6 +360,7 @@ top10 = (
 n_simcoe = top10.filter(in_simcoe).height
 ```
 
+`emphasis=` takes a Polars expression, which `loc.body(rows=)` takes as it is. The subtitle says what the bold means, and the census division is in its own column, so the `{python} n_simcoe` places in Simcoe can be found without the bold.
 
 ### Breakdowns
 
@@ -386,6 +387,8 @@ def breakdown_table(df, by, value, kind, **args):
 pizza_total = data.pl.pizzaplace["price"].sum()
 pizza_total_text = f"${pizza_total:,.0f}"
 ```
+
+This one divides the pizza place's revenue of `{python} pizza_total_text` in 2015 by the type of pizza:
 
 ```{python}
 pizzas = data.pl.pizzaplace.with_columns(
