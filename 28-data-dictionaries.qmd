@@ -326,6 +326,57 @@ odd_stored = f"{odd_one[change_1]}".replace("-", "−")
 ```
 
 
+```{python}
+years = summary.filter(c("pattern") == "population_YYYY")[
+    "years"
+].to_list()
+pairs = list(zip(years, years[1:]))
+
+
+def breaks(rule):
+    return towny.filter(~rule.fill_null(False)).height
+
+
+checks = {"`name` and `census_div` identify a row": breaks(
+    pl.struct("name", "census_div").is_unique()
+)}
+for y in years:
+    people = c(f"population_{y}")
+    density = (people / c("land_area_km2")).round(
+        2, mode="half_away_from_zero"
+    )
+    checks[f"`density_{y}`"] = breaks(
+        (density == c(f"density_{y}"))
+        | (people.is_null() & c(f"density_{y}").is_null())
+    )
+for a, b in pairs:
+    first, second = c(f"population_{a}"), c(f"population_{b}")
+    change = c(f"pop_change_{a}_{b}_pct")
+    blank = first.is_null() | second.is_null()
+    blank = blank | (first == 0) | (second == 0)
+    ratio = ((second - first) / first).round(
+        4, mode="half_away_from_zero"
+    )
+    checks[f"`pop_change_{a}_{b}_pct`"] = breaks(
+        pl.when(blank).then(change.is_null()).otherwise(
+            ratio == change
+        )
+    )
+
+checks = pl.DataFrame({
+    "claim": list(checks),
+    "breaking": list(checks.values()),
+})
+assert checks["breaking"].sum() == 0
+
+(
+    GT(checks)
+    .fmt_markdown(columns="claim")
+    .cols_label(claim="Claim", breaking="Rows breaking it")
+)
+```
+
+
 ### The descriptions
 
 
