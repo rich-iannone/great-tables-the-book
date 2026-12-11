@@ -238,6 +238,10 @@ The readers are analysts, students, and anyone else about to use the data. They 
 
 ## The conventions
 
+Data dictionaries follow a few conventions:
+
+- **One row for each column, in the order of the data.** A reader who sees the columns in their code finds them in the same order in the dictionary.
+- **Names exactly as in the data, in a monospaced font.** A reader can copy a name into their code, and a name can't be mistaken for a word of the description.
 
 ## Getting the data into shape
 
