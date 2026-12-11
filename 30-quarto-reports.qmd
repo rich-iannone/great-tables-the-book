@@ -468,6 +468,17 @@ from tables import division_table
 division = os.environ.get("DIVISION", "Simcoe")
 ```
 
+::: {#tbl-places}
+
+```{{python}}
+division_table(division, shared=True)
+```
+
+The largest municipalities of `{{python}} division`.
+
+:::
+````
+
 ```python
 import os
 import shutil
