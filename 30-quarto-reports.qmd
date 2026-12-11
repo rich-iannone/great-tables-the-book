@@ -608,6 +608,8 @@ The largest municipalities of `{{python}} division`.
 :::
 ````
 
+`render_reports.py` renders the report in each format for each division. It takes division names from the command line, so that one report can be made again without the others:
+
 ```python
 import os
 import shutil
