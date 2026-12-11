@@ -470,6 +470,31 @@ table.cols_hide(["values", "lowest", "highest"])
 ### Values and ranges
 
 
+```{python}
+table = (
+    table
+    .fmt_markdown(columns="values")
+    .fmt_number(
+        columns=["lowest", "highest"],
+        decimals=6,
+        drop_trailing_zeros=True,
+    )
+    .cols_merge(
+        columns=["values", "lowest", "highest"],
+        pattern="<<{0}>><<{1} to {2}>>",
+    )
+    .fmt_integer(columns="missing")
+    .cols_label(
+        values="Values",
+        missing="Missing",
+        description="Description",
+    )
+)
+
+table
+```
+
+
 ### Widths, alignment, and notes
 
 
