@@ -290,6 +290,8 @@ summary = summary.with_columns(
 GT(summary.select("column", "pattern", "years").slice(6, 6))
 ```
 
+`group_by()` with `maintain_order=True` makes a row for each pattern, in the order in which the patterns first appear. The missing values are summed, the ranges cover all of the pattern's columns, and the first and last years give the span:
+
 ```{python}
 rows = summary.group_by("pattern", maintain_order=True).agg(
     type=c("type").unique(maintain_order=True).str.join(", "),
