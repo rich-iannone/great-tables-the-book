@@ -178,11 +178,15 @@ for key, value in brand.dark.tokens.items():
     assert HOUSE.dark.tokens[key] == value, key
 ```
 
+The font is the brand's font followed by the fonts of `system_fonts("humanist")`, which are used where the brand's font isn't loaded. Quarto loads Source Sans 3 from Google Fonts on the office's pages, since the brand says so. This book doesn't, so the tables in this chapter use one of the fallback fonts. On a dark page, the tables use the colors from `_brand-dark.yml`, and on a light page the colors from `_brand.yml`.
+
+In a module, the files are found from the module's own folder, with `Path(__file__).parent / "_brand.yml"`, so that the module works from any folder. Here they're in the folder that the code runs in.
 
 ## The parts every table has
 
 ### Formats by kind of value
 
+The house formats are a dictionary from the kind of value to a function that formats columns of that kind:
 
 ```{python}
 FORMATS = {
