@@ -220,6 +220,8 @@ A dictionary written by hand goes out of date when the data changes. This chapte
 
 ## The table and who reads it
 
+This is the finished table:
+
 ```{python}
 #| echo: false
 finished
