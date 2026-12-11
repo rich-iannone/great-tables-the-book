@@ -636,6 +636,7 @@ print(growth_latex.as_latex())
 
 A change to the module changes every table that uses it. Most of the time that's the point, but a change meant for one kind of table can also change others. An update to the data can change a table that was already published. A snapshot of each table's HTML, saved when the table was last checked, shows what a change did.
 
+`as_raw_html()` gives the same HTML each time for the same table, as long as the table has an ID. Without one, the table gets a random ID that changes each time (@sec-options-themes). `snapshot_diff()` gives the table the ID of the snapshot's file name. The first time, it saves the HTML. After that, it compares the HTML with the saved file and returns the lines that differ:
 
 ```{python}
 import difflib
