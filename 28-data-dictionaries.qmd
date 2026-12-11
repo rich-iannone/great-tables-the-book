@@ -331,6 +331,7 @@ rows = summary.group_by("pattern", maintain_order=True).agg(
 GT(rows.drop("values", "type"))
 ```
 
+A pattern of text columns would need its values pooled, but `towny` has none, so the values of the first column are enough.
 
 ### Checking the descriptions
 
