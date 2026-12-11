@@ -514,6 +514,94 @@ assert not keeps.select("LaTeX").to_series().any()
 ## Checking that tables don't change by accident
 
 
+```{python}
+import difflib
+
+
+def snapshot_diff(gt, path):
+    html = gt.with_id(path.stem).as_raw_html()
+    if not path.exists():
+        path.write_text(html)
+        return []
+    return list(
+        difflib.unified_diff(
+            path.read_text().splitlines(),
+            html.splitlines(),
+            lineterm="",
+            n=0,
+        )
+    )
+```
+```{python}
+snapshots = Path("snapshots")
+snapshots.mkdir(exist_ok=True)
+
+tables = {"growth": growth, "revenue": revenue}
+
+for name, gt in tables.items():
+    snapshot_diff(gt, snapshots / f"{name}.html")
+```
+
+```{python}
+FORMATS["share"] = lambda gt, cols: gt.fmt_percent(
+    cols, decimals=2
+)
+
+revenue = breakdown_table(
+    pizzas,
+    "type",
+    "price",
+    "money",
+    title="Revenue by type of pizza in 2015",
+    source="the pizzaplace dataset",
+    labels={"price": "Revenue", "share": "Share"},
+)
+tables = {"growth": growth, "revenue": revenue}
+
+diffs = {
+    name: snapshot_diff(gt, snapshots / f"{name}.html")
+    for name, gt in tables.items()
+}
+
+for line in diffs["revenue"]:
+    print(line)
+```
+
+```{python}
+#| echo: false
+assert diffs["growth"] == []
+n_changed = sum(
+    line.startswith("+") and not line.startswith("+++")
+    for line in diffs["revenue"]
+)
+assert n_changed == pizzas["type"].n_unique()
+```
+
+```{python}
+FORMATS["share"] = lambda gt, cols: gt.fmt_percent(
+    cols, decimals=1
+)
+```
+
+```python
+# test_tables.py
+from pathlib import Path
+
+import pytest
+
+from house import snapshot_diff
+from reports import TABLES
+
+SNAPSHOTS = Path(__file__).parent / "snapshots"
+
+
+@pytest.mark.parametrize("name", TABLES)
+def test_table_is_unchanged(name):
+    path = SNAPSHOTS / f"{name}.html"
+    assert snapshot_diff(TABLES[name](), path) == []
+```
+
+
 ## A style guide
 
 
