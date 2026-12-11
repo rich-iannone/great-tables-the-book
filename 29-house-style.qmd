@@ -169,6 +169,33 @@ for key, value in brand.dark.tokens.items():
 ### Formats by kind of value
 
 
+```{python}
+FORMATS = {
+    "count": lambda gt, cols: gt.fmt_integer(cols),
+    "money": lambda gt, cols: gt.fmt_currency(
+        cols, decimals=0
+    ),
+    "share": lambda gt, cols: gt.fmt_percent(
+        cols, decimals=1
+    ),
+    "change": lambda gt, cols: gt.fmt_percent(
+        cols, decimals=1, force_sign=True
+    ),
+}
+
+
+def house_formats(gt, kinds):
+    for kind, columns in kinds.items():
+        if kind not in FORMATS:
+            raise ValueError(
+                f"No house format for {kind!r}. "
+                f"Use one of {', '.join(FORMATS)}."
+            )
+        gt = FORMATS[kind](gt, columns)
+    return gt
+```
+
+
 ### Notes and emphasis
 
 
