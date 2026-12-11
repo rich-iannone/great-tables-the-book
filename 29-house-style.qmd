@@ -604,6 +604,54 @@ def test_table_is_unchanged(name):
 
 ## A style guide
 
+```{python}
+guide = pl.DataFrame(
+    {
+        "part": [
+            "Title", "Subtitle", "Numbers", "Missing values",
+            "Notes", "Source", "Emphasis", "Colors and fonts",
+            "Changes",
+        ],
+        "rule": [
+            "Says what the table shows, with no final period.",
+            "Gives the place and time, or what's in bold.",
+            "Counts as whole numbers, money in whole dollars, "
+            "shares and changes to one decimal place, with a "
+            "sign on changes.",
+            "Shown as a dash.",
+            "Each note makes sense when read on its own.",
+            "One source, after \"Source:\".",
+            "Bold marks rows that the subtitle or a column "
+            "also names.",
+            "Come from the brand files only.",
+            "A changed table is looked at before its "
+            "snapshot is replaced.",
+        ],
+        "module": [
+            "`title=` is required, and a final period "
+            "raises an error.",
+            "You write it.",
+            "`count=`, `money=`, `share=`, and `change=`.",
+            "`sub_missing()` in `house_table()`.",
+            "`notes=` makes footnotes, or notes in LaTeX.",
+            "`source=` is required.",
+            "`emphasis=`, left out in LaTeX.",
+            "`HOUSE`, from `_brand.yml` and `_brand-dark.yml`.",
+            "`snapshot_diff()` and `test_tables.py`.",
+        ],
+    }
+)
+
+(
+    GT(guide, rowname_col="part")
+    .tab_header(title="How Lakeshore tables are made")
+    .cols_label(rule="Rule", module="In the module")
+    .fmt_markdown("module")
+    .cols_width(part="20%", rule="40%", module="40%")
+    .opt_theme(HOUSE)
+)
+```
+
 
 ## Putting it all together
 
