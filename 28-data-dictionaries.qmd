@@ -308,6 +308,23 @@ GT(rows.drop("values", "type"))
 
 ### Checking the descriptions
 
+```{python}
+#| echo: false
+change_1 = "pop_change_1996_2001_pct"
+first_1, second_1 = c("population_1996"), c("population_2001")
+to_even = (second_1 - first_1) / first_1
+odd_rows = towny.filter(
+    c(change_1).is_not_null()
+    & (to_even.round(4) != c(change_1))
+)
+odd_one = odd_rows.row(0, named=True)
+odd_exact = (
+    odd_one["population_2001"] - odd_one["population_1996"]
+) / odd_one["population_1996"]
+odd_exact = f"{odd_exact:.5f}".replace("-", "−")
+odd_stored = f"{odd_one[change_1]}".replace("-", "−")
+```
+
 
 ### The descriptions
 
