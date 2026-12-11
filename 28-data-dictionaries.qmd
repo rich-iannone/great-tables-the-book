@@ -218,6 +218,16 @@ A data dictionary describes the columns of a dataset: what each one holds, its t
 
 ## The table and who reads it
 
+```{python}
+#| echo: false
+finished
+```
+
+```{python}
+#| echo: false
+n_rows = summary["pattern"].n_unique()
+```
+
 
 ## The conventions
 
