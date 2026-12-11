@@ -216,6 +216,27 @@ assert n_right == towns.height + 1
 ### A different table for each format
 
 
+````markdown
+::: {.content-visible when-format="html"}
+
+```{{python}}
+GT(
+    towny.select("name", "census_div", "population_2021")
+).opt_interactive()
+```
+
+:::
+
+::: {.content-hidden when-format="html"}
+
+```{{python}}
+GT(towns.select("name", "census_div", "population_2021"))
+```
+
+:::
+````
+
+
 ## Reports with parameters
 
 ### A parameter from the environment
