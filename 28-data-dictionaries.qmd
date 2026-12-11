@@ -652,6 +652,8 @@ The table shows the reasons the dictionary gives. In `{python} gap_towns` of the
 
 ## Putting it all together
 
+The steps make three functions. `column_summary()` makes the frame of facts, with a pattern for each column, and takes a regular expression for the part of a name that varies. `dictionary_rows()` makes a row for each pattern and adds the descriptions, after checking that they match the patterns. `dictionary_table()` takes a frame, its name, and the descriptions, and makes the table. The checks of the descriptions belong to each dataset, so they stay outside the functions:
+
 ```{python}
 def column_summary(df, years=r"\d{4}"):
     numbers = df.select(cs.numeric().cast(pl.Float64))
