@@ -889,3 +889,4 @@ This chapter wrote a house style as a module that every report imports:
 - **Snapshots.** `as_raw_html()` with a fixed ID gives the same HTML each time. A diff against a saved snapshot shows what a change did to each table, and pytest runs the check for every table of a report.
 - **The style guide.** A short table of rules, each with the part of the module that applies it, and the decisions left to the people who write the tables.
 
+@sec-quarto-reports puts tables like these into Quarto documents and reports.
