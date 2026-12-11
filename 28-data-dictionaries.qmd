@@ -597,6 +597,8 @@ n_towns = towny.filter(
 n_census = towny.select(census_cols).width
 ```
 
+A count of missing values says how many there are, but not which rows they're in. A table of the rows with missing census values answers that. The populations and changes are turned so that each row is a column of the data and each column a municipality, since `{python} n_towns` municipalities fit across the page where `{python} n_census` columns wouldn't. The missing cells say "missing" in red, with one `tab_style()` for each municipality (@sec-substitution-transformation):
+
 ```{python}
 census_cols = cs.starts_with("population_", "pop_change_")
 gaps = towny.filter(pl.any_horizontal(census_cols.is_null()))
