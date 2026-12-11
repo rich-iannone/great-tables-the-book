@@ -788,6 +788,7 @@ guide = pl.DataFrame(
 )
 ```
 
+The rules are short enough to read before making a table, and each one says where the module applies it, so a reader can find the code. The guide changes when the module does, in the same commit.
 
 ## Putting it all together
 
