@@ -240,6 +240,7 @@ jupyter: python3
 
 `quarto render report.qmd --to docx` makes the Word file. In Quarto 1, `quarto render report.qmd` makes all three files. Quarto 2 doesn't render several formats at once yet, and without `--to` it makes only the first format of the list. A render for each format, with `--to`, works in both versions. Each format is run in a kernel of its own, so **Great Tables** knows which format it's writing for.
 
+`html-table-processing: none` is under `html` and not at the top level. In Quarto 1, the option at the top level applies to every format, and the Typst and Word files then have the captions but not the tables. @sec-output-formats explains why. Quarto 2 keeps the tables in that case, and the option under `html` works in both. A document whose formats are all HTML-based, like a website, slides, or a dashboard, can keep the option at the top level.
 
 ### What each format keeps
 
