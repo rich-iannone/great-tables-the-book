@@ -441,6 +441,16 @@ Some details of a site with many tables:
 
 ## Putting it all together
 
+```{python}
+#| echo: false
+waterloo = towny.filter(pl.col("census_div") == "Waterloo")
+n_waterloo = waterloo.height
+try:
+    division_table("Waterlo")
+except ValueError as e:
+    misspelled = str(e)
+```
+
 
 ## Summary
 
