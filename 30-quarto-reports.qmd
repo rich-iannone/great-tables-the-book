@@ -359,6 +359,7 @@ The largest municipalities of `{{python}} division`.
 
 ### Rendering one report
 
+In a shell such as bash or zsh, the variable is set before the command:
 
 ```bash
 DIVISION=York quarto render report.qmd --to html
