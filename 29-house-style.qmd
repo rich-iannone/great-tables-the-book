@@ -63,6 +63,8 @@ A house style is a set of decisions that are made once for every table:
 
 ### The brand files
 
+The office's Quarto site has a brand.yml file (@sec-options-themes) with its colors and fonts. The palette names three colors: navy for the strong lines and headings, mist for the lines between rows, and fog for the stripes:
+
 ```yaml
 meta:
   name: Lakeshore Analytics
