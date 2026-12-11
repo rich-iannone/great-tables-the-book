@@ -245,6 +245,7 @@ Data dictionaries follow a few conventions:
 
 ## Getting the data into shape
 
+The dictionary needs two kinds of information: facts about each column that come from the data, and descriptions that come from someone who knows what the data means (@sec-data-towny).
 
 ### What each column holds
 
