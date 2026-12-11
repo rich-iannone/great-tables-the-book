@@ -865,3 +865,8 @@ This chapter made a data dictionary for `towny`, with everything but the descrip
 
 - **Readers.** They're about to use the data, and they look up a column by its name to learn what it holds, its type and units, its values, its missing values, and what identifies a row.
 - **Conventions.** One row for each column in the data's order, names in a monospaced font, the type as stored, patterns of columns as one row, values from the data, missing values counted and explained, derived columns with their rules, and the key.
+- **Data.** A frame of facts with a row for each column, from `dtypes`, `null_count()`, `min()` and `max()` with `transpose()`, and `text_values()` for text. The years in the names give the patterns, and `group_by()` makes a row for each. Checks count the rows that break each claim of the descriptions, and found that the data rounds halves away from zero.
+- **Building the table.** `fmt_markdown()` for the names, values, and descriptions, `fmt_number(drop_trailing_zeros=True)` for the ranges, `cols_merge()` with `<<` and `>>` for values and ranges in one column, fixed widths, long values that can break anywhere, and text at the top of each cell.
+- **Variants.** The census columns one by one in row groups, and the rows with missing values, turned so that the municipalities are the columns, with each missing cell in red.
+- **Functions.** `column_summary()`, `dictionary_rows()`, and `dictionary_table()` made a dictionary for `pizzaplace`, whose dates and times are text.
+
