@@ -870,3 +870,4 @@ This chapter made a data dictionary for `towny`, with everything but the descrip
 - **Variants.** The census columns one by one in row groups, and the rows with missing values, turned so that the municipalities are the columns, with each missing cell in red.
 - **Functions.** `column_summary()`, `dictionary_rows()`, and `dictionary_table()` made a dictionary for `pizzaplace`, whose dates and times are text.
 
+@sec-house-style starts the last part of the book, with a style that all of the tables of an organization or a publication can share.
