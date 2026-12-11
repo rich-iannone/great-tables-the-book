@@ -105,6 +105,9 @@ GT(divisions).cols_label(
 ).fmt_integer("population_2021")
 ```
 
+`@tbl-divisions` in the text becomes a link, as in @tbl-divisions. In a book the number starts with the chapter's number. In a single document the tables are numbered 1, 2, 3, and so on. The caption is above the table in HTML, Typst, and Word.
+
+The table has no title, since the caption names it. The caption is outside the table, so it isn't kept when the table is saved on its own. A table that is also saved as an image or sent by email can keep a title and get a short caption, or no caption.
 
 ### A caption from the data
 
