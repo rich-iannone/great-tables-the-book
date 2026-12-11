@@ -185,6 +185,33 @@ formats = ["html", "typst", "docx"]
 
 ### Keeping the alignment in Word
 
+```{python}
+def keep_alignment(gt, right=cs.numeric()):
+    for align, cols in {"right": right, "left": ~right}.items():
+        gt = gt.tab_style(
+            style.text(align=align),
+            [loc.body(cols), loc.column_labels(cols)],
+        )
+    return gt
+
+
+towns = towny.sort("population_2021", descending=True).head(4)
+
+aligned = (
+    GT(towns.select("name", "census_div", "population_2021"))
+    .fmt_integer("population_2021")
+    .pipe(keep_alignment)
+)
+aligned
+```
+
+```{python}
+#| echo: false
+aligned_html = aligned.as_raw_html()
+n_right = aligned_html.count('style="text-align: right;"')
+assert n_right == towns.height + 1
+```
+
 
 ### A different table for each format
 
