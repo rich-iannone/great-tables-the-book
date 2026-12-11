@@ -82,6 +82,25 @@ versions = pl.DataFrame(
 ### A label and a caption
 
 
+```{python}
+#| echo: fenced
+#| label: tbl-divisions
+#| tbl-cap: The five most populous census divisions in 2021.
+divisions = (
+    towny.group_by("census_div")
+    .agg(pl.col("population_2021").sum(), places=pl.len())
+    .sort("population_2021", descending=True)
+    .head(5)
+)
+
+GT(divisions).cols_label(
+    census_div="Division",
+    population_2021="Population",
+    places="Municipalities",
+).fmt_integer("population_2021")
+```
+
+
 ### A caption from the data
 
 ````markdown
