@@ -218,6 +218,7 @@ In Quarto 1, `tbl-subcap: ["York", "Peel"]` gives each part a caption of its own
 
 ### Where the caption goes, and a list of tables
 
+`tbl-cap-location: bottom` on a cell puts the cell's caption below its table. In Quarto 1, the option in the front matter does this for every caption. Quarto 2 follows the front matter in Typst and Word but not in HTML, so a document rendered with both versions sets the option on each cell. `lot: true` adds a list of tables after the table of contents. In a Typst PDF the list is filled in when the document is made. In Word it's a field that Word fills in when the document's fields are updated, so it's empty until then. HTML output has no list.
 
 ## One source, several formats
 
