@@ -534,6 +534,7 @@ census/
 └── render_reports.py
 ```
 
+`_quarto.yml` is the website configuration from the last section, with `echo: false` and `daemon: false` under `execute:`. `make_css.py` writes `tables.css`. `tables.py` has the table that the home page and the reports use. It keeps the alignment for Word, gives the table an ID from the division's name, and uses the shared CSS when asked. The file also has `slug()` and `keep_alignment()` from earlier in this chapter, and the imports they need:
 
 ```{python}
 def division_table(division, n=5, shared=False):
