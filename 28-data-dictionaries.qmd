@@ -214,3 +214,5 @@ patterned = summary.filter(c("years").is_not_null())
 n_patterns = patterned["pattern"].n_unique()
 ```
 
+A data dictionary describes the columns of a dataset: what each one holds, its type and units, the values it can take, and what a missing value means. People who receive a dataset read it before they write any code, and they keep it open while they work.
+
