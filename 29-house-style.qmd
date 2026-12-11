@@ -3,3 +3,50 @@ jupyter: great-tables-book
 ---
 
 # A house style {#sec-house-style}
+
+```{python}
+#| echo: false
+import os
+import tempfile
+from importlib.metadata import version
+from pathlib import Path
+
+import polars as pl
+from great_tables import data
+
+os.chdir(tempfile.mkdtemp())
+
+Path("_brand.yml").write_text("""\
+meta:
+  name: Lakeshore Analytics
+color:
+  palette:
+    navy: "#1F3A5F"
+    mist: "#D5DEE7"
+    fog: "#F2F5F8"
+  background: "#FFFFFF"
+  foreground: "#22303C"
+  primary: navy
+typography:
+  fonts:
+    - family: Source Sans 3
+      source: google
+  base:
+    family: Source Sans 3
+    size: 15px
+""")
+
+Path("_brand-dark.yml").write_text("""\
+color:
+  palette:
+    sky: "#8FB3D9"
+    ink: "#34414E"
+    night: "#1D252D"
+  background: "#161C22"
+  foreground: "#E3E8ED"
+  primary: sky
+""")
+
+gt_version = version("great_tables")
+```
+
