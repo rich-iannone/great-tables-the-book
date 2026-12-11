@@ -256,6 +256,8 @@ Formatted values are text by the time Quarto converts the table, so every format
 
 ### Keeping the alignment in Word
 
+**Great Tables** gives each cell its alignment as a class, and Quarto's conversion to Word reads only the styles written on the cells. A style from `tab_style()` is written on the cells, so a function that sets each column's alignment that way keeps it. This one aligns numeric columns to the right and the others to the left, as **Great Tables** does by default:
+
 ```{python}
 def keep_alignment(gt, right=cs.numeric()):
     for align, cols in {"right": right, "left": ~right}.items():
