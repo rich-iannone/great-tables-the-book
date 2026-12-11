@@ -289,6 +289,7 @@ house_table(
 )
 ```
 
+The call says what the table shows. How it looks is decided by the module.
 
 ## A function for each kind of table
 
@@ -419,6 +420,7 @@ revenue = breakdown_table(
 revenue
 ```
 
+The shares are of the rows in the table, so they always add up to 100%, apart from rounding. A breakdown of data that has been filtered first gives the shares of the filtered total, and the subtitle should say what that total is.
 
 ## Settings for each output
 
