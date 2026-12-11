@@ -220,8 +220,11 @@ def house_emphasis(gt, rows, output):
     )
 ```
 
+Since the emphasis can be dropped, it can't be the only way the table shows which rows matter. The subtitle or a column should say it too.
 
 ### The table function
+
+`house_table()` makes a table with the parts that every table has, and applies the formats, the notes, the emphasis, and the theme:
 
 ```{python}
 OUTPUTS = ("html", "word", "latex")
