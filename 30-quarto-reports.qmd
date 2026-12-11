@@ -451,6 +451,23 @@ except ValueError as e:
     misspelled = str(e)
 ```
 
+````markdown
+---
+title: "Census report"
+format:
+  html: default
+  docx: default
+  typst: default
+---
+
+```{{python}}
+import os
+
+from tables import division_table
+
+division = os.environ.get("DIVISION", "Simcoe")
+```
+
 ```python
 import os
 import shutil
