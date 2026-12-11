@@ -394,6 +394,18 @@ slide_table = (
 ```
 
 
+```{python}
+slide_interactive = (
+    GT(towny.select("name", "census_div", "population_2021"))
+    .fmt_integer("population_2021")
+    .cols_width(
+        name="45%", census_div="35%", population_2021="20%"
+    )
+    .tab_options(table_font_size="24px")
+    .opt_interactive(page_size_default=5)
+)
+```
+
 ### Dashboards
 
 
