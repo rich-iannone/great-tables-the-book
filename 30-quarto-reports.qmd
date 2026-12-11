@@ -197,6 +197,9 @@ display(largest("York"))
 display(largest("Peel"))
 ```
 
+@tbl-two-divisions has one number, and the titles tell its parts apart. The layout works in HTML, Typst, and Word, in both versions of Quarto.
+
+In Quarto 1, `tbl-subcap: ["York", "Peel"]` gives each part a caption of its own, and `@tbl-two-divisions-2` then refers to the second part. Quarto 2 doesn't make the subcaptions yet. The tables are side by side, but they have no captions of their own, and a reference to a part isn't resolved. A title from `tab_header()` works in both versions, and it stays with a table that is saved on its own.
 
 ### Where the caption goes, and a list of tables
 
