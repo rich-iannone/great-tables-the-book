@@ -226,6 +226,7 @@ A table names its columns by kind, as in `house_formats(gt, {"count": "populatio
 
 ### Notes and emphasis
 
+A footnote on a column label is the house way to explain a column. LaTeX output doesn't support footnotes yet (@sec-output-formats), and a table with one raises an error. So the module writes a note as a source note in LaTeX, after "Note:", and as a footnote everywhere else:
 
 ```{python}
 def house_notes(gt, notes, output):
