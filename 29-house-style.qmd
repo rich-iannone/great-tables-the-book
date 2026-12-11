@@ -606,6 +606,9 @@ word_doc = zipfile.ZipFile("growth.docx").read(
 assert FONT in word_doc
 ```
 
+The growth table has `{python} n_growth_cols` columns, which would be `{python} growth_width` inches wide without widths, wider than the page. With `output="word"` each column gets a fifth of the page. Word uses Source Sans 3 if it's installed on the reader's computer and another font if it isn't.
+
+The function is defined after `house_table()`, which calls it. That works, since Python looks up the name when `house_table()` runs, not when it's defined.
 
 ### LaTeX
 
