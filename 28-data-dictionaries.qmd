@@ -19,3 +19,198 @@ warnings.filterwarnings(
 )
 ```
 
+```{python}
+#| echo: false
+# The finished table, from the functions at the end.
+c = pl.col
+towny = data.pl.towny
+
+
+def text_values(series, limit=6):
+    values = series.drop_nulls()
+    distinct = values.n_unique()
+    if distinct > limit:
+        return f"{distinct:,} distinct, such as `{values[0]}`"
+    counts = values.value_counts(sort=True)
+    return ", ".join(
+        f"`{value}` ({n:,})" for value, n in counts.iter_rows()
+    )
+
+
+def column_summary(df, years=r"\d{4}"):
+    numbers = df.select(cs.numeric().cast(pl.Float64))
+    extremes = pl.concat([numbers.min(), numbers.max()])
+    ranges = extremes.transpose(
+        include_header=True,
+        header_name="column",
+        column_names=["lowest", "highest"],
+    )
+    values = {
+        name: text_values(df[name])
+        for name in df.select(cs.string()).columns
+    }
+    return (
+        pl.DataFrame({
+            "column": df.columns,
+            "type": [str(dtype) for dtype in df.dtypes],
+            "missing": df.null_count().row(0),
+            "values": [values.get(name) for name in df.columns],
+        })
+        .join(
+            ranges,
+            on="column",
+            how="left",
+            maintain_order="left",
+        )
+        .with_columns(
+            pattern=c("column").str.replace_all(years, "YYYY"),
+            years=c("column").str.extract(
+                f"{years}(_{years})*", 0
+            ),
+        )
+    )
+
+
+def dictionary_rows(summary, descriptions):
+    rows = summary.group_by("pattern", maintain_order=True).agg(
+        type=c("type")
+        .unique(maintain_order=True)
+        .str.join(", "),
+        missing=c("missing").sum(),
+        values=c("values").first(),
+        lowest=c("lowest").min(),
+        highest=c("highest").max(),
+        count=pl.len(),
+        first=c("years").first(),
+        last=c("years").last(),
+    )
+    assert set(descriptions) == set(rows["pattern"])
+    detail = (
+        pl.when(c("count") > 1)
+        .then(
+            pl.format(
+                "{}, {} columns, {} to {}",
+                "type", "count", "first", "last",
+            )
+        )
+        .otherwise(c("type"))
+    )
+    return rows.with_columns(
+        label=pl.format(
+            "`{}`<br><small>{}</small>", "pattern", detail
+        ),
+        description=c("pattern").replace_strict(descriptions),
+    )
+
+
+def dictionary_table(df, name, descriptions):
+    rows = dictionary_rows(column_summary(df), descriptions)
+    return (
+        GT(
+            rows.select(
+                "label", "values", "lowest", "highest",
+                "missing", "description",
+            ),
+            rowname_col="label",
+        )
+        .fmt_markdown(
+            columns=["label", "values", "description"]
+        )
+        .fmt_number(
+            columns=["lowest", "highest"],
+            decimals=6,
+            drop_trailing_zeros=True,
+        )
+        .cols_merge(
+            columns=["values", "lowest", "highest"],
+            pattern="<<{0}>><<{1} to {2}>>",
+        )
+        .fmt_integer(columns="missing")
+        .tab_stubhead(label="Column")
+        .cols_label(
+            values="Values",
+            missing="Missing",
+            description="Description",
+        )
+        .cols_width({
+            "label": "210px",
+            "values": "185px",
+            "missing": "70px",
+            "description": "275px",
+        })
+        .tab_style(
+            style.text(v_align="top"), [loc.body(), loc.stub()]
+        )
+        .tab_style(
+            style.css("overflow-wrap: anywhere;"),
+            loc.body(columns="values"),
+        )
+        .tab_options(table_font_size="14px")
+        .tab_header(
+            title=md(f"The columns of `{name}`"),
+            subtitle=f"{df.height:,} rows, {df.width} columns",
+        )
+        .tab_source_note(
+            "The values and the counts of missing values are "
+            "computed from the data. A pattern's missing "
+            "values are counted over all of its columns."
+        )
+    )
+
+
+summary = column_summary(towny)
+years = summary.filter(c("pattern") == "population_YYYY")[
+    "years"
+].to_list()
+pairs = list(zip(years, years[1:]))
+twice = towny.filter(c("name").is_duplicated())["name"]
+gap_years = [
+    y for y in years if towny[f"population_{y}"].null_count()
+]
+gap_towns = towny.filter(
+    pl.any_horizontal(cs.starts_with("population_").is_null())
+).height
+
+DESCRIPTIONS = {
+    "name": (
+        f"The name of the municipality. `{twice[0]}` is "
+        f"the name of {twice.len()}, so `name` and "
+        "`census_div` together identify a row."
+    ),
+    "website": "The website, if the source has one.",
+    "status": (
+        "Whether the municipality is part of an upper-tier "
+        "one, such as a county (`lower-tier`), or not "
+        "(`single-tier`)."
+    ),
+    "csd_type": "The census subdivision type.",
+    "census_div": "The census division, such as a county.",
+    "latitude": "The latitude, in decimal degrees north.",
+    "longitude": (
+        "The longitude, in decimal degrees. West of "
+        "Greenwich is negative."
+    ),
+    "land_area_km2": "The land area, in square kilometers.",
+    "population_YYYY": (
+        "The population in the census of the year YYYY. "
+        f"Missing for {gap_towns} municipalities in "
+        f"{' and '.join(map(str, gap_years))}."
+    ),
+    "density_YYYY": (
+        "People per square kilometer: `population_YYYY` "
+        "over `land_area_km2`, rounded to two decimals."
+    ),
+    "pop_change_YYYY_YYYY_pct": (
+        "The change in population from the first census "
+        "to the second, as a proportion of the first, "
+        "rounded to four decimals. A proportion despite "
+        "the name: 0.05 is 5%. Missing when either "
+        "population is missing or zero."
+    ),
+}
+
+finished = dictionary_table(towny, "towny", DESCRIPTIONS)
+patterned = summary.filter(c("years").is_not_null())
+n_patterns = patterned["pattern"].n_unique()
+```
+
