@@ -111,6 +111,8 @@ The table has no title, since the caption names it. The caption is outside the t
 
 ### A caption from the data
 
+A caption often has a number in it. A caption written as `tbl-cap: !expr` works only with the knitr engine in Quarto 1. With Jupyter the caption is empty, and Quarto 2 shows the text of the expression. A div with the label as its ID works in both versions. The cell goes inside the div, and the last paragraph of the div is the caption, which can have inline Python:
+
 ````markdown
 ::: {#tbl-growth}
 
