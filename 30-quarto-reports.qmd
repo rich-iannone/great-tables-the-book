@@ -156,6 +156,11 @@ growth_table = (
 growth_table
 ```
 
+The fastest-growing of the `{python} n_fast` municipalities that grew by more than 10% from 2016 to 2021.
+
+:::
+
+@tbl-growth is cross-referenced like a table from a cell. The div form works in HTML, Typst, and Word.
 
 ### Several tables under one caption
 
