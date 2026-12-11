@@ -238,6 +238,47 @@ n_rows = summary["pattern"].n_unique()
 ### What each column holds
 
 
+```{python}
+c = pl.col
+towny = data.pl.towny
+
+
+def text_values(series, limit=6):
+    values = series.drop_nulls()
+    distinct = values.n_unique()
+    if distinct > limit:
+        return f"{distinct:,} distinct, such as `{values[0]}`"
+    counts = values.value_counts(sort=True)
+    return ", ".join(
+        f"`{value}` ({n:,})" for value, n in counts.iter_rows()
+    )
+
+
+text_values(towny["status"])
+```
+```{python}
+numbers = towny.select(cs.numeric().cast(pl.Float64))
+extremes = pl.concat([numbers.min(), numbers.max()])
+ranges = extremes.transpose(
+    include_header=True,
+    header_name="column",
+    column_names=["lowest", "highest"],
+)
+values = {
+    name: text_values(towny[name])
+    for name in towny.select(cs.string()).columns
+}
+
+summary = pl.DataFrame({
+    "column": towny.columns,
+    "type": [str(dtype) for dtype in towny.dtypes],
+    "missing": towny.null_count().row(0),
+    "values": [values.get(name) for name in towny.columns],
+}).join(ranges, on="column", how="left", maintain_order="left")
+
+GT(summary.slice(4, 8))
+```
+
 ### Columns that follow a pattern
 
 
