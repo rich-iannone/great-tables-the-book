@@ -216,6 +216,8 @@ n_patterns = patterned["pattern"].n_unique()
 
 A data dictionary describes the columns of a dataset: what each one holds, its type and units, the values it can take, and what a missing value means. People who receive a dataset read it before they write any code, and they keep it open while they work.
 
+A dictionary written by hand goes out of date when the data changes. This chapter makes one for `towny` in which everything but the descriptions is computed from the data, and the claims the descriptions make are checked against it. The `{python} patterned.height` columns that hold one census each are described as `{python} n_patterns` patterns, so the dictionary has a row for each kind of column. The variants list the census columns one by one and show the rows where values are missing. The functions at the end make a dictionary for `pizzaplace`.
+
 ## The table and who reads it
 
 ```{python}
