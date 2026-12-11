@@ -670,6 +670,8 @@ census-report/
 └── report.qmd
 ```
 
+`house.py` holds the theme, the formats, and the table functions of this chapter. `reports.py` has a function for each table of the report, and `TABLES` lists them. Each function takes `output=`, so the same table can be made for the site, for Word, or for LaTeX:
+
 ```{python}
 def growth_table(output="html"):
     return ranking_table(
