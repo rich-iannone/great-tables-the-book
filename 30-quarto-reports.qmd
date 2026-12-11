@@ -487,6 +487,9 @@ format:
     html-table-processing: none
     css: tables.css
 ```
+
+`pre-render:` runs a script before the site is rendered. This one writes the file:
+
 ```python
 from pathlib import Path
 
