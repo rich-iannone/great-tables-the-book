@@ -414,6 +414,7 @@ for division in all_divisions:
     shutil.move("report.html", f"{slug(division)}.html")
 ```
 
+With Quarto 2, the command starts with `"q2"`. Each render starts a new kernel, so rendering every division takes a while.
 
 ## Slides and dashboards
 
