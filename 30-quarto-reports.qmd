@@ -423,6 +423,8 @@ slide_table = (
 )
 ```
 
+At this size a slide holds a short table. A table of more than about ten rows, or with many columns, is better split across slides or kept for a handout.
+
 
 ```{python}
 slide_interactive = (
