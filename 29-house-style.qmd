@@ -656,5 +656,81 @@ guide = pl.DataFrame(
 ## Putting it all together
 
 
+```
+census-report/
+├── _quarto.yml
+├── _brand.yml
+├── _brand-dark.yml
+├── house.py
+├── reports.py
+├── test_tables.py
+├── snapshots/
+│   ├── growth.html
+│   └── places.html
+└── report.qmd
+```
+
+```{python}
+def growth_table(output="html"):
+    return ranking_table(
+        towns,
+        "change",
+        title="The ten fastest-growing municipalities",
+        subtitle="Municipalities of at least 10,000 people, "
+        "with those in Simcoe in bold",
+        source="Statistics Canada, Census of Population",
+        labels=town_labels,
+        notes={"change": growth_note},
+        emphasis=in_simcoe,
+        count="population_2021",
+        change="change",
+        output=output,
+    )
+
+
+def places_table(output="html"):
+    places = data.pl.towny.with_columns(
+        pl.col("csd_type").str.to_titlecase()
+    )
+    return breakdown_table(
+        places,
+        "csd_type",
+        "population_2021",
+        "count",
+        title="Population by type of municipality",
+        subtitle="Ontario, 2021",
+        source="Statistics Canada, Census of Population",
+        labels={
+            "population_2021": "Population",
+            "share": "Share",
+        },
+        output=output,
+    )
+
+
+TABLES = {"growth": growth_table, "places": places_table}
+
+for name, make in TABLES.items():
+    path = snapshots / f"{name}.html"
+    assert snapshot_diff(make(), path) == [], name
+    make(output="word").gtsave(f"{name}.docx")
+
+places_table()
+```
+
+```{python}
+#| echo: false
+by_type = data.pl.towny.group_by("csd_type").agg(
+    c("population_2021").sum()
+).sort("population_2021", descending=True)
+top_type = by_type["csd_type"][0]
+top_share = by_type["population_2021"][0] / by_type[
+    "population_2021"
+].sum()
+top_share_text = f"{top_share:.1%}"
+assert Path("places.docx").exists()
+```
+
+
 ## Summary
 
