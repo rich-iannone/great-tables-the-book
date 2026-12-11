@@ -222,6 +222,7 @@ def house_formats(gt, kinds):
     return gt
 ```
 
+A table names its columns by kind, as in `house_formats(gt, {"count": "population", "change": "growth"})`, and doesn't choose decimals or signs. A new kind of value is a new entry in the dictionary, and every table that uses it gets the same format. A kind that isn't in the dictionary raises an error that lists the kinds that are.
 
 ### Notes and emphasis
 
