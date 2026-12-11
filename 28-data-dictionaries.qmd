@@ -218,3 +218,46 @@ A data dictionary describes the columns of a dataset: what each one holds, its t
 
 ## The table and who reads it
 
+
+## The conventions
+
+
+## Getting the data into shape
+
+
+### What each column holds
+
+
+### Columns that follow a pattern
+
+
+### Checking the descriptions
+
+
+### The descriptions
+
+
+## Building the table
+
+### The column names
+
+
+### Values and ranges
+
+
+### Widths, alignment, and notes
+
+
+## Variants
+
+### The census columns one by one
+
+
+### Where the values are missing
+
+
+## Putting it all together
+
+
+Some details of this example:
+
