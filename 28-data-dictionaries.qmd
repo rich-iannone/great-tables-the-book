@@ -281,6 +281,30 @@ GT(summary.slice(4, 8))
 
 ### Columns that follow a pattern
 
+```{python}
+summary = summary.with_columns(
+    pattern=c("column").str.replace_all(r"\d{4}", "YYYY"),
+    years=c("column").str.extract(r"\d{4}(_\d{4})*", 0),
+)
+
+GT(summary.select("column", "pattern", "years").slice(6, 6))
+```
+
+```{python}
+rows = summary.group_by("pattern", maintain_order=True).agg(
+    type=c("type").unique(maintain_order=True).str.join(", "),
+    missing=c("missing").sum(),
+    values=c("values").first(),
+    lowest=c("lowest").min(),
+    highest=c("highest").max(),
+    count=pl.len(),
+    first=c("years").first(),
+    last=c("years").last(),
+)
+
+GT(rows.drop("values", "type"))
+```
+
 
 ### Checking the descriptions
 
