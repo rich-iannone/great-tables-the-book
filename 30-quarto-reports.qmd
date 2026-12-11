@@ -411,6 +411,19 @@ slide_interactive = (
 
 ## Row
 
+```{{python}}
+#| title: The largest municipalities
+GT(towns.select("name", "census_div", "population_2021"))
+```
+
+```{{python}}
+#| title: All municipalities
+GT(
+    towny.select("name", "census_div", "population_2021")
+).opt_interactive(page_size_default=8)
+```
+````
+
 
 ## Websites
 
