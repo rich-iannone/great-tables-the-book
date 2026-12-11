@@ -648,6 +648,7 @@ zeros = gaps.filter(
 ).row(0, named=True)
 ```
 
+The table shows the reasons the dictionary gives. In `{python} gap_towns` of the `{python} len(towns)` municipalities, the populations for `{python} ' and '.join(map(str, gap_years))` are missing, and so are the changes that need them. `{python} zeros["name"]` had no one in some census years, so every change from or to zero is missing, including the fall from `{python} zeros["population_2006"]` to `{python} zeros["population_2011"]`.
 
 ## Putting it all together
 
