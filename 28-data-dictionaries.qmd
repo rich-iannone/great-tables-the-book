@@ -281,6 +281,8 @@ GT(summary.slice(4, 8))
 
 ### Columns that follow a pattern
 
+The census columns have a year, or two years, in their names. Replacing each year with `YYYY` gives the pattern, so `population_1996` and `population_2021` have the same one. The years themselves are kept, so the dictionary can say which ones there are:
+
 ```{python}
 summary = summary.with_columns(
     pattern=c("column").str.replace_all(r"\d{4}", "YYYY"),
