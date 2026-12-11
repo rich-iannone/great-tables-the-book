@@ -39,6 +39,7 @@ A few decisions shape every table in a Quarto report:
 - **The formats.** Each format keeps a different part of a table's look. Knowing the formats early shows which styles to rely on.
 - **What changes between copies.** A report made once per region needs parameters, and a table function that works for every value of them.
 - **Where the CSS goes.** A single document has each table's CSS inside it. A website with many tables can share one copy.
+- **The Quarto version.** A report rendered with both Quarto 1 and Quarto 2 uses the features that work the same in both, as the next section describes.
 
 ### Quarto 1 and Quarto 2 {#sec-quarto-versions}
 
