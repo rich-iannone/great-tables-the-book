@@ -100,6 +100,21 @@ brand:
 
 ### What `Theme.from_brand()` gives
 
+```{python}
+from great_tables import GT, Theme, loc, style, system_fonts
+
+brand = Theme.from_brand("_brand.yml", dark="_brand-dark.yml")
+
+brand == Theme(
+    background="#FFFFFF",
+    foreground="#22303C",
+    accent="#1F3A5F",
+    font=["Source Sans 3"],
+    font_size="15px",
+    dark=Theme(background="#161C22", foreground="#E3E8ED"),
+)
+```
+
 
 ### The house theme
 
