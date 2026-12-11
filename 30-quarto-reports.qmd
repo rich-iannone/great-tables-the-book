@@ -444,6 +444,8 @@ slide_interactive = (
 
 ### Dashboards
 
+In a Quarto dashboard, each cell's output is a card, and `#| title:` gives the card a title. Dashboards hide code by default:
+
 ````markdown
 ---
 title: "Census dashboard"
