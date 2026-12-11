@@ -53,6 +53,11 @@ gt_version = version("great_tables")
 
 ## What a house style decides
 
+A house style is a set of decisions that are made once for every table:
+
+- **The look.** The colors, the font, the lines, and the stripes. They come from the brand, so the tables match the pages and slides around them.
+- **The parts every table has.** A title, a source note written one way, and missing values shown one way.
+- **Number formats by kind of value.** Counts, money, shares, and changes are each formatted one way, so that a change of 2.5% looks the same in every table.
 
 ## A theme from the brand
 
