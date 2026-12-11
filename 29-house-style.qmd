@@ -585,6 +585,8 @@ FORMATS["share"] = lambda gt, cols: gt.fmt_percent(
 )
 ```
 
+A test file lets pytest run the check for every table. Here `reports.py` has a dictionary, `TABLES`, from each table's name to a function that makes it:
+
 ```python
 # test_tables.py
 from pathlib import Path
