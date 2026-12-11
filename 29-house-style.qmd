@@ -223,6 +223,65 @@ def house_emphasis(gt, rows, output):
 
 ### The table function
 
+```{python}
+OUTPUTS = ("html", "word", "latex")
+
+
+def house_table(
+    df, *, title, source, subtitle=None, rowname_col=None,
+    labels=None, notes=None, emphasis=None, output="html",
+    **kinds,
+):
+    if output not in OUTPUTS:
+        raise ValueError(f"output must be one of {OUTPUTS}.")
+    if title.endswith("."):
+        raise ValueError("A title doesn't end with a period.")
+    gt = (
+        GT(df, rowname_col=rowname_col)
+        .tab_header(title=title, subtitle=subtitle)
+        .cols_label(cases=labels or {})
+        .sub_missing()
+        .tab_source_note(f"Source: {source.rstrip('.')}.")
+        .opt_theme(HOUSE)
+        .pipe(house_formats, kinds)
+        .pipe(house_notes, notes or {}, output)
+    )
+    if emphasis is not None:
+        gt = house_emphasis(gt, emphasis, output)
+    if output == "word":
+        gt = for_word(gt, df.columns)
+    return gt
+```
+
+```{python}
+largest = (
+    data.pl.towny
+    .sort("population_2021", descending=True)
+    .head(5)
+    .select(
+        "name",
+        "census_div",
+        "population_2021",
+        change="pop_change_2016_2021_pct",
+    )
+)
+
+house_table(
+    largest,
+    title="The five largest municipalities in Ontario",
+    subtitle="Population in 2021 and change since 2016",
+    source="Statistics Canada, Census of Population",
+    rowname_col="name",
+    labels={
+        "census_div": "Census division",
+        "population_2021": "Population",
+        "change": "Change",
+    },
+    count="population_2021",
+    change="change",
+)
+```
+
 
 ## A function for each kind of table
 
