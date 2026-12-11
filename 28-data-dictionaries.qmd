@@ -228,6 +228,9 @@ finished
 n_rows = summary["pattern"].n_unique()
 ```
 
+The readers are analysts, students, and anyone else about to use the data. They come with questions: which column holds what they need, whether it's text or a number, which units it's in, which values appear, how many are missing and why, and what identifies a row. They look a column up by its name, the way it's written in their code, so the names are exactly as in the data and in the same order.
+
+`towny` has `{python} towny.width` columns, and `{python} patterned.height` of them are populations, densities, and changes for each census. Described one by one, they would repeat the same descriptions for every census. The dictionary gives each pattern one row instead, so it has `{python} n_rows` rows, and a reader learns how the columns are named along with what they hold.
 
 ## The conventions
 
