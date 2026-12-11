@@ -406,6 +406,8 @@ for division in all_divisions:
 
 ### Slides
 
+Tables in Reveal.js slides are made the same way as in a document, and `html-table-processing: none` goes under `revealjs`:
+
 ```yaml
 format:
   revealjs:
