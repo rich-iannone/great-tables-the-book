@@ -503,6 +503,7 @@ table.cols_hide(["values", "lowest", "highest"])
 
 ### Values and ranges
 
+The text columns have their values, and the numeric columns their ranges. `fmt_number()` with `drop_trailing_zeros=True` shows each number with as many decimals as it has, up to six, so the latitudes keep their digits and the populations have none (@sec-formatting-numbers). `cols_merge()` puts the values and the ranges in one column, and the `<<` and `>>` drop whichever is missing (@sec-modifying-columns):
 
 ```{python}
 table = (
