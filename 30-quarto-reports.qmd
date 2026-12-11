@@ -686,3 +686,6 @@ This chapter covered tables in Quarto documents made of many tables:
 - **Parameters.** An environment variable, read with `os.environ.get()`, sets the value in both versions, and `daemon: false` makes Quarto 1 read it again for each render. A script renders the report for each value and renames each file after it.
 - **Slides and dashboards.** Slides need larger table text, and interactive tables on slides need widths in percent and the `.smaller` class. In a dashboard, each table is a card, at the size of a web page's text.
 - **Websites.** A pre-render script writes `shared_css()` to a file listed in `css:`, and each table uses `opt_shared_css()`. `QUARTO_PYTHON` names the Python that runs the script. After upgrading **Great Tables**, render every frozen page again in Quarto 1.
+- **Quarto 2.** Its command is `q2`, it needs Pandoc and Typst installed, and the approaches above work in both versions.
+
+@sec-accessible-tables covers how to make tables that every reader can use.
