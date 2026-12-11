@@ -451,6 +451,31 @@ except ValueError as e:
     misspelled = str(e)
 ```
 
+```python
+import os
+import shutil
+import subprocess
+import sys
+
+from great_tables import data
+from tables import slug
+
+QUARTO = os.environ.get("QUARTO", "quarto")
+FORMATS = {"html": "html", "docx": "docx", "typst": "pdf"}
+
+divisions = sys.argv[1:] or data.pl.towny["census_div"].unique()
+for division in sorted(divisions):
+    env = {**os.environ, "DIVISION": division}
+    for fmt, ext in FORMATS.items():
+        subprocess.run(
+            [QUARTO, "render", "report.qmd", "--to", fmt],
+            env=env,
+            check=True,
+        )
+        name = f"{slug(division)}.{ext}"
+        shutil.move(f"_site/report.{ext}", f"_site/{name}")
+```
+
 
 ## Summary
 
