@@ -385,6 +385,8 @@ assert checks["breaking"].sum() == 0
 
 ### The descriptions
 
+The descriptions are the one part written by hand. They're in a dictionary whose keys are the patterns, and the counts and names they mention come from the data. The duplicated name is found with `is_duplicated()`, and the years with missing populations from the null counts. An `assert` checks that every pattern has a description and every description has a pattern, so a column added to the data can't be left out:
+
 ```{python}
 twice = towny.filter(c("name").is_duplicated())["name"]
 gap_years = [
