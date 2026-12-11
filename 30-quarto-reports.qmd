@@ -139,6 +139,19 @@ growth_table
 ### The front matter
 
 
+```yaml
+---
+title: "Census report"
+format:
+  html:
+    html-table-processing: none
+  typst: default
+  docx: default
+jupyter: python3
+---
+```
+
+
 ### What each format keeps
 
 
