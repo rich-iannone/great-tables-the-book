@@ -578,6 +578,8 @@ except ValueError as e:
     misspelled = str(e)
 ```
 
+`report.qmd` has three formats, reads the division from the `DIVISION` environment variable, and has the table in a div with its caption:
+
 ````markdown
 ---
 title: "Census report"
