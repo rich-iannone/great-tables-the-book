@@ -159,6 +159,7 @@ growth_table
 
 ### Several tables under one caption
 
+`layout-ncol` puts the tables of a cell side by side, under the cell's caption. This function makes a table of the largest municipalities of a division, with the division's name as its title:
 
 ```{python}
 def largest(division, n=3):
