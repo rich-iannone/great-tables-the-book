@@ -233,6 +233,8 @@ jupyter: python3
 
 ### What each format keeps
 
+This table lists what the three formats kept of a table with a heading, a source note, fills from `data_color()`, and formatted numbers, rendered from one source with Quarto `{python} quarto_version`. Quarto 2 kept the same parts:
+
 ```{python}
 #| echo: false
 kept = pl.DataFrame(
