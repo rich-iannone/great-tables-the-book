@@ -577,6 +577,64 @@ gappy_changes = changes.filter(c("missing") > 0).height
 
 ### Where the values are missing
 
+```{python}
+#| echo: false
+census_cols = cs.starts_with("population_", "pop_change_")
+n_towns = towny.filter(
+    pl.any_horizontal(census_cols.is_null())
+).height
+n_census = towny.select(census_cols).width
+```
+
+```{python}
+census_cols = cs.starts_with("population_", "pop_change_")
+gaps = towny.filter(pl.any_horizontal(census_cols.is_null()))
+towns = gaps["name"].to_list()
+
+turned = (
+    gaps.select(census_cols)
+    .transpose(
+        include_header=True,
+        header_name="column",
+        column_names=towns,
+    )
+    .with_columns(
+        pattern=c("column").str.replace_all(r"\d{4}", "YYYY"),
+        years=c("column").str.extract(r"\d{4}(_\d{4})*", 0),
+    )
+)
+is_people = c("pattern") == "population_YYYY"
+
+gap_table = (
+    GT(turned, rowname_col="years", groupname_col="pattern")
+    .cols_hide("column")
+    .fmt_integer(columns=towns, rows=is_people)
+    .fmt_number(columns=towns, rows=~is_people, decimals=4)
+    .sub_missing(columns=towns, missing_text="missing")
+    .tab_style(MONO, loc.row_groups())
+    .tab_options(table_font_size="14px")
+    .tab_header(
+        title=md("Missing census values in `towny`"),
+        subtitle="The municipalities with missing populations "
+        "or changes",
+    )
+)
+for town in towns:
+    gap_table = gap_table.tab_style(
+        style.text(color="#C62828", style="italic"),
+        loc.body(columns=town, rows=c(town).is_null()),
+    )
+
+gap_table
+```
+
+```{python}
+#| echo: false
+zeros = gaps.filter(
+    pl.any_horizontal(cs.starts_with("population_") == 0)
+).row(0, named=True)
+```
+
 
 ## Putting it all together
 
