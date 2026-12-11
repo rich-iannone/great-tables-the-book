@@ -436,6 +436,36 @@ GT(
 ## Websites
 
 
+```yaml
+project:
+  type: website
+  pre-render: make_css.py
+
+format:
+  html:
+    html-table-processing: none
+    css: tables.css
+```
+```python
+from pathlib import Path
+
+from great_tables import shared_css
+
+Path("tables.css").write_text(shared_css())
+```
+
+```{python}
+#| echo: false
+Path("tables.css").write_text(shared_css())
+css_kb = round(Path("tables.css").stat().st_size / 1000)
+page_tables = [growth_table, aligned]
+full = sum(len(t.as_raw_html()) for t in page_tables)
+lean = sum(
+    len(t.opt_shared_css().as_raw_html()) for t in page_tables
+)
+saved_kb = round((full - lean) / 1000)
+```
+
 Some details of a site with many tables:
 
 
