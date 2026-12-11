@@ -412,6 +412,8 @@ format:
     html-table-processing: none
 ```
 
+A slide is 1050 by 700 pixels, scaled to fit the window, and its text is 40 pixels high. A table's text is 16 pixels high by default, which looks small next to it. `tab_options(table_font_size=)` sets the size of the table's text, and the heading, the labels, and the notes are sized relative to it, so they grow too:
+
 ```{python}
 slide_table = (
     GT(towns.select("name", "census_div", "population_2021"))
