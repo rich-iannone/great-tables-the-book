@@ -37,6 +37,46 @@ towny = data.pl.towny
 ### Quarto 1 and Quarto 2 {#sec-quarto-versions}
 
 
+```{python}
+#| echo: false
+versions = pl.DataFrame(
+    [
+        ["Captions with `!expr` and Jupyter", "Empty",
+         "The text of the expression", "A caption in a div"],
+        ["`tbl-subcap`", "A caption for each part", "Not yet",
+         "A title for each part"],
+        ["`tbl-cap-location` in the front matter",
+         "Every format", "Typst and Word",
+         "The option on each cell"],
+        ["`html-table-processing` at the top level",
+         "Typst and Word lose the tables", "Tables kept",
+         "The option under `html`"],
+        ["A render with no `--to`", "Every format",
+         "The first format", "`--to` for each format"],
+        ["`-P` parameters", "Set", "Ignored",
+         "An environment variable"],
+        ["`--output` in a website", "A file name",
+         "A path in `_site` for HTML",
+         "Renaming the file after the render"],
+        ["Frozen pages", "`freeze: auto`", "Not yet", None],
+    ],
+    schema=["feature", "q1", "q2", "both"],
+    orient="row",
+)
+
+(
+    GT(versions)
+    .cols_label(
+        feature="Feature",
+        q1="Quarto 1",
+        q2="Quarto 2",
+        both="Works in both",
+    )
+    .fmt_markdown(columns=versions.columns)
+    .sub_missing(missing_text="")
+)
+```
+
 ## Captions and cross-references
 
 ### A label and a caption
