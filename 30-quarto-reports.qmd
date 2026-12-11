@@ -252,6 +252,7 @@ formats = ["html", "typst", "docx"]
 )
 ```
 
+Formatted values are text by the time Quarto converts the table, so every format has them. An interactive table becomes a static table in Typst and Word, with all of its rows. Word gets a plain table, with no fills, and its columns lose their alignment, so the numbers are no longer right-aligned.
 
 ### Keeping the alignment in Word
 
