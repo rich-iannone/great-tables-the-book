@@ -91,14 +91,19 @@ color:
   primary: sky
 ```
 
+Quarto reads both files when `_quarto.yml` names them, and the site has a switch between light and dark pages:
+
 ```yaml
 brand:
   light: _brand.yml
   dark: _brand-dark.yml
 ```
 
+The tables should use the same files, so that a change to the brand changes the site and the tables together.
 
 ### What `Theme.from_brand()` gives
+
+`Theme.from_brand()` reads the files. The theme it gives is the same as this one:
 
 ```{python}
 from great_tables import GT, Theme, loc, style, system_fonts
