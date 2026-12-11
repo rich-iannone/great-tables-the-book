@@ -359,6 +359,12 @@ for division in all_divisions:
 
 ### Slides
 
+```yaml
+format:
+  revealjs:
+    html-table-processing: none
+```
+
 
 ### Dashboards
 
