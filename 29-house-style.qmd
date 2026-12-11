@@ -513,6 +513,8 @@ assert not keeps.select("LaTeX").to_series().any()
 
 ## Checking that tables don't change by accident
 
+A change to the module changes every table that uses it. Most of the time that's the point, but a change meant for one kind of table can also change others. An update to the data can change a table that was already published. A snapshot of each table's HTML, saved when the table was last checked, shows what a change did.
+
 
 ```{python}
 import difflib
