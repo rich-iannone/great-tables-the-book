@@ -612,6 +612,8 @@ The function is defined after `house_table()`, which calls it. That works, since
 
 ### LaTeX
 
+With `output="latex"`, the notes become source notes and the emphasis is left out, so the table can be written without errors or warnings:
+
 ```{python}
 growth_latex = ranking_table(
     towns,
