@@ -249,6 +249,7 @@ The dictionary needs two kinds of information: facts about each column that come
 
 ### What each column holds
 
+`text_values()` describes a text column. A column with six values or fewer gets them all, from the most common to the least, with their counts. Any other text column gets the number of values and the first one as an example. The values are in backticks, so that `fmt_markdown()` sets them in a monospaced font in the table:
 
 ```{python}
 c = pl.col
