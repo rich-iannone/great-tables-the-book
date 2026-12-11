@@ -85,6 +85,7 @@ versions = pl.DataFrame(
 
 ### A label and a caption
 
+A cell with a `tbl-` label and a `tbl-cap` caption makes a table that Quarto numbers. This book is rendered with Quarto, so the next table has both. In Quarto 1, `echo: fenced` shows the cell with its options, and Quarto 2 shows only the code:
 
 ```{python}
 #| echo: fenced
