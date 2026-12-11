@@ -84,6 +84,49 @@ versions = pl.DataFrame(
 
 ### A caption from the data
 
+````markdown
+::: {#tbl-growth}
+
+```{{python}}
+growth_table
+```
+
+The fastest-growing of the `{{python}} n_fast` municipalities
+that grew by more than 10% from 2016 to 2021.
+
+:::
+````
+
+```{python}
+#| echo: false
+fast = towny.filter(pl.col("pop_change_2016_2021_pct") > 0.1)
+n_fast = fast.height
+growth_table = (
+    GT(
+        fast.sort("pop_change_2016_2021_pct", descending=True)
+        .head(5)
+        .select(
+            "name",
+            "census_div",
+            change="pop_change_2016_2021_pct",
+        )
+    )
+    .cols_label(
+        name="Municipality",
+        census_div="Division",
+        change="Change",
+    )
+    .fmt_percent("change", decimals=1)
+)
+```
+
+::: {#tbl-growth}
+
+```{python}
+#| echo: false
+growth_table
+```
+
 
 ### Where the caption goes, and a list of tables
 
