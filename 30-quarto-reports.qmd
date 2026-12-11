@@ -518,6 +518,7 @@ Some details of a site with many tables:
 - **Light and dark pages.** A site with light and dark themes, or with a brand file for each mode as in @sec-house-style, has tables that follow the page's mode, as @sec-options-themes describes.
 - **IDs.** Give each table on a page an ID with `GT(id=)`, so that two tables don't share the IDs of their parts.
 - **Frozen pages.** In Quarto 1, `execute: freeze: auto` re-runs a page only when its source changes. A frozen page keeps the tables made by the version of **Great Tables** that last ran it, while the CSS file is written with the installed version. After an upgrade, delete the `_freeze` folder and render the whole site, so the tables and the CSS come from the same version. Quarto 2 doesn't freeze pages yet, so it runs every page at each render.
+- **The required version.** Quarto 2 warns when `_quarto.yml` has no `quarto-required: "^2"`. Quarto 1 stops with an error on a project that has it, so a site rendered with both versions leaves it out. The warning doesn't change the output.
 
 ## Putting it all together
 
