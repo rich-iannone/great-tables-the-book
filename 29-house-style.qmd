@@ -408,6 +408,102 @@ revenue
 
 ### What each output keeps
 
+```{python}
+#| echo: false
+import re
+import warnings
+import zipfile
+
+
+def zip_text(path):
+    with zipfile.ZipFile(path) as z:
+        return "".join(
+            z.read(name).decode("utf-8", "ignore")
+            for name in z.namelist()
+            if name.endswith(".xml")
+        )
+
+
+with warnings.catch_warnings():
+    warnings.simplefilter("error")
+    latex = breakdown_table(
+        pizzas, "type", "price", "money",
+        title="Revenue by type of pizza in 2015",
+        source="the pizzaplace dataset",
+        output="latex",
+    ).as_latex()
+
+def output_texts(gt, name):
+    gt.gtsave(f"{name}.docx")
+    gt.gtsave(f"{name}.xlsx")
+    return {
+        "HTML": gt.as_raw_html(),
+        "Email": gt.as_raw_html(inline_css=True),
+        "Word": zip_text(f"{name}.docx"),
+        "Excel": zip_text(f"{name}.xlsx"),
+        "LaTeX": latex,
+    }
+
+
+texts = output_texts(revenue, "probe")
+# Striped rows get the text color with their fill, so the
+# text color is looked for in a table without stripes
+plain = output_texts(
+    revenue.opt_row_striping(row_striping=False), "plain"
+)
+
+parts = {
+    "Font": (FONT, texts),
+    "Text color": (LIGHT.color.foreground, plain),
+    "Line color": (LIGHT.color.palette["mist"], texts),
+    "Strong line color": (LIGHT.color.primary, texts),
+    "Stripe color": (LIGHT.color.palette["fog"], texts),
+}
+
+
+def found(needle, text):
+    return needle.lstrip("#").lower() in text.lower()
+
+
+keeps = pl.DataFrame(
+    [
+        {"part": part}
+        | {out: found(v, t) for out, t in where.items()}
+        for part, (v, where) in parts.items()
+    ]
+)
+
+word_font = re.search(
+    r'w:rFonts w:ascii="([^"]+)"',
+    zipfile.ZipFile("probe.docx").read("word/styles.xml")
+    .decode(),
+).group(1)
+latex_size = re.search(r"\\fontsize\{([^}]+)\}", latex).group(1)
+
+assert keeps.filter(part="Font").row(0)[1:] == (
+    True, True, False, False, False
+)
+assert keeps.filter(part="Line color")["Word"].item() is False
+assert keeps.filter(part="Stripe color")["Word"].item()
+for out in ["Word", "Excel"]:
+    assert keeps.filter(part="Stripe color")[out].item()
+    assert not keeps.filter(part="Text color")[out].item()
+    assert found(LIGHT.color.foreground, texts[out])
+for part in ["Line color", "Strong line color"]:
+    assert keeps.filter(part=part)["Excel"].item()
+assert not keeps.select("LaTeX").to_series().any()
+
+(
+    house_table(
+        keeps,
+        title="What each output keeps of the house theme",
+        source=f"files written by Great Tables {gt_version}",
+        rowname_col="part",
+    )
+    .fmt_tf(columns=list(texts), tf_style="yes-no")
+    .cols_align("center", columns=list(texts))
+)
+```
 
 ### Word
 
