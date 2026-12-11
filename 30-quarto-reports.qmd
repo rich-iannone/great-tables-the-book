@@ -30,6 +30,7 @@ q2_version = "2.0.52"
 towny = data.pl.towny
 ```
 
+@sec-output-formats showed how one table appears in a Quarto document. A report usually has many tables. They need numbers and captions so the text can refer to them, and the report is often made in more than one format, or once for each region it covers. This chapter covers captions and cross-references, rendering one source to HTML, Typst, and Word, reports with parameters, tables in slides and dashboards, and websites that share one copy of the tables' CSS. What it says about Quarto was checked with Quarto `{python} quarto_version` and with Quarto 2, version `{python} q2_version`.
 
 ## What a report decides
 
