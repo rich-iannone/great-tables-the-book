@@ -506,6 +506,7 @@ table
 
 ### Widths, alignment, and notes
 
+The descriptions are the longest text, so they get the widest column, and `cols_width()` fixes the others so the table fits the page (@sec-modifying-columns). Cells with one line would otherwise be centered beside cells with three, so `v_align="top"` puts every cell's text at the top of its row (@sec-styling). A website has no spaces to break at, so `style.css()` with `overflow-wrap: anywhere` lets a long value break where it reaches the edge of its column. A dictionary is a reference, and a font size of 14px fits more of it on a screen (@sec-options-themes). The title names the dataset and the subtitle gives its size, and the note says what was computed:
 
 ```{python}
 (
