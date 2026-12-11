@@ -406,6 +406,7 @@ assert checks["breaking"].sum() == 0
 )
 ```
 
+The check fails the build if a claim stops being true, so a new version of the data with a different rule can't leave a false description in the dictionary.
 
 ### The descriptions
 
