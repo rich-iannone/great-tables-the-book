@@ -242,6 +242,12 @@ Data dictionaries follow a few conventions:
 
 - **One row for each column, in the order of the data.** A reader who sees the columns in their code finds them in the same order in the dictionary.
 - **Names exactly as in the data, in a monospaced font.** A reader can copy a name into their code, and a name can't be mistaken for a word of the description.
+- **The type as the data has it.** A date stored as text is text, and the dictionary says so, since that's what a reader's code will get.
+- **Columns that follow a pattern as one row.** The row shows the pattern and the columns it stands for. A dictionary for a reader who needs each column separately lists them all.
+- **Values from the data.** A column with a few values lists them with their counts, a numeric column gives its range, and other text gives the number of values and an example. The values are shown as stored, so a proportion isn't turned into a percentage.
+- **Missing values counted and explained.** A count of zero says the column was checked. The description says what a missing value means.
+- **Derived columns say how they were derived.** The rule is written in terms of other columns, and checked against the data.
+- **What identifies a row.** A reader who joins the data to another dataset needs a key, and a name that looks like one may not be.
 
 ## Getting the data into shape
 
