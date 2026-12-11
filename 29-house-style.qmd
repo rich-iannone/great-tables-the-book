@@ -876,6 +876,7 @@ Some details of this example:
 - The loop checks each table against its snapshot and saves its Word version. The growth table's snapshot was saved earlier in the chapter, so its check compares the HTML. The places table has no snapshot yet, so the first run saves one, and later runs compare against it.
 - The report's code only gives data, titles, labels, and kinds of value. The look, the formats, the source note, and the changes for each output come from the module. A new table for the report is a new function in `TABLES`, and the test checks it from then on.
 - The places table shows that `{python} top_share_text` of the population lives in a `{python} top_type`. The share is computed by `breakdown_table()`, so it's formatted like every other share.
+- When the house style is shared by many projects, `house.py` and the brand files become a package that each project installs with pip. The module then finds the brand files with `Path(__file__).parent`, and each project pins the version of the package along with the version of **Great Tables**.
 
 ## Summary
 
