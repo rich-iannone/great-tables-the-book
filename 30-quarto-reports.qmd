@@ -154,6 +154,34 @@ jupyter: python3
 
 ### What each format keeps
 
+```{python}
+#| echo: false
+kept = pl.DataFrame(
+    {
+        "part": [
+            "Formatted numbers",
+            "Heading and source note",
+            "Caption and number",
+            "Fills and text colors",
+            "Column alignment",
+            "Sorting and pages of an interactive table",
+        ],
+        "html": [True, True, True, True, True, True],
+        "typst": [True, True, True, True, True, False],
+        "docx": [True, True, True, False, False, False],
+    }
+)
+
+formats = ["html", "typst", "docx"]
+
+(
+    GT(kept, rowname_col="part")
+    .cols_label(html="HTML", typst="Typst", docx="Word")
+    .fmt_tf(columns=formats, tf_style="yes-no")
+    .cols_align("center", columns=formats)
+)
+```
+
 
 ### Keeping the alignment in Word
 
