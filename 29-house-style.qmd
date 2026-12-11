@@ -50,3 +50,59 @@ color:
 gt_version = version("great_tables")
 ```
 
+
+## What a house style decides
+
+
+## A theme from the brand
+
+### The brand files
+
+
+### What `Theme.from_brand()` gives
+
+
+### The house theme
+
+
+## The parts every table has
+
+### Formats by kind of value
+
+
+### Notes and emphasis
+
+
+### The table function
+
+
+## A function for each kind of table
+
+### Rankings
+
+
+### Breakdowns
+
+
+## Settings for each output
+
+### What each output keeps
+
+
+### Word
+
+
+### LaTeX
+
+
+## Checking that tables don't change by accident
+
+
+## A style guide
+
+
+## Putting it all together
+
+
+## Summary
+
