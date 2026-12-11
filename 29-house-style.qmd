@@ -732,8 +732,11 @@ def test_table_is_unchanged(name):
     assert snapshot_diff(TABLES[name](), path) == []
 ```
 
+`pytest` then fails for each table whose HTML has changed, and `pytest -vv` shows all of the lines that differ. A new version of **Great Tables** can also change the HTML, for example with a new CSS rule, though no table looks different. Pinning the version, as in `great_tables=={python} gt_version`, keeps the snapshots valid. After an upgrade, look at the tables, and save new snapshots once they look right.
 
 ## A style guide
+
+The module makes most of the decisions, but the people who use it still write the titles and notes and choose the rows and columns. A short guide, kept with the module, says what the module does and what it leaves to them. It can be a table in the house style:
 
 ```{python}
 guide = pl.DataFrame(
