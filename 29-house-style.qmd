@@ -562,6 +562,7 @@ HTML and email HTML keep the whole theme. Email HTML, from `as_raw_html(inline_c
 
 ### Word
 
+Two changes make a table fit a Word document. A font set on cells with `tab_style()` is kept in Word, so the module sets the brand's font on every part of the table. A column without a width is 1.5 inches wide in Word, and a width in percent is a share of the 6-inch text width (@sec-output-formats), so the module gives each column an equal share:
 
 ```{python}
 WORD_PARTS = [
