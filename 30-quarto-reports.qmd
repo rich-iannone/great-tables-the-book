@@ -37,6 +37,8 @@ A few decisions shape every table in a Quarto report:
 
 - **A caption or a title.** A Quarto caption gives the table a number and lets the text refer to it. A title from `tab_header()` is part of the table and goes wherever the table goes, such as an image or a Word file saved with `gtsave()`. With both, the table is named twice, so pick one for the name.
 - **The formats.** Each format keeps a different part of a table's look. Knowing the formats early shows which styles to rely on.
+- **What changes between copies.** A report made once per region needs parameters, and a table function that works for every value of them.
+- **Where the CSS goes.** A single document has each table's CSS inside it. A website with many tables can share one copy.
 
 ### Quarto 1 and Quarto 2 {#sec-quarto-versions}
 
