@@ -151,6 +151,8 @@ growth_table = (
 )
 ```
 
+Here is the same div in this chapter:
+
 ::: {#tbl-growth}
 
 ```{python}
