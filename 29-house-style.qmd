@@ -884,3 +884,5 @@ This chapter wrote a house style as a module that every report imports:
 
 - **The theme.** `Theme.from_brand()` gives the colors and the font of a brand.yml file, but not the lines or the stripes. A `Theme()` built from the values that brand_yml reads, with the palette's colors for the lines and stripes and a `dark=` theme from a second file, uses the same files as the Quarto site.
 - **The parts every table has.** A dictionary of formats by kind of value, required `title=` and `source=` arguments, a source note written one way, missing values as dashes, and notes and emphasis that change with the output.
+- **Kinds of table.** A ranking and a breakdown each have a function that shapes the data and calls `house_table()`, so they have the same parts as every other table.
+- **Outputs.** Email HTML needs no change. Word keeps a font set on cells with `tab_style()`, and needs widths in percent to fit the page. LaTeX gets notes instead of footnotes and no styles.
