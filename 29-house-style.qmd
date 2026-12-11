@@ -115,8 +115,11 @@ brand == Theme(
 )
 ```
 
+It has the background, the text color, the accent, the font, and the font size, and the background and text color for dark mode. The lines and the stripes keep their defaults, since brand.yml has no fields for them. A theme can't be added to after it's made, so a house theme with its own lines needs a `Theme()` of its own.
 
 ### The house theme
+
+The brand_yml package that `from_brand()` uses can read the files too. `Brand.from_yaml()` gives an object with the colors, with the palette names already turned into hex codes, and the fonts:
 
 ```{python}
 from brand_yml import Brand
