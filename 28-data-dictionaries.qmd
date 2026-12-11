@@ -814,6 +814,8 @@ assert step_rows.equals(rows)
 n_pizza_cols = data.pl.pizzaplace.width
 ```
 
+`pizzaplace` has a row for each pizza sold (@sec-data-pizzaplace). Its dictionary needs descriptions for its `{python} n_pizza_cols` columns, and the number of orders, which the `id` column repeats, comes from the data:
+
 ```{python}
 pizzas = data.pl.pizzaplace
 orders = pizzas["id"].n_unique()
