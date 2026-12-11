@@ -510,6 +510,8 @@ lean = sum(
 saved_kb = round((full - lean) / 1000)
 ```
 
+The file is about `{python} css_kb` KB, and the browser loads it once for the whole site. Each table on the site's pages is then made with `opt_shared_css()`. A page with this chapter's growth table and aligned table is about `{python} saved_kb` KB smaller. Both versions of Quarto run a `.py` script with the Python that the `QUARTO_PYTHON` environment variable names, so set it to a Python with **Great Tables** installed. Writing the file at each render means it always comes from the installed version of **Great Tables**.
+
 Some details of a site with many tables:
 
 
