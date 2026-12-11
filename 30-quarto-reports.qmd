@@ -241,6 +241,43 @@ GT(towns.select("name", "census_div", "population_2021"))
 
 ### A parameter from the environment
 
+````markdown
+---
+title: "Census report"
+execute:
+  echo: false
+  daemon: false
+jupyter: python3
+---
+
+```{{python}}
+import os
+
+import polars as pl
+from great_tables import GT, data
+
+division = os.environ.get("DIVISION", "Simcoe")
+places = (
+    data.pl.towny
+    .filter(pl.col("census_div") == division)
+    .sort("population_2021", descending=True)
+    .head(5)
+    .select("name", "population_2021")
+)
+assert not places.is_empty(), f"No division {division!r}"
+```
+
+::: {#tbl-places}
+
+```{{python}}
+GT(places).fmt_integer("population_2021")
+```
+
+The largest municipalities of `{{python}} division`.
+
+:::
+````
+
 
 ### Rendering one report
 
