@@ -475,6 +475,7 @@ A static table keeps its own width and is centered in its card. An interactive t
 
 ## Websites
 
+A Quarto website has many pages, and a page can have many tables. Each table's HTML has all of its CSS, and most of that CSS is the same for every table. @sec-options-themes showed `shared_css()`, which gives the common CSS once, and `opt_shared_css()`, which leaves it out of a table. A website can write the shared CSS to a file and list it in `_quarto.yml`:
 
 ```yaml
 project:
