@@ -363,6 +363,46 @@ n_simcoe = top10.filter(in_simcoe).height
 
 ### Breakdowns
 
+```{python}
+def breakdown_table(df, by, value, kind, **args):
+    parts = (
+        df.group_by(by)
+        .agg(pl.col(value).sum())
+        .with_columns(
+            share=pl.col(value) / pl.col(value).sum()
+        )
+        .sort(value, descending=True)
+    )
+    kinds = {kind: value, "share": "share"}
+    return house_table(
+        parts, rowname_col=by, **kinds, **args
+    )
+```
+
+```{python}
+#| echo: false
+pizza_total = data.pl.pizzaplace["price"].sum()
+pizza_total_text = f"${pizza_total:,.0f}"
+```
+
+```{python}
+pizzas = data.pl.pizzaplace.with_columns(
+    pl.col("type").str.to_titlecase()
+)
+
+revenue = breakdown_table(
+    pizzas,
+    "type",
+    "price",
+    "money",
+    title="Revenue by type of pizza in 2015",
+    source="the pizzaplace dataset",
+    labels={"price": "Revenue", "share": "Share"},
+)
+
+revenue
+```
+
 
 ## Settings for each output
 
