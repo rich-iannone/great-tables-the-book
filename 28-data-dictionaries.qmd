@@ -528,6 +528,7 @@ table = (
 table
 ```
 
+The changes are shown as the proportions they are. A reader who sees −0.4499 knows to multiply by 100 for a percentage, where a dictionary that showed −45% would hide how the data stores it.
 
 ### Widths, alignment, and notes
 
