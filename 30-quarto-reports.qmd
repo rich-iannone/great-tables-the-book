@@ -367,6 +367,10 @@ DIVISION=York quarto render report.qmd --to html
 
 A value with spaces or commas goes in quotes, as in `DIVISION="Lennox and Addington"`. The file is named after the source, `report.html`, so a report that is kept is renamed before the next render replaces it.
 
+### Rendering every division
+
+A Python script can render the report for each division. File names come from the division's name, with every run of characters other than letters replaced by a hyphen:
+
 ```{python}
 def slug(name):
     return re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
