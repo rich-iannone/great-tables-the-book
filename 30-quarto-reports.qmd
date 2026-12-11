@@ -309,6 +309,7 @@ GT(towns.select("name", "census_div", "population_2021"))
 :::
 ````
 
+Both cells run in every format, and Quarto drops the output of the hidden one. The HTML file has the interactive table, and the Typst and Word files have the four largest municipalities.
 
 ## Reports with parameters
 
