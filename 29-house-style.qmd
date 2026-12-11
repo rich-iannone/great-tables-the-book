@@ -287,6 +287,8 @@ house_table(
 
 ### Rankings
 
+A ranking puts the rows in order of one value and shows the first `n`. Rows with the same value share a rank, as in @sec-ranked-comparisons, so a tie at the end can give more than `n` rows:
+
 ```{python}
 def ranking_table(df, value, *, n=10, **args):
     rank = pl.col(value).rank("min", descending=True)
