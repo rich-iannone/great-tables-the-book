@@ -238,6 +238,8 @@ jupyter: python3
 ---
 ```
 
+`quarto render report.qmd --to docx` makes the Word file. In Quarto 1, `quarto render report.qmd` makes all three files. Quarto 2 doesn't render several formats at once yet, and without `--to` it makes only the first format of the list. A render for each format, with `--to`, works in both versions. Each format is run in a kernel of its own, so **Great Tables** knows which format it's writing for.
+
 
 ### What each format keeps
 
