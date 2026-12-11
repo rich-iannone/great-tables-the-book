@@ -508,6 +508,49 @@ assert not keeps.select("LaTeX").to_series().any()
 ### Word
 
 
+```{python}
+WORD_PARTS = [
+    loc.title(),
+    loc.subtitle(),
+    loc.stubhead(),
+    loc.column_labels(),
+    loc.stub(),
+    loc.body(),
+    loc.footer(),
+]
+
+
+def for_word(gt, columns):
+    width = f"{100 / len(columns):.0f}%"
+    return gt.cols_width(
+        cases={col: width for col in columns}
+    ).tab_style(style.text(font=FONT), WORD_PARTS)
+```
+
+```{python}
+#| echo: false
+n_growth_cols = len(towns.columns) + 1
+growth_width = n_growth_cols * 1.5
+growth_word = ranking_table(
+    towns,
+    "change",
+    title="The ten fastest-growing municipalities",
+    source="Statistics Canada, Census of Population",
+    labels=town_labels,
+    notes={"change": growth_note},
+    emphasis=in_simcoe,
+    count="population_2021",
+    change="change",
+    output="word",
+)
+growth_word.gtsave("growth.docx")
+word_doc = zipfile.ZipFile("growth.docx").read(
+    "word/document.xml"
+).decode()
+assert FONT in word_doc
+```
+
+
 ### LaTeX
 
 ```{python}
