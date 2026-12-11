@@ -310,6 +310,8 @@ big = data.pl.towny.filter(c("population_2021") >= 10_000)
 n_big = big.height
 ```
 
+The other arguments go to `house_table()`, so a ranking has the same parts and formats as any other table. This one ranks the `{python} n_big` municipalities of at least 10,000 people by how fast they grew from 2016 to 2021, for a report on Simcoe County. The places in Simcoe are in bold:
+
 ```{python}
 towns = (
     data.pl.towny
