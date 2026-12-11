@@ -30,3 +30,65 @@ q2_version = "2.0.52"
 towny = data.pl.towny
 ```
 
+
+## What a report decides
+
+
+### Quarto 1 and Quarto 2 {#sec-quarto-versions}
+
+
+## Captions and cross-references
+
+### A label and a caption
+
+
+### A caption from the data
+
+
+### Where the caption goes, and a list of tables
+
+
+## One source, several formats
+
+### The front matter
+
+
+### What each format keeps
+
+
+### Keeping the alignment in Word
+
+
+### A different table for each format
+
+
+## Reports with parameters
+
+### A parameter from the environment
+
+
+### Rendering one report
+
+
+## Slides and dashboards
+
+### Slides
+
+
+### Dashboards
+
+
+## Row
+
+
+## Websites
+
+
+Some details of a site with many tables:
+
+
+## Putting it all together
+
+
+## Summary
+
