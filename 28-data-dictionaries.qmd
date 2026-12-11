@@ -533,6 +533,47 @@ table
 
 ### The census columns one by one
 
+```{python}
+MONO = style.text(font="monospace")
+census = summary.filter(c("years").is_not_null())
+
+(
+    GT(
+        census.select(
+            "pattern", "column", "lowest", "highest", "missing"
+        ),
+        rowname_col="column",
+        groupname_col="pattern",
+    )
+    .fmt_number(
+        columns=["lowest", "highest"],
+        decimals=6,
+        drop_trailing_zeros=True,
+    )
+    .cols_merge(
+        columns=["lowest", "highest"], pattern="{0} to {1}"
+    )
+    .cols_label(lowest="Values", missing="Missing")
+    .tab_style(MONO, [loc.stub(), loc.row_groups()])
+    .tab_options(table_font_size="14px")
+    .tab_header(
+        title=md("The census columns of `towny`"),
+        subtitle=f"{census.height} columns in "
+        f"{census['pattern'].n_unique()} patterns",
+    )
+)
+```
+
+```{python}
+#| echo: false
+gappy = census.filter(c("missing") > 0)
+early = gappy.filter(c("pattern") == "population_YYYY")["years"]
+changes = census.filter(
+    c("pattern").str.starts_with("pop_change")
+)
+gappy_changes = changes.filter(c("missing") > 0).height
+```
+
 
 ### Where the values are missing
 
