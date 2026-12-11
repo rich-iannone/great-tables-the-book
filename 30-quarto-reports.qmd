@@ -643,6 +643,7 @@ Some details of this example:
 - A full render of the site with Quarto 1 empties `_site` first, so the script runs after it. Quarto 2 keeps the files that are already there.
 - `report.qmd` is part of the site, so it gets the site's options: `echo: false`, the table processing turned off for HTML, and `tables.css`. That's why it can call `division_table()` with `shared=True`. A full render of the site also makes the report for the default division.
 - `html-table-processing: none` is under `format: html` in `_quarto.yml`, so the Word and Typst renders keep their tables in both versions.
+- Waterloo has `{python} n_waterloo` municipalities, and the table shows the five largest. A division with fewer gets a shorter table. A misspelled name raises an error, such as "`{python} misspelled`", which stops the render.
 
 ## Summary
 
