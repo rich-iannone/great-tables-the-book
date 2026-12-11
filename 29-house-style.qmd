@@ -577,6 +577,8 @@ n_changed = sum(
 assert n_changed == pizzas["type"].n_unique()
 ```
 
+The growth table has no shares, and its HTML is the same. The revenue table has `{python} n_changed` changed lines, one for each share. The diff shows the cells themselves, so it's clear what changed. A change that was meant is kept by deleting the old snapshots of the tables it changed, so that the next run saves new ones. This change wasn't meant, so it's undone:
+
 ```{python}
 FORMATS["share"] = lambda gt, cols: gt.fmt_percent(
     cols, decimals=1
