@@ -441,6 +441,16 @@ Some details of a site with many tables:
 
 ## Putting it all together
 
+```
+census/
+├── _quarto.yml
+├── make_css.py
+├── tables.py
+├── index.qmd
+├── report.qmd
+└── render_reports.py
+```
+
 ```{python}
 #| echo: false
 waterloo = towny.filter(pl.col("census_div") == "Waterloo")
