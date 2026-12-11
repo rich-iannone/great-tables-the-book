@@ -640,6 +640,9 @@ Some details of this example:
 - `python render_reports.py York` makes `york.html`, `york.docx`, and `york.pdf` in `_site`, next to the site's pages. A Typst render makes a PDF, so its file name ends in `.pdf`.
 - `QUARTO=q2 python render_reports.py York` makes the same files with Quarto 2.
 - Each render makes a file named after `report.qmd` in `_site`, and the script renames it. `--output` could name the file, but in a website the two versions accept different values for it.
+- A full render of the site with Quarto 1 empties `_site` first, so the script runs after it. Quarto 2 keeps the files that are already there.
+- `report.qmd` is part of the site, so it gets the site's options: `echo: false`, the table processing turned off for HTML, and `tables.css`. That's why it can call `division_table()` with `shared=True`. A full render of the site also makes the report for the default division.
+- `html-table-processing: none` is under `format: html` in `_quarto.yml`, so the Word and Typst renders keep their tables in both versions.
 
 ## Summary
 
