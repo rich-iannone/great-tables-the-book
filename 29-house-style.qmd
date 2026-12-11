@@ -669,6 +669,8 @@ for name, gt in tables.items():
     snapshot_diff(gt, snapshots / f"{name}.html")
 ```
 
+Now someone changes the shares to two decimal places, and makes the tables again. Only the tables with shares should change:
+
 ```{python}
 FORMATS["share"] = lambda gt, cols: gt.fmt_percent(
     cols, decimals=2
