@@ -558,6 +558,8 @@ assert not keeps.select("LaTeX").to_series().any()
 )
 ```
 
+HTML and email HTML keep the whole theme. Email HTML, from `as_raw_html(inline_css=True)`, is light, so the dark colors aren't used there, and the module needs nothing more for it. Word and Excel keep the stripes, and the striped rows get the text color along with their fill. The other rows have black text, and the font isn't kept. Excel keeps the line colors, while Word's lines are the black lines of its table grid. The text in Word is in `{python} word_font`, the document's default font. LaTeX keeps none of the colors, but it uses the font size, as `{python} latex_size`, and it gives no warnings for the theme.
+
 ### Word
 
 
