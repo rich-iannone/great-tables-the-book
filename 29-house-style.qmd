@@ -199,6 +199,28 @@ def house_formats(gt, kinds):
 ### Notes and emphasis
 
 
+```{python}
+def house_notes(gt, notes, output):
+    for columns, text in notes.items():
+        if output == "latex":
+            gt = gt.tab_source_note(f"Note: {text}")
+        else:
+            gt = gt.tab_footnote(
+                text, locations=loc.column_labels(columns)
+            )
+    return gt
+```
+
+```{python}
+def house_emphasis(gt, rows, output):
+    if output == "latex":
+        return gt
+    return gt.tab_style(
+        style.text(weight="bold"), loc.body(rows=rows)
+    )
+```
+
+
 ### The table function
 
 
