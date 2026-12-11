@@ -208,6 +208,7 @@ In Quarto 1, `tbl-subcap: ["York", "Peel"]` gives each part a caption of its own
 
 ### The front matter
 
+One `.qmd` file can be rendered to several formats. This front matter makes HTML, Typst, and Word:
 
 ```yaml
 ---
