@@ -285,6 +285,7 @@ n_right = aligned_html.count('style="text-align: right;"')
 assert n_right == towns.height + 1
 ```
 
+The table looks the same in HTML. Its population column has `text-align: right` written on `{python} n_right` cells, the label and every body cell, and a Word render keeps it. The styles replace the alignment of `cols_align()` for those columns, so a column with another alignment needs to be left out of both selectors, or styled after the call.
 
 ### A different table for each format
 
