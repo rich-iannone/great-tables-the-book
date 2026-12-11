@@ -289,6 +289,7 @@ The table looks the same in HTML. Its population column has `text-align: right` 
 
 ### A different table for each format
 
+An interactive table of all `{python} towny.height` municipalities is useful in HTML, but in Word it becomes a static table that runs for pages. Quarto's conditional content shows a block in some formats and hides it in others. With the `towny` and `towns` frames of this chapter:
 
 ````markdown
 ::: {.content-visible when-format="html"}
