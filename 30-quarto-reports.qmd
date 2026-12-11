@@ -42,6 +42,9 @@ A few decisions shape every table in a Quarto report:
 
 ### Quarto 1 and Quarto 2 {#sec-quarto-versions}
 
+Quarto 2 is a new version of Quarto, and its command is `q2`. The commands in this chapter start with `quarto`, and with Quarto 2 they start with `q2`. Quarto 2 doesn't include Pandoc or Typst. Word and Typst output need Pandoc 3.13 or newer, and Typst output also needs Typst 0.8 or newer. Quarto 2 finds them on the `PATH`, or where the `QUARTO_PANDOC` and `QUARTO_TYPST` environment variables point.
+
+Most of what a report does with tables works the same in both versions. This table lists the differences that the sections below describe, and what works in both:
 
 ```{python}
 #| echo: false
