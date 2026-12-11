@@ -354,6 +354,8 @@ The largest municipalities of `{{python}} division`.
 :::
 ````
 
+`echo: false` hides the code. The `assert` stops the render when the division has no rows, which happens when its name is misspelled, so a report with an empty table isn't made.
+
 
 ### Rendering one report
 
