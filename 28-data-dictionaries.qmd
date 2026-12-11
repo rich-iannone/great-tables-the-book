@@ -498,6 +498,37 @@ table
 ### Widths, alignment, and notes
 
 
+```{python}
+(
+    table
+    .cols_width({
+        "label": "210px",
+        "values": "185px",
+        "missing": "70px",
+        "description": "275px",
+    })
+    .tab_style(
+        style.text(v_align="top"), [loc.body(), loc.stub()]
+    )
+    .tab_style(
+        style.css("overflow-wrap: anywhere;"),
+        loc.body(columns="values"),
+    )
+    .tab_options(table_font_size="14px")
+    .tab_header(
+        title=md("The columns of `towny`"),
+        subtitle=(
+            f"{towny.height:,} rows, {towny.width} columns"
+        ),
+    )
+    .tab_source_note(
+        "The values and the counts of missing values are "
+        "computed from the data. A pattern's missing "
+        "values are counted over all of its columns."
+    )
+)
+```
+
 ## Variants
 
 ### The census columns one by one
