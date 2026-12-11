@@ -253,6 +253,10 @@ def house_table(
     return gt
 ```
 
+The arguments after `df` have to be named, and `title` and `source` have no default, so a table can't be made without them. The source note always starts with "Source:" and ends with one period, whether or not `source` has one. A title with a final period raises an error, since the house titles don't have one. `for_word()` is covered with the other outputs, later in this chapter.
+
+Here is a table of the largest municipalities in `towny`, made with `house_table()`:
+
 ```{python}
 largest = (
     data.pl.towny
