@@ -1,0 +1,6 @@
+---
+jupyter: great-tables-book
+---
+
+# Tables in Quarto documents and reports {#sec-quarto-reports}
+
