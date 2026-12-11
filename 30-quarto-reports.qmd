@@ -522,6 +522,8 @@ Some details of a site with many tables:
 
 ## Putting it all together
 
+This project is a website with a report for each census division, in HTML, Word, and PDF through Typst:
+
 ```
 census/
 ├── _quarto.yml
