@@ -451,6 +451,39 @@ census/
 └── render_reports.py
 ```
 
+
+```{python}
+def division_table(division, n=5, shared=False):
+    places = (
+        towny.filter(pl.col("census_div") == division)
+        .sort("population_2021", descending=True)
+        .head(n)
+        .select(
+            "name",
+            "population_2021",
+            change="pop_change_2016_2021_pct",
+        )
+    )
+    if places.is_empty():
+        raise ValueError(f"No census division {division!r}")
+    gt = (
+        GT(places, id=slug(division))
+        .cols_label(
+            name="Municipality",
+            population_2021="Population",
+            change="Change since 2016",
+        )
+        .fmt_integer("population_2021")
+        .fmt_percent("change", decimals=1)
+        .tab_source_note("Source: Statistics Canada.")
+        .pipe(keep_alignment)
+    )
+    return gt.opt_shared_css() if shared else gt
+
+
+division_table("Waterloo")
+```
+
 ```{python}
 #| echo: false
 waterloo = towny.filter(pl.col("census_div") == "Waterloo")
