@@ -408,6 +408,14 @@ slide_interactive = (
 
 ### Dashboards
 
+````markdown
+---
+title: "Census dashboard"
+format:
+  dashboard:
+    html-table-processing: none
+jupyter: python3
+---
 
 ## Row
 
