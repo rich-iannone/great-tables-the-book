@@ -118,6 +118,51 @@ brand == Theme(
 
 ### The house theme
 
+```{python}
+from brand_yml import Brand
+
+LIGHT = Brand.from_yaml("_brand.yml")
+DARK = Brand.from_yaml("_brand-dark.yml")
+
+FONT = LIGHT.typography.base.family
+```
+
+The house theme takes the five values that `from_brand()` would take, the palette colors for the lines and stripes, and a few options:
+
+```{python}
+HOUSE = Theme(
+    background=LIGHT.color.background,
+    foreground=LIGHT.color.foreground,
+    accent=LIGHT.color.primary,
+    font=[FONT, *system_fonts("humanist")],
+    font_size=LIGHT.typography.base.size,
+    border=LIGHT.color.palette["mist"],
+    border_strong=LIGHT.color.primary,
+    stripe=LIGHT.color.palette["fog"],
+    heading_align="left",
+    column_labels_font_weight="bold",
+    data_row_padding="5px",
+    row_striping_include_table_body=True,
+    dark=Theme(
+        background=DARK.color.background,
+        foreground=DARK.color.foreground,
+        border=DARK.color.palette["ink"],
+        border_strong=DARK.color.primary,
+        stripe=DARK.color.palette["night"],
+    ),
+)
+```
+
+```{python}
+#| echo: false
+for key, value in brand.tokens.items():
+    if key != "font":
+        assert HOUSE.tokens[key] == value, key
+assert HOUSE.tokens["font"][0] == brand.tokens["font"][0]
+for key, value in brand.dark.tokens.items():
+    assert HOUSE.dark.tokens[key] == value, key
+```
+
 
 ## The parts every table has
 
