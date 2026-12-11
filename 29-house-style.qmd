@@ -363,6 +363,8 @@ n_simcoe = top10.filter(in_simcoe).height
 
 ### Breakdowns
 
+A breakdown shows how a total divides into parts, with each part's share of the total. The function adds up a column by group and computes the shares, and the caller gives the kind of the column that's added up:
+
 ```{python}
 def breakdown_table(df, by, value, kind, **args):
     parts = (
