@@ -61,6 +61,11 @@ A house style is a set of decisions that are made once for every table:
 - **The look.** The colors, the font, the lines, and the stripes. They come from the brand, so the tables match the pages and slides around them.
 - **The parts every table has.** A title, a source note written one way, and missing values shown one way.
 - **Number formats by kind of value.** Counts, money, shares, and changes are each formatted one way, so that a change of 2.5% looks the same in every table.
+- **Kinds of table.** Tables that the office makes often, like rankings and breakdowns, get a function each, so that they have the same structure too.
+- **Outputs.** What changes when a table goes to Word or LaTeX instead of a web page.
+- **Checks.** A way to find out when a change to the module or the data changes a table that was already published.
+
+Some decisions can't be made in code: the wording of a title, the rows and columns that a table needs, and what to emphasize. A style guide covers those. The module is for analysts who know Polars and some **Great Tables**, and it should be easier to use than to work around.
 
 ## A theme from the brand
 
