@@ -635,6 +635,11 @@ for division in sorted(divisions):
         shutil.move(f"_site/report.{ext}", f"_site/{name}")
 ```
 
+Some details of this example:
+
+- `python render_reports.py York` makes `york.html`, `york.docx`, and `york.pdf` in `_site`, next to the site's pages. A Typst render makes a PDF, so its file name ends in `.pdf`.
+- `QUARTO=q2 python render_reports.py York` makes the same files with Quarto 2.
+- Each render makes a file named after `report.qmd` in `_site`, and the script renames it. `--output` could name the file, but in a website the two versions accept different values for it.
 
 ## Summary
 
