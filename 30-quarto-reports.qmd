@@ -502,6 +502,7 @@ GT(
 
 A static table keeps its own width and is centered in its card. An interactive table fills the width of its card. Choose `page_size_default=` so that a page of rows fits in the card's height. The dashboard's text is the size of a web page's, so the tables need no change of size.
 
+Quarto 2 makes slides and dashboards with the same sizes and layout, so this advice works in both versions.
 
 ## Websites
 
