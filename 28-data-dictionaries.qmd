@@ -434,6 +434,39 @@ assert set(DESCRIPTIONS) == set(rows["pattern"])
 ### The column names
 
 
+```{python}
+detail = (
+    pl.when(c("count") > 1)
+    .then(
+        pl.format(
+            "{}, {} columns, {} to {}",
+            "type", "count", "first", "last",
+        )
+    )
+    .otherwise(c("type"))
+)
+rows = rows.with_columns(
+    label=pl.format(
+        "`{}`<br><small>{}</small>", "pattern", detail
+    ),
+    description=c("pattern").replace_strict(DESCRIPTIONS),
+)
+
+table = (
+    GT(
+        rows.select(
+            "label", "values", "lowest", "highest",
+            "missing", "description",
+        ),
+        rowname_col="label",
+    )
+    .fmt_markdown(columns=["label", "description"])
+    .tab_stubhead(label="Column")
+)
+
+table.cols_hide(["values", "lowest", "highest"])
+```
+
 ### Values and ranges
 
 
