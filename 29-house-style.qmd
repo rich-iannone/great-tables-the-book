@@ -287,6 +287,79 @@ house_table(
 
 ### Rankings
 
+```{python}
+def ranking_table(df, value, *, n=10, **args):
+    rank = pl.col(value).rank("min", descending=True)
+    ranked = (
+        df.with_columns(rank=rank)
+        .filter(pl.col("rank") <= n)
+        .sort("rank")
+        .select("rank", pl.exclude("rank"))
+    )
+    return (
+        house_table(ranked, **args)
+        .cols_label(rank="Rank")
+        .cols_align("left", columns="rank")
+    )
+```
+
+```{python}
+#| echo: false
+c = pl.col
+big = data.pl.towny.filter(c("population_2021") >= 10_000)
+n_big = big.height
+```
+
+```{python}
+towns = (
+    data.pl.towny
+    .filter(pl.col("population_2021") >= 10_000)
+    .select(
+        "name",
+        "census_div",
+        "population_2021",
+        change="pop_change_2016_2021_pct",
+    )
+)
+
+in_simcoe = pl.col("census_div") == "Simcoe"
+
+town_labels = {
+    "name": "Municipality",
+    "census_div": "Census division",
+    "population_2021": "Population",
+    "change": "Growth",
+}
+growth_note = "Change in population from 2016 to 2021."
+
+growth = ranking_table(
+    towns,
+    "change",
+    title="The ten fastest-growing municipalities",
+    subtitle="Municipalities of at least 10,000 people, "
+    "with those in Simcoe in bold",
+    source="Statistics Canada, Census of Population",
+    labels=town_labels,
+    notes={"change": growth_note},
+    emphasis=in_simcoe,
+    count="population_2021",
+    change="change",
+)
+
+growth
+```
+
+```{python}
+#| echo: false
+top10 = (
+    towns.with_columns(
+        rank=c("change").rank("min", descending=True)
+    )
+    .filter(c("rank") <= 10)
+)
+n_simcoe = top10.filter(in_simcoe).height
+```
+
 
 ### Breakdowns
 
