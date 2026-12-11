@@ -584,6 +584,7 @@ changes = census.filter(
 gappy_changes = changes.filter(c("missing") > 0).height
 ```
 
+The missing populations and densities are all in the censuses of `{python} " and ".join(early)`, and `{python} gappy_changes` of the `{python} changes.height` change columns have at least one missing value.
 
 ### Where the values are missing
 
