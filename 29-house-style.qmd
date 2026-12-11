@@ -58,6 +58,45 @@ gt_version = version("great_tables")
 
 ### The brand files
 
+```yaml
+meta:
+  name: Lakeshore Analytics
+color:
+  palette:
+    navy: "#1F3A5F"
+    mist: "#D5DEE7"
+    fog: "#F2F5F8"
+  background: "#FFFFFF"
+  foreground: "#22303C"
+  primary: navy
+typography:
+  fonts:
+    - family: Source Sans 3
+      source: google
+  base:
+    family: Source Sans 3
+    size: 15px
+```
+
+A second file, `_brand-dark.yml`, has the colors for dark mode:
+
+```yaml
+color:
+  palette:
+    sky: "#8FB3D9"
+    ink: "#34414E"
+    night: "#1D252D"
+  background: "#161C22"
+  foreground: "#E3E8ED"
+  primary: sky
+```
+
+```yaml
+brand:
+  light: _brand.yml
+  dark: _brand-dark.yml
+```
+
 
 ### What `Theme.from_brand()` gives
 
