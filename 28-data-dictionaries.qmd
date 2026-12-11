@@ -329,6 +329,8 @@ odd_exact = f"{odd_exact:.5f}".replace("-", "−")
 odd_stored = f"{odd_one[change_1]}".replace("-", "−")
 ```
 
+A description can be wrong even when every count beside it is right. The descriptions of the derived columns and of the key make claims that the data can check, so each claim gets a check that counts the rows breaking it. The density is the population over the land area. The change is the difference between two populations over the first. A change is missing when either population is missing or zero, which makes it missing even where it could be worked out, since a fall to zero is a change of −1.
+
 
 ```{python}
 years = summary.filter(c("pattern") == "population_YYYY")[
