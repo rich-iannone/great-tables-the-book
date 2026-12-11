@@ -426,6 +426,8 @@ The shares are of the rows in the table, so they always add up to 100%, apart fr
 
 ### What each output keeps
 
+The theme is written for HTML. The other outputs keep only some of it. This table was made by saving the pizza table in each format and looking for the house font and colors in the files:
+
 ```{python}
 #| echo: false
 import re
