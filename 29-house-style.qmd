@@ -242,6 +242,8 @@ def house_notes(gt, notes, output):
 
 `notes` is a dictionary from a column name, or a list of names, to the text of the note. A note in LaTeX is no longer next to its column, so it has to make sense when read on its own.
 
+Emphasis is bold text on the rows that the text of a report talks about. Styles aren't supported in LaTeX either, and give a warning there, so the module leaves the rows plain in LaTeX:
+
 ```{python}
 def house_emphasis(gt, rows, output):
     if output == "latex":
