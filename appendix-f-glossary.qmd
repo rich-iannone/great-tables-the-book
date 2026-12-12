@@ -87,3 +87,8 @@ Title
 `vals.*`
 : Functions that format values without a table. They take a value or a list of values and return a list of strings (@sec-formatting-numbers, @sec-python-ecosystem).
 
+## Other terms
+
+Alt text
+: Text that describes an image for a reader who can't see it. `fmt_image()`, `fmt_flag()`, and `fmt_icon()` each give it in their own way (@sec-formatting-text), and each nanoplot has a description of its data (@sec-nanoplots). @sec-accessible-tables covers alt text for a picture of a whole table.
+
