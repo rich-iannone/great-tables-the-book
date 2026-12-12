@@ -86,6 +86,7 @@ The ids are made from the table's id and the names of the row group, the row, th
 
 ### Reading a cell with its headers
 
+A screen reader looks up each id and announces the text of those header cells with the value. This class does the same with Python's own HTML parser. It keeps the text of every cell that has an id, and the headers and text of every cell that lists headers:
 
 ```{python}
 class Cells(HTMLParser):
