@@ -470,6 +470,8 @@ def check_page(*tables, minimum=4.5):
     return problems
 ```
 
+A first draft of the table, shown twice on a page as a report might show it for two regions, has several problems:
+
 ```{python}
 draft = (
     GT(growth_df, rowname_col="name")
