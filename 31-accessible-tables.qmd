@@ -476,3 +476,7 @@ alt_text(east_df)
 
 ## Summary
 
+This chapter covered tables that every reader can use:
+
+- **The markup.** The HTML marks the labels, spanners, row groups, and stub as header cells, and each body cell lists its headers. `readings()` shows what a screen reader announces with each value.
+- **The stub and the labels.** The column that names a row goes in the stub, with a label from `tab_stubhead()`. Labels from `cols_label()` are read with each value, so they should be short and clear. Footnote marks are read with the text they're on, so information needed to read the values goes in the subtitle or labels. A word for missing values says more than a dash.
