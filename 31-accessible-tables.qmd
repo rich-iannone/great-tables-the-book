@@ -75,6 +75,8 @@ growth = (
 growth
 ```
 
+The first body cell lists four headers:
+
 ```{python}
 html = growth.as_raw_html()
 re.search(r'<td headers="[^"]*"', html).group()
