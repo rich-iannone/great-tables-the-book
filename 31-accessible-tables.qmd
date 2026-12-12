@@ -24,6 +24,52 @@ towny = data.pl.towny
 
 ### The markup
 
+```{python}
+growth_df = (
+    towny.filter(pl.col("census_div").is_in(["Halton", "Peel"]))
+    .select(
+        "name",
+        "census_div",
+        "population_2016",
+        "population_2021",
+        "pop_change_2016_2021_pct",
+    )
+    .sort("census_div", "name")
+)
+
+growth = (
+    GT(
+        growth_df,
+        rowname_col="name",
+        groupname_col="census_div",
+        id="growth",
+    )
+    .tab_header(
+        "Population of Halton and Peel",
+        "Municipalities in the 2016 and 2021 censuses",
+    )
+    .tab_stubhead("Municipality")
+    .tab_spanner(
+        "Population",
+        columns=["population_2016", "population_2021"],
+    )
+    .cols_label(
+        population_2016="2016",
+        population_2021="2021",
+        pop_change_2016_2021_pct="Change",
+    )
+    .fmt_integer(["population_2016", "population_2021"])
+    .fmt_percent("pop_change_2016_2021_pct", decimals=1)
+)
+
+growth
+```
+
+```{python}
+html = growth.as_raw_html()
+re.search(r'<td headers="[^"]*"', html).group()
+```
+
 
 ### Reading a cell with its headers
 
