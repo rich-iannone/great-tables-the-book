@@ -199,6 +199,7 @@ An id should appear only once on a page. When it's repeated, a browser uses the 
 
 ### Captions in Quarto
 
+A Quarto caption from `tbl-cap` names the figure around the table, and the table inside it has the name from its title (@sec-quarto-reports). A table with a caption and no title is named only through the figure. With both, a screen reader may announce both names, so they should agree.
 
 ### Reading order
 
