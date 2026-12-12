@@ -397,6 +397,34 @@ The PDF from `gtsave()` is printed by Chrome, which tags the table with its head
 ### Alt text for a picture of a table
 
 
+```{python}
+def alt_text(df):
+    divisions = df["census_div"].unique(maintain_order=True)
+    ranked = df.sort(
+        "pop_change_2016_2021_pct", descending=True
+    )
+    top = ranked.row(0, named=True)
+    low = ranked.row(-1, named=True)
+    return (
+        f"A table of the population of {df.height} "
+        f"municipalities in {' and '.join(divisions)}, "
+        "in 2016 and 2021. "
+        f"{top['name']} grew the most, by "
+        f"{top['pop_change_2016_2021_pct']:.1%}, and "
+        f"{low['name']} had the lowest change, "
+        f"{low['pop_change_2016_2021_pct']:.1%}."
+    )
+
+
+alt = alt_text(growth_df)
+alt
+```
+
+```{python}
+f'<img src="growth.png" alt="{escape(alt)}">'
+```
+
+
 ## Testing a table
 
 ### A check in Python
