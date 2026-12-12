@@ -92,3 +92,9 @@ Title
 Alt text
 : Text that describes an image for a reader who can't see it. `fmt_image()`, `fmt_flag()`, and `fmt_icon()` each give it in their own way (@sec-formatting-text), and each nanoplot has a description of its data (@sec-nanoplots). @sec-accessible-tables covers alt text for a picture of a whole table.
 
+Dark mode
+: A table in HTML turns dark on a dark page by default. `opt_theme(mode=)` keeps a table in one mode (@sec-options-themes).
+
+Data coloring
+: Filling cells with colors chosen from their values, with `data_color()` (@sec-colorizing).
+
