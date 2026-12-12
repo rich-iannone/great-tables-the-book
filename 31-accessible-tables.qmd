@@ -150,6 +150,8 @@ titled.feed(
 title_heard = titled.text["growth-title"]
 ```
 
+The label "2021" looks like a number, so its mark goes before it (@sec-source-notes). A screen reader hears "1 2021", which is easy to take as one number. A mark on a word joins the end of it, so a title with a mark is heard as "`{python} title_heard`". Symbols can't be heard as digits:
+
 ```{python}
 readings(noted.opt_footnote_marks("standard"))[1]
 ```
