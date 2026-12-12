@@ -63,3 +63,9 @@ Title
 `fmt_*()`
 : The formatters. Each one turns the values of the chosen cells into text, such as numbers with a set number of decimals, currencies, dates, or links. When two formatters apply to the same cell, the last one called is used (@sec-formatting-numbers, @sec-formatting-dates-text, @sec-formatting-text).
 
+`i_*()`
+: The methods of a `GTI` table. Each one sets a feature for readers, such as paging, search, filters, or row selection (@sec-interactive-tables).
+
+`loc.*`
+: The location functions. Each one names a part of the table, such as `loc.body()` or `loc.column_labels()`, for `tab_style()` or `tab_footnote()` to target (@sec-styling).
+
