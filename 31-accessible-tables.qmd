@@ -16,3 +16,74 @@ from great_tables import GT, data, loc, style
 towny = data.pl.towny
 ```
 
+
+## What an accessible table decides
+
+
+## What a screen reader is given
+
+### The markup
+
+
+### Reading a cell with its headers
+
+
+### The stub names each row
+
+
+### Footnote marks
+
+
+### Missing values
+
+
+## Naming the table
+
+### The title and the id
+
+
+### Captions in Quarto
+
+
+### Reading order
+
+
+## Images, icons, flags, and nanoplots
+
+
+## Color and contrast
+
+### Text on a fill
+
+
+### Colors set by hand
+
+
+### Color that means something
+
+
+## Interactive tables
+
+
+## Outputs that keep the markup
+
+
+### Alt text for a picture of a table
+
+
+## Testing a table
+
+### A check in Python
+
+
+### Checks in a browser
+
+
+### Listening to the table
+
+
+## Putting it all together
+
+
+## Summary
+
