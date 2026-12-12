@@ -195,6 +195,7 @@ page = first.as_raw_html() + second.as_raw_html()
 re.findall(r'aria-labelledby="\w+"|id="title"', page)
 ```
 
+An id should appear only once on a page. When it's repeated, a browser uses the first element with that id, so both tables are named "First table". The headers of the cells refer to ids too, so the cells of the second table can be announced with the headers of the first. A page with more than one table needs an id for each, as every table in this chapter has.
 
 ### Captions in Quarto
 
