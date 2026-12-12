@@ -207,6 +207,8 @@ The title and subtitle are the first rows of the table, and the footnotes and so
 
 ## Images, icons, flags, and nanoplots
 
+Pictures in cells need text that a screen reader can announce. Most of them come with it:
+
 ```{python}
 pictures = GT(
     pl.DataFrame(
