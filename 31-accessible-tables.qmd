@@ -203,6 +203,7 @@ A Quarto caption from `tbl-cap` names the figure around the table, and the table
 
 ### Reading order
 
+The title and subtitle are the first rows of the table, and the footnotes and source notes are its last rows. A reader who moves through the table row by row meets the title, the labels, and the values, and reaches the notes at the end. That's another reason to keep what the reader needs to understand the values in the heading and the labels, and to use the footer for sources and details.
 
 ## Images, icons, flags, and nanoplots
 
