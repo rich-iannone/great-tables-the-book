@@ -521,6 +521,7 @@ A screen reader shows what a reader hears:
 - **VoiceOver** comes with macOS. Command-F5 turns it on and off. In a table, the VoiceOver keys, Control and Option, with the arrow keys move from cell to cell.
 - **NVDA** is a free screen reader for Windows. T moves to the next table, and Control-Alt with the arrow keys moves from cell to cell.
 
+Listen for the table's name, then move along a row and down a column. Each value should come with enough of its headers to make sense, and nothing should be read that wasn't meant to be.
 
 ## Putting it all together
 
