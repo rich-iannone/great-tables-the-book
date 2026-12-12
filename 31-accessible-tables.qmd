@@ -392,6 +392,7 @@ outputs = pl.DataFrame(
 )
 ```
 
+The PDF from `gtsave()` is printed by Chrome, which tags the table with its header cells, as in the HTML. The Word, PowerPoint, and RTF files mark their header rows. In Word and RTF, those rows also repeat on each page. A Word file from a Quarto render marks its header rows too. None of them mark the stub, so a reader moving down a column in Word doesn't hear which row a value is in. In Word, the table's alt text is set in Table Properties, on the Alt Text tab.
 
 ### Alt text for a picture of a table
 
