@@ -150,6 +150,15 @@ readings(noted.opt_footnote_marks("standard"))[1]
 ### The title and the id
 
 
+```{python}
+first = GT(growth_df.head(2)).tab_header("First table")
+second = GT(growth_df.tail(2)).tab_header("Second table")
+page = first.as_raw_html() + second.as_raw_html()
+
+re.findall(r'aria-labelledby="\w+"|id="title"', page)
+```
+
+
 ### Captions in Quarto
 
 
