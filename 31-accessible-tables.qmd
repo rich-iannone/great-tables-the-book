@@ -340,6 +340,7 @@ An interactive table from `opt_interactive()` keeps the table's structure: colum
 - Each sort button is named "Sort by" and the column label, such as "Sort by Population in 2021". Clear labels matter as much here as in the table itself.
 - The page buttons are in a group named "Table pages", with "Previous", "Next", and a button for each page, next to the text "1–25 of `{python} towny.height` rows".
 
+The table announces what changed after a sort or a search, such as "Sorted by Population in 2021, descending" or, after a search for Halton, "Showing 4 of `{python} towny.height` rows". The sorted column is marked as sorted, so a screen reader can say so when it reaches the column.
 
 ```{python}
 growth.opt_interactive(use_pagination=False, use_search=True)
