@@ -331,6 +331,41 @@ outputs = pl.DataFrame(
 ### A check in Python
 
 
+```{python}
+def check_page(*tables, minimum=4.5):
+    html = "".join(t.as_raw_html() for t in tables)
+    problems = []
+    for tag in re.findall(r"<table [^>]*>", html):
+        if "aria-labelledby" not in tag:
+            problems.append("A table has no title.")
+    ids = re.findall(r' id="([^"]+)"', html)
+    repeated = sorted({i for i in ids if ids.count(i) > 1})
+    if repeated:
+        problems.append(f"Repeated ids: {', '.join(repeated)}.")
+    for _ in re.findall(r"<th [^>]*></th>", html):
+        problems.append("A header cell is empty.")
+    if 'alt=""' in html:
+        problems.append("An image has no alt text.")
+    for text, fill in sorted(set(cell_colors(html))):
+        ratio = contrast(text, fill)
+        if ratio < minimum:
+            problems.append(
+                f"{text} on {fill}: {ratio:.2f} to 1."
+            )
+    return problems
+```
+
+```{python}
+draft = (
+    GT(growth_df, rowname_col="name")
+    .tab_header("Population of Halton and Peel")
+    .data_color(change, palette="RdYlGn")
+)
+
+check_page(draft, draft.tab_header("Population, again"))
+```
+
+
 ### Checks in a browser
 
 
