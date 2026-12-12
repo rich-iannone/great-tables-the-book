@@ -426,6 +426,7 @@ alt
 f'<img src="growth.png" alt="{escape(alt)}">'
 ```
 
+In a Quarto document, an image takes its alt text from `fig-alt`, as in `![](growth.png){fig-alt="A table of the population..."}`. A cell with `output: asis` can print that line with the text from `alt_text()`.
 
 ## Testing a table
 
