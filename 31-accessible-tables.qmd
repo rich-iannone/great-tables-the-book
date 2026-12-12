@@ -394,5 +394,68 @@ for problem in results.response["violations"]:
 ## Putting it all together
 
 
+```{python}
+def division_data(divisions):
+    return (
+        towny.filter(pl.col("census_div").is_in(divisions))
+        .select(
+            "name",
+            "census_div",
+            "population_2016",
+            "population_2021",
+            "pop_change_2016_2021_pct",
+        )
+        .sort("census_div", "name")
+    )
+
+
+def population_table(df, id):
+    divisions = df["census_div"].unique(maintain_order=True)
+    return (
+        GT(
+            df,
+            rowname_col="name",
+            groupname_col="census_div",
+            id=id,
+        )
+        .tab_header(
+            f"Population of {' and '.join(divisions)}",
+            "Municipalities in the 2016 and 2021 censuses",
+        )
+        .tab_stubhead("Municipality")
+        .tab_spanner(
+            "Population",
+            columns=["population_2016", "population_2021"],
+        )
+        .cols_label(
+            population_2016="2016",
+            population_2021="2021",
+            pop_change_2016_2021_pct="Change",
+        )
+        .fmt_integer(["population_2016", "population_2021"])
+        .fmt_percent(
+            "pop_change_2016_2021_pct",
+            decimals=1,
+            force_sign=True,
+        )
+        .data_color(
+            "pop_change_2016_2021_pct",
+            palette="PuOr",
+            domain=[-0.25, 0.25],
+            contrast_algo="wcag",
+        )
+        .tab_source_note("Source: Statistics Canada.")
+    )
+
+
+west_df = division_data(["Halton", "Peel"])
+east_df = division_data(["Durham", "York"])
+west = population_table(west_df, id="west")
+east = population_table(east_df, id="east")
+
+west
+```
+
+
 ## Summary
 
