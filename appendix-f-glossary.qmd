@@ -119,3 +119,12 @@ Nanoplot
 Parameter
 : A value given to a Quarto report when it's rendered, so that one source makes a report for each value (@sec-quarto-reports).
 
+Raw HTML
+: The HTML of a table as a string, with its CSS, from `as_raw_html()`. `write_raw_html()` writes it to a file (@sec-output-formats).
+
+Screen reader
+: Software that reads a page aloud. It reads a table one cell at a time and can announce the labels of each cell's row and column (@sec-accessible-tables).
+
+Shared CSS
+: The CSS that is the same for every table. `shared_css()` returns it, to be put on a page once, and `opt_shared_css()` leaves it out of a table's own HTML (@sec-options-themes).
+
