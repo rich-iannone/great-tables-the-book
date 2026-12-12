@@ -98,6 +98,12 @@ Dark mode
 Data coloring
 : Filling cells with colors chosen from their values, with `data_color()` (@sec-colorizing).
 
+GT
+: The class that every table starts from. `GT()` takes a DataFrame and, optionally, the columns for the stub and the row groups (@sec-table-components).
+
+GTI
+: A subclass of `GT` for interactive tables. It has every `GT` method, adds the `i_` methods, and always renders as interactive HTML (@sec-interactive-tables).
+
 Interactive table
 : An HTML table that readers can sort, search, page, and filter. `opt_interactive()` makes one from a `GT` table, and `GTI` has more features (@sec-interactive-tables). @sec-interactive-apps covers tables that work with Python in notebooks and apps.
 
