@@ -104,6 +104,12 @@ GT
 GTI
 : A subclass of `GT` for interactive tables. It has every `GT` method, adds the `i_` methods, and always renders as interactive HTML (@sec-interactive-tables).
 
+gt-extras
+: A separate package of functions built on **Great Tables**, such as bars in cells and themes (@sec-python-ecosystem).
+
+Hidden column
+: A column that `cols_hide()` leaves out of the display. Its data is still there, so other methods can use it, for example in a `rows=` expression (@sec-modifying-columns).
+
 Interactive table
 : An HTML table that readers can sort, search, page, and filter. `opt_interactive()` makes one from a `GT` table, and `GTI` has more features (@sec-interactive-tables). @sec-interactive-apps covers tables that work with Python in notebooks and apps.
 
