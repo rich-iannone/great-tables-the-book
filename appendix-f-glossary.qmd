@@ -60,3 +60,6 @@ Title
 `cols_*()`
 : Methods that change columns: their labels, widths, alignment, order, and whether they're shown. `cols_merge()` and the methods like it combine several columns into one (@sec-modifying-columns).
 
+`fmt_*()`
+: The formatters. Each one turns the values of the chosen cells into text, such as numbers with a set number of decimals, currencies, dates, or links. When two formatters apply to the same cell, the last one called is used (@sec-formatting-numbers, @sec-formatting-dates-text, @sec-formatting-text).
+
