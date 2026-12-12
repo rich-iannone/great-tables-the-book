@@ -98,3 +98,12 @@ Dark mode
 Data coloring
 : Filling cells with colors chosen from their values, with `data_color()` (@sec-colorizing).
 
+Markdown
+: Titles, labels, and notes can be written in Markdown with `md()`, or in HTML with `html()` (@sec-table-components). Cells use `fmt_markdown()` instead (@sec-formatting-text).
+
+Mask
+: A Polars expression given to `loc.body(mask=)`. It targets each cell where the expression is true for that cell's value (@sec-styling).
+
+Nanoplot
+: A small plot inside a cell, made with `fmt_nanoplot()`. It can be a line plot, a bar plot, or a box plot (@sec-nanoplots).
+
