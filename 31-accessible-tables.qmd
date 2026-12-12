@@ -422,6 +422,8 @@ alt = alt_text(growth_df)
 alt
 ```
 
+On a web page, the text goes in the image's `alt` attribute, escaped for HTML:
+
 ```{python}
 f'<img src="growth.png" alt="{escape(alt)}">'
 ```
