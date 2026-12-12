@@ -114,6 +114,15 @@ readings(growth)[:3]
 ### The stub names each row
 
 
+```{python}
+no_stub = GT(
+    growth_df, groupname_col="census_div", id="no-stub"
+)
+
+readings(no_stub)[:3]
+```
+
+
 ### Footnote marks
 
 
