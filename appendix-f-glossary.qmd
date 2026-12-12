@@ -98,6 +98,9 @@ Dark mode
 Data coloring
 : Filling cells with colors chosen from their values, with `data_color()` (@sec-colorizing).
 
+Date and time styles
+: The named formats that `fmt_date()`, `fmt_time()`, and `fmt_datetime()` take (@sec-formatting-dates-text). @sec-appendix-datetime shows each style.
+
 GT
 : The class that every table starts from. `GT()` takes a DataFrame and, optionally, the columns for the stub and the row groups (@sec-table-components).
 
