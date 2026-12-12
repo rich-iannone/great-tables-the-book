@@ -98,6 +98,15 @@ Dark mode
 Data coloring
 : Filling cells with colors chosen from their values, with `data_color()` (@sec-colorizing).
 
+Interactive table
+: An HTML table that readers can sort, search, page, and filter. `opt_interactive()` makes one from a `GT` table, and `GTI` has more features (@sec-interactive-tables). @sec-interactive-apps covers tables that work with Python in notebooks and apps.
+
+Locale
+: A language and region, which sets conventions such as the decimal mark and the names of months. The formatters take one with `locale=`, and `GT(locale=)` sets one for the whole table (@sec-formatting-numbers, @sec-formatting-dates-text).
+
+Long and wide
+: Two shapes of the same data. Long data has one row for each observation, and wide data spreads the values of one variable across several columns. A table often needs the wide shape, which Polars' `pivot()` makes (@sec-preparing-data).
+
 Markdown
 : Titles, labels, and notes can be written in Markdown with `md()`, or in HTML with `html()` (@sec-table-components). Cells use `fmt_markdown()` instead (@sec-formatting-text).
 
