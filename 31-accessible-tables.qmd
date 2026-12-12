@@ -16,6 +16,7 @@ from great_tables import GT, data, loc, style
 towny = data.pl.towny
 ```
 
+A table is read in more ways than by looking at it. Some readers hear it from a screen reader, one cell at a time. Some magnify the page, so they see only a few cells at once. Some can't tell certain colors apart, and some use a high-contrast mode that replaces the page's colors with their own. A table can also be printed in grayscale. @sec-output-formats listed the markup that **Great Tables** writes for screen readers. This chapter shows what that markup gives a reader, the choices that only the table's author can make, which outputs keep the markup, and how to check a table before it's published.
 
 ## What an accessible table decides
 
