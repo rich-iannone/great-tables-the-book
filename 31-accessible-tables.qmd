@@ -211,6 +211,57 @@ picture_labels = re.findall(
 ### Text on a fill
 
 
+```{python}
+def luminance(hex_color):
+    rgb = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [
+        c / 12.92 if c <= 0.04045
+        else ((c + 0.055) / 1.055) ** 2.4
+        for c in rgb
+    ]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast(text, fill):
+    dark, light = sorted([luminance(text), luminance(fill)])
+    return (light + 0.05) / (dark + 0.05)
+```
+
+```{python}
+def cell_colors(html):
+    for css in re.findall(r'<td [^>]*style="([^"]*)"', html):
+        text = re.search(r"(?<![-\w])color: (#\w{6})", css)
+        fill = re.search(r"background-color: (#\w{6})", css)
+        if text or fill:
+            yield (
+                text[1] if text else "#333333",
+                fill[1] if fill else "#ffffff",
+            )
+
+
+def ratios(gt):
+    pairs = cell_colors(gt.as_raw_html())
+    return [round(contrast(*pair), 2) for pair in pairs]
+```
+```{python}
+change = "pop_change_2016_2021_pct"
+
+apca = ratios(growth.data_color(change, palette="RdYlGn"))
+wcag = ratios(
+    growth.data_color(
+        change, palette="RdYlGn", contrast_algo="wcag"
+    )
+)
+
+apca, wcag
+```
+
+```{python}
+#| echo: false
+apca_low = sum(r < 4.5 for r in apca)
+```
+
+
 ### Colors set by hand
 
 
