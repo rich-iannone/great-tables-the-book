@@ -34,6 +34,9 @@ Row group
 Row label
 : The stub's label for one row. A screen reader can announce it with each value in the row (@sec-row-groups, @sec-accessible-tables).
 
+Subtitle
+: The second line of the header, under the title (@sec-table-components).
+
 Summary row
 : A row added to each row group by `summary_rows()`, with values computed from the rows of that group. The table needs row groups for these (@sec-summary-rows).
 
