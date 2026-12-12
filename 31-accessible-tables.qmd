@@ -318,6 +318,7 @@ With the default, `{python} apca_low` of the cells have white text below 4.5 to 
 
 ### Colors set by hand
 
+**Great Tables** chooses the text color only in `data_color()`. Colors from `tab_style()` are used as given. Gray text on a light gray fill can look calm and still be hard to read. `#999999` on `#f0f0f0` has a ratio of `{python} round(contrast("#999999", "#f0f0f0"), 2)` to 1, and `#595959` on the same fill has `{python} round(contrast("#595959", "#f0f0f0"), 2)` to 1. The `ratios()` function checks these cells too.
 
 ### Color that means something
 
