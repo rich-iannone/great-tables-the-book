@@ -7,6 +7,9 @@ This appendix defines the terms the book uses for the parts of a table, for the 
 Body
 : The rows and columns of cells that hold the data. The row labels in the stub aren't part of the body, so `loc.body()` and `loc.stub()` target different cells (@sec-styling).
 
+Boxhead
+: The column labels and the spanner labels together. `loc.column_header()` targets the whole boxhead (@sec-table-components, @sec-styling).
+
 Cell
 : One value in the body, at one row and one column. Formatters, substitutions, and styles choose their cells with `columns=` and `rows=` (@sec-formatting-numbers).
 
