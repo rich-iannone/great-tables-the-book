@@ -25,3 +25,12 @@ Grand summary row
 Header
 : The title and the subtitle above the column labels, added with `tab_header()`. The book also calls this part the heading (@sec-table-components).
 
+Hierarchical stub
+: A stub made from more than one column. The last column holds the row labels, and a value repeated in an outer column is shown once, in a cell that spans its rows (@sec-row-groups).
+
+Row group
+: A set of rows under a label row that spans the width of the table. The groups come from the column given to `groupname_col=` (@sec-row-groups).
+
+Row label
+: The stub's label for one row. A screen reader can announce it with each value in the row (@sec-row-groups, @sec-accessible-tables).
+
