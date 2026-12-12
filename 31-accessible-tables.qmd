@@ -622,3 +622,7 @@ This chapter covered tables that every reader can use:
 
 - **The markup.** The HTML marks the labels, spanners, row groups, and stub as header cells, and each body cell lists its headers. `readings()` shows what a screen reader announces with each value.
 - **The stub and the labels.** The column that names a row goes in the stub, with a label from `tab_stubhead()`. Labels from `cols_label()` are read with each value, so they should be short and clear. Footnote marks are read with the text they're on, so information needed to read the values goes in the subtitle or labels. A word for missing values says more than a dash.
+- **The name.** The title names the table. Each table on a page needs its own id from `GT(id=)`, or the tables share ids and names.
+- **Pictures.** Flags, icons, and nanoplots come with labels. Images from `fmt_image()` need `alt=` when they give information.
+- **Color.** `contrast_algo="wcag"` gives text that passes WCAG 2 tests, and colors set with `tab_style()` need checking by hand. The values and a sign, word, or symbol should say what the color says.
+- **Interactive tables.** The controls are named and announce their changes. Only the current page of rows can be read, so short tables are best without paging.
