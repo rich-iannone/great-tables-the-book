@@ -340,6 +340,7 @@ An interactive table from `opt_interactive()` keeps the table's structure: colum
 growth.opt_interactive(use_pagination=False, use_search=True)
 ```
 
+For a long table, a larger `page_size_default=` and a search box help. Search lets a reader go to the rows they want without paging through the rest.
 
 ## Outputs that keep the markup
 
