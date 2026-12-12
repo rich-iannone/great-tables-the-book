@@ -293,6 +293,9 @@ def ratios(gt):
     pairs = cell_colors(gt.as_raw_html())
     return [round(contrast(*pair), 2) for pair in pairs]
 ```
+
+The ratios for the change column, colored with each method:
+
 ```{python}
 change = "pop_change_2016_2021_pct"
 
