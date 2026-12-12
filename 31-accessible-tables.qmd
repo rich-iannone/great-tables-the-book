@@ -117,6 +117,31 @@ readings(growth)[:3]
 ### Footnote marks
 
 
+```{python}
+noted = growth.tab_footnote(
+    "Counted on May 11, 2021.",
+    locations=loc.column_labels("population_2021"),
+)
+
+readings(noted)[1]
+```
+
+```{python}
+#| echo: false
+titled = Cells()
+titled.feed(
+    growth.tab_footnote(
+        "Ranked by name.", locations=loc.title()
+    ).as_raw_html()
+)
+title_heard = titled.text["growth-title"]
+```
+
+```{python}
+readings(noted.opt_footnote_marks("standard"))[1]
+```
+
+
 ### Missing values
 
 
