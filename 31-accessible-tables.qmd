@@ -368,6 +368,25 @@ check_page(draft, draft.tab_header("Population, again"))
 
 ### Checks in a browser
 
+```python
+from pathlib import Path
+
+from axe_playwright_python.sync_playwright import Axe
+from playwright.sync_api import sync_playwright
+
+draft.write_raw_html("draft.html", make_page=True)
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.goto(Path("draft.html").resolve().as_uri())
+    results = Axe().run(page, context="table")
+    browser.close()
+
+for problem in results.response["violations"]:
+    print(problem["id"], len(problem["nodes"]))
+```
+
 
 ### Listening to the table
 
