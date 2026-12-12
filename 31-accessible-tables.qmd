@@ -332,6 +332,8 @@ A colored table stays readable in a few ways:
 
 The change column above has the sign of each change in its text, so it still says which municipality lost people without its fills. @sec-designing-tables has more on choosing what color shows.
 
+A table in HTML can also be shown in dark mode, with its own colors (@sec-options-themes). Check its contrast on a dark page as well as a light one.
+
 ## Interactive tables
 
 An interactive table from `opt_interactive()` keeps the table's structure: column headers, row headers from the stub, and a name from the title (@sec-interactive-tables). It adds controls, and each has a name that a screen reader announces. These names come from a table of all `{python} towny.height` municipalities, with search, 25 rows on a page, and the label "Population in 2021", checked in Chrome:
