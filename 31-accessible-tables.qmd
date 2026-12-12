@@ -273,6 +273,55 @@ apca_low = sum(r < 4.5 for r in apca)
 
 ## Outputs that keep the markup
 
+Each output keeps a different part of the table's structure. This table lists what each one keeps, from files made with **Great Tables** 1.3.0, gridwell, Quarto, and Typst, and read with PDF and accessibility tools:
+
+```{python}
+#| echo: false
+outputs = pl.DataFrame(
+    [
+        ["HTML", "Labels, spanners, groups, and the stub",
+         "The table's name", "Each cell lists its headers"],
+        ["Interactive HTML", "Labels and the stub",
+         "The table's name", "Only one page of rows is read"],
+        ["PDF from `gtsave()`",
+         "Labels, spanners, groups, and the stub",
+         "A cell in the first row", "A tagged PDF"],
+        ["PDF from Quarto with Typst", "The heading and labels",
+         "A header cell", "The stub isn't marked"],
+        ["Typst from `gtsave()`", "The labels and spanners",
+         "Text above the table",
+         "Tagged when compiled with Typst 0.14 or newer"],
+        ["Word from `gtsave()`", "The rows of labels",
+         "A paragraph above the table",
+         "No alt text for the table"],
+        ["PowerPoint", "The first row", "A text box above it",
+         "No alt text for the table"],
+        ["RTF", "The rows of labels", "A paragraph above it",
+         None],
+        ["Excel", "None", "The first cell",
+         "Plain cells, not an Excel table"],
+        ["PNG, JPEG, WebP, and SVG", "None",
+         "Part of the picture", "Needs alt text"],
+        ["LaTeX", "None", "A caption",
+         "Tagging depends on the LaTeX setup"],
+    ],
+    schema=["output", "headers", "title", "notes"],
+    orient="row",
+)
+
+(
+    GT(outputs, rowname_col="output", id="outputs")
+    .tab_stubhead("Output")
+    .cols_label(
+        headers="Marked as headers",
+        title="The title is",
+        notes="Notes",
+    )
+    .fmt_markdown(columns="output")
+    .sub_missing(missing_text="")
+)
+```
+
 
 ### Alt text for a picture of a table
 
