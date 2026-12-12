@@ -2,3 +2,8 @@
 
 This appendix defines the terms the book uses for the parts of a table, for the families of methods, and for other ideas that come up in more than one chapter. Each entry links to the chapter that covers it. Within each section, the terms are in alphabetical order.
 
+## Parts of a table
+
+Body
+: The rows and columns of cells that hold the data. The row labels in the stub aren't part of the body, so `loc.body()` and `loc.stub()` target different cells (@sec-styling).
+
