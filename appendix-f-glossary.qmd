@@ -37,3 +37,6 @@ Row label
 Summary row
 : A row added to each row group by `summary_rows()`, with values computed from the rows of that group. The table needs row groups for these (@sec-summary-rows).
 
+Title
+: The first line of the header. It also names the table for screen readers (@sec-table-components, @sec-accessible-tables).
+
