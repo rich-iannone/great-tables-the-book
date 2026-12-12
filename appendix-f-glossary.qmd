@@ -104,6 +104,9 @@ Datasets
 Date and time styles
 : The named formats that `fmt_date()`, `fmt_time()`, and `fmt_datetime()` take (@sec-formatting-dates-text). @sec-appendix-datetime shows each style.
 
+Display table
+: A table made for people to read, with labels, formatted values, and notes. A DataFrame holds data for a program, and **Great Tables** makes display tables from DataFrames (@sec-introduction, @sec-designing-tables).
+
 Domain
 : The range of values that a palette spans in `data_color()`. By default it's the range of each column's values (@sec-colorizing).
 
