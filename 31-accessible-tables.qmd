@@ -125,6 +125,8 @@ def readings(gt):
 readings(growth)[:3]
 ```
 
+Each reading starts with the row group and the municipality, then the spanner and the column label, then the value. A screen reader says the same words in its own way. Many announce only the headers that change from one cell to the next, so moving from the 2016 cell to the 2021 cell in a row says "2021" and the value.
+
 ### The stub names each row
 
 
