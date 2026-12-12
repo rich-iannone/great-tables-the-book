@@ -1,0 +1,4 @@
+# Glossary {#sec-appendix-glossary}
+
+This appendix defines the terms the book uses for the parts of a table, for the families of methods, and for other ideas that come up in more than one chapter. Each entry links to the chapter that covers it. Within each section, the terms are in alphabetical order.
+
