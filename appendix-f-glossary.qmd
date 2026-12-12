@@ -122,6 +122,9 @@ Palette
 Parameter
 : A value given to a Quarto report when it's rendered, so that one source makes a report for each value (@sec-quarto-reports).
 
+Preset
+: A set of defaults for a `GTI` table. `"report"`, the default, is for a table that people will read, and `"explorer"` is for looking through data (@sec-interactive-tables).
+
 Raw HTML
 : The HTML of a table as a string, with its CSS, from `as_raw_html()`. `write_raw_html()` writes it to a file (@sec-output-formats).
 
