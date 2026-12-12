@@ -490,6 +490,9 @@ A browser shows the table as assistive technology gets it:
 
 - In Chrome's developer tools, the Accessibility pane of the Elements panel shows the name and role of the selected element. With the full accessibility tree turned on, it shows the whole table as a screen reader gets it. Firefox has an Accessibility panel with the same information.
 - Chrome's Rendering panel can emulate forced colors, dark mode, and several kinds of color blindness, which shows what a table looks like without its colors or with colors that some readers see.
+
+axe is a widely used testing tool, with extensions for Chrome and Firefox and a Python package that runs it through Playwright. This script tests a page made from a table. It isn't run in this book, since it needs a browser installed for Playwright:
+
 ```python
 from pathlib import Path
 
