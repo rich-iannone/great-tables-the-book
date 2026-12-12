@@ -628,3 +628,5 @@ This chapter covered tables that every reader can use:
 - **Interactive tables.** The controls are named and announce their changes. Only the current page of rows can be read, so short tables are best without paging.
 - **Outputs.** HTML keeps the most. The PDF from `gtsave()` is tagged with the same header cells, and Word, PowerPoint, and RTF mark only their header rows. A picture of a table needs alt text, which can come from the data.
 - **Testing.** `check_page()` finds missing titles, repeated ids, empty headers, and low contrast. Browser tools and axe find more, and a screen reader shows what a reader hears.
+
+The appendices follow. @sec-appendix-glossary defines the terms used for the parts of a table throughout this book.
