@@ -328,6 +328,9 @@ A colored table stays readable in a few ways:
 
 - **The values stay in the cells.** The color adds to the text and doesn't replace it.
 - **Something besides color says the same thing.** A sign, a word, a symbol, or bold text can give the information that a color gives, as the arrows did in @sec-table-makeovers.
+- **The palette changes in lightness.** `"viridis"` and `"cividis"` go from dark to light, so the order of the colors is clear in grayscale and to most readers who can't tell some colors apart.
+
+The change column above has the sign of each change in its text, so it still says which municipality lost people without its fills. @sec-designing-tables has more on choosing what color shows.
 
 ## Interactive tables
 
