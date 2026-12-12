@@ -129,6 +129,7 @@ Each reading starts with the row group and the municipality, then the spanner an
 
 ### The stub names each row
 
+Without `rowname_col=`, the municipality is an ordinary cell, and the other cells in its row don't list it as a header:
 
 ```{python}
 no_stub = GT(
