@@ -397,6 +397,7 @@ The PDF from `gtsave()` is printed by Chrome, which tags the table with its head
 
 ### Alt text for a picture of a table
 
+A picture of a table has no cells to read. Its alt text should say what the table shows and its main points, in a sentence or two. The reader who needs every value needs the table itself, as HTML or a file. The main points can come from the same data as the table:
 
 ```{python}
 def alt_text(df):
