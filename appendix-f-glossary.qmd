@@ -75,3 +75,6 @@ Title
 `tab_*()`
 : Methods that add or change a part of the table, such as `tab_header()`, `tab_spanner()`, `tab_footnote()`, and `tab_source_note()`. `tab_style()` and `tab_options()` belong to this family as well (@sec-table-components).
 
+`vals.*`
+: Functions that format values without a table. They take a value or a list of values and return a list of strings (@sec-formatting-numbers, @sec-python-ecosystem).
+
