@@ -247,6 +247,7 @@ Their labels are "`{python} picture_labels[0]`", "`{python} picture_labels[1]`",
 
 ### Text on a fill
 
+The text on a colored cell needs enough contrast with the fill. WCAG 2, the accessibility guidelines in wide use, measures contrast as a ratio of the luminance of the two colors, from 1 to 21. It asks for at least 4.5 to 1 for text of normal size. These two functions compute the ratio:
 
 ```{python}
 def luminance(hex_color):
