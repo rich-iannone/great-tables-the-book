@@ -456,6 +456,23 @@ east = population_table(east_df, id="east")
 west
 ```
 
+The check finds no problems on a page with both tables:
+
+```{python}
+check_page(west, east)
+```
+
+A screen reader announces Mississauga's change with its group, its row, and its column:
+
+```{python}
+[r for r in readings(west) if "Mississauga, Change" in r]
+```
+
+When the second table goes into a slide as an image, `alt_text()` gives the image its description:
+
+```{python}
+alt_text(east_df)
+```
 
 ## Summary
 
