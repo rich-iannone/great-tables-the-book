@@ -34,6 +34,9 @@ Row group
 Row label
 : The stub's label for one row. A screen reader can announce it with each value in the row (@sec-row-groups, @sec-accessible-tables).
 
+Source note
+: A note in the footer that has no mark, often saying where the data came from. Each call to `tab_source_note()` adds one (@sec-source-notes).
+
 Spanner label
 : A label over two or more column labels, added with `tab_spanner()`. A spanner can go over other spanners, and each one has an id that `loc.spanner_labels()` uses (@sec-table-components).
 
