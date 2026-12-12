@@ -434,6 +434,7 @@ In a Quarto document, an image takes its alt text from `fig-alt`, as in `![](gro
 
 ### A check in Python
 
+Some problems can be found in the HTML before the table is published. This function checks the tables of a page for the problems this chapter has described: a table without a title, repeated ids, empty header cells, images without alt text, and text below a contrast ratio:
 
 ```{python}
 def check_page(*tables, minimum=4.5):
