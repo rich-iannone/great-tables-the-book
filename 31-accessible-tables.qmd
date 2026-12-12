@@ -456,6 +456,11 @@ east = population_table(east_df, id="east")
 west
 ```
 
+Some details of these functions:
+
+- **The data.** `division_data()` makes the data for a table, so the alt text and the table come from the same rows.
+- **The id.** Each call takes an id, so the two tables on the page have different names and different header ids.
+- **The stub and the labels.** The municipality is in the stub, under the stubhead "Municipality", and the labels are short words that make sense when heard with a value.
 The check finds no problems on a page with both tables:
 
 ```{python}
