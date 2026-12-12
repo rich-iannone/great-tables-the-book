@@ -98,6 +98,9 @@ Dark mode
 Data coloring
 : Filling cells with colors chosen from their values, with `data_color()` (@sec-colorizing).
 
+Datasets
+: The DataFrames in the `data` module, such as `towny` and `gtcars`, that the book's examples use. @sec-appendix-datasets describes each one.
+
 Date and time styles
 : The named formats that `fmt_date()`, `fmt_time()`, and `fmt_datetime()` take (@sec-formatting-dates-text). @sec-appendix-datetime shows each style.
 
