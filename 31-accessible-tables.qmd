@@ -239,6 +239,10 @@ picture_labels = re.findall(
 )
 ```
 
+Their labels are "`{python} picture_labels[0]`", "`{python} picture_labels[1]`", and "`{python} picture_labels[2]`". Some things to know about each:
+
+- **Flags** from `fmt_flag()` are labeled with the country's name.
+- **Icons** from `fmt_icon()` are labeled with the icon's name, which says what it looks like and not what it means here. A check mark that means "Passed" is heard as "Circle Check". When the icon repeats text in the same row, `a11y="decorative"` hides it from screen readers (@sec-formatting-text).
 ## Color and contrast
 
 ### Text on a fill
