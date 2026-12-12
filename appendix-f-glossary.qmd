@@ -98,6 +98,9 @@ brand.yml
 Caption
 : In Quarto, the text given with `tbl-cap`, shown with the table's number. The cell also needs a `tbl-` label for the table to be numbered and cross-referenced (@sec-quarto-reports).
 
+Contrast
+: How different a text color and its fill are in lightness. `data_color()` makes the text black or white by contrast, measured with APCA by default or with the WCAG 2 ratio when `contrast_algo="wcag"` (@sec-colorizing, @sec-accessible-tables).
+
 Dark mode
 : A table in HTML turns dark on a dark page by default. `opt_theme(mode=)` keeps a table in one mode (@sec-options-themes).
 
