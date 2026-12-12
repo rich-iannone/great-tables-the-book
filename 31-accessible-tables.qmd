@@ -177,6 +177,7 @@ A screen reader may say a symbol's name, such as "star", or skip it, depending o
 
 ### Missing values
 
+`sub_missing()` writes an em dash by default (@sec-substitution-transformation). A screen reader may skip a dash, so the cell sounds empty, or read it as the name of the symbol. A word says what the cell means, as `sub_missing(missing_text="Not counted")` does.
 
 ## Naming the table
 
