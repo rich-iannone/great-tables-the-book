@@ -524,6 +524,7 @@ A screen reader shows what a reader hears:
 
 ## Putting it all together
 
+A report shows the population of the municipalities in several pairs of census divisions, each in its own table on one page. This function applies the decisions from this chapter:
 
 ```{python}
 def division_data(divisions):
