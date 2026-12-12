@@ -486,6 +486,10 @@ The draft has no id, no stubhead, and the default text colors of `data_color()`.
 
 ### Checks in a browser
 
+A browser shows the table as assistive technology gets it:
+
+- In Chrome's developer tools, the Accessibility pane of the Elements panel shows the name and role of the selected element. With the full accessibility tree turned on, it shows the whole table as a screen reader gets it. Firefox has an Accessibility panel with the same information.
+- Chrome's Rendering panel can emulate forced colors, dark mode, and several kinds of color blindness, which shows what a table looks like without its colors or with colors that some readers see.
 ```python
 from pathlib import Path
 
