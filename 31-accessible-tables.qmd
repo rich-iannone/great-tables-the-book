@@ -314,6 +314,7 @@ apca, wcag
 apca_low = sum(r < 4.5 for r in apca)
 ```
 
+With the default, `{python} apca_low` of the cells have white text below 4.5 to 1. APCA judges white text on those red and orange fills to be readable. Testing tools such as axe check against WCAG 2, so they report these cells. With `contrast_algo="wcag"`, every cell passes. A table that has to meet WCAG 2 uses `contrast_algo="wcag"`.
 
 ### Colors set by hand
 
