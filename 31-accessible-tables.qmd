@@ -167,6 +167,35 @@ re.findall(r'aria-labelledby="\w+"|id="title"', page)
 
 ## Images, icons, flags, and nanoplots
 
+```{python}
+pictures = GT(
+    pl.DataFrame(
+        {
+            "country": ["CA"],
+            "status": ["circle-check"],
+            "trend": ["1 4 2 6"],
+        }
+    ),
+    id="pictures",
+)
+
+(
+    pictures.fmt_flag("country")
+    .fmt_icon("status")
+    .fmt_nanoplot("trend")
+)
+```
+
+```{python}
+#| echo: false
+picture_labels = re.findall(
+    r'aria-label="([^"]*)"',
+    pictures.fmt_flag("country")
+    .fmt_icon("status")
+    .fmt_nanoplot("trend")
+    .as_raw_html(),
+)
+```
 
 ## Color and contrast
 
