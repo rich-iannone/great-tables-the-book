@@ -26,6 +26,7 @@ The markup comes with every HTML table. These decisions are left to the author:
 - **The table's name.** A title names the table for screen readers. Each table on a page also needs its own id, or the names get mixed up.
 - **Labels that make sense when heard.** A column label is read with the cells below it, so it should be short and clear without the rest of the table.
 - **What the colors mean.** A color that tells the reader something needs the same information in text, since not every reader sees the colors.
+- **The output.** Some outputs keep the table's structure and some don't. Those that don't need a description in words.
 
 ## What a screen reader is given
 
