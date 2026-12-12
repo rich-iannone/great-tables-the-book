@@ -1,0 +1,18 @@
+---
+jupyter: great-tables-book
+---
+
+# Accessible tables {#sec-accessible-tables}
+
+```{python}
+#| echo: false
+import re
+from html import escape
+from html.parser import HTMLParser
+
+import polars as pl
+from great_tables import GT, data, loc, style
+
+towny = data.pl.towny
+```
+
