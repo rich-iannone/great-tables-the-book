@@ -69,3 +69,6 @@ Title
 `loc.*`
 : The location functions. Each one names a part of the table, such as `loc.body()` or `loc.column_labels()`, for `tab_style()` or `tab_footnote()` to target (@sec-styling).
 
+`sub_*()`
+: The substitution methods. Each one checks the original values of its cells and replaces the text of the cells that match, such as missing values or zeros. Substitution comes after formatting, whatever order the methods are called in (@sec-substitution-transformation).
+
