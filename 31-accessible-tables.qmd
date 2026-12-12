@@ -482,6 +482,7 @@ draft = (
 check_page(draft, draft.tab_header("Population, again"))
 ```
 
+The draft has no id, no stubhead, and the default text colors of `data_color()`. A check like this doesn't hear the table. It can't say whether the labels make sense when read aloud, or whether the colors mean something that the text doesn't say. `readings()` helps with the first, and reading the table without its colors helps with the second.
 
 ### Checks in a browser
 
