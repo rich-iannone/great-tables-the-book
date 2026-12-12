@@ -173,6 +173,7 @@ The label "2021" looks like a number, so its mark goes before it (@sec-source-no
 readings(noted.opt_footnote_marks("standard"))[1]
 ```
 
+A screen reader may say a symbol's name, such as "star", or skip it, depending on how much punctuation it's set to read. Marks are best for notes that a reader can do without. Information needed to read the values, like a unit or the date of a count, belongs in the subtitle or the labels, where it's read before the values.
 
 ### Missing values
 
