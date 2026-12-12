@@ -92,6 +92,9 @@ Title
 Alt text
 : Text that describes an image for a reader who can't see it. `fmt_image()`, `fmt_flag()`, and `fmt_icon()` each give it in their own way (@sec-formatting-text), and each nanoplot has a description of its data (@sec-nanoplots). @sec-accessible-tables covers alt text for a picture of a whole table.
 
+Caption
+: In Quarto, the text given with `tbl-cap`, shown with the table's number. The cell also needs a `tbl-` label for the table to be numbered and cross-referenced (@sec-quarto-reports).
+
 Dark mode
 : A table in HTML turns dark on a dark page by default. `opt_theme(mode=)` keeps a table in one mode (@sec-options-themes).
 
