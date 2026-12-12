@@ -626,3 +626,5 @@ This chapter covered tables that every reader can use:
 - **Pictures.** Flags, icons, and nanoplots come with labels. Images from `fmt_image()` need `alt=` when they give information.
 - **Color.** `contrast_algo="wcag"` gives text that passes WCAG 2 tests, and colors set with `tab_style()` need checking by hand. The values and a sign, word, or symbol should say what the color says.
 - **Interactive tables.** The controls are named and announce their changes. Only the current page of rows can be read, so short tables are best without paging.
+- **Outputs.** HTML keeps the most. The PDF from `gtsave()` is tagged with the same header cells, and Word, PowerPoint, and RTF mark only their header rows. A picture of a table needs alt text, which can come from the data.
+- **Testing.** `check_page()` finds missing titles, repeated ids, empty headers, and low contrast. Browser tools and axe find more, and a screen reader shows what a reader hears.
