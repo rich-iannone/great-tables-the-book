@@ -336,6 +336,11 @@ An interactive table from `opt_interactive()` keeps the table's structure: colum
 - The search box is named "Search the table".
 - Each sort button is named "Sort by" and the column label, such as "Sort by Population in 2021". Clear labels matter as much here as in the table itself.
 
+```{python}
+growth.opt_interactive(use_pagination=False, use_search=True)
+```
+
+
 ## Outputs that keep the markup
 
 Each output keeps a different part of the table's structure. This table lists what each one keeps, from files made with **Great Tables** 1.3.0, gridwell, Quarto, and Typst, and read with PDF and accessibility tools:
