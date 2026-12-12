@@ -275,6 +275,8 @@ def contrast(text, fill):
     return (light + 0.05) / (dark + 0.05)
 ```
 
+`data_color()` picks a dark or a light text color for each fill. Its default, `contrast_algo="apca"`, picks with a newer method that WCAG 2 doesn't use (@sec-colorizing). This function finds the text and fill colors in each body cell, using the default text color and a white page for a cell that sets only one of them:
+
 ```{python}
 def cell_colors(html):
     for css in re.findall(r'<td [^>]*style="([^"]*)"', html):
