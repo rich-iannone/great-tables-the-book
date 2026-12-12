@@ -322,6 +322,12 @@ With the default, `{python} apca_low` of the cells have white text below 4.5 to 
 
 ### Color that means something
 
+Some readers can't tell red from green, which are the two ends of the `"RdYlGn"` palette. High-contrast modes, such as the contrast themes in Windows, remove fills altogether. In Chrome's forced colors mode, a table colored with `data_color()` shows only its text and lines. A table printed in grayscale keeps the fills, but as shades that can be hard to tell apart.
+
+A colored table stays readable in a few ways:
+
+- **The values stay in the cells.** The color adds to the text and doesn't replace it.
+- **Something besides color says the same thing.** A sign, a word, a symbol, or bold text can give the information that a color gives, as the arrows did in @sec-table-makeovers.
 
 ## Interactive tables
 
