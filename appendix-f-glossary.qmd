@@ -134,3 +134,8 @@ Table id
 Theme
 : A `Theme` holds colors, fonts, and any options of `tab_options()`, and `opt_theme()` applies it to a table. The same theme gives several tables the same look (@sec-options-themes).
 
+Theme token
+: One of the eight settings of a theme, such as `background`, `border`, or `font`. Each token sets a group of options (@sec-options-themes).
+
+Unit notation
+: The text that `fmt_units()` and `define_units()` read as units, with `^` for an exponent and `_` for a subscript (@sec-formatting-text). @sec-appendix-units describes all of it.
