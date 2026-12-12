@@ -331,6 +331,10 @@ A colored table stays readable in a few ways:
 
 ## Interactive tables
 
+An interactive table from `opt_interactive()` keeps the table's structure: column headers, row headers from the stub, and a name from the title (@sec-interactive-tables). It adds controls, and each has a name that a screen reader announces. These names come from a table of all `{python} towny.height` municipalities, with search, 25 rows on a page, and the label "Population in 2021", checked in Chrome:
+
+- The search box is named "Search the table".
+- Each sort button is named "Sort by" and the column label, such as "Sort by Population in 2021". Clear labels matter as much here as in the table itself.
 
 ## Outputs that keep the markup
 
