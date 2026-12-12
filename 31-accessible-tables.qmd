@@ -183,6 +183,9 @@ A screen reader may say a symbol's name, such as "star", or skip it, depending o
 
 ### The title and the id
 
+The title's cell has the id that `aria-labelledby` refers to, so the title is the table's name. A screen reader announces the name when the reader reaches the table, and lists it among the tables on the page. A table without a title has no name.
+
+The ids start with the table's id from `GT(id=)`. Without it, they have no prefix, so every table with a title has a cell with the id `title`. Two such tables on one page share it:
 
 ```{python}
 first = GT(growth_df.head(2)).tab_header("First table")
