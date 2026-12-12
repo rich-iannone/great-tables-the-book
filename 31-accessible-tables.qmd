@@ -34,6 +34,11 @@ The HTML of a **Great Tables** table tells a screen reader how the table is buil
 
 - The title labels the table and the subtitle describes it, through `aria-labelledby` and `aria-describedby`.
 - Column labels are header cells for their columns, and spanners for their groups of columns.
+- The cells of the stub are header cells for their rows. Row group headings are header cells too.
+- Each body cell lists the ids of its headers in a `headers` attribute.
+
+This table of the municipalities in two census divisions has all of these parts:
+
 ```{python}
 growth_df = (
     towny.filter(pl.col("census_div").is_in(["Halton", "Peel"]))
