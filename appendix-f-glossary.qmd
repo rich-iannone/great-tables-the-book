@@ -101,6 +101,15 @@ Data coloring
 Date and time styles
 : The named formats that `fmt_date()`, `fmt_time()`, and `fmt_datetime()` take (@sec-formatting-dates-text). @sec-appendix-datetime shows each style.
 
+Domain
+: The range of values that a palette spans in `data_color()`. By default it's the range of each column's values (@sec-colorizing).
+
+Escaping
+: Showing characters such as `<` and `&` as themselves rather than as HTML. Text in cells is escaped unless a formatter such as `fmt_markdown()` reads it as markup (@sec-formatting-text).
+
+gridwell
+: The package that writes Word, Excel, PowerPoint, RTF, Typst, and SVG files for `gtsave()`, without a browser. It's installed with the `gridwell` extra of **Great Tables** (@sec-output-formats).
+
 GT
 : The class that every table starts from. `GT()` takes a DataFrame and, optionally, the columns for the stub and the row groups (@sec-table-components).
 
