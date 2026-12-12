@@ -110,6 +110,9 @@ gt-extras
 Hidden column
 : A column that `cols_hide()` leaves out of the display. Its data is still there, so other methods can use it, for example in a `rows=` expression (@sec-modifying-columns).
 
+House style
+: A set of decisions made once for all of an organization's tables, such as the theme, the formats for each kind of value, and where notes go. @sec-house-style builds one from a theme and a few functions.
+
 Interactive table
 : An HTML table that readers can sort, search, page, and filter. `opt_interactive()` makes one from a `GT` table, and `GTI` has more features (@sec-interactive-tables). @sec-interactive-apps covers tables that work with Python in notebooks and apps.
 
