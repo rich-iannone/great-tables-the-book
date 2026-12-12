@@ -122,6 +122,9 @@ no_stub = GT(
 readings(no_stub)[:3]
 ```
 
+A reader who moves down the 2021 column hears "`{python} readings(no_stub)[6]`" and has to move back to the first column to learn which municipality it was. The readings also show the column names as they are in the data, and a screen reader reads "population_2021" letter by letter or as words joined by underscores. Labels from `cols_label()` fix that.
+
+When two columns are needed to name a row, such as a year and a quarter, `rowname_col=` takes both (@sec-row-groups). A stub also needs a label from `tab_stubhead()`. Without one, the cell above the stub is an empty header cell, which testing tools report as a problem.
 
 ### Footnote marks
 
