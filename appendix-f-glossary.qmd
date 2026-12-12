@@ -13,3 +13,9 @@ Cell
 Column label
 : The label at the top of a column. It's the column's name in the data until `cols_label()` gives it another one (@sec-modifying-columns).
 
+Footnote
+: A note in the footer about one place in the table, such as a column label or a cell, linked to that place by a mark. `tab_footnote()` adds it (@sec-source-notes).
+
+Footnote mark
+: The number, letter, or symbol shown at the place a footnote is about and again in front of the footnote. `opt_footnote_marks()` chooses the set of marks (@sec-source-notes).
+
