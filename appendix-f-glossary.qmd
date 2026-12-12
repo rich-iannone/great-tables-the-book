@@ -69,6 +69,12 @@ Title
 `loc.*`
 : The location functions. Each one names a part of the table, such as `loc.body()` or `loc.column_labels()`, for `tab_style()` or `tab_footnote()` to target (@sec-styling).
 
+`opt_*()`
+: Shortcuts that set one or more of the options of `tab_options()`, such as `opt_row_striping()` and `opt_stylize()`. Others in the family apply a theme, add CSS, or make a table interactive (@sec-options-themes).
+
+`style.*`
+: The kinds of style that `tab_style()` applies: `style.text()`, `style.fill()`, `style.borders()`, and `style.css()` (@sec-styling).
+
 `sub_*()`
 : The substitution methods. Each one checks the original values of its cells and replaces the text of the cells that match, such as missing values or zeros. Substitution comes after formatting, whatever order the methods are called in (@sec-substitution-transformation).
 
