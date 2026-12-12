@@ -55,3 +55,8 @@ Summary row
 Title
 : The first line of the header. It also names the table for screen readers (@sec-table-components, @sec-accessible-tables).
 
+## Method families
+
+`cols_*()`
+: Methods that change columns: their labels, widths, alignment, order, and whether they're shown. `cols_merge()` and the methods like it combine several columns into one (@sec-modifying-columns).
+
