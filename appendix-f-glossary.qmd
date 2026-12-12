@@ -116,6 +116,9 @@ Mask
 Nanoplot
 : A small plot inside a cell, made with `fmt_nanoplot()`. It can be a line plot, a bar plot, or a box plot (@sec-nanoplots).
 
+Palette
+: The colors that `data_color()` maps values onto, given as a name or as a list of colors (@sec-colorizing). @sec-appendix-palettes shows the named palettes.
+
 Parameter
 : A value given to a Quarto report when it's rendered, so that one source makes a report for each value (@sec-quarto-reports).
 
