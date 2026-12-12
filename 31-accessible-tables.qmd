@@ -516,6 +516,11 @@ for problem in results.response["violations"]:
 
 ### Listening to the table
 
+A screen reader shows what a reader hears:
+
+- **VoiceOver** comes with macOS. Command-F5 turns it on and off. In a table, the VoiceOver keys, Control and Option, with the arrow keys move from cell to cell.
+- **NVDA** is a free screen reader for Windows. T moves to the next table, and Control-Alt with the arrow keys moves from cell to cell.
+
 
 ## Putting it all together
 
