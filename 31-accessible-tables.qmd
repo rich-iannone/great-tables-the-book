@@ -251,6 +251,8 @@ Their labels are "`{python} picture_labels[0]`", "`{python} picture_labels[1]`",
 - **Flags** from `fmt_flag()` are labeled with the country's name.
 - **Icons** from `fmt_icon()` are labeled with the icon's name, which says what it looks like and not what it means here. A check mark that means "Passed" is heard as "Circle Check". When the icon repeats text in the same row, `a11y="decorative"` hides it from screen readers (@sec-formatting-text).
 - **Nanoplots** are described by a summary of their values. `alt=` replaces the summary with text of your own, which can include the summary (@sec-nanoplots). A reader who needs the values themselves needs them in another column or another table.
+- **Images** from `fmt_image()` get an empty `alt` attribute unless `alt=` gives them text, and a screen reader skips an image with empty alt text. That's right for a logo next to a company's name, and wrong for an image that is the only place a piece of information appears.
+
 ## Color and contrast
 
 ### Text on a fill
