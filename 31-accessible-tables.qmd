@@ -509,6 +509,7 @@ for problem in results.response["violations"]:
     print(problem["id"], len(problem["nodes"]))
 ```
 
+`context="table"` limits the test to the table, since a page from `make_page=True` has no heading or landmarks and axe reports those too. On the draft, axe reported two problems, `color-contrast` for the two cells found above and `empty-table-header` for the stubhead. On a page with the draft twice, it didn't report the repeated ids, and it didn't notice that both tables had the first one's name. Automated tools find some problems and miss others, so they don't replace the checks above or listening to the table.
 
 ### Listening to the table
 
