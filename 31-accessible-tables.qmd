@@ -30,6 +30,10 @@ The markup comes with every HTML table. These decisions are left to the author:
 
 ### The markup
 
+The HTML of a **Great Tables** table tells a screen reader how the table is built:
+
+- The title labels the table and the subtitle describes it, through `aria-labelledby` and `aria-describedby`.
+- Column labels are header cells for their columns, and spanners for their groups of columns.
 ```{python}
 growth_df = (
     towny.filter(pl.col("census_div").is_in(["Halton", "Peel"]))
