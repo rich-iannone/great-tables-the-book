@@ -40,6 +40,12 @@ Source note
 Spanner label
 : A label over two or more column labels, added with `tab_spanner()`. A spanner can go over other spanners, and each one has an id that `loc.spanner_labels()` uses (@sec-table-components).
 
+Stub
+: The column on the left that holds the row labels. It's made from the column given to `rowname_col=`, and that column is no longer shown in the body (@sec-row-groups).
+
+Stubhead
+: The cell above the stub. `tab_stubhead()` gives it a label (@sec-table-components).
+
 Subtitle
 : The second line of the header, under the title (@sec-table-components).
 
