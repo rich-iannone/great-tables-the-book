@@ -26,7 +26,7 @@ Footnote mark
 : The number, letter, or symbol shown at the place a footnote is about and again in front of the footnote. `opt_footnote_marks()` chooses the set of marks (@sec-source-notes).
 
 Grand summary row
-: A row at the bottom of the table with values computed from all of its rows. `grand_summary_rows()` adds it (@sec-summary-rows).
+: A row with values computed from all of the table's rows. `grand_summary_rows()` adds it at the bottom of the table, or at the top with `side="top"` (@sec-summary-rows).
 
 Header
 : The title and the subtitle above the column labels, added with `tab_header()`. The book also calls this part the heading (@sec-table-components).
