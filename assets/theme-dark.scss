@@ -25,8 +25,10 @@ $input-border-color: #3a3b43;
 
 /*-- scss:rules --*/
 
-// Inline code in a fold's summary, on the same background as inline code in the text
-summary code:not(.sourceCode) {
+// Inline code in a fold's summary and in a table's header cells and stub, on the same background
+// as inline code in the text (Bootstrap's light one leaves it at 1.9:1)
+summary code:not(.sourceCode),
+th code:not(.sourceCode) {
   background-color: rgba(64, 65, 69, 0.65);
 }
 
