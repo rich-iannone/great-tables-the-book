@@ -548,10 +548,10 @@ The descriptions are the longest text, so they get the widest column, and `cols_
 (
     table
     .cols_width({
-        "label": "210px",
-        "values": "185px",
-        "missing": "70px",
-        "description": "275px",
+        "label": "200px",
+        "values": "165px",
+        "missing": "68px",
+        "description": "262px",
     })
     .tab_style(
         style.text(v_align="top"), [loc.body(), loc.stub()]
