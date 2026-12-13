@@ -699,7 +699,8 @@ diffs = {
 }
 
 for line in diffs["revenue"]:
-    print(line)
+    if line.startswith(("-  ", "+  ")):
+        print(line[0], re.search(r">(.*)</td>", line)[1])
 ```
 
 ```{python}
