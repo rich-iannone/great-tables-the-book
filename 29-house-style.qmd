@@ -503,7 +503,11 @@ texts = output_texts(revenue, "probe")
 # Striped rows get the text color with their fill, so the
 # text color is looked for in a table without stripes
 plain = output_texts(
-    revenue.opt_row_striping(row_striping=False), "plain"
+    revenue.tab_options(
+        row_striping_include_table_body=False,
+        row_striping_include_stub=False,
+    ),
+    "plain",
 )
 
 parts = {
