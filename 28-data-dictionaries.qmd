@@ -328,7 +328,7 @@ rows = summary.group_by("pattern", maintain_order=True).agg(
     last=c("years").last(),
 )
 
-GT(rows.drop("values", "type"))
+GT(rows.drop("values", "type", "count"))
 ```
 
 A pattern of text columns would need its values pooled, but `towny` has none, so the values of the first column are enough.
