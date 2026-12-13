@@ -98,11 +98,13 @@ This book uses that option. For one table, `tab_options(quarto_disable_processin
 
 A `tbl-` label and a `tbl-cap` caption on a cell let the table be cross-referenced. Quarto numbers it, puts the caption above it, and links `@tbl-cars` in the text to it:
 
+````markdown
 ```{{python}}
 #| label: tbl-cars
 #| tbl-cap: BMW and Porsche cars, by maker.
 cars_tbl
 ```
+````
 
 When Quarto renders to a format other than HTML, such as Word, PDF, or Typst, its table processing reads the table's HTML and converts it. With the processing turned off, the table is left out of these formats. **Great Tables** detects that it's running in Quarto and which format is being made. For a format that isn't HTML, it writes the table's CSS as literal values, which Quarto's conversion can read. How much of the look survives depends on the format:
 
@@ -112,6 +114,7 @@ When Quarto renders to a format other than HTML, such as Word, PDF, or Typst, it
 
 For a PDF made with LaTeX, a table can be given to Quarto as LaTeX instead. `as_latex()`, covered later in this chapter, writes the LaTeX, and IPython's `Latex` class marks it as LaTeX output:
 
+````markdown
 ```{{python}}
 #| label: tbl-cars-pdf
 #| tbl-cap: BMW and Porsche cars, by maker.
@@ -119,6 +122,7 @@ from IPython.display import Latex
 
 Latex(cars_plain.as_latex())
 ```
+````
 
 Quarto's LaTeX template already loads the `booktabs` package that this output uses. For a styled table in a Word document, save it with `gtsave()` as a `.docx` file, which is covered later in this chapter.
 
