@@ -362,7 +362,7 @@ paper = Theme(
 films_table.opt_row_striping().opt_theme(paper)
 ```
 
-The table is in `"auto"` mode, so on this light page it has the light colors. On a dark page it would have the dark ones. `mode="dark"` shows them here:
+The table is in `"auto"` mode, so it has the light colors on a light page and the dark ones on a dark page. `mode="dark"` shows the dark ones on either:
 
 ```{python}
 films_table.opt_row_striping().opt_theme(paper, mode="dark")
