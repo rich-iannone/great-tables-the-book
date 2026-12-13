@@ -361,7 +361,7 @@ everyone = (
 
 rows = everyone.filter(c("rank") <= TOP)
 
-GT(rows.drop("trend").head(5))
+GT(rows.drop("code", "trend").head(5))
 ```
 
 ```{python}
