@@ -661,7 +661,7 @@ A table shows whatever is in its data, and a mistake in the data becomes a mista
 - **Nulls.** Count the nulls in each column, so that the missing values in the table are the ones you expect.
 - **Totals.** Check that the rows add up to the total they should have, such as the 2025 populations of the top countries and the rest against the world's.
 
-Here are the first three on the built-in data. The names in `towny` aren't unique, since two of its municipalities are called Hamilton:
+Here are checks of the keys and the nulls in the built-in data. The names in `towny` aren't unique, since two of its municipalities are called Hamilton:
 
 ```{python}
 towny = data.pl.towny
