@@ -529,7 +529,16 @@ table = (
 table
 ```
 
-The changes are shown as the proportions they are. A reader who sees −0.4499 knows to multiply by 100 for a percentage, where a dictionary that showed −45% would hide how the data stores it.
+```{python}
+#| echo: false
+fall = rows.filter(
+    c("pattern").str.starts_with("pop_change")
+)["lowest"][0]
+fall_stored = f"{fall:.4f}".replace("-", "−")
+fall_pct = f"{fall:.0%}".replace("-", "−")
+```
+
+The changes are shown as the proportions they are. A reader who sees `{python} fall_stored` knows to multiply by 100 for a percentage, where a dictionary that showed `{python} fall_pct` would hide how the data stores it.
 
 ### Widths, alignment, and notes
 
