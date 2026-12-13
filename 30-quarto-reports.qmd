@@ -195,6 +195,7 @@ def largest(division, n=3):
 
 The cell shows each table with `display()`:
 
+````markdown
 ```{{python}}
 #| label: tbl-two-divisions
 #| tbl-cap: The largest municipalities of two divisions.
@@ -202,6 +203,7 @@ The cell shows each table with `display()`:
 display(largest("York"))
 display(largest("Peel"))
 ```
+````
 
 ```{python}
 #| label: tbl-two-divisions
