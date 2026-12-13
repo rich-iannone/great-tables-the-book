@@ -615,7 +615,7 @@ A screen reader announces Mississauga's change with its group, its row, and its 
 When the second table goes into a slide as an image, `alt_text()` gives the image its description:
 
 ```{python}
-alt_text(east_df)
+print(textwrap.fill(alt_text(east_df), 64))
 ```
 
 ## Summary
