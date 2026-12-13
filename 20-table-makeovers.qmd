@@ -58,7 +58,7 @@ The groups come in the order of their first rows, so the country of the car with
 
 ### Labels and units
 
-Two pairs of columns measure one thing each: horsepower and torque are power, and the city and highway figures are fuel economy. A spanner over each pair holds the shared word (@sec-modifying-columns). The units go in the labels:
+Two pairs of columns belong together: horsepower and torque describe the engine's performance, and the city and highway figures are both fuel economy. A spanner over each pair holds the label they share (@sec-modifying-columns). The units go in the labels:
 
 ```{python}
 cars_tbl = (
