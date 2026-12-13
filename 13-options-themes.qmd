@@ -321,7 +321,7 @@ The border and stripe colors don't come from the brand, so they keep their defau
 
 ## Dark mode
 
-A table in HTML can be shown on a light page or a dark one. By default a table is in `"auto"` mode: it's light, and it turns dark when the page around it is dark. It knows this from the page's theme in JupyterLab, Jupyter Notebook 7, VS Code, Quarto, marimo, and pages that use Bootstrap 5.3's `data-bs-theme`, and from the CSS `color-scheme` property in other pages. A page that says neither keeps the table light. This book has a light page, so its tables are light.
+A table in HTML can be shown on a light page or a dark one. By default a table is in `"auto"` mode: it's light, and it turns dark when the page around it is dark. It knows this from the page's theme in JupyterLab, Jupyter Notebook 7, VS Code, Quarto, marimo, and pages that use Bootstrap 5.3's `data-bs-theme`, and from the CSS `color-scheme` property in other pages. A page that says neither keeps the table light. The pages of this book can be switched between light and dark, and its tables switch with them.
 
 `opt_theme(mode=)` pins a table to one mode. `"light"` keeps it light and `"dark"` keeps it dark, whatever the page:
 
