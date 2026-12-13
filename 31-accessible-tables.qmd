@@ -458,7 +458,7 @@ def check_page(*tables, minimum=4.5):
     ids = re.findall(r' id="([^"]+)"', html)
     repeated = sorted({i for i in ids if ids.count(i) > 1})
     if repeated:
-        problems.append(f"Repeated ids: {', '.join(repeated)}.")
+        problems.append(f"{len(repeated)} ids are repeated.")
     for _ in re.findall(r"<th [^>]*></th>", html):
         problems.append("A header cell is empty.")
     if 'alt=""' in html:
