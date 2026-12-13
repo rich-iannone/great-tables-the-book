@@ -31,7 +31,7 @@ cars = (
 GT(cars)
 ```
 
-The rows are in the order of the data. The maker and the model of each car are in two columns, and the country of origin is repeated on every row. The power and fuel economy are shown with a decimal place they don't need, the Tesla's missing fuel economy shows as "None", and the prices are exact.
+The rows are in the order of the data. The maker and the model of each car are in two columns, and the country of origin is repeated on every row. Horsepower, torque, and fuel economy are shown with a decimal place they don't need, the Tesla's missing fuel economy shows as "None", and the prices are exact.
 
 ### What the table is for
 
