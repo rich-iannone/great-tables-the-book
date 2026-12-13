@@ -137,7 +137,7 @@ cars_tbl = (
     .tab_header(
         title=f"The {top['car']} has the most power "
         "for under $100,000",
-        subtitle="Power, fuel economy, and base price of "
+        subtitle="Performance, fuel economy, and base price of "
         f"{by_power.height} cars",
     )
     .tab_source_note(md("Source: the `gtcars` dataset."))
