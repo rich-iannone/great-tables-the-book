@@ -411,7 +411,8 @@ def p_value(col, rows):
     if stat == "n":
         counts = rows.select(cs.starts_with("x_"))
         counts = counts.drop("x_Overall")
-        return stats.chi2_contingency(counts).pvalue
+        test = stats.chi2_contingency(counts, correction=False)
+        return test.pvalue
     samples = people.group_by("gender").agg(col)[col]
     return tests[stat](samples).pvalue
 ```
