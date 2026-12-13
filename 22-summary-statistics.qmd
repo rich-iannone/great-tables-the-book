@@ -580,7 +580,7 @@ table_1
 
 ### Without p-values
 
-A table for a randomized trial leaves out the p-values. `cols_hide()` hides the column, and the footnotes on its cells go with it (@sec-modifying-columns):
+A table for a randomized trial leaves out the p-values. `cols_hide()` hides the column, and the footnotes on its cells go with it (@sec-source-notes):
 
 ```{python}
 table_1.cols_hide("p")
