@@ -265,7 +265,7 @@ chosen = (
     )
 )
 
-GT(chosen)
+GT(chosen.select("group", "name", "symbol", "value", "uncert"))
 ```
 
 ### How many digits
