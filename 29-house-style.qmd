@@ -135,7 +135,7 @@ brand == Theme(
 )
 ```
 
-It has the background, the text color, the accent, the font, and the font size, and the background and text color for dark mode. The lines and the stripes keep their defaults, since brand.yml has no fields for them. A theme can't be added to after it's made, so a house theme with its own lines needs a `Theme()` of its own.
+It has the background, the text color, the accent, the font, and the font size, and the background and text color for dark mode. The lines and the stripes keep their defaults, since brand.yml has no fields for them. A `Theme` has no method that adds to it, so a house theme with its own lines needs a `Theme()` of its own.
 
 ### The house theme
 
