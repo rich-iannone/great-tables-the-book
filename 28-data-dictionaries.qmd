@@ -866,7 +866,7 @@ Some details of this example:
 - `text_values()` lists the values of a column with up to six of them. `census_div` has `{python} towny["census_div"].n_unique()`, so it gets a count and an example. A higher limit would list more, at the cost of a longer row.
 - `pizzaplace` has no missing values, so its Missing column is all zeros. The zeros say that the columns were checked, which an empty cell wouldn't.
 - Appendix @sec-appendix-datasets describes every dataset with a shorter version of these tables, with the types and counts of missing values computed in the same way.
-- With Pandas, the types would be Pandas' own, such as `object` and `int64`, and a text column could hold `None` or `NaN` for a missing value. A dictionary for Pandas users shows the types they'll see.
+- With Pandas, the types would be Pandas' own, such as `object` and `float64`, and a text column could hold `None` or `NaN` for a missing value. A dictionary for Pandas users shows the types they'll see.
 
 ## Summary
 
