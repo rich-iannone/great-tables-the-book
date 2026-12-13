@@ -749,7 +749,7 @@ top = by_power.row(0, named=True)
     GT(by_power, rowname_col="car", groupname_col="ctry_origin")
     # Labels and units
     .tab_stubhead("Car")
-    .tab_spanner("Power", columns=["hp", "trq"])
+    .tab_spanner("Performance", columns=["hp", "trq"])
     .tab_spanner(
         "Fuel economy (mpg)", columns=["mpg_c", "mpg_h"]
     )
@@ -781,7 +781,7 @@ top = by_power.row(0, named=True)
     .tab_header(
         title=f"The {top['car']} has the most power "
         "for under $100,000",
-        subtitle="Power, fuel economy, and base price of "
+        subtitle="Performance, fuel economy, and base price of "
         f"{by_power.height} cars",
     )
     .tab_source_note(md("Source: the `gtcars` dataset."))
