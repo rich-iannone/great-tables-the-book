@@ -16,7 +16,7 @@ Every method used here comes from an earlier chapter, and each step points to th
 
 ## Cars under $100,000
 
-The `gtcars` dataset has 47 luxury and sports cars. This makeover uses the ones with a base price under $100,000, and their power, fuel economy, and price:
+The `gtcars` dataset has 47 luxury and sports cars. This makeover uses the ones with a base price under $100,000, and their performance, fuel economy, and price:
 
 ```{python}
 cars = (
