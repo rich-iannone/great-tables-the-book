@@ -429,7 +429,7 @@ def alt_text(df):
 
 
 alt = alt_text(growth_df)
-alt
+print(textwrap.fill(alt, 64))
 ```
 
 On a web page, the text goes in the image's `alt` attribute, escaped for HTML:
