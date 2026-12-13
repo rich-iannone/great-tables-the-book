@@ -645,6 +645,7 @@ A change to the module changes every table that uses it. Most of the time that's
 
 ```{python}
 import difflib
+import re
 
 
 def snapshot_diff(gt, path):
