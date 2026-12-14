@@ -110,3 +110,19 @@ code:has(.preview-colour):not(.sourceCode) {
   border-color: rgba(249, 0, 195, 0.45);
   background: $gtb-accent-soft;
 }
+
+// A cell whose printed output is wider than the column (`column: page-right`): Quarto widens the
+// whole cell, so its code goes back to the column and only the output is wider
+
+.cell.column-page-right {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.cell.column-page-right > * {
+  grid-column: body-content-start / body-content-end;
+}
+
+.cell.column-page-right > .cell-output {
+  grid-column: body-content-start / page-end;
+}
