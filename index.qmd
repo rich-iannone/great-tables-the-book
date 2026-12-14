@@ -462,6 +462,7 @@ Reference tables for date and time styles, units, palettes, datasets, and the AP
 - [[C]{.gtb-ch-num} Color palettes reference](appendix-c-color-palettes.qmd)
 - [[D]{.gtb-ch-num} Built-in datasets](appendix-d-datasets.qmd)
 - [[E]{.gtb-ch-num} API quick reference](appendix-e-api-reference.qmd)
+- [[F]{.gtb-ch-num} Glossary](appendix-f-glossary.qmd)
 :::
 
 :::
