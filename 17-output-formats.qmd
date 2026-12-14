@@ -519,6 +519,6 @@ This chapter covered the ways to show and save a table:
 - **Document formats.** With the gridwell extra, `gtsave()` also writes Word, Excel, PowerPoint, RTF, Typst, and SVG files, which hold native tables with their fills and text colors.
 - **LaTeX.** `as_latex()` writes LaTeX that uses booktabs. It leaves out styles and doesn't support footnotes, nanoplots, images, flags, or icons.
 - **Static tables in apps.** Shiny apps show tables with `render_gt` and `output_gt()`. Streamlit uses `st.html()`, Jinja templates take the table as it is, Django needs `mark_safe()`, and FastHTML routes can return the table.
-- **Accessibility.** The HTML has markup for screen readers, and its colors come with contrasting text. Images, PDF, and LaTeX don't have the markup, so give their information in text as well.
+- **Accessibility.** The HTML has markup for screen readers, and the PDF from `gtsave()` keeps it as tags. Images and LaTeX don't have it, so give their information in text as well.
 
 @sec-python-ecosystem covers how **Great Tables** works with the DataFrame libraries it supports, how to write functions that make tables, and the extensions built on it.
