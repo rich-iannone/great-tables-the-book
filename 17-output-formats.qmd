@@ -241,6 +241,7 @@ Each file holds a native table of its format, not a picture of one:
 Fills and text colors, from `data_color()` or `tab_style()`, are kept. This is the start of the Typst file:
 
 ```{python}
+#| column: page-right
 print(open("cars.typ").read()[:600])
 ```
 
