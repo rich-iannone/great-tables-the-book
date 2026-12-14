@@ -90,7 +90,7 @@ Each chapter ends by putting its methods together in one table. Here are a few o
 
 ## What's in the book
 
-The book has 18 chapters in six parts, followed by five appendices for reference.
+The book has 31 chapters in ten parts, followed by six appendices for reference.
 
 | Part | What it covers | Chapters |
 |---|---|---|
