@@ -207,7 +207,7 @@ by_census = york_censuses.transpose(
 )
 ```
 
-In the first table, comparing the places in 2021 means reading down a column of nine values. In the second, it means reading across a row, where the values are spaced out by the widths of the names above them, such as "Whitchurch-Stouffville". The second table is also wider. It's already too wide for this page, so it scrolls, and each place added makes it wider.
+In the first table, comparing the places in 2021 means reading down a column of nine values. In the second, it means reading across a row, where the values are spaced out by the widths of the names above them, such as "Whitchurch-Stouffville". The second table is also wider than the first, and each place added makes it wider.
 
 The second layout isn't always worse. If the table were about how each place changed from one census to the next, the reader would compare the values of one place, and those run down a column in the second table. Decide which comparison matters most, and put those values in a column.
 
