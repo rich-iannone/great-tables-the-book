@@ -407,28 +407,7 @@ serve()
 
 The HTML from **Great Tables** has markup for screen readers. The title names the table, the column labels, spanners, row groups, and stub are header cells, and each body cell lists its headers, so a screen reader can announce a value with its row and column. Interactive tables keep this markup. The PDF from `gtsave()` keeps it as tags, and Word, PowerPoint, and RTF files mark their rows of column labels. Images and LaTeX don't have it, so an image of a table needs alt text that gives its main points.
 
-- The title labels the table and the subtitle describes it, through `aria-labelledby` and `aria-describedby`.
-- Column labels are headers for their columns, and spanners for their groups of columns.
-- Row group headings and the cells of the stub are headers for their rows.
-- Each body cell lists its headers. A screen reader can then announce the group, the row, the spanner, and the column of a cell.
-
-The `headers` of the first body cell show this:
-
-```{python}
-import re
-
-re.search(r'<td headers="[^"]*"', html).group()
-```
-
-The ids that the headers refer to come from the column names, the row groups, and the stub. Without an id from `GT(id=)`, they have no prefix, so two tables on one page can share ids such as `title`. With `GT(id="cars")`, each one starts with the table's id, as in `cars-title`. Give each table on a page its own id. Interactive tables keep this markup, and they announce the changes a reader makes, such as a new sort order.
-
-The content of the cells needs care too:
-
-- Images from `fmt_image()` are skipped by screen readers unless `alt=` gives them text. Flags from `fmt_flag()` are labeled with the country name. Icons from `fmt_icon()` are labeled with their names, unless `a11y="decorative"` hides them. A nanoplot is described by a summary of its values. @sec-formatting-text covers the first three.
-- Colors from `data_color()` come with text in a color that contrasts with each fill. @sec-colorizing covers how the contrast is measured.
-- Color shouldn't be the only place a piece of information appears. Keep the values as text, as the `HP` column in `cars_tbl` does.
-
-The markup is only in HTML. Images, PDF files, and LaTeX don't have it. An image of a table needs alt text that gives its main points, or the same information nearby as text. When the reader might need the values themselves, give them the HTML table, or a Word or Excel file, which keep the table as a table.
+The markup doesn't make every choice. Each table on a page needs its own id from `GT(id=)`, the column that names each row belongs in the stub, and color shouldn't be the only place a piece of information appears, as the values in the `HP` column of `cars_tbl` show. @sec-accessible-tables covers these choices, pictures in cells, the contrast of colored cells, and how to test a table.
 
 ## Choosing a format
 
