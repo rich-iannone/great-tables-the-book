@@ -111,6 +111,17 @@ code:has(.preview-colour):not(.sourceCode) {
   background: $gtb-accent-soft;
 }
 
+// (On two lines when they don't fit on one, with the next chapter's card on the right)
+
+.page-navigation {
+  flex-wrap: wrap;
+  row-gap: 0.6rem;
+}
+
+.page-navigation .nav-page-next {
+  margin-left: auto;
+}
+
 // A cell whose printed output is wider than the column (`column: page-right`): Quarto widens the
 // whole cell, so its code goes back to the column and only the output is wider
 
@@ -125,4 +136,31 @@ code:has(.preview-colour):not(.sourceCode) {
 
 .cell.column-page-right > .cell-output {
   grid-column: body-content-start / page-end;
+}
+
+// On a phone, inline code in the text and in Markdown tables wraps, so that a long piece of it
+// doesn't make the page scroll sideways. In the text it breaks at its spaces, and inside a name
+// only when it has to. In a table it breaks only at its spaces, and a table that is still too wide
+// scrolls by itself (assets/table-scroll.lua). Markdown tables also get slightly smaller text and
+// less padding, so that fewer of them scroll. Code blocks, printed output, and the tables made by
+// Great Tables are left as they are
+
+@media (max-width: 767.98px) {
+  code:not(.sourceCode):not(pre code):not(.cell-output-display code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  table.table code:not(.sourceCode):not(pre code) {
+    overflow-wrap: normal;
+  }
+
+  table.table:not(.cell-output-display table) {
+    font-size: 0.875em;
+  }
+
+  table.table:not(.cell-output-display table) > :not(caption) > * > * {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
 }
