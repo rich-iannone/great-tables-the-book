@@ -455,7 +455,7 @@ A house style for many tables, tables in Quarto documents and reports, and acces
 
 ##### Appendices
 
-Reference tables for date and time styles, units, palettes, datasets, and the API.
+Reference tables for date and time styles, units, palettes, datasets, and the API, and a glossary.
 
 - [[A]{.gtb-ch-num} Date and time styles reference](appendix-a-datetime-styles.qmd)
 - [[B]{.gtb-ch-num} Units notation reference](appendix-b-units-notation.qmd)
