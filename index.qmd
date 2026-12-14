@@ -424,6 +424,33 @@ Shaping and cleaning the data in Polars before it becomes a table.
 :::
 
 ::: {.gtb-card .gtb-card-wide}
+[<i class="bi bi-briefcase"></i>]{.gtb-card-icon}
+
+##### Case Studies
+
+Complete tables of the kinds that people are asked to make, built from the data up.
+
+- [[22]{.gtb-ch-num} A summary statistics table](22-summary-statistics.qmd)
+- [[23]{.gtb-ch-num} A regression table](23-regression-tables.qmd)
+- [[24]{.gtb-ch-num} A financial statement](24-financial-statements.qmd)
+- [[25]{.gtb-ch-num} A ranked comparison](25-ranked-comparisons.qmd)
+- [[26]{.gtb-ch-num} A calendar heat map](26-calendar-heat-maps.qmd)
+- [[27]{.gtb-ch-num} Measurements with uncertainties](27-measurements-uncertainties.qmd)
+- [[28]{.gtb-ch-num} A data dictionary](28-data-dictionaries.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-gear"></i>]{.gtb-card-icon}
+
+##### Workflows
+
+A house style for many tables, tables in Quarto documents and reports, and accessible tables.
+
+- [[29]{.gtb-ch-num} A house style](29-house-style.qmd)
+- [[30]{.gtb-ch-num} Tables in Quarto documents and reports](30-quarto-reports.qmd)
+- [[31]{.gtb-ch-num} Accessible tables](31-accessible-tables.qmd)
+:::
+::: {.gtb-card}
 [<i class="bi bi-journal-bookmark"></i>]{.gtb-card-icon}
 
 ##### Appendices
