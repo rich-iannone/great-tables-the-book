@@ -420,4 +420,4 @@ This chapter covered how **Great Tables** works with other Python libraries and 
 - **gt-extras.** It has plots, themes, icons, and other functions of these kinds, called with `pipe()`.
 - **Functions that make tables.** A function that makes a whole table, with a `Theme` for its look, keeps the tables of a report alike. Using only column names keeps it working with every library.
 
-The appendices follow. @sec-appendix-datetime lists the styles that `fmt_date()`, `fmt_time()`, and `fmt_datetime()` accept.
+@sec-designing-tables turns from the methods to the decisions behind a table, such as how far to round, the order of the rows, and what to emphasize.
