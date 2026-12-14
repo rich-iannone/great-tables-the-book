@@ -348,7 +348,10 @@ The table announces what changed after a sort or a search, such as "Sorted by Po
 Paging has a cost. All the rows are in the page's HTML, but only the rows of the current page are part of the table that a screen reader moves through. A reader who uses the screen reader's table keys to go down a column reaches the end of the page and has to find the page buttons to go on. For a table of a few dozen rows, `use_pagination=False` shows every row. This table is on the same page as `growth`, so `with_id()` gives it an id of its own:
 
 ```{python}
-growth.opt_interactive(use_pagination=False, use_search=True)
+(
+    growth.with_id("growth-all")
+    .opt_interactive(use_pagination=False, use_search=True)
+)
 ```
 
 For a long table, a larger `page_size_default=` and a search box help. Search lets a reader go to the rows they want without paging through the rest.
