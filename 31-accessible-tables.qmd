@@ -345,7 +345,7 @@ An interactive table from `opt_interactive()` keeps the table's structure: colum
 
 The table announces what changed after a sort or a search, such as "Sorted by Population in 2021, descending" or, after a search for Halton, "Showing 4 of `{python} towny.height` rows". The sorted column is marked as sorted, so a screen reader can say so when it reaches the column.
 
-Paging has a cost. All the rows are in the page's HTML, but only the rows of the current page are part of the table that a screen reader moves through. A reader who uses the screen reader's table keys to go down a column reaches the end of the page and has to find the page buttons to go on. For a table of a few dozen rows, `use_pagination=False` shows every row:
+Paging has a cost. All the rows are in the page's HTML, but only the rows of the current page are part of the table that a screen reader moves through. A reader who uses the screen reader's table keys to go down a column reaches the end of the page and has to find the page buttons to go on. For a table of a few dozen rows, `use_pagination=False` shows every row. This table is on the same page as `growth`, so `with_id()` gives it an id of its own:
 
 ```{python}
 growth.opt_interactive(use_pagination=False, use_search=True)
