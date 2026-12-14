@@ -43,7 +43,7 @@ version = great_tables.__version__
 ::::
 
 ::: {.gtb-lead}
-This book is about making tables for publication in Python with the **Great Tables** library. It starts with a basic table and works up to formatting, structure, styling, interactive tables, and output formats.
+This book is about making tables for publication in Python with the **Great Tables** library. It starts with a basic table and works up to formatting, structure, styling, interactive tables, and output formats. Then it turns to how to design a table, how to get the data ready for one, complete tables of the kinds people are asked to make, and ways of working with many tables.
 :::
 
 ::: {.gtb-cta}
