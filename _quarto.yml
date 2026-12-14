@@ -92,6 +92,7 @@ filters:
   - preview-colour
   - remember
   - mobile-toc
+  - assets/table-scroll.lua
 
 extensions:
   code-window:
