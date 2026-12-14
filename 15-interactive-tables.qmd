@@ -159,6 +159,7 @@ By default, a `GTI` table can be sorted, searched, and paged ten rows at a time,
 Those defaults belong to the `"report"` preset, which is for a table that people will read. The other preset, `"explorer"`, is for looking through data. It's set with `preset=` in `GTI()` or `GTI.from_gt()`:
 
 ```{python}
+#| column: page
 GTI(
     data.pl.towny.select(
         "name", "status", "csd_type", "land_area_km2",
