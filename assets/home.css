@@ -481,13 +481,14 @@
 }
 
 /* The cells on one line, so that the rows don't grow tall, and the lists of populations (before
-   they are plots) cut short */
+   they are plots) cut short. The trend column's header is last in a cell's `headers`, and its id
+   starts with the table's id (scripts/scope_table_ids.py) */
 
 .gtb-panel .cell-output-display td {
   white-space: nowrap;
 }
 
-.gtb-panel .cell-output-display td[headers~="trend"]:not(:has(svg)) {
+.gtb-panel .cell-output-display td[headers$="-trend"]:not(:has(svg)) {
   max-width: 12rem;
   overflow: hidden;
   text-overflow: ellipsis;
