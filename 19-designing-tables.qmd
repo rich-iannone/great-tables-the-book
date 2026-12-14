@@ -25,6 +25,7 @@ The earlier chapters show how to make each part of a table. This chapter is abou
 The example is the 17 municipalities of two census divisions in Ontario, York and Durham, from the `towny` dataset. For each one, the table has the land area, the population in 2001 and in 2021, and the growth between those two censuses, which is computed here as a proportion:
 
 ```{python}
+#| column: body-outset
 pops = ["population_2001", "population_2021"]
 
 places = (
