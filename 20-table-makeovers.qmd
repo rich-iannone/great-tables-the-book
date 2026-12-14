@@ -453,6 +453,7 @@ The days of the week have an order that readers know, so they go in it. A `pl.En
 To compare like with like, the revenue per day the shop was open is computed, along with each day's share of the revenue. A total row is added to the data with `pl.concat()`. It's a body row, so each column's formatter applies to it. A summary row has one `fmt=` for all of its values, and here the revenue and the share are both floats but need different formats (@sec-summary-rows). The revenue per day in the total row is computed from the totals, not by averaging the rows:
 
 ```{python}
+#| column: body-outset
 import calendar
 
 weekdays = pl.Enum(list(calendar.day_name))
