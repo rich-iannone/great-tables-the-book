@@ -402,6 +402,27 @@ Saving tables as HTML, images, PDF, Word, and LaTeX, and using **Great Tables** 
 - [[18]{.gtb-ch-num} Great Tables in the Python ecosystem](18-python-ecosystem.qmd)
 :::
 
+::: {.gtb-card}
+[<i class="bi bi-rulers"></i>]{.gtb-card-icon}
+
+##### Designing Tables
+
+How to decide what a table should show and how it should look, and five tables remade step by step.
+
+- [[19]{.gtb-ch-num} Designing a table](19-designing-tables.qmd)
+- [[20]{.gtb-ch-num} Table makeovers](20-table-makeovers.qmd)
+:::
+
+::: {.gtb-card}
+[<i class="bi bi-database-gear"></i>]{.gtb-card-icon}
+
+##### Preparing the Data
+
+Shaping and cleaning the data in Polars before it becomes a table.
+
+- [[21]{.gtb-ch-num} Getting data ready for a table](21-preparing-data.qmd)
+:::
+
 ::: {.gtb-card .gtb-card-wide}
 [<i class="bi bi-journal-bookmark"></i>]{.gtb-card-icon}
 
