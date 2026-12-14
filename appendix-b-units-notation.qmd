@@ -296,6 +296,7 @@ common_df = pl.DataFrame({
 `define_units()` reads the notation outside a table. Its `.to_html()` and `.to_latex()` methods give the units as HTML and as LaTeX:
 
 ```{python}
+#| column: page-right
 from great_tables import define_units
 
 density = define_units("kg m^-3")
