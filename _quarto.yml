@@ -4,6 +4,8 @@ project:
   resources:
     - assets/*.js
     - assets/*.svg
+  # Makes the ids in each table unique on its page, as `GT(id=)` would
+  post-render: scripts/scope_table_ids.py
 
 jupyter: great-tables-book
 
