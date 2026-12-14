@@ -47,12 +47,34 @@ book:
       chapters:
         - 17-output-formats.qmd
         - 18-python-ecosystem.qmd
+    - part: "Designing Tables"
+      chapters:
+        - 19-designing-tables.qmd
+        - 20-table-makeovers.qmd
+    - part: "Preparing the Data"
+      chapters:
+        - 21-preparing-data.qmd
+    - part: "Case Studies"
+      chapters:
+        - 22-summary-statistics.qmd
+        - 23-regression-tables.qmd
+        - 24-financial-statements.qmd
+        - 25-ranked-comparisons.qmd
+        - 26-calendar-heat-maps.qmd
+        - 27-measurements-uncertainties.qmd
+        - 28-data-dictionaries.qmd
+    - part: "Workflows"
+      chapters:
+        - 29-house-style.qmd
+        - 30-quarto-reports.qmd
+        - 31-accessible-tables.qmd
   appendices:
     - appendix-a-datetime-styles.qmd
     - appendix-b-units-notation.qmd
     - appendix-c-color-palettes.qmd
     - appendix-d-datasets.qmd
     - appendix-e-api-reference.qmd
+    - appendix-f-glossary.qmd
 
 format:
   html:
