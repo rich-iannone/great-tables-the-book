@@ -326,7 +326,7 @@ Change `GT` to `GTI`, and readers can sort, search, and filter the table, with e
 
 This book covers how to build tables like that one and why each choice matters. You'll learn how to structure data for a table, format values so they're easy to read, and arrange a table so readers can find what they need. The same methods apply whether the table is going into a paper, a business report, a web dashboard, or a slide deck. The examples use real datasets and show when and why to use a method, as well as how.
 
-The book has six parts, and five appendices follow for reference. The end of [Chapter 1](01-introduction.qmd) describes what each chapter covers.
+The book has ten parts, and six appendices follow for reference. The end of [Chapter 1](01-introduction.qmd) describes what each chapter covers.
 
 ::: {.gtb-cards}
 
