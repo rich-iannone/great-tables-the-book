@@ -192,6 +192,7 @@ york_censuses = (
 Polars' `transpose()` turns the same data around, with the censuses as rows and a column for each place:
 
 ```{python}
+#| column: body-outset
 by_census = york_censuses.transpose(
     include_header=True,
     header_name="census",
