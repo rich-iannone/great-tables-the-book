@@ -405,7 +405,7 @@ serve()
 
 ## Accessibility
 
-A table is accessible when every reader can get its information, including readers who use a screen reader or who can't tell some colors apart. The HTML from **Great Tables** has markup that tells a screen reader how the table is built:
+The HTML from **Great Tables** has markup for screen readers. The title names the table, the column labels, spanners, row groups, and stub are header cells, and each body cell lists its headers, so a screen reader can announce a value with its row and column. Interactive tables keep this markup. The PDF from `gtsave()` keeps it as tags, and Word, PowerPoint, and RTF files mark their rows of column labels. Images and LaTeX don't have it, so an image of a table needs alt text that gives its main points.
 
 - The title labels the table and the subtitle describes it, through `aria-labelledby` and `aria-describedby`.
 - Column labels are headers for their columns, and spanners for their groups of columns.
