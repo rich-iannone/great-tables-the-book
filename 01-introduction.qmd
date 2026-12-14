@@ -181,7 +181,7 @@ Tables render as HTML by default, so they display in Jupyter, VS Code notebooks,
 
 ## What this book covers
 
-The book is organized into six parts.
+The book is organized into ten parts.
 
 **Part I, Getting Started,** has this chapter and @sec-table-components, which tours the parts of a table and the methods that create each one.
 
