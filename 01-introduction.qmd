@@ -195,7 +195,15 @@ The book is organized into ten parts.
 
 **Part VI, Output and the Ecosystem,** covers getting tables out of Python and fitting them into larger projects. @sec-output-formats covers HTML, images, PDF, Word, Excel, PowerPoint, RTF, Typst, and LaTeX. @sec-python-ecosystem covers the supported DataFrame libraries, reusable table functions, and extensions.
 
-The appendices are reference material: date and time styles (@sec-appendix-datetime), units notation (@sec-appendix-units), color palettes (@sec-appendix-palettes), the built-in datasets (@sec-appendix-datasets), and a quick reference to the API (@sec-appendix-api).
+**Part VII, Designing Tables,** turns from the methods to the decisions behind a table. @sec-designing-tables makes those decisions for one table: what it's for, the order of its rows, how far to round, how to align and label the columns, which lines to draw, and what to emphasize. @sec-table-makeovers makes them for five more tables, one step at a time.
+
+**Part VIII, Preparing the Data,** has @sec-preparing-data, which shapes and cleans the data in Polars before it becomes a table.
+
+**Part IX, Case Studies,** builds complete tables of the kinds that people are often asked to make, from the data up: a summary statistics table (@sec-summary-statistics), a regression table (@sec-regression-tables), a financial statement (@sec-financial-statements), a ranked comparison (@sec-ranked-comparisons), a calendar heat map (@sec-calendar-heat-maps), a table of measurements with uncertainties (@sec-measurements), and a data dictionary (@sec-data-dictionaries).
+
+**Part X, Workflows,** covers making many tables. @sec-house-style writes a module that gives all of an organization's tables the same look and formats. @sec-quarto-reports covers tables in Quarto reports, slides, dashboards, and websites, with captions, cross-references, several output formats, and parameters. @sec-accessible-tables covers tables for readers who use a screen reader or can't tell some colors apart, and how to check a table before it's published.
+
+The appendices are reference material: date and time styles (@sec-appendix-datetime), units notation (@sec-appendix-units), color palettes (@sec-appendix-palettes), the built-in datasets (@sec-appendix-datasets), a quick reference to the API (@sec-appendix-api), and a glossary of the terms the book uses (@sec-appendix-glossary).
 
 Each chapter includes code examples that you can run directly. The examples use the datasets that ship with **Great Tables**, along with small DataFrames built with Polars. No data needs to be downloaded.
 
